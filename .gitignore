@@ -3,3 +3,4 @@ dist/
 .auth/
 .DS_Store
 local-metrics.json
+public/videos/
