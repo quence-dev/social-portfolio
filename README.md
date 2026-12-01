@@ -114,7 +114,7 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 - Continue simplifying the import workflow for Sheets exports, thumbnails, and metrics.
 - Explore migrating to Astro on a separate branch as part of the broader photography and design portfolio rebuild. Preserve the social gallery, React interactions, existing imports, metrics, and embeds.
 - Use clean, path-based URLs on GitHub Pages, including creator routes. If using Astro, generate the pages at build time; otherwise consider generated route entry files. Preserve existing hash links and verify direct links and refreshes.
-- Explore Decap CMS for creating and arranging photography and design projects through an editor. Start with its local backend and existing Git workflow; consider hosted authentication later if editing from other devices becomes useful. Keep the Sheets workflow for social posts unless a change makes it simpler.
+- Decide how to manage portfolio content as the site grows: use files without a CMS if the collection stays small, try self-hosted Decap CMS with its local backend and existing Git workflow, or explore hosted Sanity CMS. Consider hosted authentication for Decap if editing from other devices becomes useful. Keep the Sheets workflow for social posts unless a change makes it simpler.
 - Explore a transcript-based topic or word-frequency visualization, possibly weighting terms by how many videos mention them. A fake-data prototype lives on the `experiment/creator-word-cloud` branch.
 
 ## Deploying
