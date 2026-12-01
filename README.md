@@ -112,7 +112,9 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 - Continue identifying cross-posts and re-uploads, linking each upload with the same `video_id`. Improve the modal presentation and clarify aggregated versus per-upload statistics.
 - Visualize creator collaborations. Distinguish posting accounts, coauthors, tags, and confirmed appearances; allow one video to appear on multiple creator pages without duplicating gallery cards or site-wide totals.
 - Continue simplifying the import workflow for Sheets exports, thumbnails, and metrics.
-- Use clean, path-based URLs on GitHub Pages by generating route entry files at build time, including creator routes. Preserve existing hash links and verify direct links and refreshes.
+- Explore migrating to Astro on a separate branch as part of the broader photography and design portfolio rebuild. Preserve the social gallery, React interactions, existing imports, metrics, and embeds.
+- Use clean, path-based URLs on GitHub Pages, including creator routes. If using Astro, generate the pages at build time; otherwise consider generated route entry files. Preserve existing hash links and verify direct links and refreshes.
+- Explore Decap CMS for creating and arranging photography and design projects through an editor. Start with its local backend and existing Git workflow; consider hosted authentication later if editing from other devices becomes useful. Keep the Sheets workflow for social posts unless a change makes it simpler.
 - Explore a transcript-based topic or word-frequency visualization, possibly weighting terms by how many videos mention them. A fake-data prototype lives on the `experiment/creator-word-cloud` branch.
 
 ## Deploying
