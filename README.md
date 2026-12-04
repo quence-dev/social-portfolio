@@ -10,6 +10,17 @@ npm install
 npm run dev
 ```
 
+### Notion experiment
+
+This branch contains a small snapshot of the Notion test tracker in `data/notion-test.csv`. To preview the two sample videos, run:
+
+```sh
+node scripts/import-posts.mjs --input data/notion-test.csv --ignore-refresh
+npm run dev
+```
+
+This is a snapshot read from Notion, not an automatic sync. To restore the complete catalog, run `npm run import`. The normal build always regenerates data from `data/posts.csv`.
+
 `data/posts.csv` is the source of truth. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
 
 Run the TypeScript-, React-, and accessibility-aware lint check before committing application or maintenance-script changes:

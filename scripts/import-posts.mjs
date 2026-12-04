@@ -5,7 +5,9 @@ import { parseCsv } from './csv.mjs';
 import { thumbnailFileName } from './thumbnail-file.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sourcePath = path.join(root, 'data/posts.csv');
+const inputIndex = process.argv.indexOf('--input');
+if (inputIndex !== -1 && !process.argv[inputIndex + 1]) throw new Error('--input requires a file path.');
+const sourcePath = inputIndex === -1 ? path.join(root, 'data/posts.csv') : path.resolve(process.argv[inputIndex + 1]);
 const refreshPath = path.join(root, 'data/refresh.json');
 const outputPath = path.join(root, 'src/data/gallery.generated.json');
 const checkOnly = process.argv.includes('--check');
@@ -58,7 +60,7 @@ if (missingColumns.length) throw new Error(`Missing columns: ${missingColumns.jo
 
 let refresh = {};
 try {
-  refresh = JSON.parse(await fs.readFile(refreshPath, 'utf8'));
+  if (!process.argv.includes('--ignore-refresh')) refresh = JSON.parse(await fs.readFile(refreshPath, 'utf8'));
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }
