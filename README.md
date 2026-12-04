@@ -19,7 +19,15 @@ node scripts/import-posts.mjs --input data/notion-test.csv --ignore-refresh
 npm run dev
 ```
 
-This is a snapshot read from Notion, not an automatic sync. To restore the complete catalog, run `npm run import`. The normal build always regenerates data from `data/posts.csv`.
+To refresh this sample from Notion, create a Notion API token with access to the test databases. In a terminal, enter it without displaying it or saving it to shell history:
+
+```sh
+read -s NOTION_API_KEY
+export NOTION_API_KEY
+npm run notion:test-refresh
+```
+
+The first command waits for you to paste the token and press Enter. Never commit or share the token. This experiment reads the three test databases, validates the results, and updates the sample and local gallery; it does not publish the site. To restore the complete catalog, run `npm run import`. The normal build always regenerates data from `data/posts.csv`.
 
 `data/posts.csv` is the source of truth. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
 

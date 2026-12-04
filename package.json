@@ -10,6 +10,7 @@
     "test": "npm run import && node --test scripts/*.test.mjs",
     "preview": "vite preview",
     "import": "node scripts/import-posts.mjs",
+    "notion:test-refresh": "node scripts/refresh-notion-test.mjs",
     "posts:merge": "node scripts/merge-posts.mjs",
     "posts:status": "npm run import && node scripts/posts-status.mjs",
     "validate": "node scripts/import-posts.mjs --check",
