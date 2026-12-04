@@ -27,7 +27,7 @@ export NOTION_API_KEY
 npm run notion:test-refresh
 ```
 
-The first command waits for you to paste the token and press Enter. Never commit or share the token. This experiment reads the three test databases, validates the results, and updates the sample and local gallery; it does not publish the site. To restore the complete catalog, run `npm run import`. The normal build always regenerates data from `data/posts.csv`.
+The first command waits for you to paste the token and press Enter. Never commit or share the token. This experiment reads the three test databases, validates the results, and updates the sample and local gallery; it does not publish the site. Exact publish timestamps are stored in the Posts table's `Exact publish timestamp` text field because Notion's date field loses seconds. If you change a publish date, update both fields or clear the exact timestamp; the refresh rejects mismatches. To restore the complete catalog, run `npm run import`. The normal build always regenerates data from `data/posts.csv`.
 
 `data/posts.csv` is the source of truth. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
 
