@@ -128,6 +128,13 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 
 ## Roadmap
 
+- Keep the existing CSV, Sheets export, thumbnail, and metrics import workflow working as a backup until the Notion migration is complete and verified.
+- Migrate the existing shoot, video, and post catalog into Notion, preserving IDs, metrics, timestamps, thumbnails, exclusions, and cross-post relationships; generate gallery data from Notion.
+- Record shared posting accounts and coauthors for joint posts separately from appearances by creators or actors who did not post. Use these relationships for the future creator graph without duplicating gallery cards or totals.
+- Add an entry form for new posts and videos to reduce cell-by-cell data entry.
+- Automate fields where possible, including deriving post IDs from URLs and publish dates from exact timestamps.
+- Create a creators table with each person's name and platform handles. Link creators to shoots and posts as posting accounts, coauthors, or appearances rather than using Notion workspace users.
+- Explore importing Google Calendar shoot invitations as draft shoot records that can be completed later.
 - Continue identifying cross-posts and re-uploads, linking each upload with the same `video_id`. Improve the modal presentation and clarify aggregated versus per-upload statistics.
 - Visualize creator collaborations. Distinguish posting accounts, coauthors, tags, and confirmed appearances; allow one video to appear on multiple creator pages without duplicating gallery cards or site-wide totals.
 - Continue simplifying the import workflow for Sheets exports, thumbnails, and metrics.
