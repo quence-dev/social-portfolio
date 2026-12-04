@@ -1,5 +1,6 @@
 video_id,post_id,url,creator,shoot_date,roles,publish_date,include,sponsors,views,likes
-video-0001,instagram-DP10YoSkrse,https://www.instagram.com/reel/DP10YoSkrse,Austin Nasso,2025-09-30,videographer,2025-10-15T19:04:00.000+00:00,TRUE,,266187,2689
-video-0001,tiktok-7561527525973806391,https://www.tiktok.com/@austinnasso/video/7561527525973806391,Austin Nasso,2025-09-30,videographer,2025-10-15T19:08:00.000+00:00,TRUE,,8703,357
-video-0002,instagram-DP1f_1CkeuD,https://www.instagram.com/reel/DP1f_1CkeuD,Austin Nasso,2025-09-30,videographer,2025-10-15T16:11:00.000+00:00,TRUE,Lovable,165921,
-video-0001,youtube-4bykEkrlUzU,https://www.youtube.com/shorts/4bykEkrlUzU,Austin Nasso,2025-09-30,videographer,2025-10-15T19:23:00.000+00:00,TRUE,,9768,310
+video-0002,tiktok-7561482655687101709,https://www.tiktok.com/@austinnasso/video/7561482655687101709,Austin Nasso,2025-09-30,videographer,,TRUE,Lovable,,
+video-0001,instagram-DP10YoSkrse,https://www.instagram.com/reel/DP10YoSkrse,Austin Nasso,2025-09-30,videographer,2025-10-15T19:04:28.000Z,TRUE,,266187,2689
+video-0001,tiktok-7561527525973806391,https://www.tiktok.com/@austinnasso/video/7561527525973806391,Austin Nasso,2025-09-30,videographer,2025-10-15T19:08:55.000Z,TRUE,,8703,357
+video-0002,instagram-DP1f_1CkeuD,https://www.instagram.com/reel/DP1f_1CkeuD,Austin Nasso,2025-09-30,videographer,2025-10-15T16:11:01.000Z,TRUE,Lovable,165921,
+video-0001,youtube-4bykEkrlUzU,https://www.youtube.com/shorts/4bykEkrlUzU,Austin Nasso,2025-09-30,videographer,2025-10-15T19:23:57Z,TRUE,,9768,310
