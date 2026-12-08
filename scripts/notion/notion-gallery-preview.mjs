@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { csvLine } from '../csv.mjs';
+import { notionKey } from './notion-key.mjs';
 
 const columns = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles', 'publish_date', 'include', 'sponsors', 'views', 'likes', 'posting_creators', 'featured_creators'];
 
@@ -86,7 +87,7 @@ export async function fetchSnapshot(token) {
 async function main() {
   const index = process.argv.indexOf('--snapshot');
   const snapshot = index >= 0 ? JSON.parse(await fs.readFile(process.argv[index + 1], 'utf8'))
-    : await fetchSnapshot(process.env.NOTION_API_KEY || (() => { throw new Error('Set NOTION_API_KEY or provide --snapshot.'); })());
+    : await fetchSnapshot(notionKey());
   const outputIndex = process.argv.indexOf('--output');
   if (outputIndex < 0 || !process.argv[outputIndex + 1]) throw new Error('Provide --output <new CSV path>.');
   await fs.writeFile(process.argv[outputIndex + 1], snapshotToCsv(snapshot), { flag: 'wx' });

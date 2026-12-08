@@ -3,6 +3,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fetchSnapshot, snapshotToCsv } from './notion-gallery-preview.mjs';
+import { notionKey } from './notion-key.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const argument = (flag) => {
@@ -19,7 +20,7 @@ async function main() {
   if (output === csvOutput || output === path.join(root, 'data/posts.csv') || csvOutput === path.join(root, 'data/posts.csv')) {
     throw new Error('Refresh output paths must be separate from each other and the source catalog.');
   }
-  const snapshot = snapshotPath ? JSON.parse(await fs.readFile(snapshotPath, 'utf8')) : await fetchSnapshot(process.env.NOTION_API_KEY || (() => { throw new Error('Set NOTION_API_KEY before refreshing.'); })());
+  const snapshot = snapshotPath ? JSON.parse(await fs.readFile(snapshotPath, 'utf8')) : await fetchSnapshot(notionKey());
   if (!snapshot.posts.some((post) => post.include === '__YES__')) throw new Error('Notion returned no included posts; the existing gallery was not changed.');
   const csv = snapshotToCsv(snapshot);
   await fs.mkdir(path.dirname(output), { recursive: true });
