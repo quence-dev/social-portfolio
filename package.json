@@ -21,6 +21,7 @@
     "thumbnails:snaplytics": "node scripts/download-snaplytics-thumbnails.mjs"
   },
   "dependencies": {
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@vitejs/plugin-react": "latest",
     "react": "latest",

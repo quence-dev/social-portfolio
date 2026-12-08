@@ -1,6 +1,8 @@
 import {
   useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState,
 } from 'react';
+import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
+import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
 import { faScissors } from '@fortawesome/free-solid-svg-icons/faScissors';
 import { faVideo } from '@fortawesome/free-solid-svg-icons/faVideo';
 import creatorProfiles from './data/creator-profiles.json';
@@ -12,6 +14,10 @@ import type {
 
 const data = gallery as GalleryData;
 const profiles = creatorProfiles as CreatorProfile[];
+const socialLinks = [
+  { name: 'Instagram', url: 'https://www.instagram.com/_quence_art', icon: faInstagram },
+  { name: 'YouTube', url: 'https://youtube.com/@quence', icon: faYoutube },
+];
 const brands = [
   ['Apollo', 'apollo.svg'], ['ChatGPT', 'chatgpt.svg'], ['Claude', 'claude.svg'],
   ['CodeRabbit', 'coderabbit.svg'], ['Codex', 'codex.svg'], ['Granola', 'granola.svg'],
@@ -625,7 +631,21 @@ export default function App() {
       </>
       )}
       {selected && <Modal video={selected} close={closeModal} />}
-      <footer className="site-footer">© 2026 by Spencer Vilicic</footer>
+      <footer className="site-footer">
+        <div className="site-footer-socials">
+          {socialLinks.map(({ name, url, icon }) => {
+            const [width, height, , , path] = icon.icon;
+            return (
+              <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name}>
+                <svg viewBox={[0, 0, width, height].join(' ')} aria-hidden="true">
+                  <path d={typeof path === 'string' ? path : path.join(' ')} />
+                </svg>
+              </a>
+            );
+          })}
+        </div>
+        <span className="site-footer-copyright">© 2026 by Spencer Vilicic</span>
+      </footer>
     </main>
   );
 }
