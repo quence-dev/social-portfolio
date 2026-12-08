@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fetchSnapshot, snapshotToCsv } from './notion-gallery-preview.mjs';
+import { parseCsv } from './csv.mjs';
+
+const video = { url: 'video-page', legacyId: 'video-0001', roles: ['videographer', 'editor'], sponsors: 'Brand A, Brand B' };
+const post = { url: 'post-page', video: ['video-page'], postId: 'instagram-Ab_C', postUrl: 'https://instagram.com/reel/Ab_C',
+  creator: 'Creator', shootDate: '', published: '2026-01-01T01:02:03+00:00', include: '__YES__', views: 0, likes: null };
+
+test('exports cross-posts with video roles and keeps unknown metrics separate from zero', () => {
+  const data = { videos: [video], posts: [post, { ...post, postId: 'youtube-Ab', include: '__NO__' }] };
+  const rows = parseCsv(snapshotToCsv(data));
+  assert.equal(rows.length, 3);
+  assert.deepEqual(rows[1], ['video-0001', 'instagram-Ab_C', post.postUrl, 'Creator', '', 'videographer, editor', post.published, 'TRUE', 'Brand A, Brand B', '0', '']);
+  assert.equal(rows[2][7], 'FALSE');
+});
+
+test('reads Notion page properties and follows pagination', async (t) => {
+  const original = globalThis.fetch;
+  t.after(() => { globalThis.fetch = original; });
+  const rich = (s) => ({ rich_text: [{ plain_text: s }] });
+  globalThis.fetch = async (url, request) => {
+    const cursor = JSON.parse(request.body).start_cursor;
+    const isPost = url.includes('814f-84f6');
+    const page = isPost ? { id: 'post-id', object: 'page', properties: {
+      Video: { relation: [{ id: 'video-id' }] }, 'Post ID': rich(post.postId), URL: { url: post.postUrl },
+      'Source creator': rich('Creator'), 'Source shoot date': rich(''), 'Exact publish timestamp': rich(post.published),
+      Include: { checkbox: true }, Views: { number: 0 }, Likes: { number: null },
+    } } : { id: 'video-id', object: 'page', properties: {
+      'Legacy video ID': rich('video-0001'), Roles: { multi_select: [{ name: 'editor' }] }, Sponsors: rich('Brand'),
+    } };
+    return { ok: true, json: async () => ({ results: cursor ? [] : [page], has_more: isPost && !cursor, next_cursor: 'next' }) };
+  };
+  const snapshot = await fetchSnapshot('test-token');
+  assert.equal(snapshot.posts.length, 1);
+  assert.equal(snapshot.posts[0].video[0], snapshot.videos[0].url);
+  assert.equal(snapshot.posts[0].likes, null);
+  assert.equal(snapshot.videos[0].roles[0], 'editor');
+});
+
+test('rejects missing, ambiguous, or duplicate upload relationships', () => {
+  assert.throws(() => snapshotToCsv({ videos: [video], posts: [{ ...post, video: [] }] }), /exactly one/);
+  assert.throws(() => snapshotToCsv({ videos: [], posts: [post] }), /Missing linked video/);
+  assert.throws(() => snapshotToCsv({ videos: [video], posts: [post, post] }), /Duplicate post ID/);
+});
