@@ -5,6 +5,7 @@ export interface Post {
   url: string;
   platform: Platform;
   creator: string;
+  postingCreators?: string[];
   shootDate: string;
   publishDate: string | null;
   roles: string[];

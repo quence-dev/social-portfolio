@@ -101,6 +101,7 @@ for (const [index, values] of csvRows.slice(1).entries()) {
     url: raw.url,
     platform: platformFor(raw.url),
     creator: raw.creator,
+    ...(raw.posting_creators ? { postingCreators: JSON.parse(raw.posting_creators) } : {}),
     shootDate: asDate(raw.shoot_date),
     publishDate: cached.publishDate || asDate(raw.publish_date),
     roles: list(raw.roles),

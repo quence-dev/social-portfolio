@@ -3,7 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { csvLine } from './csv.mjs';
 
-const columns = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles', 'publish_date', 'include', 'sponsors', 'views', 'likes'];
+const columns = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles', 'publish_date', 'include', 'sponsors', 'views', 'likes', 'posting_creators'];
 
 export function snapshotToCsv({ posts, videos }) {
   const byUrl = new Map(videos.map((video) => [video.url, video]));
@@ -17,7 +17,7 @@ export function snapshotToCsv({ posts, videos }) {
     if (!video?.legacyId) throw new Error(`Missing linked video for ${post.postId}.`);
     if (!['__YES__', '__NO__'].includes(post.include)) throw new Error(`Invalid inclusion for ${post.postId}.`);
     return [video.legacyId, post.postId, post.postUrl, post.creator, post.shootDate, video.roles.join(', '),
-      post.published, post.include === '__YES__' ? 'TRUE' : 'FALSE', video.sponsors, post.views, post.likes];
+      post.published, post.include === '__YES__' ? 'TRUE' : 'FALSE', video.sponsors, post.views, post.likes, JSON.stringify(post.postingCreators || [])];
   });
   return `${[columns, ...rows].map(csvLine).join('\n')}\n`;
 }
@@ -44,16 +44,24 @@ async function readSource(id, token) {
 }
 
 export async function fetchSnapshot(token) {
-  const [posts, videos] = await Promise.all([
+  const [posts, videos, creators] = await Promise.all([
     readSource('430d123d-33e8-814f-84f6-000b88757733', token),
     readSource('430d123d-33e8-815f-978f-000b151f815d', token),
+    readSource('430d123d-33e8-817d-ae1f-000b0e043073', token),
   ]);
+  const names = new Map(creators.map((page) => [page.id, text(page.properties['Source name'])]));
   return {
     posts: posts.map((page) => {
       const p = page.properties;
       if (p.Video?.has_more) throw new Error(`Incomplete video relation on ${page.id}.`);
+      if (p['Posting creators']?.has_more) throw new Error(`Incomplete creator relation on ${page.id}.`);
+      const postingCreators = (p['Posting creators']?.relation || []).map((item) => {
+        const name = names.get(item.id);
+        if (!name) throw new Error(`Missing posting creator ${item.id} on ${page.id}.`);
+        return name;
+      });
       return { url: pageUrl(page.id), video: p.Video.relation.map((item) => pageUrl(item.id)), postId: text(p['Post ID']),
-        postUrl: p.URL.url, creator: text(p['Source creator']), shootDate: text(p['Source shoot date']),
+        postUrl: p.URL.url, creator: text(p['Source creator']), postingCreators, shootDate: text(p['Source shoot date']),
         published: text(p['Exact publish timestamp']), include: p.Include.checkbox ? '__YES__' : '__NO__',
         views: p.Views.number, likes: p.Likes.number };
     }),

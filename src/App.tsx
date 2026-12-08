@@ -285,7 +285,7 @@ function Modal({ video, close }: { video: Video; close: () => void }) {
         <button ref={closeButtonRef} type="button" className="close" onClick={close} aria-label="Close post">×</button>
         <div className="modal-video"><Embed key={activePost.postId} post={activePost} /></div>
         <div className="modal-info">
-          <h2>{creatorName(video.creator)}</h2>
+          <h2>{(activePost.postingCreators?.length ? activePost.postingCreators : [video.creator]).map(creatorName).join(' & ')}</h2>
           <p className="modal-date">Posted {dateLabel(activePost.publishDate ?? activePost.shootDate)}</p>
           {(activePost.views !== null || activePost.likes !== null) && (
             <div className="stats">
