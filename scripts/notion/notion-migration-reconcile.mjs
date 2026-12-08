@@ -40,7 +40,7 @@ export function reconcileMigration(plan, staged) {
 
 async function main() {
   const [planPath, stagedPath] = process.argv.slice(2);
-  if (!planPath || !stagedPath) throw new Error('Usage: node scripts/notion-migration-reconcile.mjs <plan.json> <staging-export.json>');
+  if (!planPath || !stagedPath) throw new Error('Usage: node scripts/notion/notion-migration-reconcile.mjs <plan.json> <staging-export.json>');
   const plan = JSON.parse(await fs.readFile(planPath, 'utf8'));
   const staged = JSON.parse(await fs.readFile(stagedPath, 'utf8'));
   const issues = reconcileMigration(plan, staged);

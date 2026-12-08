@@ -16,8 +16,10 @@ export function downloaderOptions(argv = process.argv) {
   };
 }
 
-export async function instagramRows() {
-  const csvPath = path.join(root, 'data/posts.csv');
+export async function instagramRows(argv = process.argv) {
+  const index = argv.indexOf('--input');
+  if (index >= 0 && (!argv[index + 1] || argv[index + 1].startsWith('--'))) throw new Error('--input requires a CSV path.');
+  const csvPath = index < 0 ? path.join(root, 'data/posts.csv') : path.resolve(argv[index + 1]);
   const rows = csvRecords(await fs.readFile(csvPath, 'utf8'))
     .filter((row) => row.include.toLowerCase() === 'true' && row.url.includes('instagram.com'));
   await fs.mkdir(thumbnailDir, { recursive: true });

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fetchSnapshot, snapshotToCsv } from './notion-gallery-preview.mjs';
-import { parseCsv } from './csv.mjs';
+import { parseCsv } from '../csv.mjs';
 
 const video = { url: 'video-page', legacyId: 'video-0001', roles: ['videographer', 'editor'], sponsors: 'Brand A, Brand B' };
 const post = { url: 'post-page', video: ['video-page'], postId: 'instagram-Ab_C', postUrl: 'https://instagram.com/reel/Ab_C',
@@ -21,6 +21,14 @@ test('exports featured appearances and posting creators for each upload', () => 
   const row = parseCsv(snapshotToCsv(data))[1];
   assert.deepEqual(JSON.parse(row[11]), ['Jason', 'Alberta', 'Unfeatured account']);
   assert.deepEqual([...new Set(JSON.parse(row[12]))], ['Jason', 'Alberta']);
+});
+
+test('uses Notion IDs and posting creators for new work without legacy source fields', () => {
+  const data = { videos: [{ ...video, legacyId: '', videoId: 'STVIDEO-213' }],
+    posts: [{ ...post, creator: '', postingCreators: ['Creator'] }] };
+  const row = parseCsv(snapshotToCsv(data))[1];
+  assert.equal(row[0], 'STVIDEO-213');
+  assert.equal(row[3], 'Creator');
 });
 
 test('reads Notion page properties and follows pagination', async (t) => {

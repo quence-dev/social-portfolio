@@ -1,22 +1,24 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { csvLine } from './csv.mjs';
+import { csvLine } from '../csv.mjs';
 
 const columns = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles', 'publish_date', 'include', 'sponsors', 'views', 'likes', 'posting_creators', 'featured_creators'];
 
 export function snapshotToCsv({ posts, videos }) {
   const byUrl = new Map(videos.map((video) => [video.url, video]));
   if (byUrl.size !== videos.length) throw new Error('Duplicate video page in snapshot.');
+  const videoIds = videos.map((video) => video.legacyId || video.videoId);
+  if (videoIds.some((id) => !id) || new Set(videoIds).size !== videoIds.length) throw new Error('Missing or duplicate video ID in snapshot.');
   const seen = new Set();
   const rows = posts.map((post) => {
     if (seen.has(post.postId)) throw new Error(`Duplicate post ID: ${post.postId}`);
     seen.add(post.postId);
     if (post.video.length !== 1) throw new Error(`${post.postId} must link to exactly one video.`);
     const video = byUrl.get(post.video[0]);
-    if (!video?.legacyId) throw new Error(`Missing linked video for ${post.postId}.`);
+    if (!video) throw new Error(`Missing linked video for ${post.postId}.`);
     if (!['__YES__', '__NO__'].includes(post.include)) throw new Error(`Invalid inclusion for ${post.postId}.`);
-    return [video.legacyId, post.postId, post.postUrl, post.creator, post.shootDate, video.roles.join(', '),
+    return [video.legacyId || video.videoId, post.postId, post.postUrl, post.creator || post.postingCreators?.[0] || video.featuredAppearances?.[0], post.shootDate, video.roles.join(', '),
       post.published, post.include === '__YES__' ? 'TRUE' : 'FALSE', video.sponsors, post.views, post.likes, JSON.stringify(post.postingCreators || []),
       video.featuredAppearances && post.featuredPostingCreators ? JSON.stringify([...video.featuredAppearances, ...post.featuredPostingCreators]) : ''];
   });
@@ -50,7 +52,7 @@ export async function fetchSnapshot(token) {
     readSource('430d123d-33e8-815f-978f-000b151f815d', token),
     readSource('430d123d-33e8-817d-ae1f-000b0e043073', token),
   ]);
-  const names = new Map(creators.map((page) => [page.id, text(page.properties['Source name'])]));
+  const names = new Map(creators.map((page) => [page.id, text(page.properties['Source name']) || (page.properties.Name?.title || []).map((part) => part.plain_text).join('')]));
   const featured = new Set(creators.filter((page) => page.properties['Feature on site']?.checkbox).map((page) => page.id));
   const resolve = (id) => { const name = names.get(id); if (!name) throw new Error(`Missing creator ${id}.`); return name; };
   return {
@@ -72,7 +74,9 @@ export async function fetchSnapshot(token) {
     videos: videos.map((page) => {
       const p = page.properties;
       if (p.Appearances?.has_more) throw new Error(`Incomplete appearance relation on ${page.id}.`);
+      const uniqueId = p['Video ID']?.unique_id;
       return { url: pageUrl(page.id), legacyId: text(p['Legacy video ID']),
+        videoId: uniqueId ? `${uniqueId.prefix ? `${uniqueId.prefix}-` : ''}${uniqueId.number}` : '',
         featuredAppearances: (p.Appearances?.relation || []).filter((item) => featured.has(item.id)).map((item) => resolve(item.id)),
         roles: p.Roles.multi_select.map((role) => role.name), sponsors: text(p.Sponsors) };
     }),

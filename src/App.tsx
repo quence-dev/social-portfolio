@@ -10,7 +10,11 @@ import type {
   CreatorProfile, GalleryData, Platform, Post, Video,
 } from './types';
 
-const data = gallery as GalleryData;
+const notionGalleries = import.meta.glob<GalleryData>('./data/notion/gallery.generated.json', { eager: true, import: 'default' });
+const selectedData = import.meta.env.VITE_GALLERY_SOURCE === 'notion'
+  ? notionGalleries['./data/notion/gallery.generated.json'] as GalleryData | undefined : gallery as GalleryData;
+if (!selectedData) throw new Error('Run npm run notion:refresh before starting the Notion gallery.');
+const data: GalleryData = selectedData;
 const profiles = creatorProfiles as CreatorProfile[];
 const brands = [
   ['Apollo', 'apollo.svg'], ['ChatGPT', 'chatgpt.svg'], ['Claude', 'claude.svg'],

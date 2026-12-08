@@ -38,6 +38,23 @@ This validates the catalog, updates `src/data/gallery.generated.json`, and lists
 
 `src/data/creator-profiles.json` maps the creator names currently used by the CSV to their display names, handles, and optional profile images. Creator cards and filters use the handle; individual creator pages show both the full name and handle. Profile images belong in `public/pfp/` and are referenced with paths such as `/pfp/alberta.tech.jpg`.
 
+## Notion staging refresh
+
+With `NOTION_API_KEY` set in your terminal and access to the staging databases, pull the latest data and update the local gallery:
+
+```sh
+npm run notion:refresh
+```
+
+The command validates the export before updating the separate, gitignored `src/data/notion/gallery.generated.json` and reports how many included uploads and gallery cards lack thumbnails. It also saves a gitignored `data/notion/posts.csv` for the existing thumbnail tools. To preview that gallery locally, use `npm run notion:dev` after stopping any other preview server. To try downloading missing Instagram thumbnails using FastVideoSave, then rebuild from Notion:
+
+```sh
+npm run thumbnails:fastvideosave -- --input data/notion/posts.csv
+npm run notion:build
+```
+
+The downloader depends on the third-party site and handles Instagram only. Other platforms may need manual thumbnail downloads. `npm run notion:build` refreshes again before building. The ordinary `npm run build` and GitHub Pages workflow still import `data/posts.csv`; use those for the existing CSV workflow until the production switch is agreed. Both build commands produce `dist/`, so the most recent build determines its contents.
+
 ## Refreshing Instagram data
 
 Install Playwright's Chromium once, then create a local, gitignored Instagram session:
@@ -109,8 +126,8 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 
 ## Roadmap
 
-- The `experiment/notion-migration` branch has a staging gallery exporter. With `NOTION_API_KEY` set locally, run `node scripts/notion-gallery-preview.mjs --output /tmp/notion-preview.csv`, then `node scripts/import-posts.mjs --input /tmp/notion-preview.csv --output /tmp/notion-preview.json --ignore-refresh`. Choose new output paths on each run; the exporter never overwrites its CSV. It uses legacy video IDs and source creators for compatibility, and includes featured appearances and posting creators for creator pages. Review the output against the CSV catalog before switching sources. The live API was tested before featured-creator support was added; test it again with the current schema.
-- `node scripts/notion-migration-plan.mjs --input data/posts.csv` checks the current catalog without uploading or changing it. `scripts/notion-migration-sources.mjs` combines Sheets exports with catalog data; for the supplied December 7 export, pass `--clean-shoot-export` to remove its three summary rows and two trailing columns. A repeatable staging importer and gallery switch are not yet implemented.
+- The `experiment/notion-migration` branch has a staging gallery exporter. With `NOTION_API_KEY` set locally, run `node scripts/notion/notion-gallery-preview.mjs --output /tmp/notion-preview.csv`, then `node scripts/import-posts.mjs --input /tmp/notion-preview.csv --output /tmp/notion-preview.json --ignore-refresh`. Choose new output paths on each run; the exporter never overwrites its CSV. It uses legacy video IDs and source creators for compatibility, and includes featured appearances and posting creators for creator pages. Review the output against the CSV catalog before switching sources. The live API was tested before featured-creator support was added; test it again with the current schema.
+- `node scripts/notion/notion-migration-plan.mjs --input data/posts.csv` checks the current catalog without uploading or changing it. `scripts/notion/notion-migration-sources.mjs` combines Sheets exports with catalog data; for the supplied December 7 export, pass `--clean-shoot-export` to remove its three summary rows and two trailing columns. A repeatable staging importer and gallery switch are not yet implemented.
 - Keep the existing CSV, Sheets export, thumbnail, and metrics import workflow working as a backup until the Notion migration is complete and verified.
 - Migrate the existing shoot, video, and post catalog into Notion, preserving IDs, metrics, timestamps, thumbnails, exclusions, and cross-post relationships; generate gallery data from Notion.
 - Record shared posting accounts and coauthors for joint posts separately from appearances by creators or actors who did not post. Use these relationships for the future creator graph without duplicating gallery cards or totals.

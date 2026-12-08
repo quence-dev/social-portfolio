@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parseCsv } from './csv.mjs';
+import { parseCsv } from '../csv.mjs';
 
 const required = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles', 'publish_date', 'include', 'sponsors', 'views', 'likes'];
 
@@ -40,7 +40,7 @@ export function buildMigrationPlan(csv) {
 async function main() {
   const inputIndex = process.argv.indexOf('--input');
   const outputIndex = process.argv.indexOf('--output');
-  if (inputIndex < 0 || !process.argv[inputIndex + 1]) throw new Error('Usage: node scripts/notion-migration-plan.mjs --input <catalog.csv> [--output <new-plan.json>]');
+  if (inputIndex < 0 || !process.argv[inputIndex + 1]) throw new Error('Usage: node scripts/notion/notion-migration-plan.mjs --input <catalog.csv> [--output <new-plan.json>]');
   const plan = buildMigrationPlan(await fs.readFile(process.argv[inputIndex + 1], 'utf8'));
   if (outputIndex >= 0) {
     if (!process.argv[outputIndex + 1]) throw new Error('--output requires a path.');

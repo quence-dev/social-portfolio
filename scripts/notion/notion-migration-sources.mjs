@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { csvLine, parseCsv } from './csv.mjs';
+import { csvLine, parseCsv } from '../csv.mjs';
 import { buildMigrationPlan } from './notion-migration-plan.mjs';
 
 function records(csv) {

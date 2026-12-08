@@ -5,3 +5,5 @@ dist/
 local-metrics.json
 public/videos/
 .env
+data/notion/posts.csv
+src/data/notion/gallery.generated.json
