@@ -9,7 +9,7 @@ const columns = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles',
 export function snapshotToCsv({ posts, videos }) {
   const byUrl = new Map(videos.map((video) => [video.url, video]));
   if (byUrl.size !== videos.length) throw new Error('Duplicate video page in snapshot.');
-  const videoIds = videos.map((video) => video.legacyId || video.videoId);
+  const videoIds = videos.map((video) => video.videoId);
   if (videoIds.some((id) => !id) || new Set(videoIds).size !== videoIds.length) throw new Error('Missing or duplicate video ID in snapshot.');
   const seen = new Set();
   const rows = posts.filter((post) => post.postUrl && (post.include !== '__NO__' || (post.postId && post.video.length === 1 && byUrl.has(post.video[0])))).map((post) => {
@@ -19,7 +19,7 @@ export function snapshotToCsv({ posts, videos }) {
     const video = byUrl.get(post.video[0]);
     if (!video) throw new Error(`Missing linked video for ${post.postId}.`);
     if (!['__YES__', '__NO__'].includes(post.include)) throw new Error(`Invalid inclusion for ${post.postId}.`);
-    return [video.legacyId || video.videoId, post.postId, post.postUrl, post.creator || post.postingCreators?.[0] || video.featuredAppearances?.[0], post.shootDate, video.roles.join(', '),
+    return [video.videoId, post.postId, post.postUrl, post.creator || post.postingCreators?.[0] || video.featuredAppearances?.[0], post.shootDate, video.roles.join(', '),
       post.published, post.include === '__YES__' ? 'TRUE' : 'FALSE', video.sponsors, post.views, post.likes, JSON.stringify(post.postingCreators || []),
       video.featuredAppearances && post.featuredPostingCreators ? JSON.stringify([...video.featuredAppearances, ...post.featuredPostingCreators]) : ''];
   });

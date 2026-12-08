@@ -9,7 +9,7 @@ import test from 'node:test';
 const script = fileURLToPath(new URL('./refresh-notion-gallery.mjs', import.meta.url));
 const basePost = { video: ['video'], postId: 'instagram-Test123', postUrl: 'https://instagram.com/reel/Test123',
   creator: 'Creator', shootDate: '', published: '', include: '__YES__', views: null, likes: null };
-const video = { url: 'video', legacyId: 'video-1', roles: ['editor'], sponsors: '' };
+const video = { url: 'video', legacyId: 'video-1', videoId: 'STVIDEO-1', roles: ['editor'], sponsors: '' };
 
 test('refresh writes the gallery and catalog after validation and reports missing thumbnails', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'notion-refresh-test-'));
@@ -23,7 +23,7 @@ test('refresh writes the gallery and catalog after validation and reports missin
     const result = run();
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /Gallery cards missing thumbnails: 1/);
-    assert.match(result.stdout, /video-1: https:\/\/instagram\.com\/reel\/Test123/);
+    assert.match(result.stdout, /STVIDEO-1: https:\/\/instagram\.com\/reel\/Test123/);
     assert.equal(JSON.parse(await fs.readFile(output, 'utf8')).postCount, 2);
     const before = await fs.readFile(output, 'utf8');
     const beforeCatalog = await fs.readFile(catalog, 'utf8');

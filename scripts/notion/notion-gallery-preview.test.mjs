@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { fetchSnapshot, snapshotToCsv } from './notion-gallery-preview.mjs';
 import { parseCsv } from '../csv.mjs';
 
-const video = { url: 'video-page', legacyId: 'video-0001', roles: ['videographer', 'editor'], sponsors: 'Brand A, Brand B' };
+const video = { url: 'video-page', legacyId: 'video-0001', videoId: 'STVIDEO-1', roles: ['videographer', 'editor'], sponsors: 'Brand A, Brand B' };
 const post = { url: 'post-page', video: ['video-page'], postId: 'instagram-Ab_C', postUrl: 'https://instagram.com/reel/Ab_C',
   creator: 'Creator', shootDate: '', published: '2026-01-01T01:02:03+00:00', include: '__YES__', views: 0, likes: null };
 
@@ -11,7 +11,7 @@ test('exports cross-posts with video roles and keeps unknown metrics separate fr
   const data = { videos: [video], posts: [post, { ...post, postId: 'youtube-Ab', include: '__NO__' }] };
   const rows = parseCsv(snapshotToCsv(data));
   assert.equal(rows.length, 3);
-  assert.deepEqual(rows[1], ['video-0001', 'instagram-Ab_C', post.postUrl, 'Creator', '', 'videographer, editor', post.published, 'TRUE', 'Brand A, Brand B', '0', '', '[]', '']);
+  assert.deepEqual(rows[1], ['STVIDEO-1', 'instagram-Ab_C', post.postUrl, 'Creator', '', 'videographer, editor', post.published, 'TRUE', 'Brand A, Brand B', '0', '', '[]', '']);
   assert.equal(rows[2][7], 'FALSE');
 });
 
