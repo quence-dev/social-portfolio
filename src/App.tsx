@@ -374,6 +374,10 @@ export default function App() {
     () => [...new Set(data.videos.flatMap(videoCreators))].sort(),
     [],
   );
+  const filterCreators = useMemo(
+    () => [...new Set(data.videos.map((video) => video.creator))].sort(),
+    [],
+  );
   const roles = useMemo(() => [...new Set(data.videos.flatMap((video) => video.roles))].sort(), []);
   const creatorSummaries = useMemo(() => creators.map((item) => {
     const videos = data.videos.filter((video) => videoCreators(video).includes(item));
@@ -401,7 +405,7 @@ export default function App() {
   const videos = useMemo(
     () => data.videos
       .filter((video) => (
-        ((route.page === 'creator' ? videoCreators(video).includes(route.creator) : creator === 'all' || videoCreators(video).includes(creator)))
+        ((route.page === 'creator' ? videoCreators(video).includes(route.creator) : creator === 'all' || video.creator === creator))
         && (role === 'all' || video.roles.includes(role))
       ))
       .sort((a, b) => (sort === 'views' ? (b.views ?? 0) - (a.views ?? 0) : (b.publishDate ?? '').localeCompare(a.publishDate ?? ''))),
@@ -566,7 +570,7 @@ export default function App() {
             }}
           >
             <option value="all">All creators</option>
-            {creators.map((item) => (
+            {filterCreators.map((item) => (
               <option key={item} value={item}>{creatorHandle(item)}</option>
             ))}
           </select>
