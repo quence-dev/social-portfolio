@@ -71,5 +71,15 @@ test('leaves incomplete excluded drafts out of the gallery export', () => {
     { ...post, postId: '', postUrl: '', video: [], include: '__NO__' }];
   const rows = parseCsv(snapshotToCsv({ videos: [video], posts: [post, ...drafts] }));
   assert.equal(rows.length, 2);
-  assert.throws(() => snapshotToCsv({ videos: [video], posts: [{ ...drafts[0], include: '__YES__' }] }), /exactly one/);
+  assert.equal(parseCsv(snapshotToCsv({ videos: [video], posts: [{ ...drafts[0], include: '__YES__' }] })).length, 1);
+  assert.throws(() => snapshotToCsv({ videos: [video], posts: [{ ...post, video: [] }] }), /exactly one/);
+});
+
+
+test('exports an editor-only video without a shoot using its posting creator', () => {
+  const data = { videos: [{ ...video, roles: ['editor'] }], posts: [{ ...post, creator: '', postingCreators: ['Creator'], shootDate: '' }] };
+  const row = parseCsv(snapshotToCsv(data))[1];
+  assert.equal(row[3], 'Creator');
+  assert.equal(row[4], '');
+  assert.equal(row[5], 'editor');
 });

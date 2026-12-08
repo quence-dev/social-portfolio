@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fetchSnapshot, snapshotToCsv } from './notion-gallery-preview.mjs';
 import { notionKey } from './notion-key.mjs';
+import { syncPostEmbeds } from './sync-post-embeds.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const argument = (flag) => {
@@ -22,6 +23,8 @@ async function main() {
   }
   const snapshot = snapshotPath ? JSON.parse(await fs.readFile(snapshotPath, 'utf8')) : await fetchSnapshot(notionKey());
   if (!snapshot.posts.some((post) => post.include === '__YES__')) throw new Error('Notion returned no included posts; the existing gallery was not changed.');
+  const drafts = snapshot.posts.filter((post) => !post.postUrl);
+  if (drafts.length) console.log(`Posts waiting for a URL (not in gallery): ${drafts.length}.`);
   const csv = snapshotToCsv(snapshot);
   await fs.mkdir(path.dirname(output), { recursive: true });
   const temporaryDirectory = await fs.mkdtemp(path.join(path.dirname(output), '.notion-refresh-'));
@@ -41,6 +44,11 @@ async function main() {
     await fs.writeFile(catalog, csv);
     await fs.rename(catalog, csvOutput);
     await fs.rename(candidate, output);
+    if (!snapshotPath) {
+      const embeds = await syncPostEmbeds(snapshot.posts, notionKey());
+      console.log(`New Notion post embeds added: ${embeds.added}.`);
+      for (const error of embeds.errors) console.warn(`Could not add Notion embed: ${error}`);
+    }
     console.log(`Updated ${path.relative(root, output)} from Notion.`);
     console.log(`Gallery cards missing thumbnails: ${missingVideos.length}.`);
     for (const video of missingVideos) console.log(`  ${video.videoId}: ${video.posts.map((post) => post.url).join(', ')}`);
