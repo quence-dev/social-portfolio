@@ -31,3 +31,7 @@ Normal installation, lint, tests, and builds require no project API keys. Packag
 The separate `experiment/notion-gallery` branch has a prototype refresh requiring `NOTION_API_KEY`; it is not part of the `main` build. Supply it through the execution environment's secret mechanism only when needed. Do not print, commit, or put it into browser code. `.env` is ignored on `main`, but other `.env.*` names are not necessarily ignored; inspect ignore rules before creating secret files. Mac-specific paths and local Downloads files are not available in a fresh cloud checkout.
 
 The GitHub Actions workflow builds Node 22 and deploys `main` to GitHub Pages on push or manual dispatch. Pushing `main` can deploy the site; get explicit authorization before pushing. Hash routes and `import.meta.env.BASE_URL` asset handling are intentional for the existing Pages deployment. Review deployment behavior before changing the Vite base path or routes.
+
+## Migration branch build
+
+On `experiment/notion-migration`, `npm run build` refreshes from staging Notion and requires `NOTION_API_KEY`, then builds the Notion gallery. `npm run build:csv` retains the previous CSV build. GitHub Actions expects `NOTION_API_KEY` as a repository secret. This branch is not yet the live site; staging IDs have the `STVIDEO` prefix. Keep credentials out of files and logs.

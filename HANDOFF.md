@@ -61,6 +61,12 @@ These buttons and naming rules were tested against one explicitly marked `EXAMPL
 
 On 2026-12-08, the staging preview was switched to use each Notion Video ID rather than the legacy ID. Comparing before and after by grouped post IDs found the same 207 videos, 378 included posts, and matching non-ID gallery data; 206 existing video IDs changed. The new real video STVIDEO-218 is linked to Varun Rana with the videographer role. Its thumbnail and publication date are missing, and its Instagram embed showed Instagram’s unavailable message during the browser check; the direct Instagram link was present. A legacy ID is still stored on each migrated Notion video for mapping, and post-based thumbnail filenames remain unchanged. The public CSV build and GitHub Pages deployment have not been switched. The normal build, Notion preview build, lint, and 33 tests passed.
 
+## Prepared build cutover
+
+On `experiment/notion-migration`, `npm run build` now refreshes the staging Notion catalog and builds the Notion gallery; `npm run build:csv` retains the prior CSV workflow. GitHub Actions passes its `NOTION_API_KEY` repository secret to the build. Both build paths, lint and tests passed locally. No push or deployment was performed. The secret must be configured in GitHub before deploying, and the staging `STVIDEO` IDs must not be mistaken for the intended final `VIDEO` IDs; establish the final ID mapping and check links before a production switch.
+
+The staging databases have new Working shoots, Working videos, and Working posts views that hide migration-only columns. Working shoots deliberately retains Source location and Source sponsors because they contain useful shoot information. As of the latest audit, 377 included posts use Source creator and 372 use Source shoot date in the gallery exporter; Catalog source marks imported posts in embed syncing. Replace those dependencies and preserve the useful shoot values before deleting or renaming source properties. No source properties were deleted.
+
 ## Next priorities
 
 1. Keep the existing Sheets/CSV, metrics, and thumbnail pipeline working as a backup until migration is complete and verified. The owner intends Notion to become the sole authoritative source after migration is verified, with Notion-generated VIDEO IDs used in the gallery; retain CSV as a backup until then. Preserve a legacy-to-new ID mapping for continuity during the switch.

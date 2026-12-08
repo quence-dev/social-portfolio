@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-`data/posts.csv` is the source of truth. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
+On `main`, `data/posts.csv` is the source of truth. On the Notion migration branch, Notion is the source for the normal site build. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
 
 Run the TypeScript-, React-, and accessibility-aware lint check before committing application or maintenance-script changes:
 
@@ -53,7 +53,7 @@ npm run thumbnails:fastvideosave -- --input data/notion/posts.csv
 npm run notion:build
 ```
 
-The downloader depends on the third-party site and handles Instagram only. Other platforms may need manual thumbnail downloads. `npm run notion:build` refreshes again before building. The ordinary `npm run build` and GitHub Pages workflow still import `data/posts.csv`; use those for the existing CSV workflow until the production switch is agreed. Both build commands produce `dist/`, so the most recent build determines its contents.
+The downloader depends on the third-party site and handles Instagram only. Other platforms may need manual thumbnail downloads. `npm run notion:build` refreshes again before building. On this branch, `npm run build` refreshes from Notion and builds the Notion gallery. The GitHub Pages build needs a repository Actions secret named `NOTION_API_KEY`. Use `npm run build:csv` for the CSV backup. Both build commands produce `dist/`, so the most recent build determines its contents.
 
 ## Refreshing Instagram data
 
