@@ -33,8 +33,7 @@ async function main() {
     if (result.error) throw result.error;
     if (result.status !== 0) throw new Error('Gallery validation failed; the existing gallery was not changed.');
     const gallery = JSON.parse(await fs.readFile(candidate, 'utf8'));
-    const missingPosts = gallery.videos.flatMap((video) => video.posts).filter((post) => !post.thumbnail).length;
-    const missingVideos = gallery.videos.filter((video) => !video.thumbnail).length;
+    const missingVideos = gallery.videos.filter((video) => !video.thumbnail);
     await fs.mkdir(path.dirname(csvOutput), { recursive: true });
     csvDirectory = await fs.mkdtemp(path.join(path.dirname(csvOutput), '.notion-catalog-'));
     const catalog = path.join(csvDirectory, 'posts.csv');
@@ -42,8 +41,11 @@ async function main() {
     await fs.rename(catalog, csvOutput);
     await fs.rename(candidate, output);
     console.log(`Updated ${path.relative(root, output)} from Notion.`);
-    console.log(`Missing thumbnails: ${missingPosts} ${missingPosts === 1 ? 'upload' : 'uploads'} and ${missingVideos} gallery ${missingVideos === 1 ? 'card' : 'cards'}.`);
-    console.log(`For Instagram thumbnails: npm run thumbnails:fastvideosave -- --input ${path.relative(root, csvOutput)}`);
+    console.log(`Gallery cards missing thumbnails: ${missingVideos.length}.`);
+    for (const video of missingVideos) console.log(`  ${video.videoId}: ${video.posts.map((post) => post.url).join(', ')}`);
+    if (missingVideos.some((video) => video.posts.some((post) => post.platform === 'instagram'))) {
+      console.log(`For Instagram thumbnails: npm run thumbnails:fastvideosave -- --input ${path.relative(root, csvOutput)}`);
+    }
   } finally {
     await fs.rm(temporaryDirectory, { recursive: true, force: true });
     if (csvDirectory) await fs.rm(csvDirectory, { recursive: true, force: true });

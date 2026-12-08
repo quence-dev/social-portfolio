@@ -46,7 +46,7 @@ With `NOTION_API_KEY` set in your terminal and access to the staging databases, 
 npm run notion:refresh
 ```
 
-The command validates the export before updating the separate, gitignored `src/data/notion/gallery.generated.json` and reports how many included uploads and gallery cards lack thumbnails. It also saves a gitignored `data/notion/posts.csv` for the existing thumbnail tools. To preview that gallery locally, use `npm run notion:dev` after stopping any other preview server. To try downloading missing Instagram thumbnails using FastVideoSave, then rebuild from Notion:
+The command validates the export before updating the separate, gitignored `src/data/notion/gallery.generated.json` and reports gallery cards that lack a thumbnail. It also saves a gitignored `data/notion/posts.csv` for the existing thumbnail tools. To preview that gallery locally, use `npm run notion:dev` after stopping any other preview server. To try downloading missing Instagram thumbnails using FastVideoSave, then rebuild from Notion:
 
 ```sh
 npm run thumbnails:fastvideosave -- --input data/notion/posts.csv

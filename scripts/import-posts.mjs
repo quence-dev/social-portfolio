@@ -89,11 +89,15 @@ for (const [index, values] of csvRows.slice(1).entries()) {
   const cached = refresh[raw.post_id] || {};
   const fileName = thumbnailFileName(raw.post_id);
   let thumbnail = null;
-  try {
-    await fs.access(path.join(root, 'public/thumbnails', fileName));
-    thumbnail = `/thumbnails/${fileName}`;
-  } catch {
-    // A thumbnail is optional until it is downloaded.
+  for (const extension of ['jpg', 'jpeg', 'png', 'webp']) {
+    const candidate = fileName.replace(/\.jpg$/, `.${extension}`);
+    try {
+      await fs.access(path.join(root, 'public/thumbnails', candidate));
+      thumbnail = `/thumbnails/${candidate}`;
+      break;
+    } catch {
+      // Try the next format.
+    }
   }
   posts.push({
     videoId: raw.video_id,

@@ -22,7 +22,8 @@ test('refresh writes the gallery and catalog after validation and reports missin
     const run = () => spawnSync(process.execPath, [script, '--snapshot', snapshot, '--output', output, '--csv-output', catalog], { encoding: 'utf8' });
     const result = run();
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /Missing thumbnails: 2 uploads and 1 gallery card/);
+    assert.match(result.stdout, /Gallery cards missing thumbnails: 1/);
+    assert.match(result.stdout, /video-1: https:\/\/instagram\.com\/reel\/Test123/);
     assert.equal(JSON.parse(await fs.readFile(output, 'utf8')).postCount, 2);
     const before = await fs.readFile(output, 'utf8');
     const beforeCatalog = await fs.readFile(catalog, 'utf8');
