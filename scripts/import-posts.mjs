@@ -102,6 +102,7 @@ for (const [index, values] of csvRows.slice(1).entries()) {
     platform: platformFor(raw.url),
     creator: raw.creator,
     ...(raw.posting_creators ? { postingCreators: JSON.parse(raw.posting_creators) } : {}),
+    ...(raw.featured_creators ? { featuredCreators: JSON.parse(raw.featured_creators) } : {}),
     shootDate: asDate(raw.shoot_date),
     publishDate: cached.publishDate || asDate(raw.publish_date),
     roles: list(raw.roles),
@@ -134,6 +135,7 @@ const videos = [...videosById.entries()].map(([videoId, group]) => {
     videoId,
     posts: ordered,
     creator: primary.creator,
+    ...(group.some((post) => post.featuredCreators) ? { featuredCreators: unique(group.flatMap((post) => post.featuredCreators || [])) } : {}),
     roles: unique(group.flatMap((post) => post.roles)),
     sponsors: unique(group.flatMap((post) => post.sponsors)),
     thumbnail: ordered.find((post) => post.platform === 'instagram' && post.thumbnail)?.thumbnail

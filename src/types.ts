@@ -19,6 +19,7 @@ export interface Video {
   videoId: string;
   posts: Post[];
   creator: string;
+  featuredCreators?: string[];
   roles: string[];
   sponsors: string[];
   thumbnail: string | null;

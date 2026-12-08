@@ -11,8 +11,16 @@ test('exports cross-posts with video roles and keeps unknown metrics separate fr
   const data = { videos: [video], posts: [post, { ...post, postId: 'youtube-Ab', include: '__NO__' }] };
   const rows = parseCsv(snapshotToCsv(data));
   assert.equal(rows.length, 3);
-  assert.deepEqual(rows[1], ['video-0001', 'instagram-Ab_C', post.postUrl, 'Creator', '', 'videographer, editor', post.published, 'TRUE', 'Brand A, Brand B', '0', '', '[]']);
+  assert.deepEqual(rows[1], ['video-0001', 'instagram-Ab_C', post.postUrl, 'Creator', '', 'videographer, editor', post.published, 'TRUE', 'Brand A, Brand B', '0', '', '[]', '']);
   assert.equal(rows[2][7], 'FALSE');
+});
+
+test('exports featured appearances and posting creators for each upload', () => {
+  const data = { videos: [{ ...video, featuredAppearances: ['Jason'] }], posts: [{ ...post,
+    postingCreators: ['Jason', 'Alberta', 'Unfeatured account'], featuredPostingCreators: ['Jason', 'Alberta'] }] };
+  const row = parseCsv(snapshotToCsv(data))[1];
+  assert.deepEqual(JSON.parse(row[11]), ['Jason', 'Alberta', 'Unfeatured account']);
+  assert.deepEqual([...new Set(JSON.parse(row[12]))], ['Jason', 'Alberta']);
 });
 
 test('reads Notion page properties and follows pagination', async (t) => {
@@ -27,7 +35,7 @@ test('reads Notion page properties and follows pagination', async (t) => {
       Video: { relation: [{ id: 'video-id' }] }, 'Posting creators': { relation: [{ id: 'creator-id' }] }, 'Post ID': rich(post.postId), URL: { url: post.postUrl },
       'Source creator': rich('Creator'), 'Source shoot date': rich(''), 'Exact publish timestamp': rich(post.published),
       Include: { checkbox: true }, Views: { number: 0 }, Likes: { number: null },
-    } } : isCreator ? { id: 'creator-id', object: 'page', properties: { 'Source name': rich('Creator') } } : { id: 'video-id', object: 'page', properties: {
+    } } : isCreator ? { id: 'creator-id', object: 'page', properties: { 'Source name': rich('Creator'), 'Feature on site': { checkbox: true } } } : { id: 'video-id', object: 'page', properties: {
       'Legacy video ID': rich('video-0001'), Roles: { multi_select: [{ name: 'editor' }] }, Sponsors: rich('Brand'),
     } };
     return { ok: true, json: async () => ({ results: cursor ? [] : [page], has_more: isPost && !cursor, next_cursor: 'next' }) };
@@ -37,6 +45,7 @@ test('reads Notion page properties and follows pagination', async (t) => {
   assert.equal(snapshot.posts[0].video[0], snapshot.videos[0].url);
   assert.equal(snapshot.posts[0].likes, null);
   assert.deepEqual(snapshot.posts[0].postingCreators, ['Creator']);
+  assert.deepEqual(snapshot.posts[0].featuredPostingCreators, ['Creator']);
   assert.equal(snapshot.videos[0].roles[0], 'editor');
 });
 

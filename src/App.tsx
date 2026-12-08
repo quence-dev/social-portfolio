@@ -106,6 +106,10 @@ function creatorPath(creator: string) {
   return `#/creators/${encodeURIComponent(creator)}`;
 }
 
+function videoCreators(video: Video) {
+  return video.featuredCreators ?? [video.creator];
+}
+
 function currentRoute(): Route {
   const parts = window.location.hash.replace(/^#\/?/, '').split('/');
   if (parts[0] === 'about') return { page: 'about' };
@@ -113,7 +117,7 @@ function currentRoute(): Route {
   if (!parts[1]) return { page: 'creators' };
   try {
     const creator = decodeURIComponent(parts.slice(1).join('/'));
-    return data.videos.some((video) => video.creator === creator) ? { page: 'creator', creator } : { page: 'creators' };
+    return data.videos.some((video) => videoCreators(video).includes(creator)) ? { page: 'creator', creator } : { page: 'creators' };
   } catch {
     return { page: 'creators' };
   }
@@ -165,9 +169,9 @@ function Thumbnail({ video, showRoles = true }: { video: Video; showRoles?: bool
   );
 }
 
-function CreatorThumbnail({ video }: { video: Video }) {
+function CreatorThumbnail({ video, creator }: { video: Video; creator: string }) {
   const [missing, setMissing] = useState(false);
-  const image = creatorProfile(video.creator)?.image;
+  const image = creatorProfile(creator)?.image;
   if (!image || missing) return <Thumbnail video={video} showRoles={false} />;
   return <img className="creator-profile-image" src={thumbnailUrl(image)} alt="" loading="lazy" decoding="async" onError={() => {
     setMissing(true);
@@ -367,12 +371,12 @@ export default function App() {
     requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
   }, []);
   const creators = useMemo(
-    () => [...new Set(data.videos.map((video) => video.creator))].sort(),
+    () => [...new Set(data.videos.flatMap(videoCreators))].sort(),
     [],
   );
   const roles = useMemo(() => [...new Set(data.videos.flatMap((video) => video.roles))].sort(), []);
   const creatorSummaries = useMemo(() => creators.map((item) => {
-    const videos = data.videos.filter((video) => video.creator === item);
+    const videos = data.videos.filter((video) => videoCreators(video).includes(item));
     return {
       creator: item,
       videos,
@@ -397,7 +401,7 @@ export default function App() {
   const videos = useMemo(
     () => data.videos
       .filter((video) => (
-        ((route.page === 'creator' ? video.creator === route.creator : creator === 'all' || video.creator === creator))
+        ((route.page === 'creator' ? videoCreators(video).includes(route.creator) : creator === 'all' || videoCreators(video).includes(creator)))
         && (role === 'all' || video.roles.includes(role))
       ))
       .sort((a, b) => (sort === 'views' ? (b.views ?? 0) - (a.views ?? 0) : (b.publishDate ?? '').localeCompare(a.publishDate ?? ''))),
@@ -538,7 +542,7 @@ export default function App() {
           {creatorSummaries.map((item) => (
             <a className="creator-card" href={creatorPath(item.creator)} key={item.creator}>
               <div className="creator-card-thumbnail">
-                <CreatorThumbnail video={item.videos[0]} />
+                <CreatorThumbnail video={item.videos[0]} creator={item.creator} />
                 <h2 className={`creator-card-name${creatorHandleText(item.creator).length > 14 ? ' long' : ''}`}>{creatorHandleText(item.creator)}</h2>
               </div>
               <div className="creator-card-info">
