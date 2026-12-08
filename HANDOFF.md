@@ -47,6 +47,12 @@ Notion's date field lost seconds in the sample, so the experiment adds an `Exact
 - The local, gitignored `local-metrics.json` contains captions, owner usernames, and some tagged/coauthor data not present in `data/posts.csv`; current Sheets may contain additional shoots, captions, tags, or corrections. Confirm current source exports/access before claiming the entire dataset was migrated. Do not assume a tagged account is a confirmed appearance or a coauthor is the payer.
 - The 2026-12-07 audit found 365 catalog rows, 10 excluded, 202 video IDs, five rows without shoot dates, two grouped videos with differing creator values (`video-0052`, `video-0113`), and one with differing sponsor values (`video-0079`). These are a point-in-time review queue, not permission to pick a value automatically. The current prototype skips excluded posts and requires a shoot; fix both before a lossless migration.
 
+## Staging entry workflow
+
+Staging Videos and Staging Posts have private `Add video` and `Add post` form views. A video form collects its title, optional shoot, roles, appearances, and sponsors. A post form collects its title, linked video, posting creators, URL, platform, and Include checkbox; check Include when the post is ready for the gallery. Incomplete excluded drafts are omitted from the preview export. Existing complete excluded posts remain in it.
+
+Staging Posts has `Generated post ID`, `Suggested name`, and `Publish date (derived)` formulas. The preview exporter uses an existing manual Post ID first and otherwise uses the generated ID; original timestamp text is preserved. Formula examples were checked against live records, including Threads and a LinkedIn short link. Formula suggestions do not write to Notion title fields. The forms have not yet been tested by submitting a new video and post end to end. Automatically filling titles, editable appearance and posting-creator defaults, and embeds for new records remains unfinished; do not assume those happen. The CSV workflow remains the production backup.
+
 ## Next priorities
 
 1. Keep the existing Sheets/CSV, metrics, and thumbnail pipeline working as a backup until migration is complete and verified. Decide explicitly when Notion becomes authoritative; avoid dual manual sources of truth.

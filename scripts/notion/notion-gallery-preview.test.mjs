@@ -40,7 +40,8 @@ test('reads Notion page properties and follows pagination', async (t) => {
     const isPost = url.includes('814f-84f6');
     const isCreator = url.includes('817d-ae1f');
     const page = isPost ? { id: 'post-id', object: 'page', properties: {
-      Video: { relation: [{ id: 'video-id' }] }, 'Posting creators': { relation: [{ id: 'creator-id' }] }, 'Post ID': rich(post.postId), URL: { url: post.postUrl },
+      Video: { relation: [{ id: 'video-id' }] }, 'Posting creators': { relation: [{ id: 'creator-id' }] }, 'Post ID': rich(''),
+      'Generated post ID': { formula: { string: post.postId } }, URL: { url: post.postUrl },
       'Source creator': rich('Creator'), 'Source shoot date': rich(''), 'Exact publish timestamp': rich(post.published),
       Include: { checkbox: true }, Views: { number: 0 }, Likes: { number: null },
     } } : isCreator ? { id: 'creator-id', object: 'page', properties: { 'Source name': rich('Creator'), 'Feature on site': { checkbox: true } } } : { id: 'video-id', object: 'page', properties: {
@@ -52,6 +53,7 @@ test('reads Notion page properties and follows pagination', async (t) => {
   assert.equal(snapshot.posts.length, 1);
   assert.equal(snapshot.posts[0].video[0], snapshot.videos[0].url);
   assert.equal(snapshot.posts[0].likes, null);
+  assert.equal(snapshot.posts[0].postId, post.postId);
   assert.deepEqual(snapshot.posts[0].postingCreators, ['Creator']);
   assert.deepEqual(snapshot.posts[0].featuredPostingCreators, ['Creator']);
   assert.equal(snapshot.videos[0].roles[0], 'editor');
@@ -61,4 +63,13 @@ test('rejects missing, ambiguous, or duplicate upload relationships', () => {
   assert.throws(() => snapshotToCsv({ videos: [video], posts: [{ ...post, video: [] }] }), /exactly one/);
   assert.throws(() => snapshotToCsv({ videos: [], posts: [post] }), /Missing linked video/);
   assert.throws(() => snapshotToCsv({ videos: [video], posts: [post, post] }), /Duplicate post ID/);
+});
+
+
+test('leaves incomplete excluded drafts out of the gallery export', () => {
+  const drafts = [{ ...post, postId: '', postUrl: '', video: [], include: '__NO__' },
+    { ...post, postId: '', postUrl: '', video: [], include: '__NO__' }];
+  const rows = parseCsv(snapshotToCsv({ videos: [video], posts: [post, ...drafts] }));
+  assert.equal(rows.length, 2);
+  assert.throws(() => snapshotToCsv({ videos: [video], posts: [{ ...drafts[0], include: '__YES__' }] }), /exactly one/);
 });

@@ -12,7 +12,7 @@ export function snapshotToCsv({ posts, videos }) {
   const videoIds = videos.map((video) => video.legacyId || video.videoId);
   if (videoIds.some((id) => !id) || new Set(videoIds).size !== videoIds.length) throw new Error('Missing or duplicate video ID in snapshot.');
   const seen = new Set();
-  const rows = posts.map((post) => {
+  const rows = posts.filter((post) => post.include !== '__NO__' || (post.postId && post.postUrl && post.video.length === 1 && byUrl.has(post.video[0]))).map((post) => {
     if (seen.has(post.postId)) throw new Error(`Duplicate post ID: ${post.postId}`);
     seen.add(post.postId);
     if (post.video.length !== 1) throw new Error(`${post.postId} must link to exactly one video.`);
@@ -67,7 +67,7 @@ export async function fetchSnapshot(token) {
         return name;
       });
       const featuredPostingCreators = (p['Posting creators']?.relation || []).filter((item) => featured.has(item.id)).map((item) => resolve(item.id));
-      return { url: pageUrl(page.id), video: p.Video.relation.map((item) => pageUrl(item.id)), postId: text(p['Post ID']),
+      return { url: pageUrl(page.id), video: p.Video.relation.map((item) => pageUrl(item.id)), postId: text(p['Post ID']) || p['Generated post ID']?.formula?.string || '',
         postUrl: p.URL.url, creator: text(p['Source creator']), postingCreators, featuredPostingCreators, shootDate: text(p['Source shoot date']),
         published: text(p['Exact publish timestamp']), include: p.Include.checkbox ? '__YES__' : '__NO__',
         views: p.Views.number, likes: p.Likes.number };
