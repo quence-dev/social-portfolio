@@ -4,8 +4,6 @@ import {
 import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
-import { faScissors } from '@fortawesome/free-solid-svg-icons/faScissors';
-import { faVideo } from '@fortawesome/free-solid-svg-icons/faVideo';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import creatorProfiles from './data/creator-profiles.json';
 import gallery from './data/gallery.generated.json';
@@ -79,16 +77,6 @@ function linkedinEmbed(url: string) {
   return `https://www.linkedin.com/embed/feed/update/urn:li:${type}:${match[1]}?compact=1`;
 }
 
-function Icon({ role }: { role: string }) {
-  const icon = role === 'editor' ? faScissors : faVideo;
-  const [width, height, , , path] = icon.icon;
-  return (
-    <span className="role-icon" title={role} aria-label={role}>
-      <svg viewBox={[0, 0, width, height].join(' ')} aria-hidden="true"><path d={typeof path === 'string' ? path : path.join(' ')} /></svg>
-    </span>
-  );
-}
-
 function thumbnailUrl(path: string) {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 }
@@ -156,7 +144,7 @@ function ViewNav({ page }: { page: 'gallery' | 'creators' | 'about' }) {
   );
 }
 
-function Thumbnail({ video, showRoles = true }: { video: Video; showRoles?: boolean }) {
+function Thumbnail({ video }: { video: Video }) {
   const [missing, setMissing] = useState(false);
   const source = thumbnailUrl(video.thumbnail ?? `/thumbnails/${video.posts[0].postId}.jpg`);
   return (
@@ -164,11 +152,6 @@ function Thumbnail({ video, showRoles = true }: { video: Video; showRoles?: bool
       {!missing ? <img src={source} alt="" loading="lazy" decoding="async" onError={() => {
         setMissing(true);
       }} /> : <div className="placeholder"><span>{video.creator.slice(0, 1)}</span></div>}
-      {showRoles && (
-        <div className="badges">
-          {video.roles.map((item) => <Icon key={item} role={item} />)}
-        </div>
-      )}
     </div>
   );
 }
@@ -176,7 +159,7 @@ function Thumbnail({ video, showRoles = true }: { video: Video; showRoles?: bool
 function CreatorThumbnail({ video }: { video: Video }) {
   const [missing, setMissing] = useState(false);
   const image = creatorProfile(video.creator)?.image;
-  if (!image || missing) return <Thumbnail video={video} showRoles={false} />;
+  if (!image || missing) return <Thumbnail video={video} />;
   return <img className="creator-profile-image" src={thumbnailUrl(image)} alt="" loading="lazy" decoding="async" onError={() => {
     setMissing(true);
   }} />;
