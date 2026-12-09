@@ -3,8 +3,10 @@ import {
 } from 'react';
 import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
 import { faScissors } from '@fortawesome/free-solid-svg-icons/faScissors';
 import { faVideo } from '@fortawesome/free-solid-svg-icons/faVideo';
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import creatorProfiles from './data/creator-profiles.json';
 import gallery from './data/gallery.generated.json';
 import siteConfig from './config';
@@ -291,7 +293,11 @@ function Modal({ video, close }: { video: Video; close: () => void }) {
       <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-label={`${creatorName(video.creator)} video`} onMouseDown={(event) => {
         event.stopPropagation();
       }}>
-        <button ref={closeButtonRef} type="button" className="close" onClick={close} aria-label="Close post">×</button>
+        <button ref={closeButtonRef} type="button" className="close" onClick={close} aria-label="Close post">
+          <svg viewBox={[0, 0, faXmark.icon[0], faXmark.icon[1]].join(' ')} aria-hidden="true">
+            <path d={typeof faXmark.icon[4] === 'string' ? faXmark.icon[4] : faXmark.icon[4].join(' ')} />
+          </svg>
+        </button>
         <div className="modal-video"><Embed key={activePost.postId} post={activePost} /></div>
         <div className="modal-info">
           <h2>{creatorName(video.creator)}</h2>
@@ -435,7 +441,12 @@ export default function App() {
     <main>
       {route.page === 'creator' ? (
       <header className="creator-hero">
-        <a className="back-link" href="#/creators">← All creators</a>
+        <a className="back-link" href="#/creators">
+          <svg viewBox={[0, 0, faArrowLeft.icon[0], faArrowLeft.icon[1]].join(' ')} aria-hidden="true">
+            <path d={typeof faArrowLeft.icon[4] === 'string' ? faArrowLeft.icon[4] : faArrowLeft.icon[4].join(' ')} />
+          </svg>
+          All creators
+        </a>
         <div>
           <h1>{creatorName(route.creator)}</h1>
           <p className="creator-handle">{creatorHandle(route.creator)}</p>
