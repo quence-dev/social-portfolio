@@ -1,8 +1,10 @@
 import {
   useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState,
 } from 'react';
-import { faScissors } from '@fortawesome/free-solid-svg-icons/faScissors';
-import { faVideo } from '@fortawesome/free-solid-svg-icons/faVideo';
+import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
+import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import creatorProfiles from './data/creator-profiles.json';
 import gallery from './data/gallery.generated.json';
 import siteConfig from './config';
@@ -16,6 +18,10 @@ const selectedData = import.meta.env.VITE_GALLERY_SOURCE === 'notion'
 if (!selectedData) throw new Error('Run npm run notion:refresh before starting the Notion gallery.');
 const data: GalleryData = selectedData;
 const profiles = creatorProfiles as CreatorProfile[];
+const socialLinks = [
+  { name: 'Instagram', url: 'https://www.instagram.com/_quence_art', icon: faInstagram },
+  { name: 'YouTube', url: 'https://youtube.com/@quence', icon: faYoutube },
+];
 const brands = [
   ['Apollo', 'apollo.svg'], ['ChatGPT', 'chatgpt.svg'], ['Claude', 'claude.svg'],
   ['CodeRabbit', 'coderabbit.svg'], ['Codex', 'codex.svg'], ['Granola', 'granola.svg'],
@@ -73,16 +79,6 @@ function linkedinEmbed(url: string) {
   if (!match) return null;
   const type = match[0].toLowerCase().startsWith('ugcpost') ? 'ugcPost' : 'activity';
   return `https://www.linkedin.com/embed/feed/update/urn:li:${type}:${match[1]}?compact=1`;
-}
-
-function Icon({ role }: { role: string }) {
-  const icon = role === 'editor' ? faScissors : faVideo;
-  const [width, height, , , path] = icon.icon;
-  return (
-    <span className="role-icon" title={role} aria-label={role}>
-      <svg viewBox={[0, 0, width, height].join(' ')} aria-hidden="true"><path d={typeof path === 'string' ? path : path.join(' ')} /></svg>
-    </span>
-  );
 }
 
 function thumbnailUrl(path: string) {
@@ -162,7 +158,7 @@ function ViewNav({ page }: { page: 'gallery' | 'creators' | 'about' }) {
   );
 }
 
-function Thumbnail({ video, showRoles = true }: { video: Video; showRoles?: boolean }) {
+function Thumbnail({ video }: { video: Video }) {
   const [missing, setMissing] = useState(false);
   const source = thumbnailUrl(video.thumbnail ?? `/thumbnails/${video.posts[0].postId}.jpg`);
   return (
@@ -170,11 +166,6 @@ function Thumbnail({ video, showRoles = true }: { video: Video; showRoles?: bool
       {!missing ? <img src={source} alt="" loading="lazy" decoding="async" onError={() => {
         setMissing(true);
       }} /> : <div className="placeholder"><span>{video.creator.slice(0, 1)}</span></div>}
-      {showRoles && (
-        <div className="badges">
-          {video.roles.map((item) => <Icon key={item} role={item} />)}
-        </div>
-      )}
     </div>
   );
 }
@@ -182,7 +173,7 @@ function Thumbnail({ video, showRoles = true }: { video: Video; showRoles?: bool
 function CreatorThumbnail({ video, creator }: { video: Video; creator: string }) {
   const [missing, setMissing] = useState(false);
   const image = creatorProfile(creator)?.image;
-  if (!image || missing) return <Thumbnail video={video} showRoles={false} />;
+  if (!image || missing) return <Thumbnail video={video} />;
   return <img className="creator-profile-image" src={thumbnailUrl(image)} alt="" loading="lazy" decoding="async" onError={() => {
     setMissing(true);
   }} />;
@@ -338,17 +329,23 @@ function Modal({ video, close, pageCreator }: {
       <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-creator-heading" onMouseDown={(event) => {
         event.stopPropagation();
       }}>
-        <button ref={closeButtonRef} type="button" className="close" onClick={close} aria-label="Close post">×</button>
+        <button ref={closeButtonRef} type="button" className="close" onClick={close} aria-label="Close post">
+          <svg viewBox={[0, 0, faXmark.icon[0], faXmark.icon[1]].join(' ')} aria-hidden="true">
+            <path d={typeof faXmark.icon[4] === 'string' ? faXmark.icon[4] : faXmark.icon[4].join(' ')} />
+          </svg>
+        </button>
         <div className="modal-video"><Embed key={activePost.postId} post={activePost} /></div>
         <div className="modal-info">
           <PostCreators key={activePost.postId} post={activePost}
             video={video} pageCreator={pageCreator} />
+          <p className="modal-role">Role: {video.roles.join(', ')}</p>
           {video.posts.length > 1 && (video.views !== null || video.likes !== null) && (
             <div className="modal-total">
               <span>All uploads</span>
               <div className="stats">
-                {video.views !== null && <span>{compact(video.views)} {pluralize(video.views, 'view')}</span>}
-                {video.likes !== null && <span>{compact(video.likes)} {pluralize(video.likes, 'like')}</span>}
+                {video.views !== null && `${compact(video.views)} ${pluralize(video.views, 'view')}`}
+                {video.views !== null && video.likes !== null && ' · '}
+                {video.likes !== null && `${compact(video.likes)} ${pluralize(video.likes, 'like')}`}
               </div>
               {video.posts.some((post) => post.views === null || post.likes === null) && (
                 <span>Totals reflect available data.</span>
@@ -359,45 +356,50 @@ function Modal({ video, close, pageCreator }: {
             {platforms.map((platform) => (
               <button type="button" key={platform} aria-pressed={activePost.platform === platform}
                 className={activePost.platform === platform ? 'active' : ''} onClick={() => {
-                  setActivePost(video.posts.find((post) => post.platform === platform)!);
+                  const nextPost = video.posts.find((post) => post.platform === platform);
+                  if (nextPost) setActivePost(nextPost);
                 }}>
                 {platformName(platform)}
               </button>
             ))}
           </div>
-          <div className="upload-list" aria-label={`${platformName(activePost.platform)} uploads`}>
-            {platformPosts.map((post, index) => (
-              <button type="button" key={post.postId} aria-pressed={activePost.postId === post.postId}
-                className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
-                  setActivePost(post);
-                }}>
-                <span>
-                  {post.publishDate ? `${index === 0 ? 'Posted' : 'Re-uploaded'} ${new Intl.DateTimeFormat('en-US', {
-                    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-                  }).format(new Date(`${post.publishDate}T00:00:00Z`))}` : 'Upload date pending'}
-                </span>
-                {(post.views !== null || post.likes !== null) && (
-                  <span>
-                    {post.views !== null && `${compact(post.views)} ${pluralize(post.views, 'view')}`}
-                    {post.views !== null && post.likes !== null && ' · '}
-                    {post.likes !== null && `${compact(post.likes)} ${pluralize(post.likes, 'like')}`}
-                  </span>
-                )}
-              </button>
-            ))}
+          <div
+            className={`upload-list${platformPosts.length > 1 ? ' timeline' : ''}`}
+            aria-label={`${platformName(activePost.platform)} uploads`}
+          >
+            {platformPosts.map((post, index) => {
+              const formattedDate = post.publishDate ? new Intl.DateTimeFormat('en-US', {
+                month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+              }).format(new Date(`${post.publishDate}T00:00:00Z`)) : null;
+              const dateText = index === 0
+                ? formattedDate
+                : [formattedDate, 'Re-upload'].filter(Boolean).join(' · ');
+              return (
+                <button type="button" key={post.postId} aria-pressed={activePost.postId === post.postId}
+                  className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
+                    setActivePost(post);
+                  }}>
+                  {dateText && <span className="upload-date">{dateText}</span>}
+                  {(post.views !== null || post.likes !== null) && (
+                    <span className="upload-stats">
+                      {post.views !== null && `${compact(post.views)} ${pluralize(post.views, 'view')}`}
+                      {post.views !== null && post.likes !== null && ' · '}
+                      {post.likes !== null && `${compact(post.likes)} ${pluralize(post.likes, 'like')}`}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
+          {video.sponsors.length > 0 && (
+
           <dl className="details">
-            <div>
-              <dt>Role</dt>
-              <dd>{video.roles.join(', ')}</dd>
-            </div>
-            {video.sponsors.length > 0 && (
             <div>
               <dt>Brands</dt>
               <dd>{video.sponsors.join(', ')}</dd>
             </div>
-            )}
           </dl>
+          )}
           <a className="source-link" href={activePost.url} target="_blank" rel="noreferrer">
             Open on
             {' '}
@@ -482,7 +484,12 @@ export default function App() {
     <main>
       {route.page === 'creator' ? (
       <header className="creator-hero">
-        <a className="back-link" href="#/creators">← All creators</a>
+        <a className="back-link" href="#/creators">
+          <svg viewBox={[0, 0, faArrowLeft.icon[0], faArrowLeft.icon[1]].join(' ')} aria-hidden="true">
+            <path d={typeof faArrowLeft.icon[4] === 'string' ? faArrowLeft.icon[4] : faArrowLeft.icon[4].join(' ')} />
+          </svg>
+          All creators
+        </a>
         <div>
           <h1>{creatorName(route.creator)}</h1>
           <p className="creator-handle">{creatorHandle(route.creator)}</p>
@@ -687,7 +694,22 @@ export default function App() {
       </>
       )}
       {selected && <Modal video={selected} close={closeModal} pageCreator={routeCreator} />}
-      <footer className="site-footer">© 2026 by Spencer Vilicic</footer>
+      <footer className="site-footer">
+        <div className="site-footer-socials">
+          {socialLinks.map(({ name, url, icon }) => {
+            const [width, height, , , path] = icon.icon;
+            return (
+              <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name}>
+                <svg viewBox={[0, 0, width, height].join(' ')} aria-hidden="true">
+                  <path d={typeof path === 'string' ? path : path.join(' ')} />
+                </svg>
+              </a>
+            );
+          })}
+        </div>
+        <span className="site-footer-copyright">© 2026 by Spencer Vilicic</span>
+      </footer>
+
     </main>
   );
 }
