@@ -89,6 +89,10 @@ On 2026-12-09 a fresh read-only Notion snapshot was validated and compared with 
 
 `data/notion/video-id-map.csv` maps all 212 legacy video IDs in `data/posts.csv` to their current staging Notion IDs. The 2026-12-09 comparison found no missing or duplicate legacy IDs. The new STVIDEO-218 has no legacy counterpart. Notion documentation says an ID property’s prefix can be changed while its assigned numbers remain fixed; assess existing Notion ID links and title automations before changing STVIDEO to VIDEO. The gallery modal does not currently expose per-video routes. Do not rename IDs in the saved mapping until the actual Notion prefix change is verified.
 
+## Production cutover (2026-12-09)
+
+Notion is now the production source of truth on `main`. The database ID prefixes were renamed in place (`STVIDEO` → `VIDEO`, `STSHOOT` → `SHOOT`), the remaining hardcoded `STVIDEO-218` titles were updated, and `npm run notion:refresh` regenerated `src/data/notion/gallery.generated.json` with 207 videos, 378 uploads, 163,026,663 views, and 4,716,267 likes (`data/notion/video-id-map.csv` records all 212 legacy-to-`VIDEO-*` mappings). `npm run build` and GitHub Pages deploy the committed Notion snapshot without requiring a Notion API key; `npm run build:csv` / `npm run dev:csv` remain as the CSV fallback. Post-cutover cleanup (retiring temporary migration scripts and unused `Source *` / `Catalog source` fields once embed syncing no longer depends on `Catalog source`) can be done after live verification.
+
 ## Next priorities
 
 1. Keep the existing Sheets/CSV, metrics, and thumbnail pipeline working as a backup until migration is complete and verified. The owner intends Notion to become the sole authoritative source after migration is verified, with Notion-generated VIDEO IDs used in the gallery; retain CSV as a backup until then. Preserve a legacy-to-new ID mapping for continuity during the switch.

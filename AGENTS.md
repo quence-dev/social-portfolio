@@ -32,6 +32,6 @@ The separate `experiment/notion-gallery` branch has a prototype refresh requirin
 
 The GitHub Actions workflow builds Node 22 and deploys `main` to GitHub Pages on push or manual dispatch. Pushing `main` can deploy the site; get explicit authorization before pushing. Hash routes and `import.meta.env.BASE_URL` asset handling are intentional for the existing Pages deployment. Review deployment behavior before changing the Vite base path or routes.
 
-## Migration branch build
+## Production Notion build
 
-On `experiment/notion-migration`, run `npm run notion:refresh` locally to update the tracked Notion gallery snapshot. `npm run build` and `npm run dev` use that snapshot without a Notion key; `npm run build:csv` and `npm run dev:csv` retain the CSV workflow. GitHub Actions builds the committed snapshot without Notion credentials. This branch is not yet the live site; staging IDs have the `STVIDEO` prefix. Keep credentials out of files and logs.
+`main` uses the tracked Notion gallery snapshot (`src/data/notion/gallery.generated.json`) as the production data source. Run `npm run notion:refresh` locally (with `NOTION_API_KEY` in the terminal or gitignored `.env`) to refresh the snapshot from Notion. `npm run build` and `npm run dev` use that snapshot without a Notion key; `npm run build:csv` and `npm run dev:csv` retain the CSV workflow as a fallback. GitHub Actions builds the committed snapshot without Notion credentials. Production Notion IDs use the `VIDEO` and `SHOOT` prefixes, with the legacy mapping recorded in `data/notion/video-id-map.csv`. Keep credentials out of files and logs.
