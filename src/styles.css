@@ -853,33 +853,6 @@ select:focus-visible {
   border-color: var(--text);
 }
 
-.upload-list {
-  display: grid;
-  gap: 4px;
-}
-
-.upload-list button {
-  display: grid;
-  gap: 4px;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #a6a096;
-  cursor: pointer;
-  text-align: left;
-  font: 400 12px/1.4 "DM Mono", monospace;
-}
-
-.upload-list button.active {
-  border-color: #504b43;
-  color: #f3eee5;
-}
-
-.upload-list button:hover {
-  color: #f3eee5;
-}
-
 .details {
   display: grid;
   gap: 16px;

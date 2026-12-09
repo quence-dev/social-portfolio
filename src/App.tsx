@@ -363,34 +363,39 @@ function Modal({ video, close, pageCreator }: {
               </button>
             ))}
           </div>
-          <div
-            className={`upload-list${platformPosts.length > 1 ? ' timeline' : ''}`}
-            aria-label={`${platformName(activePost.platform)} uploads`}
-          >
-            {platformPosts.map((post, index) => {
-              const formattedDate = post.publishDate ? new Intl.DateTimeFormat('en-US', {
-                month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-              }).format(new Date(`${post.publishDate}T00:00:00Z`)) : null;
-              const dateText = index === 0
-                ? formattedDate
-                : [formattedDate, 'Re-upload'].filter(Boolean).join(' · ');
-              return (
-                <button type="button" key={post.postId} aria-pressed={activePost.postId === post.postId}
-                  className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
-                    setActivePost(post);
-                  }}>
-                  {dateText && <span className="upload-date">{dateText}</span>}
-                  {(post.views !== null || post.likes !== null) && (
-                    <span className="upload-stats">
-                      {post.views !== null && `${compact(post.views)} ${pluralize(post.views, 'view')}`}
-                      {post.views !== null && post.likes !== null && ' · '}
-                      {post.likes !== null && `${compact(post.likes)} ${pluralize(post.likes, 'like')}`}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          {(platformPosts.length > 1
+            || platformPosts[0].publishDate !== null
+            || platformPosts[0].views !== null
+            || platformPosts[0].likes !== null) && (
+            <div
+              className={`upload-list${platformPosts.length > 1 ? ' timeline' : ''}`}
+              aria-label={`${platformName(activePost.platform)} uploads`}
+            >
+              {platformPosts.map((post, index) => {
+                const formattedDate = post.publishDate ? new Intl.DateTimeFormat('en-US', {
+                  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+                }).format(new Date(`${post.publishDate}T00:00:00Z`)) : null;
+                const dateText = index === 0
+                  ? formattedDate
+                  : [formattedDate, 'Re-upload'].filter(Boolean).join(' · ');
+                return (
+                  <button type="button" key={post.postId} aria-pressed={activePost.postId === post.postId}
+                    className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
+                      setActivePost(post);
+                    }}>
+                    {dateText && <span className="upload-date">{dateText}</span>}
+                    {(post.views !== null || post.likes !== null) && (
+                      <span className="upload-stats">
+                        {post.views !== null && `${compact(post.views)} ${pluralize(post.views, 'view')}`}
+                        {post.views !== null && post.likes !== null && ' · '}
+                        {post.likes !== null && `${compact(post.likes)} ${pluralize(post.likes, 'like')}`}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {video.sponsors.length > 0 && (
 
           <dl className="details">
