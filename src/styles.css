@@ -38,7 +38,7 @@ main {
   align-items: center;
   padding-top: 32px;
   color: #a6a096;
-  font: 500 10px/1.4 "IBM Plex Mono", monospace;
+  font: 500 12px/1.4 "IBM Plex Mono", monospace;
   letter-spacing: .04em;
 }
 
@@ -71,8 +71,8 @@ main {
 }
 
 .site-footer-socials svg {
-  width: 20px;
-  height: 20px;
+  width: 23px;
+  height: 23px;
   fill: currentColor;
 }
 
