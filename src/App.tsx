@@ -250,7 +250,47 @@ function Embed({ post }: { post: Post }) {
   );
 }
 
-function Modal({ video, close }: { video: Video; close: () => void }) {
+function PostCreators({ post, video, pageCreator }: {
+  post: Post; video: Video; pageCreator: string | null;
+}) {
+  const [pinned, setPinned] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const creators = [...new Set(post.postingCreators?.length
+    ? post.postingCreators : [video.creator])];
+  const first = pageCreator && creators.includes(pageCreator) ? pageCreator
+    : creators.includes(video.creator) ? video.creator : creators[0];
+  const others = creators.filter((creator) => creator !== first);
+  const expanded = pinned || hovered;
+
+  return (
+    <h2 id="modal-creator-heading">
+      {creatorName(first)}
+      {others.length === 1 && ` & ${creatorName(others[0])}`}
+      {others.length > 1 && (
+        <span className="coauthors" onMouseEnter={() => {
+          setHovered(true);
+        }} onMouseLeave={() => {
+          setHovered(false);
+        }}>
+          {' '}
+          <button type="button" className="coauthors-toggle" aria-expanded={expanded}
+            aria-controls="other-posting-creators" onClick={() => {
+              setPinned(!pinned);
+            }}>
+            &amp; {others.length} more
+          </button>
+          <span id="other-posting-creators" className="coauthors-list" hidden={!expanded}>
+            {others.map((creator) => <span key={creator}>{creatorName(creator)}</span>)}
+          </span>
+        </span>
+      )}
+    </h2>
+  );
+}
+
+function Modal({ video, close, pageCreator }: {
+  video: Video; close: () => void; pageCreator: string | null;
+}) {
   const [activePost, setActivePost] = useState(video.posts[0]);
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -287,13 +327,14 @@ function Modal({ video, close }: { video: Video; close: () => void }) {
 
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={close}>
-      <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-label={`${creatorName(video.creator)} video`} onMouseDown={(event) => {
+      <section ref={dialogRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-creator-heading" onMouseDown={(event) => {
         event.stopPropagation();
       }}>
         <button ref={closeButtonRef} type="button" className="close" onClick={close} aria-label="Close post">×</button>
         <div className="modal-video"><Embed key={activePost.postId} post={activePost} /></div>
         <div className="modal-info">
-          <h2>{(activePost.postingCreators?.length ? activePost.postingCreators : [video.creator]).map(creatorName).join(' & ')}</h2>
+          <PostCreators key={activePost.postId} post={activePost}
+            video={video} pageCreator={pageCreator} />
           <p className="modal-date">Posted {dateLabel(activePost.publishDate ?? activePost.shootDate)}</p>
           {(activePost.views !== null || activePost.likes !== null) && (
             <div className="stats">
@@ -636,7 +677,7 @@ export default function App() {
       )}
       </>
       )}
-      {selected && <Modal video={selected} close={closeModal} />}
+      {selected && <Modal video={selected} close={closeModal} pageCreator={routeCreator} />}
       <footer className="site-footer">© 2026 by Spencer Vilicic</footer>
     </main>
   );
