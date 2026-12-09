@@ -114,6 +114,12 @@ function videoCreators(video: Video) {
   return video.featuredCreators ?? [video.creator];
 }
 
+function postingCreators(video: Video) {
+  return [...new Set(video.posts.flatMap((post) => (
+    post.postingCreators?.length ? post.postingCreators : [post.creator]
+  )))];
+}
+
 function currentRoute(): Route {
   const parts = window.location.hash.replace(/^#\/?/, '').split('/');
   if (parts[0] === 'about') return { page: 'about' };
@@ -419,7 +425,7 @@ export default function App() {
     [],
   );
   const filterCreators = useMemo(
-    () => [...new Set(data.videos.map((video) => video.creator))].sort(),
+    () => [...new Set(data.videos.flatMap(postingCreators))].sort(),
     [],
   );
   const roles = useMemo(() => [...new Set(data.videos.flatMap((video) => video.roles))].sort(), []);
@@ -449,7 +455,8 @@ export default function App() {
   const videos = useMemo(
     () => data.videos
       .filter((video) => (
-        ((route.page === 'creator' ? videoCreators(video).includes(route.creator) : creator === 'all' || video.creator === creator))
+        (route.page === 'creator' ? videoCreators(video).includes(route.creator)
+          : creator === 'all' || postingCreators(video).includes(creator))
         && (role === 'all' || video.roles.includes(role))
       ))
       .sort((a, b) => (sort === 'views' ? (b.views ?? 0) - (a.views ?? 0) : (b.publishDate ?? '').localeCompare(a.publishDate ?? ''))),
