@@ -1,6 +1,6 @@
 # Social Video Work
 
-Static portfolio gallery built from a manually maintained CSV catalog.
+Static portfolio gallery built from a locally refreshed Notion snapshot, with the CSV workflow available as a backup on this branch.
 The project includes Tailwind CSS for fast utility-class changes, alongside the small custom stylesheet that owns the gallery and modal layout.
 
 ## Local development
@@ -46,14 +46,14 @@ With `NOTION_API_KEY` in the project’s gitignored `.env` file or set in your t
 npm run notion:refresh
 ```
 
-The command also adds missing Notion embed blocks for new included posts, preserving existing page content; it reports any embed failures. The command validates the export before updating the separate, gitignored `src/data/notion/gallery.generated.json` and reports gallery cards that lack a thumbnail. It also saves a gitignored `data/notion/posts.csv` for the existing thumbnail tools. To preview that gallery locally, use `npm run notion:dev` after stopping any other preview server. To try downloading missing Instagram thumbnails using FastVideoSave, then rebuild from Notion:
+The refresh adds missing Notion embed blocks for new included posts, preserving existing page content. It validates and updates the tracked gallery snapshot at `src/data/notion/gallery.generated.json`, reports cards missing thumbnails, and writes a gitignored `data/notion/posts.csv` for the existing thumbnail tools. To add missing Instagram thumbnails and include them in the snapshot:
 
 ```sh
 npm run thumbnails:fastvideosave -- --input data/notion/posts.csv
-npm run notion:build
+npm run notion:refresh
 ```
 
-The downloader depends on the third-party site and handles Instagram only. Other platforms may need manual thumbnail downloads. `npm run notion:build` refreshes again before building. On this branch, `npm run build` refreshes from Notion and builds the Notion gallery. The GitHub Pages build needs a repository Actions secret named `NOTION_API_KEY`. Use `npm run build:csv` for the CSV backup. Both build commands produce `dist/`, so the most recent build determines its contents.
+Other platforms may need manual thumbnail downloads. Run `npm run dev` to preview the snapshot, then commit and push the updated snapshot and thumbnail files when ready to publish. A push to `main` triggers the existing GitHub Pages workflow, which builds from the committed snapshot without needing a Notion key. `npm run build` likewise uses the saved snapshot without refreshing; use `npm run build:csv` or `npm run dev:csv` for the CSV backup. Both builds write to `dist/`, so the most recent build determines its contents.
 
 ## Refreshing Instagram data
 

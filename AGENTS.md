@@ -34,4 +34,4 @@ The GitHub Actions workflow builds Node 22 and deploys `main` to GitHub Pages on
 
 ## Migration branch build
 
-On `experiment/notion-migration`, `npm run build` refreshes from staging Notion and requires `NOTION_API_KEY`, then builds the Notion gallery. `npm run build:csv` retains the previous CSV build. GitHub Actions expects `NOTION_API_KEY` as a repository secret. This branch is not yet the live site; staging IDs have the `STVIDEO` prefix. Keep credentials out of files and logs.
+On `experiment/notion-migration`, run `npm run notion:refresh` locally to update the tracked Notion gallery snapshot. `npm run build` and `npm run dev` use that snapshot without a Notion key; `npm run build:csv` and `npm run dev:csv` retain the CSV workflow. GitHub Actions builds the committed snapshot without Notion credentials. This branch is not yet the live site; staging IDs have the `STVIDEO` prefix. Keep credentials out of files and logs.

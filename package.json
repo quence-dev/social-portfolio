@@ -4,14 +4,14 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "npm run notion:refresh && VITE_GALLERY_SOURCE=notion vite build",
+    "dev": "VITE_GALLERY_SOURCE=notion vite",
+    "build": "VITE_GALLERY_SOURCE=notion vite build",
     "lint": "eslint src scripts",
     "test": "npm run import && node --test scripts/*.test.mjs scripts/notion/*.test.mjs",
     "preview": "vite preview",
     "import": "node scripts/import-posts.mjs",
     "notion:refresh": "node scripts/notion/refresh-notion-gallery.mjs",
-    "notion:dev": "VITE_GALLERY_SOURCE=notion vite",
+    "notion:dev": "npm run dev",
     "notion:build": "npm run build",
     "posts:merge": "node scripts/merge-posts.mjs",
     "posts:status": "npm run import && node scripts/posts-status.mjs",
@@ -22,7 +22,8 @@
     "thumbnails:toolzin": "node scripts/download-toolzin-thumbnails.mjs",
     "thumbnails:fastvideosave": "node scripts/download-fastvideosave-thumbnails.mjs",
     "thumbnails:snaplytics": "node scripts/download-snaplytics-thumbnails.mjs",
-    "build:csv": "npm run import && vite build"
+    "build:csv": "npm run import && vite build",
+    "dev:csv": "vite"
   },
   "dependencies": {
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
