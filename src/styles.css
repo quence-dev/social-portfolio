@@ -650,11 +650,20 @@ select:focus-visible {
 .modal-info {
   padding: 44px 34px 30px;
   overflow-y: auto;
+  font-family: "IBM Plex Sans", sans-serif;
 }
 
 .modal-info h2 {
-  font: 700 45px/.9 Helvetica, Arial, sans-serif;
+  font: 600 40px/1 "IBM Plex Sans", sans-serif;
+  letter-spacing: -.02em;
+  color: #f3eee5;
   margin: 10px 0 8px;
+}
+
+.modal-role {
+  margin: 0;
+  color: #a6a096;
+  font: 400 11px/1.4 "IBM Plex Mono", monospace;
 }
 
 .stats {
@@ -662,61 +671,81 @@ select:focus-visible {
   gap: 18px;
   padding-bottom: 24px;
   border-bottom: 1px solid #3d3a34;
-  font: 500 13px "DM Mono", monospace;
+  font: 500 13px/1.4 "IBM Plex Sans", sans-serif;
+  color: #f3eee5;
 }
 
 .modal-total {
   margin-top: 16px;
   color: #a6a096;
-  font: 400 11px/1.5 "DM Mono", monospace;
+  font: 400 11px/1.5 "IBM Plex Mono", monospace;
 }
 
 .modal-total .stats {
   margin: 4px 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: #f3eee5;
 }
 
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 24px 0 12px;
+  gap: 18px;
+  margin: 24px 0 14px;
+  border-bottom: 1px solid #3d3a34;
 }
 
 .tabs button {
-  color: #f3eee5;
+  color: #a6a096;
   cursor: pointer;
-  padding: 7px 9px;
-  border: 1px solid #504b43;
+  padding: 0 0 8px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 1px solid transparent;
   background: transparent;
-  font-size: 11px;
+  font: 500 13px/1.4 "IBM Plex Sans", sans-serif;
+}
+
+.tabs button:hover {
+  color: #f3eee5;
 }
 
 .tabs .active {
-  background: #f3eee5;
-  border-color: #f3eee5;
-  color: #11110f;
+  color: #f3eee5;
+  border-bottom-color: #f3eee5;
 }
 
 .upload-list {
   display: grid;
-  gap: 4px;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 .upload-list button {
+  position: relative;
   display: grid;
-  gap: 4px;
+  gap: 2px;
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid transparent;
+  padding: 0;
+  border: 0;
   background: transparent;
   color: #a6a096;
   cursor: pointer;
   text-align: left;
-  font: 400 12px/1.4 "DM Mono", monospace;
+  font: 400 13px/1.4 "IBM Plex Sans", sans-serif;
+}
+
+.upload-list button .upload-date {
+  font: 400 11px/1.4 "IBM Plex Mono", monospace;
+}
+
+.upload-list button .upload-stats {
+  font: 400 13px/1.4 "IBM Plex Sans", sans-serif;
+  color: inherit;
 }
 
 .upload-list button.active {
-  border-color: #504b43;
   color: #f3eee5;
 }
 
@@ -724,24 +753,71 @@ select:focus-visible {
   color: #f3eee5;
 }
 
+.upload-list.timeline {
+  position: relative;
+  gap: 14px;
+}
+
+.upload-list.timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: -13px;
+  width: 1px;
+  background: #3d3a34;
+}
+
+.upload-list.timeline button::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -16px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #a6a096;
+  background: #171614;
+  box-sizing: border-box;
+}
+
+.upload-list.timeline button.active::before {
+  border-color: #f3eee5;
+  background: #f3eee5;
+}
+
+.upload-list.timeline button:hover::before {
+  border-color: #f3eee5;
+}
+
 .details {
   display: grid;
-  gap: 18px;
-  margin: 26px 0;
+  gap: 16px;
+  margin: 24px 0;
 }
 
 .details div {
   display: grid;
-  gap: 4px;
+  gap: 3px;
+}
+
+.details dt {
+  color: #a6a096;
+  font: 400 11px/1.4 "IBM Plex Mono", monospace;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .details dd {
   margin: 0;
-  font-size: 14px;
+  color: #f3eee5;
+  font: 400 13px/1.4 "IBM Plex Sans", sans-serif;
 }
 
 .source-link {
   display: inline-block;
+  color: #f3eee5;
+  font: 500 13px/1.4 "IBM Plex Sans", sans-serif;
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
   text-decoration: none;

@@ -295,12 +295,14 @@ function Modal({ video, close }: { video: Video; close: () => void }) {
         <div className="modal-video"><Embed key={activePost.postId} post={activePost} /></div>
         <div className="modal-info">
           <h2>{creatorName(video.creator)}</h2>
+          <p className="modal-role">Role: {video.roles.join(', ')}</p>
           {video.posts.length > 1 && (video.views !== null || video.likes !== null) && (
             <div className="modal-total">
               <span>All uploads</span>
               <div className="stats">
-                {video.views !== null && <span>{compact(video.views)} {pluralize(video.views, 'view')}</span>}
-                {video.likes !== null && <span>{compact(video.likes)} {pluralize(video.likes, 'like')}</span>}
+                {video.views !== null && `${compact(video.views)} ${pluralize(video.views, 'view')}`}
+                {video.views !== null && video.likes !== null && ' · '}
+                {video.likes !== null && `${compact(video.likes)} ${pluralize(video.likes, 'like')}`}
               </div>
               {video.posts.some((post) => post.views === null || post.likes === null) && (
                 <span>Totals reflect available data.</span>
@@ -318,39 +320,42 @@ function Modal({ video, close }: { video: Video; close: () => void }) {
               </button>
             ))}
           </div>
-          <div className="upload-list" aria-label={`${platformName(activePost.platform)} uploads`}>
-            {platformPosts.map((post, index) => (
-              <button type="button" key={post.postId} aria-pressed={activePost.postId === post.postId}
-                className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
-                  setActivePost(post);
-                }}>
-                <span>
-                  {post.publishDate ? `${index === 0 ? 'Posted' : 'Re-uploaded'} ${new Intl.DateTimeFormat('en-US', {
-                    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-                  }).format(new Date(`${post.publishDate}T00:00:00Z`))}` : 'Upload date pending'}
-                </span>
-                {(post.views !== null || post.likes !== null) && (
-                  <span>
-                    {post.views !== null && `${compact(post.views)} ${pluralize(post.views, 'view')}`}
-                    {post.views !== null && post.likes !== null && ' · '}
-                    {post.likes !== null && `${compact(post.likes)} ${pluralize(post.likes, 'like')}`}
-                  </span>
-                )}
-              </button>
-            ))}
+          <div
+            className={`upload-list${platformPosts.length > 1 ? ' timeline' : ''}`}
+            aria-label={`${platformName(activePost.platform)} uploads`}
+          >
+            {platformPosts.map((post, index) => {
+              const formattedDate = post.publishDate ? new Intl.DateTimeFormat('en-US', {
+                month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+              }).format(new Date(`${post.publishDate}T00:00:00Z`)) : null;
+              const dateText = index === 0
+                ? formattedDate
+                : [formattedDate, 'Re-upload'].filter(Boolean).join(' · ');
+              return (
+                <button type="button" key={post.postId} aria-pressed={activePost.postId === post.postId}
+                  className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
+                    setActivePost(post);
+                  }}>
+                  {dateText && <span className="upload-date">{dateText}</span>}
+                  {(post.views !== null || post.likes !== null) && (
+                    <span className="upload-stats">
+                      {post.views !== null && `${compact(post.views)} ${pluralize(post.views, 'view')}`}
+                      {post.views !== null && post.likes !== null && ' · '}
+                      {post.likes !== null && `${compact(post.likes)} ${pluralize(post.likes, 'like')}`}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
+          {video.sponsors.length > 0 && (
           <dl className="details">
-            <div>
-              <dt>Role</dt>
-              <dd>{video.roles.join(', ')}</dd>
-            </div>
-            {video.sponsors.length > 0 && (
             <div>
               <dt>Brands</dt>
               <dd>{video.sponsors.join(', ')}</dd>
             </div>
-            )}
           </dl>
+          )}
           <a className="source-link" href={activePost.url} target="_blank" rel="noreferrer">
             Open on
             {' '}
