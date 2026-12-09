@@ -1,5 +1,5 @@
 export default {
   title: 'Social Video Work',
   portfolioUrl: '',
-  metricsUpdatedLabel: 'Nov 25, 2026',
+  metricsUpdatedLabel: 'Dec 9, 2026',
 };
