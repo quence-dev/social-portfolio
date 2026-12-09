@@ -8,7 +8,7 @@ import test from 'node:test';
 
 const script = fileURLToPath(new URL('./refresh-notion-gallery.mjs', import.meta.url));
 const basePost = { video: ['video'], postId: 'instagram-Test123', postUrl: 'https://instagram.com/reel/Test123',
-  creator: 'Creator', shootDate: '', published: '', include: '__YES__', views: null, likes: null };
+  postingCreators: ['Creator'], featuredPostingCreators: ['Creator'], shootDate: '', published: '', include: '__YES__', views: null, likes: null };
 const video = { url: 'video', legacyId: 'video-1', videoId: 'STVIDEO-1', roles: ['editor'], sponsors: '' };
 
 test('refresh writes the gallery and catalog after validation and reports missing thumbnails', async () => {
@@ -27,7 +27,7 @@ test('refresh writes the gallery and catalog after validation and reports missin
     assert.equal(JSON.parse(await fs.readFile(output, 'utf8')).postCount, 2);
     const before = await fs.readFile(output, 'utf8');
     const beforeCatalog = await fs.readFile(catalog, 'utf8');
-    await fs.writeFile(snapshot, JSON.stringify({ videos: [video], posts: [{ ...basePost, creator: '' }] }));
+    await fs.writeFile(snapshot, JSON.stringify({ videos: [video], posts: [{ ...basePost, postingCreators: [], featuredPostingCreators: [] }] }));
     assert.notEqual(run().status, 0);
     assert.equal(await fs.readFile(output, 'utf8'), before);
     assert.equal(await fs.readFile(catalog, 'utf8'), beforeCatalog);

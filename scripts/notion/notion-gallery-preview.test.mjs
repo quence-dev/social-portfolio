@@ -5,13 +5,13 @@ import { parseCsv } from '../csv.mjs';
 
 const video = { url: 'video-page', legacyId: 'video-0001', videoId: 'STVIDEO-1', roles: ['videographer', 'editor'], sponsors: 'Brand A, Brand B' };
 const post = { url: 'post-page', video: ['video-page'], postId: 'instagram-Ab_C', postUrl: 'https://instagram.com/reel/Ab_C',
-  creator: 'Creator', shootDate: '', published: '2026-01-01T01:02:03+00:00', include: '__YES__', views: 0, likes: null };
+  postingCreators: ['Creator'], featuredPostingCreators: ['Creator'], shootDate: '', published: '2026-01-01T01:02:03+00:00', include: '__YES__', views: 0, likes: null };
 
 test('exports cross-posts with video roles and keeps unknown metrics separate from zero', () => {
   const data = { videos: [video], posts: [post, { ...post, postId: 'youtube-Ab', include: '__NO__' }] };
   const rows = parseCsv(snapshotToCsv(data));
   assert.equal(rows.length, 3);
-  assert.deepEqual(rows[1], ['STVIDEO-1', 'instagram-Ab_C', post.postUrl, 'Creator', '', 'videographer, editor', post.published, 'TRUE', 'Brand A, Brand B', '0', '', '[]', '']);
+  assert.deepEqual(rows[1], ['STVIDEO-1', 'instagram-Ab_C', post.postUrl, 'Creator', '', 'videographer, editor', post.published, 'TRUE', 'Brand A, Brand B', '0', '', '["Creator"]', '']);
   assert.equal(rows[2][7], 'FALSE');
 });
 
@@ -25,10 +25,26 @@ test('exports featured appearances and posting creators for each upload', () => 
 
 test('uses Notion IDs and posting creators for new work without legacy source fields', () => {
   const data = { videos: [{ ...video, legacyId: '', videoId: 'STVIDEO-213' }],
-    posts: [{ ...post, creator: '', postingCreators: ['Creator'] }] };
+    posts: [{ ...post, postingCreators: ['Creator'] }] };
   const row = parseCsv(snapshotToCsv(data))[1];
   assert.equal(row[0], 'STVIDEO-213');
   assert.equal(row[3], 'Creator');
+});
+
+test('chooses a featured posting creator deterministically and preserves all coauthors', () => {
+  const shared = { ...post, creator: 'Stale source', postingCreators: ['Varun', 'Alberta'], featuredPostingCreators: ['Varun', 'Alberta'] };
+  const row = parseCsv(snapshotToCsv({ videos: [video], posts: [shared] }))[1];
+  assert.equal(row[3], 'Alberta');
+  assert.deepEqual(JSON.parse(row[11]), ['Varun', 'Alberta']);
+  const reversed = { ...shared, postingCreators: [...shared.postingCreators].reverse(), featuredPostingCreators: [...shared.featuredPostingCreators].reverse() };
+  assert.equal(parseCsv(snapshotToCsv({ videos: [video], posts: [reversed] }))[1][3], 'Alberta');
+});
+
+test('uses a featured appearance when the posting account is not featured', () => {
+  const account = { ...post, postingCreators: ['Unfeatured account'], featuredPostingCreators: [] };
+  const row = parseCsv(snapshotToCsv({ videos: [{ ...video, featuredAppearances: ['Creator'] }], posts: [account] }))[1];
+  assert.equal(row[3], 'Creator');
+  assert.deepEqual(JSON.parse(row[11]), ['Unfeatured account']);
 });
 
 test('reads Notion page properties and follows pagination', async (t) => {
@@ -43,7 +59,7 @@ test('reads Notion page properties and follows pagination', async (t) => {
     const page = isPost ? { id: 'post-id', object: 'page', properties: {
       Video: { relation: [{ id: 'video-id' }] }, 'Posting creators': { relation: [{ id: 'creator-id' }] }, 'Post ID': rich(''),
       'Generated post ID': { formula: { string: post.postId } }, URL: { url: post.postUrl },
-      'Source creator': rich('Creator'), 'Source shoot date': rich(''), 'Exact publish timestamp': rich(post.published),
+      'Source creator': rich('Obsolete creator'), 'Source shoot date': rich(''), 'Exact publish timestamp': rich(post.published),
       Include: { checkbox: true }, Views: { number: 0 }, Likes: { number: null },
     } } : isShoot ? { id: 'shoot-id', object: 'page', properties: { 'Shoot date': { date: { start: '2026-01-02' } } } } : isCreator ? { id: 'creator-id', object: 'page', properties: { 'Source name': rich('Creator'), 'Feature on site': { checkbox: true } } } : { id: 'video-id', object: 'page', properties: {
       Shoot: { relation: [{ id: 'shoot-id' }] }, 'Video ID': { unique_id: { prefix: 'STVIDEO', number: 1 } }, 'Legacy video ID': rich('video-0001'), Roles: { multi_select: [{ name: 'editor' }] }, Sponsors: rich('Brand'),

@@ -19,7 +19,10 @@ export function snapshotToCsv({ posts, videos }) {
     const video = byUrl.get(post.video[0]);
     if (!video) throw new Error(`Missing linked video for ${post.postId}.`);
     if (!['__YES__', '__NO__'].includes(post.include)) throw new Error(`Invalid inclusion for ${post.postId}.`);
-    return [video.videoId, post.postId, post.postUrl, post.creator || post.postingCreators?.[0] || video.featuredAppearances?.[0], video.shootDate ?? post.shootDate, video.roles.join(', '),
+    const primaryCreator = [...(post.featuredPostingCreators || [])].sort()[0]
+      || [...(video.featuredAppearances || [])].sort()[0]
+      || [...(post.postingCreators || [])].sort()[0];
+    return [video.videoId, post.postId, post.postUrl, primaryCreator, video.shootDate ?? post.shootDate, video.roles.join(', '),
       post.published, post.include === '__YES__' ? 'TRUE' : 'FALSE', video.sponsors, post.views, post.likes, JSON.stringify(post.postingCreators || []),
       video.featuredAppearances && post.featuredPostingCreators ? JSON.stringify([...video.featuredAppearances, ...post.featuredPostingCreators]) : ''];
   });
@@ -70,7 +73,7 @@ export async function fetchSnapshot(token) {
       });
       const featuredPostingCreators = (p['Posting creators']?.relation || []).filter((item) => featured.has(item.id)).map((item) => resolve(item.id));
       return { url: pageUrl(page.id), video: p.Video.relation.map((item) => pageUrl(item.id)), postId: text(p['Post ID']) || p['Generated post ID']?.formula?.string || '',
-        postUrl: p.URL.url, imported: Boolean(text(p['Catalog source'])), creator: text(p['Source creator']), postingCreators, featuredPostingCreators,
+        postUrl: p.URL.url, imported: Boolean(text(p['Catalog source'])), postingCreators, featuredPostingCreators,
         published: text(p['Exact publish timestamp']), include: p.Include.checkbox ? '__YES__' : '__NO__',
         views: p.Views.number, likes: p.Likes.number };
     }),
