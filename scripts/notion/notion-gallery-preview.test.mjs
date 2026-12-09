@@ -39,13 +39,14 @@ test('reads Notion page properties and follows pagination', async (t) => {
     const cursor = JSON.parse(request.body).start_cursor;
     const isPost = url.includes('814f-84f6');
     const isCreator = url.includes('817d-ae1f');
+    const isShoot = url.includes('81c2-942b');
     const page = isPost ? { id: 'post-id', object: 'page', properties: {
       Video: { relation: [{ id: 'video-id' }] }, 'Posting creators': { relation: [{ id: 'creator-id' }] }, 'Post ID': rich(''),
       'Generated post ID': { formula: { string: post.postId } }, URL: { url: post.postUrl },
       'Source creator': rich('Creator'), 'Source shoot date': rich(''), 'Exact publish timestamp': rich(post.published),
       Include: { checkbox: true }, Views: { number: 0 }, Likes: { number: null },
-    } } : isCreator ? { id: 'creator-id', object: 'page', properties: { 'Source name': rich('Creator'), 'Feature on site': { checkbox: true } } } : { id: 'video-id', object: 'page', properties: {
-      'Legacy video ID': rich('video-0001'), Roles: { multi_select: [{ name: 'editor' }] }, Sponsors: rich('Brand'),
+    } } : isShoot ? { id: 'shoot-id', object: 'page', properties: { 'Shoot date': { date: { start: '2026-01-02' } } } } : isCreator ? { id: 'creator-id', object: 'page', properties: { 'Source name': rich('Creator'), 'Feature on site': { checkbox: true } } } : { id: 'video-id', object: 'page', properties: {
+      Shoot: { relation: [{ id: 'shoot-id' }] }, 'Video ID': { unique_id: { prefix: 'STVIDEO', number: 1 } }, 'Legacy video ID': rich('video-0001'), Roles: { multi_select: [{ name: 'editor' }] }, Sponsors: rich('Brand'),
     } };
     return { ok: true, json: async () => ({ results: cursor ? [] : [page], has_more: isPost && !cursor, next_cursor: 'next' }) };
   };
@@ -57,6 +58,8 @@ test('reads Notion page properties and follows pagination', async (t) => {
   assert.deepEqual(snapshot.posts[0].postingCreators, ['Creator']);
   assert.deepEqual(snapshot.posts[0].featuredPostingCreators, ['Creator']);
   assert.equal(snapshot.videos[0].roles[0], 'editor');
+  assert.equal(snapshot.videos[0].shootDate, '2026-01-02');
+  assert.equal(parseCsv(snapshotToCsv(snapshot))[1][4], '2026-01-02');
 });
 
 test('rejects missing, ambiguous, or duplicate upload relationships', () => {

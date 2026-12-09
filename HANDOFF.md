@@ -67,6 +67,10 @@ On `experiment/notion-migration`, `npm run notion:refresh` uses the local `.env`
 
 The staging databases have new Working shoots, Working videos, and Working posts views that hide migration-only columns. Working shoots deliberately retains Source location and Source sponsors because they contain useful shoot information. As of the latest audit, 377 included posts use Source creator and 372 use Source shoot date in the gallery exporter; Catalog source marks imported posts in embed syncing. Replace those dependencies and preserve the useful shoot values before deleting or renaming source properties. No source properties were deleted.
 
+## Shoot dates from Notion relations
+
+The migration branch includes the latest `main` design and accessibility work. The gallery exporter reads shoot dates from each Video’s linked Shoot rather than the Posts `Source shoot date` field; editor-only videos may have no Shoot. In a live read-only comparison on 2026-12-09, STVIDEO-218 gained its linked shoot date (2026-12-04), and `instagram-DfqjOAHR8UL` changed from the old copied date 2026-11-11 to its linked Shoot’s 2026-11-10 date. No Notion records were modified by this comparison. The existing saved gallery has not been refreshed with these changes yet. `Source creator` still supplies the historical primary gallery creator and `Catalog source` is still used for embed syncing; keep those properties until replacement behavior is verified.
+
 ## Next priorities
 
 1. Keep the existing Sheets/CSV, metrics, and thumbnail pipeline working as a backup until migration is complete and verified. The owner intends Notion to become the sole authoritative source after migration is verified, with Notion-generated VIDEO IDs used in the gallery; retain CSV as a backup until then. Preserve a legacy-to-new ID mapping for continuity during the switch.

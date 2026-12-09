@@ -19,7 +19,7 @@ export function snapshotToCsv({ posts, videos }) {
     const video = byUrl.get(post.video[0]);
     if (!video) throw new Error(`Missing linked video for ${post.postId}.`);
     if (!['__YES__', '__NO__'].includes(post.include)) throw new Error(`Invalid inclusion for ${post.postId}.`);
-    return [video.videoId, post.postId, post.postUrl, post.creator || post.postingCreators?.[0] || video.featuredAppearances?.[0], post.shootDate, video.roles.join(', '),
+    return [video.videoId, post.postId, post.postUrl, post.creator || post.postingCreators?.[0] || video.featuredAppearances?.[0], video.shootDate ?? post.shootDate, video.roles.join(', '),
       post.published, post.include === '__YES__' ? 'TRUE' : 'FALSE', video.sponsors, post.views, post.likes, JSON.stringify(post.postingCreators || []),
       video.featuredAppearances && post.featuredPostingCreators ? JSON.stringify([...video.featuredAppearances, ...post.featuredPostingCreators]) : ''];
   });
@@ -48,11 +48,13 @@ async function readSource(id, token) {
 }
 
 export async function fetchSnapshot(token) {
-  const [posts, videos, creators] = await Promise.all([
+  const [posts, videos, creators, shoots] = await Promise.all([
     readSource('430d123d-33e8-814f-84f6-000b88757733', token),
     readSource('430d123d-33e8-815f-978f-000b151f815d', token),
     readSource('430d123d-33e8-817d-ae1f-000b0e043073', token),
+    readSource('430d123d-33e8-81c2-942b-000bf63d7515', token),
   ]);
+  const shootDates = new Map(shoots.map((page) => [page.id, page.properties['Shoot date']?.date?.start || '']));
   const names = new Map(creators.map((page) => [page.id, text(page.properties['Source name']) || (page.properties.Name?.title || []).map((part) => part.plain_text).join('')]));
   const featured = new Set(creators.filter((page) => page.properties['Feature on site']?.checkbox).map((page) => page.id));
   const resolve = (id) => { const name = names.get(id); if (!name) throw new Error(`Missing creator ${id}.`); return name; };
@@ -68,16 +70,20 @@ export async function fetchSnapshot(token) {
       });
       const featuredPostingCreators = (p['Posting creators']?.relation || []).filter((item) => featured.has(item.id)).map((item) => resolve(item.id));
       return { url: pageUrl(page.id), video: p.Video.relation.map((item) => pageUrl(item.id)), postId: text(p['Post ID']) || p['Generated post ID']?.formula?.string || '',
-        postUrl: p.URL.url, imported: Boolean(text(p['Catalog source'])), creator: text(p['Source creator']), postingCreators, featuredPostingCreators, shootDate: text(p['Source shoot date']),
+        postUrl: p.URL.url, imported: Boolean(text(p['Catalog source'])), creator: text(p['Source creator']), postingCreators, featuredPostingCreators,
         published: text(p['Exact publish timestamp']), include: p.Include.checkbox ? '__YES__' : '__NO__',
         views: p.Views.number, likes: p.Likes.number };
     }),
     videos: videos.map((page) => {
       const p = page.properties;
       if (p.Appearances?.has_more) throw new Error(`Incomplete appearance relation on ${page.id}.`);
+      if (p.Shoot?.has_more || (p.Shoot?.relation || []).length > 1) throw new Error(`Ambiguous shoot relation on ${page.id}.`);
+      const shootId = p.Shoot?.relation?.[0]?.id;
+      if (shootId && !shootDates.has(shootId)) throw new Error(`Missing shoot ${shootId} on ${page.id}.`);
       const uniqueId = p['Video ID']?.unique_id;
       return { url: pageUrl(page.id), legacyId: text(p['Legacy video ID']),
         videoId: uniqueId ? `${uniqueId.prefix ? `${uniqueId.prefix}-` : ''}${uniqueId.number}` : '',
+        shootDate: shootId ? shootDates.get(shootId) : '',
         featuredAppearances: (p.Appearances?.relation || []).filter((item) => featured.has(item.id)).map((item) => resolve(item.id)),
         roles: p.Roles.multi_select.map((role) => role.name), sponsors: text(p.Sponsors) };
     }),
