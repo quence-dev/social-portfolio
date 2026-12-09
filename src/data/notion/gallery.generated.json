@@ -7,6 +7,47 @@
   },
   "videos": [
     {
+      "videoId": "STVIDEO-218",
+      "posts": [
+        {
+          "videoId": "STVIDEO-218",
+          "postId": "instagram-Dgq6lOctRUQ",
+          "url": "https://www.instagram.com/reel/Dgq6lOctRUQ",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "postingCreators": [
+            "Varun Rana"
+          ],
+          "featuredCreators": [
+            "Varun Rana",
+            "Varun Rana"
+          ],
+          "shootDate": "2026-12-04",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Varun Rana",
+      "featuredCreators": [
+        "Varun Rana"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": null,
+      "publishDate": "2026-12-04",
+      "shootDate": "2026-12-04",
+      "views": null,
+      "likes": null
+    },
+    {
       "videoId": "STVIDEO-205",
       "posts": [
         {
@@ -1129,7 +1170,7 @@
             "Alberta.Tech",
             "Alberta.Tech"
           ],
-          "shootDate": "2026-11-11",
+          "shootDate": "2026-11-10",
           "publishDate": "2026-11-13",
           "roles": [
             "videographer"
@@ -1150,7 +1191,7 @@
       "sponsors": [],
       "thumbnail": "/thumbnails/instagram-DfqjOAHR8UL.jpg",
       "publishDate": "2026-11-13",
-      "shootDate": "2026-11-11",
+      "shootDate": "2026-11-10",
       "views": null,
       "likes": null
     },
@@ -3649,6 +3690,7 @@
           "featuredCreators": [
             "Varun Rana",
             "Alexis",
+            "Varun Rana",
             "Varun Rana"
           ],
           "shootDate": "2026-09-21",
@@ -3673,6 +3715,7 @@
             "Varun Rana"
           ],
           "featuredCreators": [
+            "Varun Rana",
             "Varun Rana",
             "Varun Rana"
           ],
@@ -4467,12 +4510,13 @@
           "postId": "instagram-DdRbBa9RRgm",
           "url": "https://www.instagram.com/reel/DdRbBa9RRgm",
           "platform": "instagram",
-          "creator": "MyTechCEO",
+          "creator": "Alberta.Tech",
           "postingCreators": [
             "Alberta.Tech"
           ],
           "featuredCreators": [
             "MyTechCEO",
+            "Alberta.Tech",
             "Alberta.Tech"
           ],
           "shootDate": "2026-09-10",
@@ -4486,7 +4530,7 @@
           "likes": 3119
         }
       ],
-      "creator": "MyTechCEO",
+      "creator": "Alberta.Tech",
       "featuredCreators": [
         "MyTechCEO",
         "Alberta.Tech"
@@ -4649,7 +4693,8 @@
           "featuredCreators": [
             "Varun Rana",
             "Varun Rana",
-            "Rachel"
+            "Rachel",
+            "Varun Rana"
           ],
           "shootDate": "2026-08-25",
           "publishDate": "2026-09-03",
@@ -4671,6 +4716,7 @@
             "Varun Rana"
           ],
           "featuredCreators": [
+            "Varun Rana",
             "Varun Rana",
             "Varun Rana"
           ],
@@ -8704,7 +8750,8 @@
           "featuredCreators": [
             "MyTechCEO",
             "MyTechCEO",
-            "Alberta.Tech"
+            "Alberta.Tech",
+            "MyTechCEO"
           ],
           "shootDate": "2026-05-26",
           "publishDate": "2026-06-01",
@@ -9415,7 +9462,8 @@
           "featuredCreators": [
             "MyTechCEO",
             "MyTechCEO",
-            "Alberta.Tech"
+            "Alberta.Tech",
+            "MyTechCEO"
           ],
           "shootDate": "2026-03-30",
           "publishDate": "2026-04-21",
@@ -9437,6 +9485,7 @@
             "MyTechCEO"
           ],
           "featuredCreators": [
+            "MyTechCEO",
             "MyTechCEO",
             "MyTechCEO"
           ],
@@ -10650,7 +10699,8 @@
           "featuredCreators": [
             "Varun Rana",
             "Varun Rana",
-            "Rachel"
+            "Rachel",
+            "Varun Rana"
           ],
           "shootDate": "2026-02-12",
           "publishDate": "2026-02-25",
@@ -10672,6 +10722,7 @@
             "Varun Rana"
           ],
           "featuredCreators": [
+            "Varun Rana",
             "Varun Rana",
             "Varun Rana"
           ],
@@ -11127,6 +11178,7 @@
           ],
           "featuredCreators": [
             "MyTechCEO",
+            "MyTechCEO",
             "MyTechCEO"
           ],
           "shootDate": "2026-01-30",
@@ -11152,7 +11204,8 @@
           "featuredCreators": [
             "MyTechCEO",
             "MyTechCEO",
-            "Alberta.Tech"
+            "Alberta.Tech",
+            "MyTechCEO"
           ],
           "shootDate": "2026-01-30",
           "publishDate": "2026-02-01",
@@ -11190,11 +11243,14 @@
           "platform": "youtube",
           "creator": "MyTechCEO",
           "postingCreators": [
-            "Alberta.Tech"
+            "Alberta.Tech",
+            "MyTechCEO"
           ],
           "featuredCreators": [
             "MyTechCEO",
-            "Alberta.Tech"
+            "Alberta.Tech",
+            "MyTechCEO",
+            "MyTechCEO"
           ],
           "shootDate": "2026-01-30",
           "publishDate": "2026-01-31",
@@ -11219,7 +11275,8 @@
           "featuredCreators": [
             "MyTechCEO",
             "MyTechCEO",
-            "Alberta.Tech"
+            "Alberta.Tech",
+            "MyTechCEO"
           ],
           "shootDate": "2026-01-30",
           "publishDate": "2026-01-31",
@@ -11263,7 +11320,8 @@
           "featuredCreators": [
             "Varun Rana",
             "Varun Rana",
-            "Rachel"
+            "Rachel",
+            "Varun Rana"
           ],
           "shootDate": "2026-01-21",
           "publishDate": "2026-01-26",
@@ -11285,6 +11343,7 @@
             "Varun Rana"
           ],
           "featuredCreators": [
+            "Varun Rana",
             "Varun Rana",
             "Varun Rana"
           ],
@@ -11538,7 +11597,8 @@
             "MyTechCEO",
             "MyTechCEO",
             "Varun Rana",
-            "Alberta.Tech"
+            "Alberta.Tech",
+            "MyTechCEO"
           ],
           "shootDate": "2025-12-05",
           "publishDate": "2025-12-23",
@@ -12845,47 +12905,6 @@
       "shootDate": "2025-09-30",
       "views": 128927,
       "likes": 497
-    },
-    {
-      "videoId": "STVIDEO-218",
-      "posts": [
-        {
-          "videoId": "STVIDEO-218",
-          "postId": "instagram-Dgq6lOctRUQ",
-          "url": "https://www.instagram.com/reel/Dgq6lOctRUQ",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "postingCreators": [
-            "Varun Rana"
-          ],
-          "featuredCreators": [
-            "Varun Rana",
-            "Varun Rana"
-          ],
-          "shootDate": null,
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Varun Rana",
-      "featuredCreators": [
-        "Varun Rana"
-      ],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": null,
-      "publishDate": null,
-      "shootDate": null,
-      "views": null,
-      "likes": null
     }
   ]
 }

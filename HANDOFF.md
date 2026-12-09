@@ -77,9 +77,13 @@ The preview exporter derives each primary creator from the post’s featured Pos
 
 ## Primary creator corrections
 
-Staging Videos has an optional `Primary creator` relation, visible in the Working videos view. The exporter uses it before its normal featured-poster/appearance fallback; it applies to every upload of a video without altering posting-creator relations. On 2026-12-09 the user confirmed STVIDEO-146, -128, -35, and -26 are primarily Varun; -72, -53, -17, -29, and -30 are primarily Jason; and -140 is Alberta. These ten relations were set in staging. Alberta and Jason were also both added as posting creators of the YouTube upload on STVIDEO-29. No other coauthor relations were changed. A live gallery refresh and review remain outstanding.
+Staging Videos has an optional `Primary creator` relation, visible in the Working videos view. The exporter uses it before its normal featured-poster/appearance fallback; it applies to every upload of a video without altering posting-creator relations. On 2026-12-09 the user confirmed STVIDEO-146, -128, -35, and -26 are primarily Varun; -72, -53, -17, -29, and -30 are primarily Jason; and -140 is Alberta. These ten relations were set in staging. Alberta and Jason were also both added as posting creators of the YouTube upload on STVIDEO-29. No other coauthor relations were changed. A fresh read-only Notion export was validated and saved to the gallery on 2026-12-09; see the verification below.
 
 The local `local-metrics.json` coauthor comparison produced the ignored `data/notion/coauthor-review.csv`: 54 candidate post/account pairs, including three matches to existing creator records not currently credited, and other accounts without a matching creator record. Candidates require review; Instagram coauthor metadata does not establish appearances or roles and is not comprehensive across platforms.
+
+## Latest Notion gallery comparison
+
+On 2026-12-09 a fresh read-only Notion snapshot was validated and compared with the prior saved gallery, without running embed synchronization. It preserved all 207 video cards and 378 included posts, with no added or removed post IDs and unchanged aggregate views (163,026,663) and likes (4,716,267). The ten reviewed videos use the confirmed primary creators, and STVIDEO-29’s YouTube post credits both Alberta and Jason. The saved Notion gallery snapshot and gitignored thumbnail catalog were updated. STVIDEO-218 still lacks a thumbnail. The existing embed sync already checks new included posts; expanding it to historical posts is low priority. The site remains on the migration branch and has not been deployed. A browser check and final production ID decision are still needed before cutover.
 
 ## Next priorities
 
