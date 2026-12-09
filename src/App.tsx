@@ -257,16 +257,15 @@ function PostCreators({ post, video, pageCreator }: {
   const [hovered, setHovered] = useState(false);
   const creators = [...new Set(post.postingCreators?.length
     ? post.postingCreators : [video.creator])];
-  const first = pageCreator && creators.includes(pageCreator) ? pageCreator
-    : creators.includes(video.creator) ? video.creator : creators[0];
+  const first = creators.includes(video.creator) ? video.creator : creators[0];
   const others = creators.filter((creator) => creator !== first);
   const expanded = pinned || hovered;
 
   return (
     <h2 id="modal-creator-heading">
-      {creatorName(first)}
-      {others.length === 1 && ` & ${creatorName(others[0])}`}
-      {others.length > 1 && (
+      {creatorName(pageCreator ?? first)}
+      {!pageCreator && others.length === 1 && ` & ${creatorName(others[0])}`}
+      {!pageCreator && others.length > 1 && (
         <span className="coauthors" onMouseEnter={() => {
           setHovered(true);
         }} onMouseLeave={() => {
