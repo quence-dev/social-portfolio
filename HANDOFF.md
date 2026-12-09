@@ -83,7 +83,11 @@ The local `local-metrics.json` coauthor comparison produced the ignored `data/no
 
 ## Latest Notion gallery comparison
 
-On 2026-12-09 a fresh read-only Notion snapshot was validated and compared with the prior saved gallery, without running embed synchronization. It preserved all 207 video cards and 378 included posts, with no added or removed post IDs and unchanged aggregate views (163,026,663) and likes (4,716,267). The ten reviewed videos use the confirmed primary creators, and STVIDEO-29’s YouTube post credits both Alberta and Jason. The saved Notion gallery snapshot and gitignored thumbnail catalog were updated. STVIDEO-218 still lacks a thumbnail. The existing embed sync already checks new included posts; expanding it to historical posts is low priority. The site remains on the migration branch and has not been deployed. A browser check and final production ID decision are still needed before cutover.
+On 2026-12-09 a fresh read-only Notion snapshot was validated and compared with the prior saved gallery, without running embed synchronization. It preserved all 207 video cards and 378 included posts, with no added or removed post IDs and unchanged aggregate views (163,026,663) and likes (4,716,267). The ten reviewed videos use the confirmed primary creators, and STVIDEO-29’s YouTube post credits both Alberta and Jason. The saved Notion gallery snapshot and gitignored thumbnail catalog were updated. STVIDEO-218 still lacks a thumbnail. The existing embed sync already checks new included posts; expanding it to historical posts is low priority. The site remains on the migration branch and has not been deployed. A desktop browser check verified STVIDEO-29 on both creator pages and filters, its modal attribution, platform switch, and totals. A mobile layout check and the final production ID change remain before cutover.
+
+## Video ID mapping
+
+`data/notion/video-id-map.csv` maps all 212 legacy video IDs in `data/posts.csv` to their current staging Notion IDs. The 2026-12-09 comparison found no missing or duplicate legacy IDs. The new STVIDEO-218 has no legacy counterpart. Notion documentation says an ID property’s prefix can be changed while its assigned numbers remain fixed; assess existing Notion ID links and title automations before changing STVIDEO to VIDEO. The gallery modal does not currently expose per-video routes. Do not rename IDs in the saved mapping until the actual Notion prefix change is verified.
 
 ## Next priorities
 
