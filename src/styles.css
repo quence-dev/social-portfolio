@@ -657,14 +657,6 @@ select:focus-visible {
   margin: 10px 0 8px;
 }
 
-.modal-date {
-  color: #a6a096;
-  font: 500 11px/1.4 "DM Mono", monospace;
-  letter-spacing: .04em;
-  margin: 0 0 24px;
-  text-transform: uppercase;
-}
-
 .stats {
   display: flex;
   gap: 18px;
@@ -687,7 +679,7 @@ select:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 24px 0;
+  margin: 24px 0 12px;
 }
 
 .tabs button {
@@ -703,6 +695,33 @@ select:focus-visible {
   background: #f3eee5;
   border-color: #f3eee5;
   color: #11110f;
+}
+
+.upload-list {
+  display: grid;
+  gap: 4px;
+}
+
+.upload-list button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a6a096;
+  cursor: pointer;
+  text-align: left;
+  font: 400 12px/1.4 "DM Mono", monospace;
+}
+
+.upload-list button.active {
+  border-color: #504b43;
+  color: #f3eee5;
+}
+
+.upload-list button:hover {
+  color: #f3eee5;
 }
 
 .details {

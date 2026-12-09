@@ -250,6 +250,9 @@ function Embed({ post }: { post: Post }) {
 
 function Modal({ video, close }: { video: Video; close: () => void }) {
   const [activePost, setActivePost] = useState(video.posts[0]);
+  const platforms = [...new Set(video.posts.map((post) => post.platform))];
+  const platformPosts = video.posts.filter((post) => post.platform === activePost.platform)
+    .sort((a, b) => (a.publishDate ?? '9999').localeCompare(b.publishDate ?? '9999'));
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -292,25 +295,6 @@ function Modal({ video, close }: { video: Video; close: () => void }) {
         <div className="modal-video"><Embed key={activePost.postId} post={activePost} /></div>
         <div className="modal-info">
           <h2>{creatorName(video.creator)}</h2>
-          <p className="modal-date">Posted {dateLabel(activePost.publishDate ?? activePost.shootDate)}</p>
-          {(activePost.views !== null || activePost.likes !== null) && (
-            <div className="stats">
-              {activePost.views !== null && (
-                <span>
-                  {compact(activePost.views)}
-                  {' '}
-                  {pluralize(activePost.views, 'view')}
-                </span>
-              )}
-              {activePost.likes !== null && (
-                <span>
-                  {compact(activePost.likes)}
-                  {' '}
-                  {pluralize(activePost.likes, 'like')}
-                </span>
-              )}
-            </div>
-          )}
           {video.posts.length > 1 && (video.views !== null || video.likes !== null) && (
             <div className="modal-total">
               <span>All uploads</span>
@@ -323,18 +307,38 @@ function Modal({ video, close }: { video: Video; close: () => void }) {
               )}
             </div>
           )}
-          {video.posts.length > 1 && (
-          <div className="tabs" role="tablist" aria-label="Post versions">
-            {video.posts.map((post) => (
-              <button type="button" key={post.postId} role="tab" aria-selected={activePost.postId === post.postId} className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
-                setActivePost(post);
-              }}>
-                {platformName(post.platform)}
-                {post.publishDate ? ` · ${dateLabel(post.publishDate)}` : ''}
+          <div className="tabs" aria-label="Platforms">
+            {platforms.map((platform) => (
+              <button type="button" key={platform} aria-pressed={activePost.platform === platform}
+                className={activePost.platform === platform ? 'active' : ''} onClick={() => {
+                  const nextPost = video.posts.find((post) => post.platform === platform);
+                  if (nextPost) setActivePost(nextPost);
+                }}>
+                {platformName(platform)}
               </button>
             ))}
           </div>
-          )}
+          <div className="upload-list" aria-label={`${platformName(activePost.platform)} uploads`}>
+            {platformPosts.map((post, index) => (
+              <button type="button" key={post.postId} aria-pressed={activePost.postId === post.postId}
+                className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
+                  setActivePost(post);
+                }}>
+                <span>
+                  {post.publishDate ? `${index === 0 ? 'Posted' : 'Re-uploaded'} ${new Intl.DateTimeFormat('en-US', {
+                    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+                  }).format(new Date(`${post.publishDate}T00:00:00Z`))}` : 'Upload date pending'}
+                </span>
+                {(post.views !== null || post.likes !== null) && (
+                  <span>
+                    {post.views !== null && `${compact(post.views)} ${pluralize(post.views, 'view')}`}
+                    {post.views !== null && post.likes !== null && ' · '}
+                    {post.likes !== null && `${compact(post.likes)} ${pluralize(post.likes, 'like')}`}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
           <dl className="details">
             <div>
               <dt>Role</dt>
