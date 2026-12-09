@@ -40,6 +40,14 @@ test('chooses a featured posting creator deterministically and preserves all coa
   assert.equal(parseCsv(snapshotToCsv({ videos: [video], posts: [reversed] }))[1][3], 'Alberta');
 });
 
+test('uses the video primary creator across uploads without changing their posting credits', () => {
+  const shared = { ...post, postingCreators: ['Alberta', 'Jason'], featuredPostingCreators: ['Alberta', 'Jason'] };
+  const primary = { ...video, primaryCreator: 'Jason', featuredPrimaryCreator: 'Jason', featuredAppearances: [] };
+  const row = parseCsv(snapshotToCsv({ videos: [primary], posts: [shared] }))[1];
+  assert.equal(row[3], 'Jason');
+  assert.deepEqual(JSON.parse(row[11]), ['Alberta', 'Jason']);
+});
+
 test('uses a featured appearance when the posting account is not featured', () => {
   const account = { ...post, postingCreators: ['Unfeatured account'], featuredPostingCreators: [] };
   const row = parseCsv(snapshotToCsv({ videos: [{ ...video, featuredAppearances: ['Creator'] }], posts: [account] }))[1];
@@ -62,7 +70,7 @@ test('reads Notion page properties and follows pagination', async (t) => {
       'Source creator': rich('Obsolete creator'), 'Source shoot date': rich(''), 'Exact publish timestamp': rich(post.published),
       Include: { checkbox: true }, Views: { number: 0 }, Likes: { number: null },
     } } : isShoot ? { id: 'shoot-id', object: 'page', properties: { 'Shoot date': { date: { start: '2026-01-02' } } } } : isCreator ? { id: 'creator-id', object: 'page', properties: { 'Source name': rich('Creator'), 'Feature on site': { checkbox: true } } } : { id: 'video-id', object: 'page', properties: {
-      Shoot: { relation: [{ id: 'shoot-id' }] }, 'Video ID': { unique_id: { prefix: 'STVIDEO', number: 1 } }, 'Legacy video ID': rich('video-0001'), Roles: { multi_select: [{ name: 'editor' }] }, Sponsors: rich('Brand'),
+      Shoot: { relation: [{ id: 'shoot-id' }] }, 'Primary creator': { relation: [{ id: 'creator-id' }] }, 'Video ID': { unique_id: { prefix: 'STVIDEO', number: 1 } }, 'Legacy video ID': rich('video-0001'), Roles: { multi_select: [{ name: 'editor' }] }, Sponsors: rich('Brand'),
     } };
     return { ok: true, json: async () => ({ results: cursor ? [] : [page], has_more: isPost && !cursor, next_cursor: 'next' }) };
   };
@@ -75,6 +83,7 @@ test('reads Notion page properties and follows pagination', async (t) => {
   assert.deepEqual(snapshot.posts[0].featuredPostingCreators, ['Creator']);
   assert.equal(snapshot.videos[0].roles[0], 'editor');
   assert.equal(snapshot.videos[0].shootDate, '2026-01-02');
+  assert.equal(snapshot.videos[0].primaryCreator, 'Creator');
   assert.equal(parseCsv(snapshotToCsv(snapshot))[1][4], '2026-01-02');
 });
 

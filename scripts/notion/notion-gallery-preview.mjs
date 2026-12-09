@@ -19,12 +19,12 @@ export function snapshotToCsv({ posts, videos }) {
     const video = byUrl.get(post.video[0]);
     if (!video) throw new Error(`Missing linked video for ${post.postId}.`);
     if (!['__YES__', '__NO__'].includes(post.include)) throw new Error(`Invalid inclusion for ${post.postId}.`);
-    const primaryCreator = [...(post.featuredPostingCreators || [])].sort()[0]
+    const primaryCreator = video.primaryCreator || [...(post.featuredPostingCreators || [])].sort()[0]
       || [...(video.featuredAppearances || [])].sort()[0]
       || [...(post.postingCreators || [])].sort()[0];
     return [video.videoId, post.postId, post.postUrl, primaryCreator, video.shootDate ?? post.shootDate, video.roles.join(', '),
       post.published, post.include === '__YES__' ? 'TRUE' : 'FALSE', video.sponsors, post.views, post.likes, JSON.stringify(post.postingCreators || []),
-      video.featuredAppearances && post.featuredPostingCreators ? JSON.stringify([...video.featuredAppearances, ...post.featuredPostingCreators]) : ''];
+      video.featuredAppearances && post.featuredPostingCreators ? JSON.stringify([...video.featuredAppearances, ...post.featuredPostingCreators, ...(video.featuredPrimaryCreator ? [video.featuredPrimaryCreator] : [])]) : ''];
   });
   return `${[columns, ...rows].map(csvLine).join('\n')}\n`;
 }
@@ -80,6 +80,8 @@ export async function fetchSnapshot(token) {
     videos: videos.map((page) => {
       const p = page.properties;
       if (p.Appearances?.has_more) throw new Error(`Incomplete appearance relation on ${page.id}.`);
+      if (p['Primary creator']?.has_more || (p['Primary creator']?.relation || []).length > 1) throw new Error(`Ambiguous primary creator on ${page.id}.`);
+      const primaryId = p['Primary creator']?.relation?.[0]?.id;
       if (p.Shoot?.has_more || (p.Shoot?.relation || []).length > 1) throw new Error(`Ambiguous shoot relation on ${page.id}.`);
       const shootId = p.Shoot?.relation?.[0]?.id;
       if (shootId && !shootDates.has(shootId)) throw new Error(`Missing shoot ${shootId} on ${page.id}.`);
@@ -87,6 +89,8 @@ export async function fetchSnapshot(token) {
       return { url: pageUrl(page.id), legacyId: text(p['Legacy video ID']),
         videoId: uniqueId ? `${uniqueId.prefix ? `${uniqueId.prefix}-` : ''}${uniqueId.number}` : '',
         shootDate: shootId ? shootDates.get(shootId) : '',
+        primaryCreator: primaryId ? resolve(primaryId) : '',
+        featuredPrimaryCreator: primaryId && featured.has(primaryId) ? resolve(primaryId) : '',
         featuredAppearances: (p.Appearances?.relation || []).filter((item) => featured.has(item.id)).map((item) => resolve(item.id)),
         roles: p.Roles.multi_select.map((role) => role.name), sponsors: text(p.Sponsors) };
     }),

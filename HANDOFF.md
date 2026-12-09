@@ -75,6 +75,12 @@ The migration branch includes the latest `main` design and accessibility work. T
 
 The preview exporter derives each primary creator from the post’s featured Posting creators (alphabetical for consistent ordering), falling back to the video’s featured Appearances and then any posting creator. All coauthors remain in the post data. This no longer reads Posts `Source creator`, but creator records still use `Source name` to map existing site profiles and `Catalog source` still controls embed syncing. A 2026-12-09 read-only comparison of 377 existing included post IDs found 11 primary labels would change; nine have multiple featured posting creators, while two previously credited Jason although their posting relation names only Alberta. Review the generated gallery after a live refresh; the saved snapshot was not changed during the comparison. No Notion fields were removed.
 
+## Primary creator corrections
+
+Staging Videos has an optional `Primary creator` relation, visible in the Working videos view. The exporter uses it before its normal featured-poster/appearance fallback; it applies to every upload of a video without altering posting-creator relations. On 2026-12-09 the user confirmed STVIDEO-146, -128, -35, and -26 are primarily Varun; -72, -53, -17, -29, and -30 are primarily Jason; and -140 is Alberta. These ten relations were set in staging. Alberta and Jason were also both added as posting creators of the YouTube upload on STVIDEO-29. No other coauthor relations were changed. A live gallery refresh and review remain outstanding.
+
+The local `local-metrics.json` coauthor comparison produced the ignored `data/notion/coauthor-review.csv`: 54 candidate post/account pairs, including three matches to existing creator records not currently credited, and other accounts without a matching creator record. Candidates require review; Instagram coauthor metadata does not establish appearances or roles and is not comprehensive across platforms.
+
 ## Next priorities
 
 1. Keep the existing Sheets/CSV, metrics, and thumbnail pipeline working as a backup until migration is complete and verified. The owner intends Notion to become the sole authoritative source after migration is verified, with Notion-generated VIDEO IDs used in the gallery; retain CSV as a backup until then. Preserve a legacy-to-new ID mapping for continuity during the switch.
