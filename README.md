@@ -126,6 +126,8 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 
 ## Roadmap
 
+- **Automatically add uploads from Shoots to Posts.** Add a spreadsheet-bound Apps Script with a simple `onEdit(e)` trigger. `Shoots` and `Posts` are tabs in the same Google Sheets file, so after the one-time setup, pasting directly into a shoot’s URLs cell runs the script automatically. Watch edits that intersect the URLs column, split multiple URLs, and append one editable `Posts` row per new upload with the relevant shoot details and a video ID assigned by the existing rule. Check for duplicates against the Posts tab and preserve existing rows, including manually added cross-posts that reuse a video ID. Verify repeated edits and multi-cell pastes. Formula recalculations do not trigger `onEdit(e)`.
+
 ### Proposed Sheets sync and local cross-post editor
 
 Keep the existing shoot-first workflow in Google Sheets. Add URLs to the shoot as usual and let the existing formula populate the Posts table. For cross-posts and reuploads, use a local admin view to find the finished video visually and attach another upload to its existing Sheets video ID.
