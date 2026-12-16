@@ -126,6 +126,18 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 
 ## Roadmap
 
+### Proposed Sheets sync and local cross-post editor
+
+Keep the existing shoot-first workflow in Google Sheets. Add URLs to the shoot as usual and let the existing formula populate the Posts table. For cross-posts and reuploads, use a local admin view to find the finished video visually and attach another upload to its existing Sheets video ID.
+
+1. **Confirm the Sheet layout and IDs.** Identify the formula-generated Posts range and the editable area used for manual reposts. Check the legacy-to-Notion video ID map and resolve missing or ambiguous matches before enabling writes.
+2. **Add `npm run sheets:sync`.** Read the Posts tab through the Google Sheets API with read-only access and reuse the existing merge and validation scripts. Start with the current append-only behavior so existing metrics and publish dates are preserved. Report new uploads, differences on existing rows, and missing thumbnails. Keep thumbnail downloads as a separate step.
+3. **Build the local admin view.** Group finished videos by shoot date and show a local thumbnail, video ID, and existing platform uploads on each card. Add an **Add cross-post** action that previews the target video, detects the platform, and checks for duplicate URLs and post IDs.
+4. **Save and preview separately.** Use a local process with Google authorization to append one row to the editable repost area with the selected Sheets video ID. Carry over applicable shared details, such as roles and sponsors, while keeping posting credit, publish date, and metrics specific to the new upload. Verify that retrying a save does not create a duplicate. Use the same sync command to refresh the local preview and keep credentials outside the public build.
+5. **Verify before switching the production build.** Test a real shoot and a cross-post end to end. Compare the Sheets-generated gallery with the current Notion snapshot for video groupings, exclusions, creator credits, timestamps, metrics, and thumbnails. Keep GitHub Pages publishing from a committed snapshot. Once the local workflow is proven, consider an on-demand GitHub Action that runs the same sync and opens a PR for review.
+
+### Existing roadmap
+
 - The `experiment/notion-migration` branch has a staging gallery exporter. With `NOTION_API_KEY` in `.env` or set locally, run `node scripts/notion/notion-gallery-preview.mjs --output /tmp/notion-preview.csv`, then `node scripts/import-posts.mjs --input /tmp/notion-preview.csv --output /tmp/notion-preview.json --ignore-refresh`. Choose new output paths on each run; the exporter never overwrites its CSV. It uses staging Notion video IDs and retains source creators for compatibility, and includes featured appearances and posting creators for creator pages. Review the output against the CSV catalog before switching sources.
 - `node scripts/notion/notion-migration-plan.mjs --input data/posts.csv` checks the current catalog without uploading or changing it. `scripts/notion/notion-migration-sources.mjs` combines Sheets exports with catalog data; for the supplied December 7 export, pass `--clean-shoot-export` to remove its three summary rows and two trailing columns. A repeatable staging importer and gallery switch are not yet implemented.
 - Keep the existing CSV, Sheets export, thumbnail, and metrics import workflow working as a backup until the Notion migration is complete and verified.
