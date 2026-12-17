@@ -39,6 +39,8 @@ test('skips existing thumbnails unless overwrite is requested', async () => {
     assert.equal(await thumbnailTarget(postId, false, directory), target);
     await fs.writeFile(target, 'thumbnail');
     assert.equal(await thumbnailTarget(postId, false, directory), null);
+    await fs.rename(target, target.replace('.jpg', '.webp'));
+    assert.equal(await thumbnailTarget(postId, false, directory), null);
     assert.equal(await thumbnailTarget(postId, true, directory), target);
   } finally {
     await fs.rm(directory, { recursive: true, force: true });

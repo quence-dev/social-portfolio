@@ -13,6 +13,7 @@
     "notion:refresh": "node scripts/notion/refresh-notion-gallery.mjs",
     "notion:dev": "npm run dev",
     "notion:build": "npm run build",
+    "sheets:sync": "node scripts/sync-sheets-posts.mjs",
     "posts:merge": "node scripts/merge-posts.mjs",
     "posts:status": "npm run import && node scripts/posts-status.mjs",
     "validate": "node scripts/import-posts.mjs --check",

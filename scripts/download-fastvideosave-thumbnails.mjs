@@ -8,9 +8,8 @@ const toolUrl = 'https://fastvideosave.net/photo';
 const { headless, limit, overwrite } = downloaderOptions();
 const rows = await instagramRows();
 
-const browser = await chromium.launch({ headless });
-const context = await browser.newContext();
-const page = await context.newPage();
+let browser;
+let page;
 let downloaded = 0;
 let skipped = 0;
 
@@ -43,6 +42,11 @@ for (const row of rows) {
   const target = await thumbnailTarget(row.post_id, overwrite);
   if (!target) { skipped += 1; continue; }
 
+  if (!browser) {
+    browser = await chromium.launch({ headless });
+    page = await browser.newPage();
+  }
+
   try {
     await page.goto(toolUrl, { waitUntil: 'domcontentloaded', timeout: 60_000 });
     const input = page.getByRole('textbox', { name: 'Media link' });
@@ -70,6 +74,5 @@ for (const row of rows) {
   }
 }
 
-await context.close();
-await browser.close();
+await browser?.close();
 console.log(`Finished: ${downloaded} saved, ${skipped} already present.`);

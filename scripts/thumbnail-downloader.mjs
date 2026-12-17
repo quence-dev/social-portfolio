@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { csvRecords } from './csv.mjs';
-import { thumbnailFileName } from './thumbnail-file.mjs';
+import { existingThumbnail, thumbnailFileName } from './thumbnail-file.mjs';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const thumbnailDir = path.join(root, 'public/thumbnails');
@@ -28,13 +28,8 @@ export async function instagramRows(argv = process.argv) {
 
 export async function thumbnailTarget(postId, overwrite, directory = thumbnailDir) {
   const target = path.join(directory, thumbnailFileName(postId));
-  if (overwrite) return target;
-  try {
-    await fs.access(target);
-    return null;
-  } catch {
-    return target;
-  }
+  if (!overwrite && await existingThumbnail(directory, postId)) return null;
+  return target;
 }
 
 export function relativePath(target) {

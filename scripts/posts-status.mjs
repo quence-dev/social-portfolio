@@ -12,6 +12,7 @@ const missing = posts.map((post) => {
 }).filter(({ fields }) => fields.length);
 
 console.log(`\n${posts.length} included posts; ${missing.length} have missing data.`);
+console.log(`Missing thumbnails — uploads: ${posts.filter((post) => !post.thumbnail).length}, gallery cards: ${gallery.videos.filter((video) => !video.thumbnail).length}.`);
 for (const { post, fields } of missing) {
   console.log(`\n${post.postId}: ${fields.join(', ')}\n  ${post.url}`);
 }

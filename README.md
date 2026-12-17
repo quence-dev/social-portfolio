@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-On `main`, `data/posts.csv` is the source of truth. On the Notion migration branch, Notion is the source for the normal site build. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
+On `main`, the normal build uses the committed Notion snapshot. The CSV preview uses `data/posts.csv` via `npm run import`. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
 
 Run the TypeScript-, React-, and accessibility-aware lint check before committing application or maintenance-script changes:
 
@@ -33,6 +33,12 @@ npm run posts:status
 ```
 
 This validates the catalog, updates `src/data/gallery.generated.json`, and lists posts missing thumbnails, publish dates, views, or likes. Some missing likes are expected for posts where Instagram does not expose them. Add thumbnails as `public/thumbnails/<post_id>.jpg` and import metrics using the command below, then run the status command again. `npm run import` remains available when you only need to rebuild the gallery data.
+
+## Syncing Posts from Google Sheets
+
+Run `npm run sheets:sync` with these settings in the terminal or gitignored `.env` file — `GOOGLE_SHEETS_SPREADSHEET_ID` and a current Google OAuth access token in `GOOGLE_SHEETS_ACCESS_TOKEN`. The token needs the `https://www.googleapis.com/auth/spreadsheets.readonly` scope and access to the spreadsheet. Alternatively, run `npm run sheets:sync -- --input /path/to/posts.csv` with an exported Posts tab.
+
+The sync validates new uploads before appending them to the local catalog and preserves existing rows. It runs the FastVideoSave Instagram thumbnail downloader in headless mode, then regenerates the CSV gallery and lists missing data. Install Chromium once with `npx playwright install chromium`. Missing thumbnails are retried on subsequent runs, including when there are no new posts. Preview using `npm run dev:csv`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets or the Notion snapshot.
 
 ## Creator profiles
 
@@ -126,14 +132,10 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 
 ## Roadmap
 
-- **Automatically add uploads from Shoots to Posts.** Add a spreadsheet-bound Apps Script with a simple `onEdit(e)` trigger. `Shoots` and `Posts` are tabs in the same Google Sheets file, so after the one-time setup, pasting directly into a shoot’s URLs cell runs the script automatically. Watch edits that intersect the URLs column, split multiple URLs, and append one editable `Posts` row per new upload with the relevant shoot details and a video ID assigned by the existing rule. Check for duplicates against the Posts tab and preserve existing rows, including manually added cross-posts that reuse a video ID. Verify repeated edits and multi-cell pastes. Formula recalculations do not trigger `onEdit(e)`.
+### Sheets sync and local cross-post editor
 
-### Proposed Sheets sync and local cross-post editor
-
-Keep the existing shoot-first workflow in Google Sheets. Add URLs to the shoot as usual and let the existing formula populate the Posts table. For cross-posts and reuploads, use a local admin view to find the finished video visually and attach another upload to its existing Sheets video ID.
-
-1. **Confirm the Sheet layout and IDs.** Identify the formula-generated Posts range and the editable area used for manual reposts. Check the legacy-to-Notion video ID map and resolve missing or ambiguous matches before enabling writes.
-2. **Add `npm run sheets:sync`.** Read the Posts tab through the Google Sheets API with read-only access and reuse the existing merge and validation scripts. Start with the current append-only behavior so existing metrics and publish dates are preserved. Report new uploads, differences on existing rows, and missing thumbnails. Keep thumbnail downloads as a separate step.
+1. **Working in Sheets.** Pasting a URL in `Content Creation - Shoots` → `URL(s)` appends an editable `Posts` row using Apps Script. It assigns the next `video-####`, skips duplicates, copies `Other Actors` to `tagged_accounts`, and shows a toast. Cross-posts share the finished video's ID.
+2. **Verify `npm run sheets:sync` against live Sheets.** Check appended rows, preserved metrics and automatic Instagram covers in the CSV preview.
 3. **Build the local admin view.** Group finished videos by shoot date and show a local thumbnail, video ID, and existing platform uploads on each card. Add an **Add cross-post** action that previews the target video, detects the platform, and checks for duplicate URLs and post IDs.
 4. **Save and preview separately.** Use a local process with Google authorization to append one row to the editable repost area with the selected Sheets video ID. Carry over applicable shared details, such as roles and sponsors, while keeping posting credit, publish date, and metrics specific to the new upload. Verify that retrying a save does not create a duplicate. Use the same sync command to refresh the local preview and keep credentials outside the public build.
 5. **Verify before switching the production build.** Test a real shoot and a cross-post end to end. Compare the Sheets-generated gallery with the current Notion snapshot for video groupings, exclusions, creator credits, timestamps, metrics, and thumbnails. Keep GitHub Pages publishing from a committed snapshot. Once the local workflow is proven, consider an on-demand GitHub Action that runs the same sync and opens a PR for review.

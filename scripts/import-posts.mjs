@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCsv } from './csv.mjs';
-import { thumbnailFileName } from './thumbnail-file.mjs';
+import { existingThumbnail } from './thumbnail-file.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argument = (name, fallback) => {
@@ -87,18 +87,8 @@ for (const [index, values] of csvRows.slice(1).entries()) {
   seenUrls.add(raw.url);
 
   const cached = refresh[raw.post_id] || {};
-  const fileName = thumbnailFileName(raw.post_id);
-  let thumbnail = null;
-  for (const extension of ['jpg', 'jpeg', 'png', 'webp']) {
-    const candidate = fileName.replace(/\.jpg$/, `.${extension}`);
-    try {
-      await fs.access(path.join(root, 'public/thumbnails', candidate));
-      thumbnail = `/thumbnails/${candidate}`;
-      break;
-    } catch {
-      // Try the next format.
-    }
-  }
+  const fileName = await existingThumbnail(path.join(root, 'public/thumbnails'), raw.post_id);
+  const thumbnail = fileName ? `/thumbnails/${fileName}` : null;
   posts.push({
     videoId: raw.video_id,
     postId: raw.post_id,
