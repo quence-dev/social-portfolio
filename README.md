@@ -36,7 +36,13 @@ This validates the catalog, updates `src/data/gallery.generated.json`, and lists
 
 ## Syncing Posts from Google Sheets
 
-Run `npm run sheets:sync` with these settings in the terminal or gitignored `.env` file — `GOOGLE_SHEETS_SPREADSHEET_ID` and a current Google OAuth access token in `GOOGLE_SHEETS_ACCESS_TOKEN`. The token needs the `https://www.googleapis.com/auth/spreadsheets.readonly` scope and access to the spreadsheet. Alternatively, run `npm run sheets:sync -- --input /path/to/posts.csv` with an exported Posts tab.
+1. In [Google Cloud](https://console.cloud.google.com/apis/library/sheets.googleapis.com), select or create a project and enable the Google Sheets API.
+2. Create a [service account](https://console.cloud.google.com/iam-admin/serviceaccounts) named `social-portfolio-reader`. Skip optional project roles and delegation.
+3. Share the spreadsheet with the service account email as **Viewer**. This grants access to every tab in the file. Sync only reads `Posts`.
+4. Open the service account, choose **Keys → Add key → Create new key → JSON**. Save it as `google-sheets.json` in the project root, where Git and Vite ignore it. Run `chmod 600 google-sheets.json` and set `GOOGLE_APPLICATION_CREDENTIALS` to its absolute path in the ignored `.env`. Without this setting the script looks in `~/.config/social-portfolio/google-sheets.json`. Keep keys out of `public/`. Never paste the key into chat or commit it.
+5. Set `GOOGLE_SHEETS_SPREADSHEET_ID` in `.env` to the part of the spreadsheet URL between `/d/` and `/edit`. Run `npm run sheets:sync`. Google’s library obtains a short-lived read-only token each run. The old `GOOGLE_SHEETS_ACCESS_TOKEN` fallback works when no key is configured or present.
+
+For an exported Posts tab, run `npm run sheets:sync -- --input /path/to/posts.csv` without Google credentials.
 
 The sync validates new uploads before appending them to the local catalog and preserves existing rows. It runs the FastVideoSave Instagram thumbnail downloader in headless mode, then regenerates the CSV gallery and lists missing data. Install Chromium once with `npx playwright install chromium`. Missing thumbnails are retried on subsequent runs, including when there are no new posts. Preview using `npm run dev:csv`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets or the Notion snapshot.
 
