@@ -9,7 +9,7 @@ const people = [
   ['Guest Actor', 'FALSE', '', 'Guest'],
   ['', 'FALSE'],
 ];
-const catalog = 'post_id,creator,posting_creators,featured_creators,views\na,Alberta.Tech,Alberta,,123\n';
+const catalog = 'post_id,creator,posting_creators,appearances,views\na,Alberta.Tech,Alberta,,123\n';
 const posts = 'post_id,posting_creators,appearances\na,,"Guest, freeform note"\n';
 
 test('sync normalizes historical credits, skips unused rows and keeps private notes out of the catalog', () => {
@@ -18,7 +18,7 @@ test('sync normalizes historical credits, skips unused rows and keeps private no
   assert.equal(profiles[0].handle, 'alberta.tech');
   const [row] = csvRecords(output);
   assert.equal(row.creator, 'Alberta Tech');
-  assert.deepEqual(JSON.parse(row.posting_creators), ['Alberta Tech']);
+  assert.equal(row.posting_creators, '');
   assert.equal(row.views, '123');
   assert.equal(row.appearances, '');
   assert.equal(syncPeople(people, posts, output).output, output);
@@ -41,11 +41,18 @@ test('ambiguous aliases and unknown posting credits fail before saving', () => {
   assert.throws(() => syncPeople(people, posts.replace('a,,', 'a,Unknown,'), catalog), /Unknown/);
 });
 
-test('historical names survive until copied into Sheets, then can be cleared', () => {
-  const pending = syncPeople(people, posts, catalog.replace('Alberta,,123', 'Alberta,Alberta,123'));
-  assert.equal(csvRecords(pending.output)[0].appearances, 'Alberta Tech');
-  const synced = syncPeople(people, posts.replace('Guest, freeform note', 'Alberta Tech'), pending.output);
-  assert.ok(!synced.output.includes('featured_creators'));
-  assert.equal(csvRecords(synced.output)[0].appearances, 'Alberta Tech');
-  assert.equal(csvRecords(syncPeople(people, posts, synced.output).output)[0].appearances, '');
+test('blank credits clear both fields only for matching uploads', () => {
+  const local = catalog.replace('Alberta,,123', 'Alberta,Alberta Tech,123') + 'b,Alberta Tech,Alberta,Alberta Tech,456\n';
+  const { output } = syncPeople(people, 'post_id,posting_creators,appearances\na,,\n', local);
+  const [matched, absent] = csvRecords(output);
+  assert.equal(matched.posting_creators, '');
+  assert.equal(matched.appearances, '');
+  assert.equal(absent.posting_creators, 'Alberta');
+  assert.equal(absent.appearances, 'Alberta Tech');
+});
+
+test('missing credit columns cannot erase credits', () => {
+  for (const field of ['posting_creators', 'appearances']) {
+    assert.throws(() => syncPeople(people, posts.replace(field, 'typo'), catalog), /Missing Posts column/);
+  }
 });

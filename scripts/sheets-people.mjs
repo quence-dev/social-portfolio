@@ -39,6 +39,10 @@ export function syncPeople(people, posts, catalog) {
     return name;
   };
   const credits = value => JSON.stringify([...new Set(names(value).map(resolve))]);
+  const [postHeaders] = parseCsv(posts);
+  for (const field of ['post_id', 'posting_creators', 'appearances']) {
+    if (!postHeaders?.includes(field)) throw new Error(`Missing Posts column: ${field}`);
+  }
   const incoming = new Map();
   for (const row of csvRecords(posts)) {
     const id = row.post_id.trim();
@@ -48,29 +52,20 @@ export function syncPeople(people, posts, catalog) {
   }
   const [columns, ...records] = parseCsv(catalog);
   const index = field => columns.indexOf(field);
-  if (!columns.includes('appearances')) columns.push('appearances');
+  for (const field of ['posting_creators', 'appearances']) {
+    if (!columns.includes(field)) columns.push(field);
+  }
   for (const row of records) {
     const post = incoming.get(row[index('post_id')]);
     row[index('creator')] = resolve(row[index('creator')]);
-    const posting = post?.posting_creators?.trim() || row[index('posting_creators')];
-    if (posting) row[index('posting_creators')] = credits(posting);
+    if (!post) continue;
+    const posting = post.posting_creators.trim();
+    row[index('posting_creators')] = posting ? credits(posting) : '';
     // Only public matches leave Sheets. Ignore private notes and unfeatured actors.
-    const appearances = post?.appearances ?? row[index('appearances')] ?? '';
-    const matched = names(appearances).map(label => lookup.get(key(label)));
-    // Keep the historical copy until Sheets confirms the transfer for this upload.
-    const legacy = index('featured_creators');
-    if (legacy >= 0 && row[legacy]) {
-      const previous = names(row[legacy]).map(resolve);
-      if (post?.appearances && previous.every(name => matched.includes(name))) row[legacy] = '';
-      else matched.push(...previous);
-    }
-    const publicNames = matched.filter(name => featured.has(name));
+    const publicNames = names(post.appearances.trim())
+      .map(label => lookup.get(key(label)))
+      .filter(name => featured.has(name));
     row[index('appearances')] = [...new Set(publicNames)].join(', ');
-  }
-  const legacy = index('featured_creators');
-  if (legacy >= 0 && records.every(row => !row[legacy])) {
-    columns.splice(legacy, 1);
-    for (const row of records) row.splice(legacy, 1);
   }
   console.log(`People: ${peopleNames.size} names, ${profiles.length} featured profiles.`);
   return { profiles, output: [columns, ...records].map(csvLine).join('\n') + '\n' };

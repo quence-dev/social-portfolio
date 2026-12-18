@@ -2,7 +2,7 @@
 
 ## Current state
 
-Google Sheets supplies new uploads, featured profiles, appearances and nonblank posting credits through `npm run sheets:sync`. Existing entries retain local metrics, dates and creator corrections. Download thumbnails separately, run `npm run import`, and preview with `npm run dev`. The default Pages build uses the committed catalog. Notion is optional via `npm run notion:dev` and `npm run notion:build`. The switch preserves credits by post ID and uses Sheets video IDs. See README for authentication and publishing.
+Google Sheets supplies new uploads, featured profiles, appearances and posting credits through `npm run sheets:sync`. Blank credit cells clear the matching upload’s overrides. Existing entries retain local metrics, dates and creator corrections. Download thumbnails separately, run `npm run import`, and preview with `npm run dev`. The default Pages build uses the committed catalog. Notion is optional via `npm run notion:dev` and `npm run notion:build`. The switch preserves credits by post ID and uses Sheets video IDs. See README for authentication and publishing.
 
 ## Historical Notion migration notes
 

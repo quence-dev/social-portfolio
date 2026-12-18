@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-Run `npm run sheets:sync` to append new uploads locally. Preview with `npm run dev`. Commit the CSV, generated gallery and new thumbnails together. GitHub Pages runs `npm run build`, which imports the committed CSV without contacting Google. The optional `posting_creators` and `featured_creators` lists preserve upload credits and creator-page membership. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
+Run `npm run sheets:sync` to append new uploads locally. Preview with `npm run dev`. Commit the CSV, generated gallery and new thumbnails together. GitHub Pages runs `npm run build`, which imports the committed CSV without contacting Google. The optional `posting_creators` and `appearances` lists preserve upload credits and creator-page membership. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
 
 Run the TypeScript-, React-, and accessibility-aware lint check before committing application or maintenance-script changes:
 
@@ -52,8 +52,10 @@ Edit **People** in Sheets. Live sync regenerates `src/data/creator-profiles.json
 
 - **Name** is the canonical catalog value. Keep **Source Name** stable for existing creator URLs. Aliases and Instagram handles help match old values. Add a previous name as an alias before renaming someone.
 - **Posts → creator** supplies the primary credit on new uploads. Existing primary credits remain local to preserve corrections.
-- **posting_creators** lists public upload credits for the modal and filter. A nonempty list updates an existing upload. Blank preserves local credits. To replace a collaboration with a solo credit, select just that person.
-- **appearances** adds featured people to the video’s creator pages. One included upload per video is enough. Blank clears that upload’s synced appearances. Unmatched notes and unchecked appearances stay in Sheets. During the one-time migration, sync retains historical credits until it sees the same names in Sheets for each post. It removes the local `featured_creators` column once all transfers are confirmed. Unchecking Featured hides the page even if historical credits remain.
+- **posting_creators** lists all publishers of this upload. For a collaboration, select everyone who posted it. For a different solo publisher, select just that account. Blank defaults to the primary creator.
+- **appearances** adds featured people to the video’s creator pages. Blank removes additional appearances for this upload. Credits on other uploads of the same video still apply. Unmatched notes and unchecked appearances stay in Sheets.
+
+Live sync refreshes both fields by post ID. A missing upload stays unchanged. A missing credit column stops the sync.
 
 Use dropdown chips or comma-separated names. Sync never copies shoot notes or tagged accounts. The offline `--input` path only appends new posts and uses the saved profiles.
 
