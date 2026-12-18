@@ -1,6 +1,6 @@
 # Social Video Work
 
-Static portfolio gallery built from a local CSV catalog synced from Google Sheets. The saved Notion snapshot remains available as a fallback.
+Static portfolio gallery built from a local CSV catalog synced from Google Sheets.
 The project includes Tailwind CSS for fast utility-class changes, alongside the small custom stylesheet that owns the gallery and modal layout.
 
 ## Local development
@@ -44,7 +44,7 @@ This validates the catalog, updates `src/data/gallery.generated.json`, and lists
 
 For an exported Posts tab, run `npm run sheets:sync -- --input /path/to/posts.csv` without Google credentials.
 
-The sync validates new uploads before appending them to the local catalog and preserves publish dates, exclusions and corrected primary credits. It rebuilds the CSV gallery using local thumbnails and reports missing data. To download Instagram covers separately, run `npm run thumbnails:fastvideosave`, then `npm run import` to pick up the files. Preview using `npm run dev:csv`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets or the Notion snapshot.
+The sync validates new uploads before appending them to the local catalog and preserves publish dates, exclusions and corrected primary credits. It rebuilds the CSV gallery using local thumbnails and reports missing data. To download Instagram covers separately, run `npm run thumbnails:fastvideosave`, then `npm run import` to pick up the files. Preview using `npm run dev`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets.
 
 ### Optional manual counts
 
@@ -64,23 +64,6 @@ Edit **People** in Sheets. Live sync regenerates `src/data/creator-profiles.json
 Live sync refreshes both fields by post ID. A missing upload stays unchanged. A missing credit column stops the sync.
 
 Use dropdown chips or comma-separated names. Sync never copies shoot notes or tagged accounts. The offline `--input` path only appends new posts and uses the saved profiles.
-
-## Optional Notion fallback
-
-With `NOTION_API_KEY` in the project’s gitignored `.env` file or set in your terminal, and access to the Notion databases, pull the latest data and update the local gallery. A terminal variable takes precedence over `.env`:
-
-```sh
-npm run notion:refresh
-```
-
-The refresh adds missing Notion embed blocks for new included posts, preserving existing page content. It validates and updates the tracked gallery snapshot at `src/data/notion/gallery.generated.json`, reports cards missing thumbnails, and writes a gitignored `data/notion/posts.csv` for the existing thumbnail tools. To add missing Instagram thumbnails and include them in the snapshot:
-
-```sh
-npm run thumbnails:fastvideosave -- --input data/notion/posts.csv
-npm run notion:refresh
-```
-
-Run `npm run notion:dev` or `npm run notion:build` to use the saved snapshot without credentials. Both builds write to `dist/`. Refreshing Notion does not change the default gallery.
 
 ## Refreshing Instagram data
 
@@ -166,7 +149,6 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 - Record shared posting accounts and coauthors for joint posts separately from appearances by creators or actors who did not post. Use these relationships for the future creator graph without duplicating gallery cards or totals.
 - Add an entry form for new posts and videos to reduce cell-by-cell data entry.
 - Automate fields where possible, including deriving post IDs from URLs and publish dates from exact timestamps.
-- Create a creators table with each person's name and platform handles. Link creators to shoots and posts as posting accounts, coauthors, or appearances rather than using Notion workspace users.
 - Explore importing Google Calendar shoot invitations as draft shoot records that can be completed later.
 - Continue identifying cross-posts and re-uploads, linking each upload with the same `video_id`. Improve the modal presentation and clarify aggregated versus per-upload statistics.
 - Visualize creator collaborations. Distinguish posting accounts, coauthors, tags, and confirmed appearances; allow one video to appear on multiple creator pages without duplicating gallery cards or site-wide totals.

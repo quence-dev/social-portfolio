@@ -12,11 +12,7 @@ import type {
   CreatorProfile, GalleryData, Platform, Post, Video,
 } from './types';
 
-const notionGalleries = import.meta.glob<GalleryData>('./data/notion/gallery.generated.json', { eager: true, import: 'default' });
-const selectedData = import.meta.env.VITE_GALLERY_SOURCE === 'notion'
-  ? notionGalleries['./data/notion/gallery.generated.json'] as GalleryData | undefined : gallery as GalleryData;
-if (!selectedData) throw new Error('Run npm run notion:refresh before starting the Notion gallery.');
-const data: GalleryData = selectedData;
+const data = gallery as GalleryData;
 const profiles = creatorProfiles as CreatorProfile[];
 const socialLinks = [
   { name: 'Instagram', url: 'https://www.instagram.com/_quence_art', icon: faInstagram },

@@ -5,7 +5,4 @@ dist/
 local-metrics.json
 public/videos/
 .env
-data/notion/posts.csv
-
-data/notion/coauthor-review.csv
 google-sheets.json

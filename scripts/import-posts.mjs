@@ -125,7 +125,6 @@ for (const [index, values] of csvRows.slice(1).entries()) {
     platform: platformFor(raw.url),
     creator: resolveCreator(raw.creator),
     ...(raw.posting_creators ? { postingCreators: creatorList(raw.posting_creators) } : {}),
-    ...(raw.featured_creators ? { featuredCreators: creatorList(raw.featured_creators) } : {}),
     shootDate: asDate(raw.shoot_date),
     publishDate: cached.publishDate || asDate(raw.publish_date),
     roles: list(raw.roles),
@@ -151,7 +150,6 @@ const videos = [...videosById.entries()].map(([videoId, group]) => {
   const primary = ordered[0];
   const featuredCreators = unique([
     primary.creator,
-    ...group.flatMap(post => post.featuredCreators || []),
     ...group.flatMap(post => post.postingCreators?.length ? post.postingCreators : [post.creator]),
     ...(appearances.get(videoId) || []),
   ]).filter(name => publicCreators.has(name));

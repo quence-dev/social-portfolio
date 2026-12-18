@@ -17,13 +17,14 @@ test('sync validates before saving and picks up local covers without running the
   await fs.writeFile(path.join(cwd, 'src/data/creator-profiles.json'), JSON.stringify([
     { sourceName: 'A', name: 'Alice', handle: 'alice1', aliases: ['Al'] },
     { sourceName: 'B', name: 'B' },
+    { sourceName: 'C', name: 'Casey' },
   ]));
   const catalog = path.join(cwd, 'data/posts.csv');
   const input = path.join(cwd, 'sheet.csv');
   const downloader = path.join(cwd, 'scripts/download-fastvideosave-thumbnails.mjs');
   const sync = () => spawnSync(process.execPath, ['scripts/sync-sheets-posts.mjs', '--input', input], { cwd, encoding: 'utf8' });
-  const original = 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes,posting_creators,featured_creators\nvideo-0001,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,,2026-11-01,,42,8,,\n';
-  const sheet = 'video_id,post_id,url,creator,roles,include,posting_creators,featured_creators\nvideo-0001,instagram-A,https://instagram.com/reel/A,A,editor,TRUE\nvideo-0001,instagram-B,https://instagram.com/reel/B,Al,editor,TRUE,"@alice1, B, Al","Alice, B"\n';
+  const original = 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes,posting_creators,appearances\nvideo-0001,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,,2026-11-01,,42,8,,\n';
+  const sheet = 'video_id,post_id,url,creator,roles,include,posting_creators,appearances\nvideo-0001,instagram-A,https://instagram.com/reel/A,A,editor,TRUE\nvideo-0001,instagram-B,https://instagram.com/reel/B,Al,editor,TRUE,"@alice1, B, Al","Alice, Casey"\n';
   await fs.writeFile(catalog, original);
   await fs.writeFile(input, sheet.replace('Al,editor', 'Al,'));
   assert.notEqual(sync().status, 0);
@@ -39,7 +40,7 @@ test('sync validates before saving and picks up local covers without running the
   const added = video.posts.find((post) => post.postId === 'instagram-B');
   assert.equal(added.creator, 'A');
   assert.deepEqual(added.postingCreators, ['A', 'B']);
-  assert.deepEqual(video.featuredCreators, ['A', 'B']);
+  assert.deepEqual(video.featuredCreators, ['A', 'B', 'C']);
   const saved = await fs.readFile(catalog, 'utf8');
   assert.ok(saved.startsWith(original));
 

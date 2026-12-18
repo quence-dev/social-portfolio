@@ -28,8 +28,8 @@ npm run build
 
 Normal installation, lint, tests, and builds require no project API keys. Package installation requires network access. Platform embeds, authenticated Instagram refreshes, and third-party thumbnail tools need external network/browser access and are not prerequisites for an ordinary build. Playwright workflows may require `npx playwright install chromium` and, for Instagram login, a local authenticated session. Never commit `.auth/`, `local-metrics.json`, credentials, or personal session data.
 
-Keep `google-sheets.json`, `.env`, and all credentials private. Sheets sync uses a local read-only service account. The optional Notion refresh uses `NOTION_API_KEY` and may write embed blocks.
+Keep `google-sheets.json`, `.env`, and all credentials private. Sheets sync uses a local read-only service account.
 
 ## Production build
 
-`npm run dev` uses the generated CSV gallery. `npm run build` reimports the committed catalog. A push to main deploys that build to GitHub Pages without cloud credentials. Preserve hash routes and `import.meta.env.BASE_URL`. Keep `npm run notion:dev` and `npm run notion:build` available for the saved Notion snapshot. Preserve posting and featured creator arrays in the catalog.
+`npm run dev` uses the generated CSV gallery. `npm run build` reimports the committed catalog. A push to main deploys that build to GitHub Pages without cloud credentials. Preserve hash routes and `import.meta.env.BASE_URL`. Preserve posting credits and appearances in the catalog.
