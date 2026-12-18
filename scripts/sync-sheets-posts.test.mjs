@@ -51,4 +51,20 @@ test('sync validates before saving and picks up local covers without running the
   assert.match(retry.stdout, /Added 0 new upload/);
   assert.match(retry.stdout, /uploads: 1, gallery cards: 0/);
   assert.equal(await fs.readFile(catalog, 'utf8'), saved);
+
+  // No new uploads. Match each platform upload independently, even on one video.
+  const counts = 'post_id,url,views,likes\ninstagram-A,https://instagram.com/reels/A/,"1,234",\ninstagram-B,https://instagram.com/reel/B,,0\n';
+  await fs.writeFile(input, counts);
+  const update = sync();
+  assert.equal(update.status, 0, update.stderr);
+  assert.match(update.stdout, /Updated 2 view or like/);
+  const result = await fs.readFile(catalog, 'utf8');
+  assert.match(result, /2026-11-01,,1234,8,/);
+  const refreshed = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
+  assert.equal(refreshed.videos[0].views, 1234);
+  assert.equal(refreshed.videos[0].posts.find(p => p.postId === 'instagram-B').likes, 0);
+  assert.match(sync().stdout, /Updated 0 view or like/);
+  await fs.writeFile(input, counts.replace('1,234', '1.2K'));
+  assert.notEqual(sync().status, 0);
+  assert.equal(await fs.readFile(catalog, 'utf8'), result);
 });

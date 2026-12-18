@@ -49,3 +49,29 @@ test('recognizes equivalent TikTok, X, and LinkedIn post links', () => {
     assert.throws(() => mergePosts(source, different), /Conflicting existing post/);
   }
 });
+
+test('Sheets metrics are optional and apply only to the matching upload', () => {
+  const input = 'post_id,url,likes\ninstagram-one,https://instagram.com/reel/one,-1\ninstagram-two,https://instagram.com/reel/two,"2,345"\n';
+  const { output, updatedMetrics } = mergePosts(existing, input, { syncMetrics: true });
+  assert.ok(output.startsWith(existing));
+  assert.equal(updatedMetrics, 0);
+  assert.match(output, /,2345\n$/);
+  const mismatch = 'post_id,url,views\ninstagram-other,https://instagram.com/reel/one,10\n';
+  assert.equal(mergePosts(existing, mismatch, { syncMetrics: true }).output, existing);
+  assert.equal(mergePosts(existing, input.replace('-1', '7')).output.startsWith(existing), true);
+});
+
+test('Sheets keeps the higher views and likes independently for each upload', () => {
+  const sync = (source, views, likes) => mergePosts(source,
+    `post_id,url,views,likes\ninstagram-one,https://instagram.com/reel/one,${views},${likes}\n`,
+    { syncMetrics: true });
+  const first = sync(existing, 9, 12);
+  assert.equal(first.updatedMetrics, 1);
+  assert.match(first.output, /,50,12\n$/);
+  const second = sync(first.output, 100, 0);
+  assert.equal(second.updatedMetrics, 1);
+  assert.match(second.output, /,100,12\n$/);
+  assert.equal(sync(second.output, 100, 12).updatedMetrics, 0);
+  assert.equal(sync(second.output, 99, 11).output, second.output);
+  assert.match(sync(existing.replace(',50,5\n', ',,\n'), 0, 0).output, /,0,0\n$/);
+});

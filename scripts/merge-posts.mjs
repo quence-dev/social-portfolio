@@ -39,7 +39,16 @@ function urlKey(value) {
   }
 }
 
-export function mergePosts(sourceText, incomingText) {
+function sheetCount(value, field, postId) {
+  if (!value || value === '-1') return '';
+  const count = Number(value.replaceAll(',', ''));
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value) || !Number.isSafeInteger(count)) {
+    throw new Error(`Invalid ${field} for ${postId}: enter a whole number or leave it blank.`);
+  }
+  return String(count);
+}
+
+export function mergePosts(sourceText, incomingText, { syncMetrics = false } = {}) {
   const [headers, ...sourceRows] = parseCsv(sourceText);
   const [incomingHeaders, ...incomingRows] = parseCsv(incomingText);
   if (!headers?.length || !incomingHeaders?.length) throw new Error('Both CSV files need a header row.');
@@ -53,9 +62,28 @@ export function mergePosts(sourceText, incomingText) {
   const postIds = new Set(existing.map((row) => row.post_id));
   const urls = new Set(existing.map((row) => urlKey(row.url)));
   const additions = [];
+  const byId = new Map(existing.map((row, i) => [row.post_id, i]));
+  let updatedMetrics = 0;
 
   for (const row of incoming) {
-    if (row.url && urls.has(urlKey(row.url))) continue;
+    const url = urlKey(row.url);
+    const duplicate = row.url && urls.has(url);
+    if (syncMetrics) {
+      const i = byId.get(row.post_id);
+      if (duplicate && (i === undefined || urlKey(existing[i].url) !== url)) continue;
+      for (const field of ['views', 'likes']) {
+        const column = headers.indexOf(field);
+        if (column === -1) continue;
+        row[field] = sheetCount(row[field], field, row.post_id);
+        if (!duplicate || !row[field]) continue;
+        const saved = sheetCount(sourceRows[i][column]?.trim(), field, row.post_id);
+        if (!saved || Number(row[field]) > Number(saved)) {
+          sourceRows[i][column] = row[field];
+          updatedMetrics++;
+        }
+      }
+    }
+    if (duplicate) continue;
     if (!row.post_id || !row.url) throw new Error('Incoming rows need both post_id and url.');
     if (postIds.has(row.post_id)) throw new Error(`Conflicting existing post: ${row.post_id}`);
     additions.push(headers.map((header) => row[header] || ''));
@@ -63,7 +91,7 @@ export function mergePosts(sourceText, incomingText) {
     urls.add(urlKey(row.url));
   }
 
-  return { additions, output: `${[headers, ...sourceRows, ...additions].map(csvLine).join('\n')}\n` };
+  return { additions, updatedMetrics, output: `${[headers, ...sourceRows, ...additions].map(csvLine).join('\n')}\n` };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -44,7 +44,13 @@ This validates the catalog, updates `src/data/gallery.generated.json`, and lists
 
 For an exported Posts tab, run `npm run sheets:sync -- --input /path/to/posts.csv` without Google credentials.
 
-The sync validates new uploads before appending them to the local catalog and preserves existing metrics, publish dates, exclusions and corrected primary credits. It rebuilds the CSV gallery using local thumbnails and reports missing data. To download Instagram covers separately, run `npm run thumbnails:fastvideosave`, then `npm run import` to pick up the files. Preview using `npm run dev:csv`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets or the Notion snapshot.
+The sync validates new uploads before appending them to the local catalog and preserves publish dates, exclusions and corrected primary credits. It rebuilds the CSV gallery using local thumbnails and reports missing data. To download Instagram covers separately, run `npm run thumbnails:fastvideosave`, then `npm run import` to pick up the files. Preview using `npm run dev:csv`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets or the Notion snapshot.
+
+### Optional manual counts
+
+Add `views` and/or `likes` to Posts. Enter whole numbers per upload, including zero. Thousands separators like `12,345` work. Leave unavailable values blank. Both live sync and `sheets:sync -- --input` update matching post IDs and URLs even when no new uploads arrive. Missing columns, blanks and `-1` preserve saved counts. Abbreviations like `12K` stop the sync before saving.
+
+Sync keeps the higher count for each metric independently. A stale Sheets value cannot lower a saved count. Zero fills an unknown count. To correct an overcount, fix both the sheet and the local CSV. The separate `posts:merge` command remains append-only.
 
 ## Creator profiles
 
