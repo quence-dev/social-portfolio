@@ -2,6 +2,13 @@
 
 Read `HANDOFF.md` for current status and next steps and `README.md` for detailed operating instructions. Check the current branch and `git status` before making changes. Preserve the user's work; do not commit or push unless authorized for the current task. The owner prefers commits after coherent groups of changes when authorized.
 
+## Planning changes
+
+- Start with the owner's goal and check what the existing tools and workflow can already do. For data entry and automation, consider Google Sheets, Apps Script, and the local sync first.
+- Prefer the simplest option that meets the goal. Minimize new accounts, dependencies, manual steps, and duplicate sources of truth.
+- Before recommending a migration or new service, compare it with extending the current setup. Explain the specific benefit, setup effort, ongoing maintenance, and cost of each option.
+- Test the smallest reversible change that would settle the main uncertainty. Revisit the recommendation if a simpler approach works.
+
 ## Project
 
 This is a static social-video portfolio: React, TypeScript, Vite, Tailwind CSS, and custom CSS. `src/App.tsx` contains the gallery, creator views, hash routing, statistics, and platform-specific embeds. `src/styles.css` owns custom layouts and styles; `src/types.ts` contains gallery types and `src/config.ts` contains site configuration. Live Sheets sync generates `src/data/creator-profiles.json` from featured People. Keep unfeatured appearances and freeform notes private. Static thumbnails, creator images, and brand logos live in `public/`.
