@@ -69,6 +69,31 @@ try {
   if (error.code !== 'ENOENT') throw error;
 }
 
+const profiles = JSON.parse(await fs.readFile(argument('--profiles', path.join(root, 'src/data/creator-profiles.json')), 'utf8'));
+const creatorNames = new Map();
+const lookupKey = (name) => name.trim().replace(/^@/, '').toLowerCase();
+for (const profile of profiles) {
+  for (const name of [profile.sourceName, profile.name, profile.handle, ...(profile.aliases ?? [])]) {
+    if (!name) continue;
+    const key = lookupKey(name);
+    if (creatorNames.has(key) && creatorNames.get(key) !== profile.sourceName) {
+      throw new Error(`Ambiguous creator name or handle: ${name}`);
+    }
+    creatorNames.set(key, profile.sourceName);
+  }
+}
+
+function resolveCreator(name) {
+  return creatorNames.get(lookupKey(name)) ?? name.trim();
+}
+
+function creatorList(value) {
+  const names = value.startsWith('[') ? JSON.parse(value) : list(value);
+  return unique(names.map(resolveCreator).filter(Boolean));
+}
+
+const publicCreators = new Set(profiles.map(profile => profile.sourceName));
+const appearances = new Map();
 const seenPosts = new Set();
 const seenUrls = new Set();
 const posts = [];
@@ -89,14 +114,18 @@ for (const [index, values] of csvRows.slice(1).entries()) {
   const cached = refresh[raw.post_id] || {};
   const fileName = await existingThumbnail(path.join(root, 'public/thumbnails'), raw.post_id);
   const thumbnail = fileName ? `/thumbnails/${fileName}` : null;
+  if (raw.appearances) {
+    const matches = creatorList(raw.appearances).filter(name => publicCreators.has(name));
+    appearances.set(raw.video_id, [...(appearances.get(raw.video_id) || []), ...matches]);
+  }
   posts.push({
     videoId: raw.video_id,
     postId: raw.post_id,
     url: raw.url,
     platform: platformFor(raw.url),
-    creator: raw.creator,
-    ...(raw.posting_creators ? { postingCreators: JSON.parse(raw.posting_creators) } : {}),
-    ...(raw.featured_creators ? { featuredCreators: JSON.parse(raw.featured_creators) } : {}),
+    creator: resolveCreator(raw.creator),
+    ...(raw.posting_creators ? { postingCreators: creatorList(raw.posting_creators) } : {}),
+    ...(raw.featured_creators ? { featuredCreators: creatorList(raw.featured_creators) } : {}),
     shootDate: asDate(raw.shoot_date),
     publishDate: cached.publishDate || asDate(raw.publish_date),
     roles: list(raw.roles),
@@ -120,6 +149,12 @@ const videos = [...videosById.entries()].map(([videoId, group]) => {
     return views || dateValue(b).localeCompare(dateValue(a));
   });
   const primary = ordered[0];
+  const featuredCreators = unique([
+    primary.creator,
+    ...group.flatMap(post => post.featuredCreators || []),
+    ...group.flatMap(post => post.postingCreators?.length ? post.postingCreators : [post.creator]),
+    ...(appearances.get(videoId) || []),
+  ]).filter(name => publicCreators.has(name));
   const values = (field) => group.map((post) => post[field]).filter((value) => value !== null);
   const sum = (field) => {
     const metricValues = values(field);
@@ -129,7 +164,7 @@ const videos = [...videosById.entries()].map(([videoId, group]) => {
     videoId,
     posts: ordered,
     creator: primary.creator,
-    ...(group.some((post) => post.featuredCreators) ? { featuredCreators: unique(group.flatMap((post) => post.featuredCreators || [])) } : {}),
+    ...(featuredCreators.length === 1 && featuredCreators[0] === primary.creator ? {} : { featuredCreators }),
     roles: unique(group.flatMap((post) => post.roles)),
     sponsors: unique(group.flatMap((post) => post.sponsors)),
     thumbnail: ordered.find((post) => post.platform === 'instagram' && post.thumbnail)?.thumbnail

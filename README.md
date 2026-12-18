@@ -1,6 +1,6 @@
 # Social Video Work
 
-Static portfolio gallery built from a locally refreshed Notion snapshot, with the CSV workflow available as a backup on this branch.
+Static portfolio gallery built from a local CSV catalog synced from Google Sheets. The saved Notion snapshot remains available as a fallback.
 The project includes Tailwind CSS for fast utility-class changes, alongside the small custom stylesheet that owns the gallery and modal layout.
 
 ## Local development
@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-On `main`, the normal build uses the committed Notion snapshot. The CSV preview uses `data/posts.csv` via `npm run import`. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
+Run `npm run sheets:sync` to append new uploads locally. Preview with `npm run dev`. Commit the CSV, generated gallery and new thumbnails together. GitHub Pages runs `npm run build`, which imports the committed CSV without contacting Google. The optional `posting_creators` and `featured_creators` lists preserve upload credits and creator-page membership. Keep one row per public upload. A `video_id` groups cross-posts and re-uploads of the same finished work; `post_id` and `url` must stay unique. Set `include` to `TRUE` to publish a row. `shoot_date` is optional when it is unavailable.
 
 Run the TypeScript-, React-, and accessibility-aware lint check before committing application or maintenance-script changes:
 
@@ -38,21 +38,28 @@ This validates the catalog, updates `src/data/gallery.generated.json`, and lists
 
 1. In [Google Cloud](https://console.cloud.google.com/apis/library/sheets.googleapis.com), select or create a project and enable the Google Sheets API.
 2. Create a [service account](https://console.cloud.google.com/iam-admin/serviceaccounts) named `social-portfolio-reader`. Skip optional project roles and delegation.
-3. Share the spreadsheet with the service account email as **Viewer**. This grants access to every tab in the file. Sync only reads `Posts`.
+3. Share the spreadsheet with the service account email as **Viewer**. This grants access to every tab in the file. Sync reads `Posts` and `People`.
 4. Open the service account, choose **Keys → Add key → Create new key → JSON**. Save it as `google-sheets.json` in the project root, where Git and Vite ignore it. Run `chmod 600 google-sheets.json` and set `GOOGLE_APPLICATION_CREDENTIALS` to its absolute path in the ignored `.env`. Without this setting the script looks in `~/.config/social-portfolio/google-sheets.json`. Keep keys out of `public/`. Never paste the key into chat or commit it.
 5. Set `GOOGLE_SHEETS_SPREADSHEET_ID` in `.env` to the part of the spreadsheet URL between `/d/` and `/edit`. Run `npm run sheets:sync`. Google’s library obtains a short-lived read-only token each run. The old `GOOGLE_SHEETS_ACCESS_TOKEN` fallback works when no key is configured or present.
 
 For an exported Posts tab, run `npm run sheets:sync -- --input /path/to/posts.csv` without Google credentials.
 
-The sync validates new uploads before appending them to the local catalog and preserves existing rows. It rebuilds the CSV gallery using local thumbnails and reports missing data. To download Instagram covers separately, run `npm run thumbnails:fastvideosave`, then `npm run import` to pick up the files. Preview using `npm run dev:csv`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets or the Notion snapshot.
+The sync validates new uploads before appending them to the local catalog and preserves existing metrics, publish dates, exclusions and corrected primary credits. It rebuilds the CSV gallery using local thumbnails and reports missing data. To download Instagram covers separately, run `npm run thumbnails:fastvideosave`, then `npm run import` to pick up the files. Preview using `npm run dev:csv`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets or the Notion snapshot.
 
 ## Creator profiles
 
-`src/data/creator-profiles.json` maps the creator names currently used by the CSV to their display names, handles, and optional profile images. Creator cards and filters use the handle; individual creator pages show both the full name and handle. Profile images belong in `public/pfp/` and are referenced with paths such as `/pfp/alberta.tech.jpg`.
+Edit **People** in Sheets. Live sync regenerates `src/data/creator-profiles.json` even when there are no new uploads. Only checked **Featured** profiles are exported. A profile appears on the Creators page when it has an included video. Instagram is optional. Image paths point to files under `public/pfp/`, for example `/pfp/alberta.tech.jpg`.
 
-## Notion staging refresh
+- **Name** is the canonical catalog value. Keep **Source Name** stable for existing creator URLs. Aliases and Instagram handles help match old values. Add a previous name as an alias before renaming someone.
+- **Posts → creator** supplies the primary credit on new uploads. Existing primary credits remain local to preserve corrections.
+- **posting_creators** lists public upload credits for the modal and filter. A nonempty list updates an existing upload. Blank preserves local credits. To replace a collaboration with a solo credit, select just that person.
+- **appearances** adds featured people to the video’s creator pages. One included upload per video is enough. Blank clears that upload’s synced appearances. Unmatched notes and unchecked appearances stay in Sheets. During the one-time migration, sync retains historical credits until it sees the same names in Sheets for each post. It removes the local `featured_creators` column once all transfers are confirmed. Unchecking Featured hides the page even if historical credits remain.
 
-With `NOTION_API_KEY` in the project’s gitignored `.env` file or set in your terminal, and access to the staging databases, pull the latest data and update the local gallery. A terminal variable takes precedence over `.env`:
+Use dropdown chips or comma-separated names. Sync never copies shoot notes or tagged accounts. The offline `--input` path only appends new posts and uses the saved profiles.
+
+## Optional Notion fallback
+
+With `NOTION_API_KEY` in the project’s gitignored `.env` file or set in your terminal, and access to the Notion databases, pull the latest data and update the local gallery. A terminal variable takes precedence over `.env`:
 
 ```sh
 npm run notion:refresh
@@ -65,7 +72,7 @@ npm run thumbnails:fastvideosave -- --input data/notion/posts.csv
 npm run notion:refresh
 ```
 
-Other platforms may need manual thumbnail downloads. Run `npm run dev` to preview the snapshot, then commit and push the updated snapshot and thumbnail files when ready to publish. A push to `main` triggers the existing GitHub Pages workflow, which builds from the committed snapshot without needing a Notion key. `npm run build` likewise uses the saved snapshot without refreshing; use `npm run build:csv` or `npm run dev:csv` for the CSV backup. Both builds write to `dist/`, so the most recent build determines its contents.
+Run `npm run notion:dev` or `npm run notion:build` to use the saved snapshot without credentials. Both builds write to `dist/`. Refreshing Notion does not change the default gallery.
 
 ## Refreshing Instagram data
 
@@ -144,14 +151,10 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 2. **Verify `npm run sheets:sync` against live Sheets.** Check appended rows, preserved metrics and manually downloaded Instagram covers in the CSV preview.
 3. **Build the local admin view.** Group finished videos by shoot date and show a local thumbnail, video ID, and existing platform uploads on each card. Add an **Add cross-post** action that previews the target video, detects the platform, and checks for duplicate URLs and post IDs.
 4. **Save and preview separately.** Use a local process with Google authorization to append one row to the editable repost area with the selected Sheets video ID. Carry over applicable shared details, such as roles and sponsors, while keeping posting credit, publish date, and metrics specific to the new upload. Verify that retrying a save does not create a duplicate. Use the same sync command to refresh the local preview and keep credentials outside the public build.
-5. **Verify before switching the production build.** Test a real shoot and a cross-post end to end. Compare the Sheets-generated gallery with the current Notion snapshot for video groupings, exclusions, creator credits, timestamps, metrics, and thumbnails. Keep GitHub Pages publishing from a committed snapshot. Once the local workflow is proven, consider an on-demand GitHub Action that runs the same sync and opens a PR for review.
+5. Verify a real cross-post end to end and review existing-row differences before adding any automatic updates.
 
 ### Existing roadmap
 
-- The `experiment/notion-migration` branch has a staging gallery exporter. With `NOTION_API_KEY` in `.env` or set locally, run `node scripts/notion/notion-gallery-preview.mjs --output /tmp/notion-preview.csv`, then `node scripts/import-posts.mjs --input /tmp/notion-preview.csv --output /tmp/notion-preview.json --ignore-refresh`. Choose new output paths on each run; the exporter never overwrites its CSV. It uses staging Notion video IDs and retains source creators for compatibility, and includes featured appearances and posting creators for creator pages. Review the output against the CSV catalog before switching sources.
-- `node scripts/notion/notion-migration-plan.mjs --input data/posts.csv` checks the current catalog without uploading or changing it. `scripts/notion/notion-migration-sources.mjs` combines Sheets exports with catalog data; for the supplied December 7 export, pass `--clean-shoot-export` to remove its three summary rows and two trailing columns. A repeatable staging importer and gallery switch are not yet implemented.
-- Keep the existing CSV, Sheets export, thumbnail, and metrics import workflow working as a backup until the Notion migration is complete and verified.
-- Migrate the existing shoot, video, and post catalog into Notion, preserving IDs, metrics, timestamps, thumbnails, exclusions, and cross-post relationships; generate gallery data from Notion.
 - Record shared posting accounts and coauthors for joint posts separately from appearances by creators or actors who did not post. Use these relationships for the future creator graph without duplicating gallery cards or totals.
 - Add an entry form for new posts and videos to reduce cell-by-cell data entry.
 - Automate fields where possible, including deriving post IDs from URLs and publish dates from exact timestamps.

@@ -4,11 +4,11 @@ Read `HANDOFF.md` for current status and next steps and `README.md` for detailed
 
 ## Project
 
-This is a static social-video portfolio: React, TypeScript, Vite, Tailwind CSS, and custom CSS. `src/App.tsx` contains the gallery, creator views, hash routing, statistics, and platform-specific embeds. `src/styles.css` owns custom layouts and styles; `src/types.ts` contains gallery types and `src/config.ts` contains site configuration. Creator aliases and handles live in `src/data/creator-profiles.json`. Static thumbnails, creator images, and brand logos live in `public/`.
+This is a static social-video portfolio: React, TypeScript, Vite, Tailwind CSS, and custom CSS. `src/App.tsx` contains the gallery, creator views, hash routing, statistics, and platform-specific embeds. `src/styles.css` owns custom layouts and styles; `src/types.ts` contains gallery types and `src/config.ts` contains site configuration. Live Sheets sync generates `src/data/creator-profiles.json` from featured People. Keep unfeatured appearances and freeform notes private. Static thumbnails, creator images, and brand logos live in `public/`.
 
 On `main`, `data/posts.csv` is the source of truth. Each `video_id` identifies one finished work and may group multiple platform uploads or reuploads; each `post_id` identifies one upload. Do not collapse uploads or count the same work twice in the gallery. Preserve post ID case and underscores, metrics, sponsor metadata, exclusions, and missing values. Keep poster/coauthor/appearance distinctions: shoot creator and publishing account are not always the same. Missing metrics are unknown, not zero; Instagram partnership likes can be unavailable.
 
-`scripts/import-posts.mjs` validates the CSV and writes `src/data/gallery.generated.json`, merging any `data/refresh.json` cache. The UI reads the generated data. The existing CSV/Sheets, metrics, and thumbnail workflows are the fallback until a Notion migration is complete and verified. Read `README.md` before modifying them. Prefer an Instagram thumbnail when available, and preserve cross-platform upload tabs and per-post metrics.
+`scripts/import-posts.mjs` validates the CSV and writes `src/data/gallery.generated.json`, merging any `data/refresh.json` cache. The UI reads the generated data. Use `npm run sheets:sync` to append uploads locally. Download covers separately and run `npm run import` again. Read `README.md` before modifying them. Prefer an Instagram thumbnail when available, and preserve cross-platform upload tabs and per-post metrics.
 
 ## Setup and checks
 
@@ -28,10 +28,8 @@ npm run build
 
 Normal installation, lint, tests, and builds require no project API keys. Package installation requires network access. Platform embeds, authenticated Instagram refreshes, and third-party thumbnail tools need external network/browser access and are not prerequisites for an ordinary build. Playwright workflows may require `npx playwright install chromium` and, for Instagram login, a local authenticated session. Never commit `.auth/`, `local-metrics.json`, credentials, or personal session data.
 
-The separate `experiment/notion-gallery` branch has a prototype refresh requiring `NOTION_API_KEY`; it is not part of the `main` build. Supply it through the execution environment's secret mechanism only when needed. Do not print, commit, or put it into browser code. `.env` is ignored on `main`, but other `.env.*` names are not necessarily ignored; inspect ignore rules before creating secret files. Mac-specific paths and local Downloads files are not available in a fresh cloud checkout.
+Keep `google-sheets.json`, `.env`, and all credentials private. Sheets sync uses a local read-only service account. The optional Notion refresh uses `NOTION_API_KEY` and may write embed blocks.
 
-The GitHub Actions workflow builds Node 22 and deploys `main` to GitHub Pages on push or manual dispatch. Pushing `main` can deploy the site; get explicit authorization before pushing. Hash routes and `import.meta.env.BASE_URL` asset handling are intentional for the existing Pages deployment. Review deployment behavior before changing the Vite base path or routes.
+## Production build
 
-## Production Notion build
-
-`main` uses the tracked Notion gallery snapshot (`src/data/notion/gallery.generated.json`) as the production data source. Run `npm run notion:refresh` locally (with `NOTION_API_KEY` in the terminal or gitignored `.env`) to refresh the snapshot from Notion. `npm run build` and `npm run dev` use that snapshot without a Notion key; `npm run build:csv` and `npm run dev:csv` retain the CSV workflow as a fallback. GitHub Actions builds the committed snapshot without Notion credentials. Production Notion IDs use the `VIDEO` and `SHOOT` prefixes, with the legacy mapping recorded in `data/notion/video-id-map.csv`. Keep credentials out of files and logs.
+`npm run dev` uses the generated CSV gallery. `npm run build` reimports the committed catalog. A push to main deploys that build to GitHub Pages without cloud credentials. Preserve hash routes and `import.meta.env.BASE_URL`. Keep `npm run notion:dev` and `npm run notion:build` available for the saved Notion snapshot. Preserve posting and featured creator arrays in the catalog.

@@ -99,7 +99,7 @@ function creatorHandleText(creator: string) {
 }
 
 function creatorHandle(creator: string) {
-  return creatorProfile(creator) ? `@${creatorHandleText(creator)}` : creator;
+  return creatorProfile(creator)?.handle ? `@${creatorHandleText(creator)}` : creator;
 }
 
 function creatorPath(creator: string) {
@@ -253,7 +253,7 @@ function PostCreators({ post, video, pageCreator }: {
   const [pinned, setPinned] = useState(false);
   const [hovered, setHovered] = useState(false);
   const creators = [...new Set(post.postingCreators?.length
-    ? post.postingCreators : [video.creator])];
+    ? post.postingCreators : [post.creator])];
   const first = creators.includes(video.creator) ? video.creator : creators[0];
   const others = creators.filter((creator) => creator !== first);
   const expanded = pinned || hovered;
@@ -497,7 +497,7 @@ export default function App() {
         </a>
         <div>
           <h1>{creatorName(route.creator)}</h1>
-          <p className="creator-handle">{creatorHandle(route.creator)}</p>
+          {creatorProfile(route.creator)?.handle && <p className="creator-handle">{creatorHandle(route.creator)}</p>}
         </div>
         <div className="totals">
           <div>

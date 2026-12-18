@@ -38,8 +38,9 @@ export interface GalleryData {
 
 export interface CreatorProfile {
   sourceName: string;
+  aliases?: string[];
   name: string;
-  handle: string;
+  handle?: string;
   displayHandle?: string;
   image?: string;
 }

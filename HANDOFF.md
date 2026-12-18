@@ -1,13 +1,10 @@
 # Development handoff
 
-Last updated: 2026-12-08. This file records project state and decisions; verify the branch, working tree, and current integrations before acting. `README.md` contains the ongoing roadmap and command details.
-
 ## Current state
 
-- `main` is the working React/Vite portfolio and deploys to GitHub Pages. The repo is `quence-dev/social-portfolio`. `origin/main` was last observed locally at `718fcc5`; remote changes were not fetched during this update.
-- The gallery has creator and role filters, sorting, five-column desktop layout, creator pages, About page, sponsor logos, aggregate and per-platform metrics, and a modal with platform-specific embedded posts. Creator routes use URL hashes. Local thumbnail assets are preferred over unreliable third-party embeds for the grid.
-- The current importer validated 355 included uploads grouped into 196 videos on 2026-12-07. These counts will change as work is added. The CSV and imported metrics remain the production source of truth; Notion is not yet the production data source.
-- As of this handoff, local lint, 15 Node tests, and production build passed using Node 22.14.0 and existing dependencies. A fresh `npm ci`, cloud checkout, external embeds, and live deployment were not tested in this pass.
+Google Sheets supplies new uploads, featured profiles, appearances and nonblank posting credits through `npm run sheets:sync`. Existing entries retain local metrics, dates and creator corrections. Download thumbnails separately, run `npm run import`, and preview with `npm run dev`. The default Pages build uses the committed catalog. Notion is optional via `npm run notion:dev` and `npm run notion:build`. The switch preserves credits by post ID and uses Sheets video IDs. See README for authentication and publishing.
+
+## Historical Notion migration notes
 
 ## Notion experiment
 
@@ -91,16 +88,14 @@ On 2026-12-09 a fresh read-only Notion snapshot was validated and compared with 
 
 ## Production cutover (2026-12-09)
 
-Notion is now the production source of truth on `main`. The database ID prefixes were renamed in place (`STVIDEO` → `VIDEO`, `STSHOOT` → `SHOOT`), the remaining hardcoded `STVIDEO-218` titles were updated, and `npm run notion:refresh` regenerated `src/data/notion/gallery.generated.json` with 207 videos, 378 uploads, 163,026,663 views, and 4,716,267 likes (`data/notion/video-id-map.csv` records all 212 legacy-to-`VIDEO-*` mappings). `npm run build` and GitHub Pages deploy the committed Notion snapshot without requiring a Notion API key; `npm run build:csv` / `npm run dev:csv` remain as the CSV fallback. Post-cutover cleanup (retiring temporary migration scripts and unused `Source *` / `Catalog source` fields once embed syncing no longer depends on `Catalog source`) can be done after live verification.
+Notion was previously the production source on `main`. The database ID prefixes were renamed in place (`STVIDEO` → `VIDEO`, `STSHOOT` → `SHOOT`), the remaining hardcoded `STVIDEO-218` titles were updated, and `npm run notion:refresh` regenerated `src/data/notion/gallery.generated.json` with 207 videos, 378 uploads, 163,026,663 views, and 4,716,267 likes (`data/notion/video-id-map.csv` records all 212 legacy-to-`VIDEO-*` mappings). `npm run build` and GitHub Pages deploy the committed Notion snapshot without requiring a Notion API key; `npm run build:csv` / `npm run dev:csv` remain as the CSV fallback. Post-cutover cleanup (retiring temporary migration scripts and unused `Source *` / `Catalog source` fields once embed syncing no longer depends on `Catalog source`) can be done after live verification.
 
 ## Next priorities
 
-1. Keep the existing Sheets/CSV, metrics, and thumbnail pipeline working as a backup until migration is complete and verified. The owner intends Notion to become the sole authoritative source after migration is verified, with Notion-generated VIDEO IDs used in the gallery; retain CSV as a backup until then. Preserve a legacy-to-new ID mapping for continuity during the switch.
-2. Plan and test a lossless migration from the current catalog and shoot data into Notion. Preserve `video_id` / `post_id`, exclusions, original timestamps, metrics, roles, sponsors, thumbnails, cross-post/reupload groupings, and corrections. Verify counts and relationships before switching gallery generation.
-3. Extend the tested Creators model into the migration and gallery. Model booking clients, equal posting creators/coauthors, and appearances separately; keep the posting account where supported. Creators can share videos across their pages without duplicating the main gallery or global totals.
-4. Make adding a video/post easier with a form; derive post IDs from URLs and display dates from exact timestamps where possible. Retain manual correction and validation. Social metrics and thumbnails cannot be assumed available from every platform; Apify imports are optional because credits are limited.
-5. Explore converting Google Calendar shoot invitations into draft shoot records, with deduplication and review before relying on them.
-6. Later: improve modal information hierarchy, social graph, transcript-based topic visualization, and consider Astro migration / clean GitHub Pages URLs on a separate branch. `experiment/creator-word-cloud` contains a fake-data interactive prototype. Decap, Sanity, or no CMS remain options for the broader portfolio; do not assume a migration decision has been made.
+1. Verify cross-post entry in Sheets and build the local visual cross-post editor.
+2. Review how to sync edits to existing rows while preserving local metrics and creator credits.
+3. Explore converting Google Calendar shoot invitations into draft shoot records, with deduplication and review before relying on them.
+4. Later: improve modal information hierarchy, social graph, transcript-based topic visualization, and consider Astro migration / clean GitHub Pages URLs on a separate branch. `experiment/creator-word-cloud` contains a fake-data interactive prototype. Decap, Sanity, or no CMS remain options for the broader portfolio; do not assume a migration decision has been made.
 
 ## Working preferences and boundaries
 
