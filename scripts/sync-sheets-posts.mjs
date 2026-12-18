@@ -103,10 +103,5 @@ if (additions.length) {
 }
 
 console.log(`Added ${additions.length} new upload(s).`);
-try {
-  run('download-fastvideosave-thumbnails.mjs', '--headless');
-} catch (error) {
-  console.warn(`Thumbnail step failed: ${error.message} Missing thumbnails can be retried on the next sync.`);
-}
 run('import-posts.mjs');
 run('posts-status.mjs');

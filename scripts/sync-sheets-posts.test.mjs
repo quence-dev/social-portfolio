@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-test('sync validates before saving and retries failed thumbnails without duplicating uploads', async (t) => {
+test('sync validates before saving and picks up local covers without running the downloader or duplicating uploads', async (t) => {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'sheets-sync-'));
   t.after(() => fs.rm(cwd, { recursive: true, force: true }));
   await fs.mkdir(path.join(cwd, 'scripts'));
@@ -25,20 +25,17 @@ test('sync validates before saving and retries failed thumbnails without duplica
   assert.equal(await fs.readFile(catalog, 'utf8'), original);
 
   await fs.writeFile(input, sheet);
-  await fs.writeFile(downloader, 'process.exit(1);');
+  await fs.writeFile(downloader, "import fs from 'node:fs'; fs.writeFileSync('downloader-ran', 'yes');");
   const first = sync();
   assert.equal(first.status, 0, first.stderr);
   assert.match(first.stdout, /uploads: 2, gallery cards: 1/);
   const saved = await fs.readFile(catalog, 'utf8');
   assert.ok(saved.startsWith(original));
 
-  await fs.writeFile(downloader, `
-    import fs from 'node:fs/promises';
-    if (!process.argv.includes('--headless')) process.exit(1);
-    await fs.mkdir('public/thumbnails', { recursive: true });
-    await fs.writeFile('public/thumbnails/instagram-B.jpg', 'fixture');
-  `);
+  await fs.mkdir(path.join(cwd, 'public/thumbnails'), { recursive: true });
+  await fs.writeFile(path.join(cwd, 'public/thumbnails/instagram-B.jpg'), 'fixture');
   const retry = sync();
+  await assert.rejects(fs.access(path.join(cwd, 'downloader-ran')), { code: 'ENOENT' });
   assert.equal(retry.status, 0, retry.stderr);
   assert.match(retry.stdout, /Added 0 new upload/);
   assert.match(retry.stdout, /uploads: 1, gallery cards: 0/);

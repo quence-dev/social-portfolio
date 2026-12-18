@@ -57,7 +57,10 @@ for (const row of rows) {
     try {
       await thumbnailLink.waitFor({ state: 'visible', timeout: 5_000 });
     } catch {
-      await page.locator('#paste-btn').click();
+      const paste = page.locator('#paste-btn');
+      if (await paste.isVisible() && !await input.inputValue()) {
+        await paste.click({ timeout: 2_000 });
+      }
       await thumbnailLink.waitFor({ state: 'visible', timeout: 60_000 });
     }
 
