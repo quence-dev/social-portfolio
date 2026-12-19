@@ -1,9 +1,9 @@
 {
   "refreshedAt": null,
-  "postCount": 389,
+  "postCount": 393,
   "metricCoverage": {
-    "views": 298,
-    "likes": 294
+    "views": 303,
+    "likes": 299
   },
   "videos": [
     {
@@ -27,6 +27,22 @@
           "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
           "views": 231000,
           "likes": 5548
+        },
+        {
+          "videoId": "video-0226",
+          "postId": "twitter-2133940998153580814",
+          "url": "https://x.com/the_varunrana/status/2133940998153580814",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-15",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 57500,
+          "likes": 273
         }
       ],
       "creator": "Varun Rana",
@@ -37,8 +53,8 @@
       "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
       "publishDate": "2026-12-15",
       "shootDate": "2026-12-15",
-      "views": 231000,
-      "likes": 5548
+      "views": 288500,
+      "likes": 5821
     },
     {
       "videoId": "video-0224",
@@ -111,6 +127,22 @@
       "posts": [
         {
           "videoId": "video-0215",
+          "postId": "twitter-2130126439416504506",
+          "url": "https://x.com/the_varunrana/status/2130126439416504506",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-04",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 15100,
+          "likes": 129
+        },
+        {
+          "videoId": "video-0215",
           "postId": "instagram-Dgq6lOctRUQ",
           "url": "https://www.instagram.com/reel/Dgq6lOctRUQ",
           "platform": "instagram",
@@ -134,8 +166,8 @@
       "thumbnail": "/thumbnails/instagram-Dgq6lOctRUQ.jpg",
       "publishDate": "2026-12-04",
       "shootDate": "2026-12-04",
-      "views": null,
-      "likes": null
+      "views": 15100,
+      "likes": 129
     },
     {
       "videoId": "video-0207",
@@ -237,25 +269,25 @@
         },
         {
           "videoId": "video-0213",
-          "postId": "tiktok-7715216550894079246",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7715216550894079246",
-          "platform": "tiktok",
+          "postId": "twitter-2128625607705612321",
+          "url": "https://x.com/the_varunrana/status/2128625607705612321",
+          "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-11-24",
-          "publishDate": null,
+          "publishDate": "2026-12-03",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
           "thumbnail": null,
-          "views": null,
-          "likes": null
+          "views": 9555,
+          "likes": 118
         },
         {
           "videoId": "video-0213",
-          "postId": "twitter-2128625607705612321",
-          "url": "https://x.com/the_varunrana/status/2128625607705612321",
-          "platform": "twitter",
+          "postId": "tiktok-7715216550894079246",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7715216550894079246",
+          "platform": "tiktok",
           "creator": "Varun Rana",
           "shootDate": "2026-11-24",
           "publishDate": null,
@@ -292,8 +324,8 @@
       "thumbnail": "/thumbnails/instagram-DggQuLqqNwM.jpg",
       "publishDate": "2026-11-24",
       "shootDate": "2026-11-24",
-      "views": 398000,
-      "likes": 10800
+      "views": 407555,
+      "likes": 10918
     },
     {
       "videoId": "video-0225",
@@ -313,6 +345,22 @@
           "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
           "views": 2600000,
           "likes": 117000
+        },
+        {
+          "videoId": "video-0225",
+          "postId": "twitter-2131153172253016506",
+          "url": "https://x.com/the_varunrana/status/2131153172253016506",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 196800,
+          "likes": 2700
         }
       ],
       "creator": "Varun Rana",
@@ -323,8 +371,8 @@
       "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
       "publishDate": "2026-11-24",
       "shootDate": "2026-11-24",
-      "views": 2600000,
-      "likes": 117000
+      "views": 2796800,
+      "likes": 119700
     },
     {
       "videoId": "video-0203",
@@ -2382,6 +2430,22 @@
       "posts": [
         {
           "videoId": "video-0223",
+          "postId": "twitter-2133258606120452550",
+          "url": "https://x.com/the_varunrana/status/2133258606120452550",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 19400,
+          "likes": 141
+        },
+        {
+          "videoId": "video-0223",
           "postId": "instagram-DhBLAVuOUaV",
           "url": "https://www.instagram.com/reel/DhBLAVuOUaV/",
           "platform": "instagram",
@@ -2405,8 +2469,8 @@
       "thumbnail": "/thumbnails/instagram-DhBLAVuOUaV.jpg",
       "publishDate": "2026-10-22",
       "shootDate": "2026-10-22",
-      "views": null,
-      "likes": null
+      "views": 19400,
+      "likes": 141
     },
     {
       "videoId": "video-0160",
