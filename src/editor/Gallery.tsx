@@ -8,6 +8,7 @@ import { faXTwitter } from '@fortawesome/free-brands-svg-icons/faXTwitter';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
 import type { EditorVideo } from './types';
 import './gallery.css';
+import Calendar from './Calendar';
 
 const logos = new Map([
   ['Instagram', faInstagram], ['TikTok', faTiktok], ['YouTube', faYoutube],
@@ -54,6 +55,7 @@ interface GalleryProps {
 }
 
 export default function Gallery({ videos, onSelect }: GalleryProps) {
+  const [calendar, setCalendar] = useState(false);
   const [search, setSearch] = useState('');
   const [creator, setCreator] = useState('');
   const [date, setDate] = useState('all');
@@ -71,7 +73,7 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
 
   for (const video of videos) {
     const day = video[dateKey] ?? '';
-    if (date !== 'all' && date !== day) continue;
+    if (!calendar && date !== 'all' && date !== day) continue;
     if (creator && !creditedNames(video).includes(creator)) continue;
     if (query && ![
       video.videoId, ...creditedNames(video), ...video.sponsors,
@@ -84,6 +86,10 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
     total++;
   }
 
+  const days = dates.filter(day => groups.has(day));
+  const selected = groups.has(date) ? date : days[0];
+  const showCalendar = calendar && total > 0;
+
   function clearFilters() {
     setSearch('');
     setCreator('');
@@ -94,12 +100,21 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
     <main className="editor-gallery">
       <header className="eg-heading">
         <h1>Cross-post editor</h1>
-        <span role="status">
+        <div className="eg-view" role="group" aria-label="Gallery view">
+          {([false, true] as const).map(mode => (
+            <button type="button" key={String(mode)} aria-pressed={calendar === mode}
+              onClick={() => {
+                if (calendar && !mode) setDate('all');
+                setCalendar(mode);
+              }}>{mode ? 'Calendar' : 'Grid'}</button>
+          ))}
+        </div>
+      </header>
+      <div className="eg-count" role="status">
           {total === videos.length ? total : `${String(total)} of ${String(videos.length)}`}
           {videos.length === 1 ? ' video' : ' videos'}
-        </span>
-      </header>
-      <div className="eg-filters" role="search" aria-label="Find a video">
+      </div>
+      <div className="eg-filters" data-calendar={calendar} role="search" aria-label="Find a video">
         <label>
           Search
           <input type="search" placeholder="Caption, creator, video ID or URL"
@@ -116,7 +131,7 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
             {creators.map(name => <option key={name}>{name}</option>)}
           </select>
         </label>
-        <label>
+        {!calendar && <label>
           {dateKey === 'shootDate' ? 'Shoot date' : 'Upload date'}
           <select value={date} onChange={event => {
             setDate(event.target.value);
@@ -124,7 +139,7 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
             <option value="all">All {dateName} dates</option>
             {dates.map(day => <option key={day} value={day}>{dateLabel(day)}</option>)}
           </select>
-        </label>
+        </label>}
         <button type="button" onClick={clearFilters}
           disabled={!search && !creator && date === 'all'}>Clear filters</button>
       </div>
@@ -145,35 +160,39 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
       {!total && <p className="eg-empty">
         {videos.length ? 'No videos match your filters.' : 'No videos in the catalog yet.'}
       </p>}
-      <div className="eg-grid">
-        {dates.map(day => {
-          const group = groups.get(day);
-          if (!group) return null;
-          return (
-            <section key={day} style={{ '--items': group.length } as CSSProperties}>
-              <h2>{dateLabel(day)}</h2>
-              <div className="eg-cards">
-                {group.map(video => (
-                  <button type="button" key={video.videoId} className="eg-card"
-                    aria-haspopup="dialog" onClick={() => {
-                      onSelect(video);
-                    }}>
-                    <span className="eg-cover">
-                      {video.thumbnail ? (
-                        <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
-                      ) : <span className="eg-placeholder">No thumbnail</span>}
-                      <span className="eg-credit">
-                        <strong>{video.creator}</strong>
-                        <span>{video.videoId}</span>
+      <div className={showCalendar ? 'ec-layout' : undefined}>
+        {showCalendar && <Calendar groups={groups} days={days} selected={selected}
+          onSelect={setDate} label={dateLabel} />}
+        <div className="eg-grid" aria-live={showCalendar ? 'polite' : 'off'}>
+          {(showCalendar ? [selected] : days).map(day => {
+            const group = groups.get(day);
+            if (!group) return null;
+            return (
+              <section key={day} style={{ '--items': group.length } as CSSProperties}>
+                <h2>{dateLabel(day)}</h2>
+                <div className="eg-cards">
+                  {group.map(video => (
+                    <button type="button" key={video.videoId} className="eg-card"
+                      aria-haspopup="dialog" onClick={() => {
+                        onSelect(video);
+                      }}>
+                      <span className="eg-cover">
+                        {video.thumbnail ? (
+                          <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
+                        ) : <span className="eg-placeholder">No thumbnail</span>}
+                        <span className="eg-credit">
+                          <strong>{video.creator}</strong>
+                          <span>{video.videoId}</span>
+                        </span>
                       </span>
-                    </span>
-                    <Platforms video={video} />
-                  </button>
-                ))}
-              </div>
-            </section>
-          );
-        })}
+                      <Platforms video={video} />
+                    </button>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </div>
       </div>
     </main>
   );

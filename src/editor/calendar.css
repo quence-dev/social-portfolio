@@ -1,0 +1,85 @@
+.eg-heading { align-items: center; }
+.eg-count { margin-top: 6px; }
+.eg-view {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.eg-view button, .eg-calendar :is(button, select) {
+  cursor: pointer;
+  font: 500 .9rem var(--font-sans);
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+}
+.eg-view button[aria-pressed=true], .eg-calendar button[aria-pressed=true] {
+  color: var(--bg);
+  background: var(--accent);
+}
+.eg-view button:hover, .eg-calendar button:enabled:hover {
+  outline: 1px solid var(--accent);
+}
+.eg-filters[data-calendar=true] { grid-template-columns: 2fr 1fr auto; }
+.ec-layout {
+  display: grid;
+  grid-template-columns: minmax(355px, 43%) 1fr;
+  align-items: start;
+  gap: clamp(16px, 3vw, 40px);
+}
+.ec-layout .eg-grid { --columns: 3; }
+.ec-month, .ec-key, .ec-key span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ec-month select {
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 6px;
+  background: var(--bg);
+}
+.ec-month button { font-size: 1.6rem; line-height: 1; }
+.ec-month button:disabled { opacity: .25; cursor: default; }
+.ec-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, .5vw, 7px);
+  text-align: center;
+}
+.ec-days > span, .ec-key { font: .75rem var(--font-mono); color: var(--muted); }
+.ec-days > span { padding: 10px 0 6px; }
+.ec-days button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 5px 0;
+  gap: 3px;
+  font: .875rem var(--font-mono);
+  background: var(--surface);
+  min-height: clamp(49px, 5vw, 70px);
+}
+.ec-days button:disabled { background: transparent; color: #827e76; cursor: default; }
+.eg-calendar small {
+  border-radius: 12px;
+  padding: 1px 6px;
+  font: 500 .7rem var(--font-mono);
+  background: #30402d;
+  color: var(--accent);
+}
+.ec-key { margin-top: 12px; flex-wrap: wrap; }
+.ec-key button { font-size: .8rem; padding: 7px; border: 1px solid var(--border); }
+@media (max-width: 860px) {
+  .ec-layout { grid-template-columns: minmax(0, 1fr); }
+  .eg-filters[data-calendar=true] { grid-template-columns: 1fr auto; }
+  .eg-filters[data-calendar=true] button { grid-column: auto; }
+}
+@media (max-width: 600px) {
+  .eg-heading h1 { font-size: clamp(1.25rem, 5.6vw, 1.75rem); }
+  .eg-view button { font-size: .8125rem; padding: 9px 8px; }
+  .eg-filters[data-calendar=true] { margin-block: 12px 18px; }
+  .ec-layout { gap: 20px; }
+}

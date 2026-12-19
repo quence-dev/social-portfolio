@@ -39,7 +39,7 @@ body { margin: 0; }
   line-height: 1.06;
 }
 
-.eg-heading span, .eg-credit > span, .eg-placeholder {
+.eg-count, .eg-credit > span, .eg-placeholder {
   font: 400 .8125rem/1.4 var(--font-mono);
   color: var(--muted);
 }
