@@ -3,6 +3,7 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { createRoot } from 'react-dom/client';
 import { findDuplicate, metric, nextVideoId, parsePostUrl, prepareRow } from '../../scripts/editor-url.mjs';
 import PlatformIcon from './PlatformIcon';
+import { SaveProgress, useSheetSave } from './useSheetSave';
 import PeopleInput, { normalizeNames } from './PeopleInput';
 import EditPost from './EditPost';
 import Gallery from './Gallery';
@@ -100,22 +101,6 @@ interface PreviewProps {
   onClose: () => void;
 }
 
-function SaveProgress() {
-  const [seconds, setSeconds] = useState(0);
-  useEffect(() => {
-    const start = performance.now();
-    const timer = window.setInterval(() => {
-      setSeconds(Math.floor((performance.now() - start) / 1000));
-    }, 1000);
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, []);
-  return seconds >= 3 && <small>
-    Waiting for Google Sheets · {seconds}s. Keep this window open.
-  </small>;
-}
-
 function Preview(props: PreviewProps) {
   const { video, shoot, catalog, onClose, onCopy, onSaved, onEdit, needsRefresh } = props;
   const [showForm, setShowForm] = useState(Boolean(shoot));
@@ -145,35 +130,13 @@ function Preview(props: PreviewProps) {
   const match = findDuplicate(url, catalog.uploads);
   const row = target && prepareRow(target, url, posters, catalog, { likes, views, appearances });
 
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
-  async function save() {
-    if (!target || !parsed || !catalog.destination || saving || !row) return;
-    const label = `${parsed.postId} to ${target.videoId}`;
-    if (shoot && !window.confirm(`Add ${label} in Posts (workbook …${catalog.destination.slice(-6)})?\n${url}`)) return;
-    const started = performance.now();
-    setSaving(true);
-    setError('');
-    try {
-      const response = await fetch('/posts', {
-        method: 'POST',
-        headers: { 'X-Local-Editor': '1', 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          confirmed: true, destination: catalog.destination, headers: catalog.headers,
-          videoId: target.videoId, shared: target.shared, shootId: shoot?.id,
-          url, posters, likes, views, roles, sponsors, appearances,
-        }),
-      });
-      const result = await response.json() as { saved?: boolean; error?: string };
-      if (response.ok && result.saved) {
-        const seconds = ((performance.now() - started) / 1000).toFixed(1);
-        onSaved(`Added ${label} in ${seconds}s.`);
-      } else setError(result.error ?? 'Check Posts before retrying.');
-    } catch {
-      setError('Connection lost. Check Posts and refresh before retrying.');
-    } finally {
-      setSaving(false);
-    }
+  const { saving, error, submit } = useSheetSave(catalog, onSaved);
+  function save() {
+    if (!target || !parsed || !row) return;
+    void submit({
+      videoId: target.videoId, shared: target.shared, shootId: shoot?.id,
+      url, posters, likes, views, roles, sponsors, appearances,
+    }, `Added ${parsed.postId} to ${target.videoId}`);
   }
 
   useEffect(() => {
@@ -308,12 +271,12 @@ function Preview(props: PreviewProps) {
               {video && <>Copies {video.shared?.creator}, shoot date, roles and sponsors. </>}
               Include is checked. Publish date stays blank.
               {shoot && ' This ID is not reserved.'}
-              {video && catalog.destination && !copied &&
+              {catalog.destination && !copied &&
                 <> Saves directly to Posts in …{catalog.destination.slice(-6)}.</>}
             </small>
-            {catalog.destination && !copied && <button type="button" className="copy" onClick={() => {
-              void save();
-            }}>{saving ? 'Saving to Google Sheets…' : 'Save to Google Sheets'}</button>}
+            {catalog.destination && !copied && <button type="button" className="copy" onClick={save}>
+              {saving ? 'Saving to Google Sheets…' : 'Save to Google Sheets'}
+            </button>}
             {saving && <SaveProgress />}
             {error && <p className="warning" role="alert">{error}</p>}
             <CopyRow key={row} row={row} onCopy={() => {

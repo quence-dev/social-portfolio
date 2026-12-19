@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { metric } from '../../scripts/editor-url.mjs';
+import { SaveProgress, useSheetSave } from './useSheetSave';
 import PeopleInput from './PeopleInput';
 import type { Catalog, EditablePost } from './types';
 
@@ -14,15 +15,14 @@ interface Props {
 export default function EditPost({ catalog, original, onClose, onSaved }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [values, setValues] = useState(original.values);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
+  const { saving, error, clearError, submit } = useSheetSave(catalog, onSaved);
   const changes = Object.entries(values).filter(([key, value]) =>
     value !== original.values[key as keyof typeof values]);
   const invalid = changes.some(([key, value]) =>
     (key === 'likes' || key === 'views') && metric(value) === null);
   function update(key: keyof typeof values, value: string) {
     setValues(previous => ({ ...previous, [key]: value }));
-    setError('');
+    clearError();
   }
   useEffect(() => {
     const element = dialog.current;
@@ -32,28 +32,9 @@ export default function EditPost({ catalog, original, onClose, onSaved }: Props)
     };
   }, []);
 
-  async function save() {
-    const fields = changes.map(([key]) => key.replace(/_/g, ' ')).join(', ');
-    if (!catalog.destination) return;
-    if (!window.confirm(`Update ${fields} for ${original.postId} in …${catalog.destination.slice(-6)}?`)) return;
-    setSaving(true);
-    try {
-      const response = await fetch('/posts', {
-        method: 'POST',
-        headers: { 'X-Local-Editor': '1', 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          confirmed: true, destination: catalog.destination, headers: catalog.headers,
-          original, changes: Object.fromEntries(changes),
-        }),
-      });
-      const result = await response.json() as { saved?: boolean; error?: string };
-      if (response.ok && result.saved) onSaved(`Updated ${original.postId}.`);
-      else setError(result.error ?? 'Check Posts before retrying.');
-    } catch {
-      setError('Connection lost. Check Posts and refresh before retrying.');
-    } finally {
-      setSaving(false);
-    }
+  function save() {
+    if (!changes.length || invalid) return;
+    void submit({ original, changes: Object.fromEntries(changes) }, `Updated ${original.postId}`);
   }
 
   return (
@@ -118,9 +99,13 @@ export default function EditPost({ catalog, original, onClose, onSaved }: Props)
         <small>Sync keeps higher counts. Blank publish dates use local data.</small>
         {invalid && <small className="warning" role="alert">Enter whole numbers or leave blank.</small>}
         {error && <p className="warning" role="alert">{error}</p>}
-        <button className="copy" type="button" disabled={!changes.length || invalid} onClick={() => {
-          void save();
-        }}>{saving ? 'Saving…' : 'Save changes'}</button>
+        {catalog.destination && <small>
+          Saves directly to Posts in …{catalog.destination.slice(-6)}.
+        </small>}
+        <button className="copy" type="button" disabled={!changes.length || invalid} onClick={save}>
+          {saving ? 'Saving to Google Sheets…' : 'Save changes'}
+        </button>
+        {saving && <SaveProgress />}
       </fieldset>
     </dialog>
   );
