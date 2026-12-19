@@ -52,8 +52,8 @@ if (profiles || additions.length || updatedMetrics || edits.length) {
   run('import-posts.mjs', '--check');
 }
 
-for (const { postId, field } of edits) console.log(`Updated ${field} for ${postId}.`);
+if (edits.length) console.log(`Updated ${edits.length} metadata field(s) on existing uploads.`);
 console.log(`Added ${additions.length} new upload(s).`);
 console.log(`Updated ${updatedMetrics} view or like count(s) on existing uploads.`);
 run('import-posts.mjs');
-run('posts-status.mjs');
+run('posts-status.mjs', '--summary');

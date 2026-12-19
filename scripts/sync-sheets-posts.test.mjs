@@ -40,6 +40,12 @@ test('sync validates before saving and picks up local covers without running the
   const first = sync();
   assert.equal(first.status, 0, first.stderr);
   assert.match(first.stdout, /uploads: 2, gallery cards: 1/);
+  assert.match(first.stdout, /npm run posts:status/);
+  assert.doesNotMatch(first.stdout, /instagram-[AB]|https?:/);
+  const details = spawnSync(process.execPath, ['scripts/posts-status.mjs'], { cwd, encoding: 'utf8' });
+  assert.equal(details.status, 0, details.stderr);
+  assert.match(details.stdout, /instagram-A: thumbnail/);
+  assert.match(details.stdout, /https:\/\/instagram.com\/reel\/B/);
   const gallery = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
   const video = gallery.videos[0];
   const added = video.posts.find((post) => post.postId === 'instagram-B');
@@ -85,6 +91,8 @@ test('existing row edits reach the gallery without additions or metric changes',
       `instagram-A,https://instagram.com/reel/A,videographer,${include},2/1/2026,New\n`);
     const result = sync();
     assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /metadata field/);
+    assert.doesNotMatch(result.stdout, /instagram-A/);
     const { videos } = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
     if (include === 'FALSE') assert.equal(videos.length, 0);
     else {

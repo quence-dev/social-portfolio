@@ -13,10 +13,12 @@ const missing = posts.map((post) => {
 
 console.log(`\n${posts.length} included posts; ${missing.length} have missing data.`);
 console.log(`Missing thumbnails — uploads: ${posts.filter((post) => !post.thumbnail).length}, gallery cards: ${gallery.videos.filter((video) => !video.thumbnail).length}.`);
-for (const { post, fields } of missing) {
-  console.log(`\n${post.postId}: ${fields.join(', ')}\n  ${post.url}`);
-}
-if (missing.length) {
+if (missing.length && process.argv.includes('--summary')) {
+  console.log('Run npm run posts:status for per-upload details.');
+} else if (missing.length) {
+  for (const { post, fields } of missing) {
+    console.log(`\n${post.postId}: ${fields.join(', ')}\n  ${post.url}`);
+  }
   console.log('\nThumbnails: add <post_id>.jpg to public/thumbnails/.');
   console.log('Metrics: npm run metrics:instagram -- --input "/path/to/export.json"');
   console.log('Run npm run posts:status again after changes. Some posts do not expose likes.');
