@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { createRoot } from 'react-dom/client';
 import { findDuplicate, parsePostUrl, prepareRow } from '../../scripts/editor-url.mjs';
 import Gallery from './Gallery';
@@ -69,9 +70,14 @@ function Preview({ video, catalog, onClose }: PreviewProps) {
     <dialog ref={dialog} aria-labelledby="title" onClose={onClose}>
       <header>
         <h2 id="title">Video details</h2>
-        <button type="button" onClick={() => {
-          dialog.current?.close();
-        }}>Close</button>
+        <button type="button" className="close" aria-label="Close video details"
+          onClick={() => {
+            dialog.current?.close();
+          }}>
+          <svg viewBox={[0, 0, faXmark.icon[0], faXmark.icon[1]].join(' ')} aria-hidden="true">
+            <path d={typeof faXmark.icon[4] === 'string' ? faXmark.icon[4] : faXmark.icon[4].join(' ')} />
+          </svg>
+        </button>
       </header>
       <div className="target">
         {video.thumbnail && <img src={video.thumbnail} alt="" />}

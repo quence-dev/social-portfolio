@@ -37,6 +37,18 @@ dialog {
 }
 dialog::backdrop { background: rgb(0 0 0 / .74); }
 dialog h3 { margin: 18px 0 -6px; font-size: 1.1rem; }
+dialog .close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -12px -6px 0;
+  padding: 0;
+  color: var(--text);
+  opacity: .75;
+}
+dialog .close svg { width: 18px; height: 18px; fill: currentColor; }
+dialog .close:is(:hover, :focus-visible) { opacity: 1; }
 dialog h2 { margin: 0; letter-spacing: -.04em; }
 .target { margin-top: 20px; gap: 18px; }
 .target img { width: 80px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
