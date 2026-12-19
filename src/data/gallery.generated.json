@@ -2,8 +2,8 @@
   "refreshedAt": null,
   "postCount": 389,
   "metricCoverage": {
-    "views": 296,
-    "likes": 292
+    "views": 298,
+    "likes": 294
   },
   "videos": [
     {
@@ -25,8 +25,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
-          "views": 147000,
-          "likes": 3556
+          "views": 231000,
+          "likes": 5548
         }
       ],
       "creator": "Varun Rana",
@@ -37,8 +37,8 @@
       "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
       "publishDate": "2026-12-15",
       "shootDate": "2026-12-15",
-      "views": 147000,
-      "likes": 3556
+      "views": 231000,
+      "likes": 5548
     },
     {
       "videoId": "video-0224",
@@ -232,8 +232,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DggQuLqqNwM.jpg",
-          "views": null,
-          "likes": null
+          "views": 398000,
+          "likes": 10800
         },
         {
           "videoId": "video-0213",
@@ -292,8 +292,8 @@
       "thumbnail": "/thumbnails/instagram-DggQuLqqNwM.jpg",
       "publishDate": "2026-11-24",
       "shootDate": "2026-11-24",
-      "views": null,
-      "likes": null
+      "views": 398000,
+      "likes": 10800
     },
     {
       "videoId": "video-0225",
@@ -311,8 +311,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
-          "views": null,
-          "likes": null
+          "views": 2600000,
+          "likes": 117000
         }
       ],
       "creator": "Varun Rana",
@@ -323,8 +323,8 @@
       "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
       "publishDate": "2026-11-24",
       "shootDate": "2026-11-24",
-      "views": null,
-      "likes": null
+      "views": 2600000,
+      "likes": 117000
     },
     {
       "videoId": "video-0203",
