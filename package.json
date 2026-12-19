@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "editor": "node scripts/editor.mjs",
     "build": "npm run import && vite build",
     "lint": "eslint src scripts",
     "test": "npm run import && node --test scripts/*.test.mjs",

@@ -1,0 +1,166 @@
+import { useState, type CSSProperties } from 'react';
+import { faFacebook } from '@fortawesome/free-brands-svg-icons/faFacebook';
+import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
+import { faLinkedin } from '@fortawesome/free-brands-svg-icons/faLinkedin';
+import { faThreads } from '@fortawesome/free-brands-svg-icons/faThreads';
+import { faTiktok } from '@fortawesome/free-brands-svg-icons/faTiktok';
+import { faXTwitter } from '@fortawesome/free-brands-svg-icons/faXTwitter';
+import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
+import type { EditorVideo } from './types';
+import './gallery.css';
+
+const logos = new Map([
+  ['Instagram', faInstagram], ['TikTok', faTiktok], ['YouTube', faYoutube],
+  ['LinkedIn', faLinkedin], ['Facebook', faFacebook], ['Threads', faThreads],
+  ['X', faXTwitter], ['Twitter', faXTwitter], ['X / Twitter', faXTwitter],
+]);
+
+const formatDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+
+function shootLabel(date: string) {
+  return date ? formatDate.format(new Date(date)) : 'No shoot date';
+}
+
+function creditedNames(video: EditorVideo) {
+  return [video.creator, ...video.posts.flatMap(post => post.postingCreators)];
+}
+
+function Platforms({ video }: { video: EditorVideo }) {
+  const counts = new Map<string, number>();
+  for (const { platform } of video.posts) {
+    counts.set(platform, (counts.get(platform) ?? 0) + 1);
+  }
+  return (
+    <span className="eg-platforms">
+      {[...counts].map(([platform, count]) => {
+        const icon = logos.get(platform)?.icon;
+        const label = count > 1 ? `${platform} × ${String(count)}` : platform;
+        return (
+          <span key={platform} title={label}>
+            {icon ? (
+              <svg role="img" aria-label={platform} viewBox={[0, 0, icon[0], icon[1]].join(' ')}>
+                <path d={typeof icon[4] === 'string' ? icon[4] : icon[4].join(' ')} />
+              </svg>
+            ) : platform}
+            {count > 1 && `×${String(count)}`}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+interface GalleryProps {
+  videos: EditorVideo[];
+  onSelect: (video: EditorVideo) => void;
+}
+
+export default function Gallery({ videos, onSelect }: GalleryProps) {
+  const [search, setSearch] = useState('');
+  const [creator, setCreator] = useState('');
+  const [date, setDate] = useState('all');
+  const query = search.trim().toLowerCase();
+  const creators = [...new Set(videos.flatMap(creditedNames))].sort();
+  const dates = [...new Set(videos.map(video => video.shootDate ?? ''))].sort().reverse();
+  const groups = new Map<string, EditorVideo[]>();
+  let total = 0;
+
+  for (const video of videos) {
+    const day = video.shootDate ?? '';
+    if (date !== 'all' && date !== day) continue;
+    if (creator && !creditedNames(video).includes(creator)) continue;
+    if (query && ![
+      video.videoId, ...creditedNames(video), ...video.sponsors,
+      ...video.posts.flatMap(post => [post.postId, post.url, post.caption]),
+    ].some(value => value.toLowerCase().includes(query))) continue;
+
+    const group = groups.get(day) ?? [];
+    group.push(video);
+    groups.set(day, group);
+    total++;
+  }
+
+  function clearFilters() {
+    setSearch('');
+    setCreator('');
+    setDate('all');
+  }
+
+  return (
+    <main className="editor-gallery">
+      <header className="eg-heading">
+        <h1>Cross-post editor</h1>
+        <span role="status">
+          {total === videos.length ? total : `${String(total)} of ${String(videos.length)}`}
+          {videos.length === 1 ? ' video' : ' videos'}
+        </span>
+      </header>
+      <div className="eg-filters" role="search" aria-label="Find a video">
+        <label>
+          Search
+          <input type="search" placeholder="Caption, creator, video ID or URL"
+            value={search} onChange={event => {
+              setSearch(event.target.value);
+            }} />
+        </label>
+        <label>
+          Creator
+          <select value={creator} onChange={event => {
+            setCreator(event.target.value);
+          }}>
+            <option value="">All creators</option>
+            {creators.map(name => <option key={name}>{name}</option>)}
+          </select>
+        </label>
+        <label>
+          Shoot date
+          <select value={date} onChange={event => {
+            setDate(event.target.value);
+          }}>
+            <option value="all">All shoot dates</option>
+            {dates.map(day => <option key={day} value={day}>{shootLabel(day)}</option>)}
+          </select>
+        </label>
+        <button type="button" onClick={clearFilters}
+          disabled={!search && !creator && date === 'all'}>Clear filters</button>
+      </div>
+
+      {!total && <p className="eg-empty">
+        {videos.length ? 'No videos match your filters.' : 'No videos in the catalog yet.'}
+      </p>}
+      <div className="eg-grid">
+        {dates.map(day => {
+          const group = groups.get(day);
+          if (!group) return null;
+          return (
+            <section key={day} style={{ '--items': group.length } as CSSProperties}>
+              <h2>{shootLabel(day)}</h2>
+              <div className="eg-cards">
+                {group.map(video => (
+                  <button type="button" key={video.videoId} className="eg-card"
+                    aria-haspopup="dialog" onClick={() => {
+                      onSelect(video);
+                    }}>
+                    <span className="eg-cover">
+                      {video.thumbnail ? (
+                        <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
+                      ) : <span className="eg-placeholder">No thumbnail</span>}
+                      <span className="eg-credit">
+                        <strong>{video.creator}</strong>
+                        <span>{video.videoId}</span>
+                      </span>
+                    </span>
+                    <Platforms video={video} />
+                    <span className="eg-action"><span aria-hidden="true">+</span> Add cross-post</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </main>
+  );
+}

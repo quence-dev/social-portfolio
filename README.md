@@ -52,6 +52,27 @@ Add `views` and/or `likes` to Posts. Enter whole numbers per upload, including z
 
 Sync keeps the higher count for each metric independently. A stale Sheets value cannot lower a saved count. Zero fills an unknown count. To correct an overcount, fix both the sheet and the local CSV. The separate `posts:merge` command remains append-only.
 
+## Local cross-post editor
+
+Run `npm run editor` and open [the editor](http://127.0.0.1:5173/). It uses the same port as `npm run dev`. Stop the other server with Ctrl+C first. This separate Vite entry runs only on loopback. GitHub Pages gets the normal portfolio.
+
+1. Search by caption, creator, video ID, sponsor or upload URL. Filter by posting creator or shoot date. Each card represents one finished video in the generated local gallery. A count beside an icon means the platform has multiple uploads.
+2. Choose **Add cross-post** and paste a direct Instagram, YouTube, TikTok, X, LinkedIn, Threads or Facebook Reel link. Check the detected ID and the existing upload links. A new ID on an existing platform is a valid re-upload. Short LinkedIn URLs cannot be matched to a different destination URL without resolving them.
+3. Optionally enter the new posting creators using comma-separated names from People. **Copy Posts row** prepares a tab-separated row using the current Posts headers. Paste into column A of a completely blank Posts row. Check the values before moving on. The editor never writes to Sheets.
+4. Close the dialog and click **Refresh** after pasting. Refresh rereads Sheets for duplicate detection and captions. Run `npm run sheets:sync` to update the actual gallery cards and platform counts, then refresh again. Thumbnails still use the separate download workflow.
+
+The editor reuses the sync credentials above with Viewer access. Each load checks local and live uploads, including excluded and unsynced rows. The check is a snapshot. Changes made after loading require a refresh. Without Sheets, browsing and local duplicate warnings still work. Row copying requires a matching live post and video ID, plus the expected column names. The draft copies creator, shoot date, roles and sponsors from the first matching upload in gallery order. It sets include to TRUE and leaves metrics, publication date, captions, appearances and other upload-specific fields empty. Live captions stay out of the public catalog.
+
+### Enabling direct Google Sheets saves later
+
+No permission changes are needed for the preview. First test direct saves against a copy of the workbook.
+
+1. In the spreadsheet, click **Share**, find the existing service account by its email and switch **Viewer** to **Editor**. Save the change. Reuse the current local key. No Google Cloud project IAM role change is needed. [Google Drive sharing](https://support.google.com/drive/answer/2494822?hl=en)
+2. File access covers the workbook. Restrict edits to People, Shoots and other sensitive ranges using **Data → Protect sheets and ranges**. Keep the key on the local machine. For stronger isolation, use a separate writer account and leave the reader as Viewer. [Sheets scopes](https://developers.google.com/workspace/sheets/api/scopes)
+3. Implement a local, same-origin save endpoint with an explicit confirmation. Only this handler should request `https://www.googleapis.com/auth/spreadsheets`. Keep browsing and `sheets:sync` on `spreadsheets.readonly`. Granting Editor alone does not enable saves.
+4. Serialize local saves. Reread Posts and verify the video, URL, normalized upload ID and header order immediately before each append. Reject duplicate IDs or URLs. Look up the Posts table by its current metadata and use [appendCells with tableId](https://developers.google.com/workspace/sheets/api/guides/tables) in [spreadsheets.batchUpdate](https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets/batchUpdate) with `fields: "userEnteredValue"`. Supply typed values including the ID and include checkbox. [API edits do not trigger Apps Script onEdit](https://developers.google.com/apps-script/guides/triggers).
+5. Reread after a timeout before retrying. Test double submission, a concurrent manual edit and permissions failure. Check that the new row belongs to the table, existing cells stay intact and a subsequent sync adds just one upload. Separate writers can still race. Revert the account to Viewer when write access is no longer required.
+
 ## Creator profiles
 
 Edit **People** in Sheets. Live sync regenerates `src/data/creator-profiles.json` even when there are no new uploads. Only checked **Featured** profiles are exported. A profile appears on the Creators page when it has an included video. Instagram is optional. Image paths point to files under `public/pfp/`, for example `/pfp/alberta.tech.jpg`.
@@ -140,8 +161,8 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 
 1. **Working in Sheets.** Pasting a URL in `Content Creation - Shoots` → `URL(s)` appends an editable `Posts` row using Apps Script. It assigns the next `video-####`, skips duplicates, copies `Other Actors` to `tagged_accounts`, and shows a toast. Cross-posts share the finished video's ID.
 2. **Verify `npm run sheets:sync` against live Sheets.** Check appended rows, preserved metrics and manually downloaded Instagram covers in the CSV preview.
-3. **Build the local admin view.** Group finished videos by shoot date and show a local thumbnail, video ID, and existing platform uploads on each card. Add an **Add cross-post** action that previews the target video, detects the platform, and checks for duplicate URLs and post IDs.
-4. **Save and preview separately.** Use a local process with Google authorization to append one row to the editable repost area with the selected Sheets video ID. Carry over applicable shared details, such as roles and sponsors, while keeping posting credit, publish date, and metrics specific to the new upload. Verify that retrying a save does not create a duplicate. Use the same sync command to refresh the local preview and keep credentials outside the public build.
+3. **Local editor preview available.** Run `npm run editor` to search, check duplicates and copy a cross-post row. See [Local cross-post editor](#local-cross-post-editor).
+4. **Add direct saves after preview review.** Test an explicit, duplicate-checked table append on a copy of the spreadsheet. Keep gallery sync separate.
 5. Verify a real cross-post end to end and review existing-row differences before adding any automatic updates.
 
 ### Existing roadmap
