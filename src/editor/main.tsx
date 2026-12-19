@@ -100,6 +100,22 @@ interface PreviewProps {
   onClose: () => void;
 }
 
+function SaveProgress() {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const start = performance.now();
+    const timer = window.setInterval(() => {
+      setSeconds(Math.floor((performance.now() - start) / 1000));
+    }, 1000);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, []);
+  return seconds >= 3 && <small>
+    Waiting for Google Sheets · {seconds}s. Keep this window open.
+  </small>;
+}
+
 function Preview(props: PreviewProps) {
   const { video, shoot, catalog, onClose, onCopy, onSaved, onEdit, needsRefresh } = props;
   const [showForm, setShowForm] = useState(Boolean(shoot));
@@ -134,7 +150,8 @@ function Preview(props: PreviewProps) {
   async function save() {
     if (!target || !parsed || !catalog.destination || saving || !row) return;
     const label = `${parsed.postId} to ${target.videoId}`;
-    if (!window.confirm(`Add ${label} in Posts (workbook …${catalog.destination.slice(-6)})?\n${url}`)) return;
+    if (shoot && !window.confirm(`Add ${label} in Posts (workbook …${catalog.destination.slice(-6)})?\n${url}`)) return;
+    const started = performance.now();
     setSaving(true);
     setError('');
     try {
@@ -148,8 +165,10 @@ function Preview(props: PreviewProps) {
         }),
       });
       const result = await response.json() as { saved?: boolean; error?: string };
-      if (response.ok && result.saved) onSaved(`Added ${label}.`);
-      else setError(result.error ?? 'Check Posts before retrying.');
+      if (response.ok && result.saved) {
+        const seconds = ((performance.now() - started) / 1000).toFixed(1);
+        onSaved(`Added ${label} in ${seconds}s.`);
+      } else setError(result.error ?? 'Check Posts before retrying.');
     } catch {
       setError('Connection lost. Check Posts and refresh before retrying.');
     } finally {
@@ -214,7 +233,7 @@ function Preview(props: PreviewProps) {
               } : undefined} />;
           })}
           <li>
-            <button type="button" className="add-upload" aria-expanded={showForm}
+            <button type="button" className="add-upload" disabled={saving} aria-expanded={showForm}
               aria-controls="upload-form" onClick={() => {
                 setShowForm(!showForm);
               }}>
@@ -289,10 +308,13 @@ function Preview(props: PreviewProps) {
               {video && <>Copies {video.shared?.creator}, shoot date, roles and sponsors. </>}
               Include is checked. Publish date stays blank.
               {shoot && ' This ID is not reserved.'}
+              {video && catalog.destination && !copied &&
+                <> Saves directly to Posts in …{catalog.destination.slice(-6)}.</>}
             </small>
             {catalog.destination && !copied && <button type="button" className="copy" onClick={() => {
               void save();
-            }}>{saving ? 'Saving…' : 'Save to Google Sheets'}</button>}
+            }}>{saving ? 'Saving to Google Sheets…' : 'Save to Google Sheets'}</button>}
+            {saving && <SaveProgress />}
             {error && <p className="warning" role="alert">{error}</p>}
             <CopyRow key={row} row={row} onCopy={() => {
               setCopied(true);
@@ -315,6 +337,15 @@ async function loadCatalog(path: string) {
 
 function Editor() {
   const [notice, setNotice] = useState('');
+  useEffect(() => {
+    if (!notice) return;
+    const timer = window.setTimeout(() => {
+      setNotice('');
+    }, 6000);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [notice]);
   const [editing, setEditing] = useState<EditablePost>();
   const [section, setSection] = useState('Posts');
   function selectVideo(item: EditorVideo) {
@@ -386,7 +417,7 @@ function Editor() {
             setNotice('');
           }}>Refresh</button>
       </div>
-      {notice && <p role="status" className="paste-note">{notice}</p>}
+      {notice && <p role="status" className="save-notice">{notice}</p>}
       {needsRefresh && <p className="paste-note">
         Paste the row into Posts, then refresh before preparing another row.
       </p>}

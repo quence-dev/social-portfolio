@@ -33,9 +33,15 @@ async function catalog(client) {
   return data;
 }
 
-const save = serialize(async draft => {
+const save = serialize(async ({ draft, queued }) => {
+  const start = performance.now();
   const client = await sheetsClient({ editor: true, write: true });
-  await savePost(draft, client, catalog);
+  const timings = { queue: Math.round(start - queued), auth: Math.round(performance.now() - start) };
+  try {
+    await savePost(draft, client, catalog, timings);
+  } finally {
+    console.log('Sheets save timing (ms)', { ...timings, total: Math.round(performance.now() - queued) });
+  }
 });
 
 async function readDraft(req) {
@@ -81,7 +87,7 @@ const server = await createServer({
         res.setHeader('Content-Type', 'application/json');
         try {
           if (saving) {
-            await save(await readDraft(req));
+            await save({ draft: await readDraft(req), queued: performance.now() });
             return res.end('{"saved":true}');
           }
           const client = req.url === '/catalog?live' ? await sheetsClient({ editor: true }) : null;

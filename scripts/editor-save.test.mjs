@@ -96,3 +96,30 @@ test('edits target only changed cells in the actual sheet row, including clears 
     assert.throws(() => buildEdit(input, { ...catalog, editRows }, sheets), /changed or moved/);
   }
 });
+
+test('a cross-post stays pending until Sheets acknowledges the write', async () => {
+  const pending = Promise.withResolvers();
+  const started = Promise.withResolvers();
+  const timings = {};
+  let saved = false;
+  const client = clientWith(() => {
+    started.resolve();
+    return pending.promise;
+  });
+  const save = savePost(draft, client, fixture, timings).then(() => {
+    saved = true;
+  });
+  await started.promise;
+  assert.equal(saved, false);
+  pending.resolve(Response.json({ replies: [{}] }));
+  await save;
+  assert.equal(saved, true);
+  assert.ok(timings.checks >= 0 && timings.write >= 0);
+});
+
+test('a timeout with no matching upload never reports success', async () => {
+  const client = clientWith(() => {
+    throw new Error('Timeout');
+  });
+  await assert.rejects(savePost(draft, client, fixture), /Save unconfirmed/);
+});

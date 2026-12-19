@@ -124,22 +124,31 @@ export function buildAppend(draft, catalog, sheets) {
   } }] };
 }
 
-export async function savePost(draft, client, load) {
+async function tableMetadata(client) {
   const metadata = await client.request('?fields=sheets(properties(title),tables(tableId,range,columnProperties(columnName)))');
   if (!metadata.ok) throw new SaveError('Cannot read the Posts table. Check sharing.');
-  const { sheets } = await metadata.json();
+  return metadata.json();
+}
+
+export async function savePost(draft, client, load, timings = {}) {
+  const started = performance.now();
+  const [{ sheets }, catalog] = await Promise.all([tableMetadata(client), load(client)]);
   const build = draft.original ? buildEdit : buildAppend;
-  const body = build(draft, await load(client), sheets);
+  const body = build(draft, catalog, sheets);
+  const ready = performance.now();
+  timings.checks = Math.round(ready - started);
   let result;
   try {
     result = await client.request(':batchUpdate', body);
   } catch {
     // A lost response may still mean the append succeeded. Never retry blindly.
   }
+  timings.write = Math.round(performance.now() - ready);
   if (result?.ok) return;
   if (result?.status === 403) throw new SaveError('Check Editor access and protected ranges on Posts.');
   if (result?.status === 400) throw new SaveError('Sheets rejected the row. Check column types and dropdown values.');
   try {
+    timings.verification = true;
     const fresh = await load(client);
     if (draft.original) {
       const row = fresh.editRows.find(item => item.postId === draft.original.postId);

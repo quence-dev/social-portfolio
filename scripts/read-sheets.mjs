@@ -7,6 +7,9 @@ import { csvLine } from './csv.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
+// Reuse Google's token refresh logic independently for read and write scopes.
+const authClients = new Map();
+
 async function sheetsToken(local, write) {
   const configured = process.env.GOOGLE_APPLICATION_CREDENTIALS || local.GOOGLE_APPLICATION_CREDENTIALS;
   const keyPath = configured || path.join(homedir(), '.config/social-portfolio/google-sheets.json');
@@ -24,11 +27,15 @@ async function sheetsToken(local, write) {
     throw new Error('Expected a Google service account JSON key with client_email and private_key.');
   }
   const { JWT } = await import('google-auth-library');
-  const client = new JWT({
-    email: key.client_email,
-    key: key.private_key,
-    scopes: ['https://www.googleapis.com/auth/spreadsheets' + (write ? '' : '.readonly')],
-  });
+  let client = authClients.get(write);
+  if (!client || client.email !== key.client_email || client.key !== key.private_key) {
+    client = new JWT({
+      email: key.client_email,
+      key: key.private_key,
+      scopes: ['https://www.googleapis.com/auth/spreadsheets' + (write ? '' : '.readonly')],
+    });
+    authClients.set(write, client);
+  }
   try {
     const { token } = await client.getAccessToken();
     if (token) return token;
