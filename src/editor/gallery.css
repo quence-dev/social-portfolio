@@ -5,9 +5,9 @@
   --text: #f3eee5;
   --muted: #a6a096;
   --border: #3d3a34;
-  --accent: #c4e5ba;
+  --accent: #fff;
   --font-sans: "IBM Plex Sans", Helvetica, Arial, sans-serif;
-  --font-mono: "DM Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   color: var(--text);
   background: var(--bg);
   font-family: var(--font-sans);

@@ -67,7 +67,7 @@
   border-radius: 12px;
   padding: 1px 6px;
   font: 500 .7rem var(--font-mono);
-  background: #30402d;
+  background: var(--border);
   color: var(--accent);
 }
 .ec-key { margin-top: 12px; flex-wrap: wrap; }

@@ -1,4 +1,4 @@
-.connection, dialog header, .target, .uploads {
+.connection, dialog header, .target {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -36,7 +36,6 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: rgb(0 0 0 / .74); }
-dialog h3 { margin: 18px 0 -6px; font-size: 1.1rem; }
 dialog .close {
   display: grid;
   place-items: center;
@@ -62,7 +61,47 @@ dialog p, dialog small {
 }
 .target small, dialog small[role=status] { font: .8rem/1.55 var(--font-mono); }
 .caption { margin-top: 16px; max-height: 6em; overflow: auto; color: var(--text); }
-.uploads { padding: 10px 0; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+.uploads {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--border);
+}
+.uploads li {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border);
+}
+.uploads button {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 12px;
+  text-align: left;
+  min-height: 48px;
+  flex: 1;
+  min-width: 0;
+}
+.uploads .post-id {
+  font: .83rem/1.45 var(--font-mono);
+  color: var(--text);
+}
+.post-id svg { width: 17px; height: 17px; fill: currentColor; }
+.post-id span { user-select: text; }
+.post-id [role=status] { grid-column: 2; font: .75rem var(--font-sans); color: var(--muted); }
+.post-id [role=status]:empty { display: none; }
+.uploads a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  color: var(--muted);
+}
+.uploads a svg { width: 18px; height: 18px; }
+.uploads a:hover, .uploads button:hover { color: var(--accent); }
+.add-upload span { font: 1.4rem/1 var(--font-sans); text-align: center; }
+
 dialog label { display: block; font-size: .9rem; margin-top: 18px; }
 dialog input, dialog select, dialog textarea, dialog .copy {
   display: block;

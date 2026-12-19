@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { createRoot } from 'react-dom/client';
 import { findDuplicate, metric, nextVideoId, parsePostUrl, prepareRow } from '../../scripts/editor-url.mjs';
+import PlatformIcon from './PlatformIcon';
 import Gallery from './Gallery';
 import Shoots from './Shoots';
-import type { Catalog, EditorVideo, Shoot } from './types';
+import type { Catalog, EditorPost, EditorVideo, Shoot } from './types';
 import './editor.css';
 
 function CopyRow({ row, onCopy }: { row: string; onCopy: () => void }) {
@@ -42,6 +43,48 @@ function CopyRow({ row, onCopy }: { row: string; onCopy: () => void }) {
   );
 }
 
+function UploadRow({ post }: { post: EditorPost }) {
+  const [feedback, setFeedback] = useState('');
+  useEffect(() => {
+    if (feedback !== 'Copied') return;
+    const timer = window.setTimeout(() => {
+      setFeedback('');
+    }, 1800);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [feedback]);
+
+  async function copyId() {
+    try {
+      await navigator.clipboard.writeText(post.postId);
+      setFeedback('Copied');
+    } catch {
+      setFeedback('Select the ID to copy manually');
+    }
+  }
+
+  return (
+    <li>
+      <button type="button" className="post-id" title="Copy post ID"
+        aria-label={`Copy ${post.postId}`} onClick={() => {
+          void copyId();
+        }}>
+        <PlatformIcon platform={post.platform} />
+        <span>{post.postId}</span>
+        <span role="status">{feedback}</span>
+      </button>
+      <a href={post.url} target="_blank" rel="noreferrer"
+        title={`Open on ${post.platform}`} aria-label={`Open ${post.postId} in a new tab`}>
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor"
+          strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 16 16 4M5 4h11v11" />
+        </svg>
+      </a>
+    </li>
+  );
+}
+
 interface PreviewProps {
   video?: EditorVideo;
   shoot?: Shoot;
@@ -52,6 +95,7 @@ interface PreviewProps {
 }
 
 function Preview({ video, shoot, catalog, onClose, onCopy, needsRefresh }: PreviewProps) {
+  const [showForm, setShowForm] = useState(Boolean(shoot));
   const [copied, setCopied] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -81,11 +125,14 @@ function Preview({ video, shoot, catalog, onClose, onCopy, needsRefresh }: Previ
   useEffect(() => {
     const element = dialog.current;
     element?.showModal();
-    input.current?.focus();
     return () => {
       element?.close();
     };
   }, []);
+
+  useEffect(() => {
+    if (showForm) input.current?.focus();
+  }, [showForm]);
 
   return (
     <dialog ref={dialog} aria-labelledby="title" onClose={() => {
@@ -121,99 +168,100 @@ function Preview({ video, shoot, catalog, onClose, onCopy, needsRefresh }: Previ
           </div>
         </div>
         {caption && <p className="caption">{caption}</p>}
-        <div className="uploads">
-          {video.posts.map((post, index) => (
-            <a key={post.postId} href={post.url} target="_blank" rel="noreferrer"
-              title={post.postId}>
-              {post.platform}
-              {video.posts.filter(p => p.platform === post.platform).length > 1 &&
-                ' ' + String(video.posts.slice(0, index + 1)
-                  .filter(p => p.platform === post.platform).length)}
-              {' ↗'}
-            </a>
-          ))}
-        </div>
-        <h3>Add cross-post</h3>
+        <ul className="uploads" aria-label="Uploads">
+          {video.posts.map(post => <UploadRow key={post.postId} post={post} />)}
+          <li>
+            <button type="button" className="add-upload" aria-expanded={showForm}
+              aria-controls="upload-form" onClick={() => {
+                setShowForm(!showForm);
+              }}>
+              <span aria-hidden="true">{showForm ? '−' : '+'}</span>
+              Add cross-post
+            </button>
+          </li>
+        </ul>
       </>}
-      <label>
-        New post URL
-        <input ref={input} readOnly={copied} type="url" placeholder="Paste a link to the new upload"
-          value={url} onChange={event => {
-            setUrl(event.target.value);
-          }} />
-      </label>
-      <small role="status" className={match || (!parsed && url.trim()) ? 'warning' : ''}>
-        {parsed && <>{parsed.platform} · {parsed.postId}</>}
-        {match && <> · Already listed under {match.videoId || 'another row'}.</>}
-        {!parsed && url.trim() && 'Use a direct post link from a supported platform.'}
-        {!url.trim() && 'Instagram, YouTube, TikTok, X, LinkedIn, Threads or Facebook Reels'}
-      </small>
-      {needsRefresh && <p>Close and refresh after pasting the previous video into Posts.</p>}
-      {parsed && !match && !needsRefresh && <>
-        {shoot && <>
-          <label>
-            Roles
-            <select value={roles} onChange={event => {
-              setRoles(event.target.value);
-            }}>
-              <option value="videographer">Videographer</option>
-              <option value="editor">Editor</option>
-              <option value="videographer, editor">Videographer and editor</option>
-            </select>
-          </label>
-          <label>
-            Sponsors
-            <input value={sponsors} onChange={event => {
-              setSponsors(event.target.value);
-            }} />
-          </label>
-          <label>
-            Appearances
-            <input value={appearances} onChange={event => {
-              setAppearances(event.target.value);
-            }} />
-          </label>
-        </>}
+      <div id="upload-form" hidden={!showForm}>
         <label>
-          Posting creators (optional)
-          <input placeholder="Names from People, separated by commas" value={posters}
-            onChange={event => {
-              setPosters(event.target.value);
+          New post URL
+          <input ref={input} readOnly={copied} type="url" placeholder="Paste a link to the new upload"
+            value={url} onChange={event => {
+              setUrl(event.target.value);
             }} />
         </label>
-        <div className="count-fields">
+        <small role="status" className={match || (!parsed && url.trim()) ? 'warning' : ''}>
+          {parsed && <>{parsed.platform} · {parsed.postId}</>}
+          {match && <> · Already listed under {match.videoId || 'another row'}.</>}
+          {!parsed && url.trim() && 'Use a direct post link from a supported platform.'}
+          {!url.trim() && 'Instagram, YouTube, TikTok, X, LinkedIn, Threads or Facebook Reels'}
+        </small>
+        {needsRefresh && <p>Close and refresh after pasting the previous video into Posts.</p>}
+        {parsed && !match && !needsRefresh && <>
+          {shoot && <>
+            <label>
+              Roles
+              <select value={roles} onChange={event => {
+                setRoles(event.target.value);
+              }}>
+                <option value="videographer">Videographer</option>
+                <option value="editor">Editor</option>
+                <option value="videographer, editor">Videographer and editor</option>
+              </select>
+            </label>
+            <label>
+              Sponsors
+              <input value={sponsors} onChange={event => {
+                setSponsors(event.target.value);
+              }} />
+            </label>
+            <label>
+              Appearances
+              <input value={appearances} onChange={event => {
+                setAppearances(event.target.value);
+              }} />
+            </label>
+          </>}
           <label>
-            Likes (optional)
-            <input inputMode="numeric" value={likes} aria-invalid={metric(likes) === null}
+            Posting creators (optional)
+            <input placeholder="Names from People, separated by commas" value={posters}
               onChange={event => {
-                setLikes(event.target.value);
+                setPosters(event.target.value);
               }} />
           </label>
-          <label>
-            Views (optional)
-            <input inputMode="numeric" value={views} aria-invalid={metric(views) === null}
-              onChange={event => {
-                setViews(event.target.value);
-              }} />
-          </label>
-        </div>
-        {invalid && <small role="alert" className="warning">
-          Use whole numbers, such as 12,345. Leave unknown counts blank.
-        </small>}
-        {!invalid && missing && <small role="alert" className="warning">
-          The corresponding likes or views column is missing in Posts.
-        </small>}
-        {row ? <>
-          <small>
-            {video && <>Copies {video.shared?.creator}, shoot date, roles and sponsors. </>}
-            Include is checked. Publish date stays blank.
-            {shoot && ' Paste this row before creating another video. This ID is not reserved.'}
-          </small>
-          <CopyRow key={row} row={row} onCopy={() => {
-            setCopied(true);
-          }} />
-        </> : !invalid && !missing && <p>Preview only. Refresh to check the Posts columns.</p>}
-      </>}
+          <div className="count-fields">
+            <label>
+              Likes (optional)
+              <input inputMode="numeric" value={likes} aria-invalid={metric(likes) === null}
+                onChange={event => {
+                  setLikes(event.target.value);
+                }} />
+            </label>
+            <label>
+              Views (optional)
+              <input inputMode="numeric" value={views} aria-invalid={metric(views) === null}
+                onChange={event => {
+                  setViews(event.target.value);
+                }} />
+            </label>
+          </div>
+          {invalid && <small role="alert" className="warning">
+            Use whole numbers, such as 12,345. Leave unknown counts blank.
+          </small>}
+          {!invalid && missing && <small role="alert" className="warning">
+            The corresponding likes or views column is missing in Posts.
+          </small>}
+          {row ? <>
+            <small>
+              {video && <>Copies {video.shared?.creator}, shoot date, roles and sponsors. </>}
+              Include is checked. Publish date stays blank.
+              {shoot && ' Paste this row before creating another video. This ID is not reserved.'}
+            </small>
+            <CopyRow key={row} row={row} onCopy={() => {
+              setCopied(true);
+            }} />
+          </> : !invalid && !missing && <p>Preview only. Refresh to check the Posts columns.</p>}
+        </>}
+      </div>
     </dialog>
   );
 }

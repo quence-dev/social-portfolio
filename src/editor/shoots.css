@@ -42,8 +42,8 @@
 .booking, .shoot-progress { display: grid; gap: 4px; }
 .booking { overflow-wrap: anywhere; font-size: .88rem; color: var(--muted); }
 .booking strong { color: var(--text); font-size: 1.15rem; }
-.shoot-status { font-size: .85rem; color: #b4ccef; }
-.shoot-status[data-status="Waiting"] { color: #f0c48c; }
+.shoot-status { font-size: .85rem; color: var(--muted); }
+.shoot-status[data-status="Waiting"] { color: var(--text); }
 .shoot-status[data-status="Complete"] { color: var(--accent); }
 .shoot-progress progress { width: 100%; max-width: 175px; height: 9px; accent-color: var(--accent); }
 .disclosure { justify-self: center; font-size: 1.25rem; }
