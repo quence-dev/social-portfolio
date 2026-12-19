@@ -2,14 +2,14 @@ video_id,post_id,url,creator,shoot_date,roles,publish_date,include,sponsors,view
 video-0001,instagram-DP10YoSkrse,https://www.instagram.com/reel/DP10YoSkrse,Austin Nasso,9/30/2025,videographer,2025-10-15T19:04:28.000Z,TRUE,,266187,2689,"[""Socially Inept"",""Austin Nasso""]",
 video-0002,instagram-DP1f_1CkeuD,https://www.instagram.com/reel/DP1f_1CkeuD,Austin Nasso,9/30/2025,videographer,2025-10-15T16:11:01.000Z,TRUE,Lovable,165921,,,
 video-0003,instagram-DPjfTslEX2j,https://www.instagram.com/reel/DPjfTslEX2j,Austin Nasso,9/30/2025,videographer,2025-10-08T16:17:52.000Z,TRUE,DUB,117127,,,
-video-0004,instagram-DQH92s9ERqR,https://www.instagram.com/reel/DQH92s9ERqR,Austin Nasso,9/30/2025,videographer,2025-10-22T20:13:09.000Z,TRUE,CodeRabbit,262600,6040,"[""Socially Inept""]",
+video-0004,instagram-DQH92s9ERqR,https://www.instagram.com/reel/DQH92s9ERqR,Austin Nasso,9/30/2025,videographer,2025-10-22T20:13:09.000Z,TRUE,CodeRabbit,262600,6040,,
 video-0005,instagram-DQr1tUXgWBw,https://www.instagram.com/reel/DQr1tUXgWBw,Austin Nasso,10/10/2025,videographer,2025-11-05T18:42:40.000Z,TRUE,,299678,9236,,
 video-0006,instagram-DQMyeWADbPg,https://www.instagram.com/reel/DQMyeWADbPg,Austin Nasso,10/10/2025,videographer,2025-10-24T17:22:06.000Z,TRUE,CodeRabbit,131051,,,
-video-0007,instagram-DQxD1_GEbJJ,https://www.instagram.com/reel/DQxD1_GEbJJ,Austin Nasso,10/10/2025,videographer,2025-11-07T19:13:39.000Z,TRUE,Temporal,116967,,"[""Socially Inept""]",
+video-0007,instagram-DQxD1_GEbJJ,https://www.instagram.com/reel/DQxD1_GEbJJ,Austin Nasso,10/10/2025,videographer,2025-11-07T19:13:39.000Z,TRUE,Temporal,116967,,,
 video-0008,instagram-DQepZFWDcUF,https://www.instagram.com/reel/DQepZFWDcUF,Austin Nasso,10/22/2025,"videographer, editor",2025-10-31T15:41:31.000Z,TRUE,DUB,235031,3129,,
 video-0009,instagram-DQ4xR5NgXI1,https://www.instagram.com/reel/DQ4xR5NgXI1,Austin Nasso,10/22/2025,videographer,2025-11-10T19:10:52.000Z,TRUE,,1622708,34625,"[""Socially Inept"",""Austin Nasso"",""Varun Rana""]","Austin Nasso, Varun Rana"
 video-0010,instagram-DQzZhqdjf7A,https://www.instagram.com/reel/DQzZhqdjf7A,Austin Nasso,10/22/2025,videographer,2025-11-08T17:08:55.000Z,TRUE,Gamma AI,105574,,,
-video-0011,instagram-DQKSkQCkbRh,https://www.instagram.com/reels/DQKSkQCkbRh,Austin Nasso,10/22/2025,videographer,2025-10-23T17:52:30.000Z,TRUE,,135171,1098,"[""Socially Inept""]",
+video-0011,instagram-DQKSkQCkbRh,https://www.instagram.com/reels/DQKSkQCkbRh,Austin Nasso,10/22/2025,videographer,2025-10-23T17:52:30.000Z,TRUE,,135171,1098,,
 video-0012,instagram-DQmjRZxCTU1,https://www.instagram.com/reel/DQmjRZxCTU1,Varun Rana,10/31/2025,videographer,2025-11-03T17:17:53.000Z,TRUE,,280944,9187,,
 video-0013,instagram-DR2WG7OjZVr,https://www.instagram.com/reel/DR2WG7OjZVr,Varun Rana,11/21/2025,videographer,2025-12-04T17:01:18.000Z,TRUE,Rippling,82525,1465,,
 video-0014,instagram-DRvJw5iDWJ8,https://www.instagram.com/reel/DRvJw5iDWJ8,Varun Rana,11/21/2025,videographer,2025-12-01T21:59:21.000Z,TRUE,Jetbrains,63717,836,,
@@ -30,7 +30,7 @@ video-0028,instagram-DVO2rh-jn0F,https://www.instagram.com/reel/DVO2rh-jn0F,Varu
 video-0029,instagram-DULsaCuDwR3,https://www.instagram.com/reels/DULsaCuDwR3,Jason Yeager,1/30/2026,videographer,2026-01-31T17:03:57.000Z,TRUE,,2807141,85950,"[""Jason Yeager"",""Alberta Tech""]","Jason Yeager, Alberta Tech"
 video-0030,instagram-DUO7tOtj1dj,https://www.instagram.com/reels/DUO7tOtj1dj,Jason Yeager,1/30/2026,videographer,2026-02-01T23:18:17.000Z,TRUE,,1144188,36189,"[""Jason Yeager"",""Alberta Tech""]","Jason Yeager, Alberta Tech"
 video-0031,instagram-DUR6XFLACu1,https://www.instagram.com/reel/DUR6XFLACu1,Alberta Tech,2/1/2026,videographer,2026-02-03T03:03:54.000Z,TRUE,,83058,1837,"[""Neal Patel"",""Alberta Tech""]",
-video-0032,instagram-DUQlMxkDiZB,https://www.instagram.com/reel/DUQlMxkDiZB,Alberta Tech,2/1/2026,videographer,2026-02-02T14:15:29.000Z,TRUE,,21675,201,"[""Neal Patel""]",
+video-0032,instagram-DUQlMxkDiZB,https://www.instagram.com/reel/DUQlMxkDiZB,Alberta Tech,2/1/2026,videographer,2026-02-02T14:15:29.000Z,TRUE,,21675,201,,
 video-0033,instagram-Da_LV_dP2ok,https://www.instagram.com/reel/Da_LV_dP2ok,Alberta Tech,2/1/2026,videographer,2026-07-19T20:03:05.000Z,TRUE,,15241,229,,
 video-0034,instagram-DUlb4cUlQlC,https://www.instagram.com/reel/DUlb4cUlQlC,Varun Rana,2/5/2026,videographer,2026-02-10T16:58:54.000Z,TRUE,Rippling,60581,1616,,
 video-0035,instagram-DVMDzvskS2R,https://www.instagram.com/reel/DVMDzvskS2R,Varun Rana,2/12/2026,videographer,2026-02-25T16:58:53.000Z,TRUE,,1701743,34975,"[""Varun Rana"",""Rachel Tokar""]","Varun Rana, Rachel Tokar"
@@ -135,8 +135,8 @@ video-0133,instagram-DdmNXevRaK5,https://www.instagram.com/reel/DdmNXevRaK5,Albe
 video-0134,instagram-DdTyHB0R-c8,https://www.instagram.com/reel/DdTyHB0R-c8,Alexis Bertholf,9/7/2026,videographer,2026-09-15T13:10:45.000Z,TRUE,Okta,11781,275,,
 video-0135,instagram-DeCJL7WvIDL,https://www.instagram.com/reel/DeCJL7WvIDL,Alexis Bertholf,9/7/2026,videographer,2026-10-03T13:15:07.000Z,TRUE,Megaport,12498,259,"[""Megaport"",""Alexis Bertholf""]",
 video-0136,instagram-Ddwek0SRlWc,https://www.instagram.com/reel/Ddwek0SRlWc,Alexis Bertholf,9/7/2026,videographer,2026-09-26T16:37:40.000Z,TRUE,Okta,13186,256,,
-video-0137,instagram-DeNW9AgAJ07,https://www.instagram.com/reel/DeNW9AgAJ07,Alexis Bertholf,9/7/2026,videographer,2026-10-07T21:49:05.000Z,TRUE,Megaport,551,32,"[""Megaport""]",
-video-0138,instagram-DeiFK4KjFPq,https://www.instagram.com/reel/DeiFK4KjFPq,Alexis Bertholf,9/7/2026,videographer,2026-10-15T22:56:43.000Z,TRUE,Megaport,607,19,"[""Megaport""]",
+video-0137,instagram-DeNW9AgAJ07,https://www.instagram.com/reel/DeNW9AgAJ07,Alexis Bertholf,9/7/2026,videographer,2026-10-07T21:49:05.000Z,TRUE,Megaport,551,32,,
+video-0138,instagram-DeiFK4KjFPq,https://www.instagram.com/reel/DeiFK4KjFPq,Alexis Bertholf,9/7/2026,videographer,2026-10-15T22:56:43.000Z,TRUE,Megaport,607,19,,
 video-0139,instagram-DePY777AHHr,https://www.instagram.com/reel/DePY777AHHr,Varun Rana,9/8/2026,videographer,2026-10-08T16:45:50.000Z,TRUE,,125569,2746,,
 video-0140,instagram-DdJncrBijJj,https://www.instagram.com/reel/DdJncrBijJj,Evie,9/10/2026,videographer,2026-09-11T14:26:19.000Z,TRUE,,50601,545,"[""Jason Yeager"",""Evie""]","Evie, Jason Yeager"
 video-0141,instagram-DdRbBa9RRgm,https://www.instagram.com/reel/DdRbBa9RRgm,Alberta Tech,9/10/2026,videographer,2026-09-14T15:10:16.000Z,TRUE,,114990,3119,,"Jason Yeager, Alberta Tech"
@@ -400,3 +400,4 @@ video-0222,instagram-DhBc1t4hXmG,https://www.instagram.com/reel/DhBc1t4hXmG/,Hot
 video-0223,instagram-DhBLAVuOUaV,https://www.instagram.com/reel/DhBLAVuOUaV/,Varun Rana,10/22/2026,videographer,,TRUE,,,,,
 video-0224,instagram-DhBk4UIOq8M,https://www.instagram.com/reel/DhBk4UIOq8M/,Varun Rana,12/11/2026,videographer,,TRUE,ChatGPT,,,,
 video-0225,instagram-DgyOGiLI53F,https://www.instagram.com/reel/DgyOGiLI53F,Varun Rana,11/24/2026,videographer,,TRUE,,,,,
+video-0226,instagram-DhGB4CgpYR7,https://www.instagram.com/reel/DhGB4CgpYR7/,Varun Rana,12/15/2026,videographer,,TRUE,,147000,3556,"[""Varun Rana""]",Varun Rana
