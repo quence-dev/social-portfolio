@@ -1175,6 +1175,59 @@
       "likes": null
     },
     {
+      "videoId": "video-0188",
+      "posts": [
+        {
+          "videoId": "video-0188",
+          "postId": "youtube-iNMb9yN7hcY",
+          "url": "https://www.youtube.com/shorts/iNMb9yN7hcY",
+          "platform": "youtube",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-05",
+          "publishDate": "2026-11-12",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "AWS reinvent"
+          ],
+          "thumbnail": "/thumbnails/youtube-iNMb9yN7hcY.jpg",
+          "views": 436952,
+          "likes": 12992
+        },
+        {
+          "videoId": "video-0188",
+          "postId": "instagram-DfpZAOJR504",
+          "url": "https://www.instagram.com/reel/DfpZAOJR504",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-05",
+          "publishDate": "2026-11-12",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "AWS reinvent"
+          ],
+          "thumbnail": "/thumbnails/instagram-DfpZAOJR504.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Alberta.Tech",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "AWS reinvent"
+      ],
+      "thumbnail": "/thumbnails/instagram-DfpZAOJR504.jpg",
+      "publishDate": "2026-11-12",
+      "shootDate": "2026-11-05",
+      "views": 436952,
+      "likes": 12992
+    },
+    {
       "videoId": "video-0186",
       "posts": [
         {
@@ -1184,7 +1237,7 @@
           "platform": "youtube",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": "2026-11-12",
+          "publishDate": "2026-11-11",
           "roles": [
             "videographer"
           ],
@@ -1264,63 +1317,10 @@
       ],
       "sponsors": [],
       "thumbnail": "/thumbnails/instagram-Dfnzt4aRE9a.jpg",
-      "publishDate": "2026-11-12",
+      "publishDate": "2026-11-11",
       "shootDate": "2026-11-10",
       "views": 549044,
       "likes": 17238
-    },
-    {
-      "videoId": "video-0188",
-      "posts": [
-        {
-          "videoId": "video-0188",
-          "postId": "youtube-iNMb9yN7hcY",
-          "url": "https://www.youtube.com/shorts/iNMb9yN7hcY",
-          "platform": "youtube",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-05",
-          "publishDate": "2026-11-12",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "AWS reinvent"
-          ],
-          "thumbnail": "/thumbnails/youtube-iNMb9yN7hcY.jpg",
-          "views": 436952,
-          "likes": 12992
-        },
-        {
-          "videoId": "video-0188",
-          "postId": "instagram-DfpZAOJR504",
-          "url": "https://www.instagram.com/reel/DfpZAOJR504",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-05",
-          "publishDate": "2026-11-12",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "AWS reinvent"
-          ],
-          "thumbnail": "/thumbnails/instagram-DfpZAOJR504.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Alberta.Tech",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [
-        "AWS reinvent"
-      ],
-      "thumbnail": "/thumbnails/instagram-DfpZAOJR504.jpg",
-      "publishDate": "2026-11-12",
-      "shootDate": "2026-11-05",
-      "views": 436952,
-      "likes": 12992
     },
     {
       "videoId": "video-0176",
@@ -1332,7 +1332,7 @@
           "platform": "instagram",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": "2026-11-11",
+          "publishDate": "2026-11-10",
           "roles": [
             "videographer"
           ],
@@ -1412,7 +1412,7 @@
       ],
       "sponsors": [],
       "thumbnail": "/thumbnails/instagram-DflhV5WRyr9.jpg",
-      "publishDate": "2026-11-11",
+      "publishDate": "2026-11-10",
       "shootDate": "2026-11-10",
       "views": 2288719,
       "likes": 60833

@@ -36,9 +36,11 @@ This validates the catalog, updates `src/data/gallery.generated.json`, and lists
 
 ## Syncing Posts from Google Sheets
 
+**Content Tracker** is the primary workbook for both the local editor and sync. Use its Posts, People and Content Creation - Shoots tabs. Resume Elements is no longer used. Set both spreadsheet ID variables in the private `.env` to the Content Tracker ID for normal operation. Omit the editor variable for read-only use. The GitHub Pages build uses the committed catalog and needs no Sheets credentials.
+
 1. In [Google Cloud](https://console.cloud.google.com/apis/library/sheets.googleapis.com), select or create a project and enable the Google Sheets API.
 2. Create a [service account](https://console.cloud.google.com/iam-admin/serviceaccounts) named `social-portfolio-reader`. Skip optional project roles and delegation.
-3. Share the spreadsheet with the service account email as **Viewer**. This grants access to every tab in the file. Sync reads `Posts` and `People`.
+3. Share Content Tracker with the service account as **Editor** for direct saves or **Viewer** for read-only access. This grants access to every tab in the file. Sync reads `Posts` and `People`.
 4. Open the service account, choose **Keys → Add key → Create new key → JSON**. Save it as `google-sheets.json` in the project root, where Git and Vite ignore it. Run `chmod 600 google-sheets.json` and set `GOOGLE_APPLICATION_CREDENTIALS` to its absolute path in the ignored `.env`. Without this setting the script looks in `~/.config/social-portfolio/google-sheets.json`. Keep keys out of `public/`. Never paste the key into chat or commit it.
 5. Set `GOOGLE_SHEETS_SPREADSHEET_ID` in `.env` to the part of the spreadsheet URL between `/d/` and `/edit`. Run `npm run sheets:sync`. Google’s library obtains a short-lived read-only token each run. The old `GOOGLE_SHEETS_ACCESS_TOKEN` fallback works when no key is configured or present.
 
@@ -79,12 +81,12 @@ Open a video and choose **Edit** beside the upload. Review the fields, click **S
 - Counts use the higher value. The form shows Sheets values, so a blank count can still have a saved local value. Live sync also resolves posting creators and featured appearances against People. A CSV-only sync does not refresh existing people credits.
 - Run `npm run sheets:sync` to rebuild the public catalog from the sync workbook. Review changes before committing. The separate `posts:merge` command remains append-only.
 
-### Direct Google Sheets saves
+### Testing direct Google Sheets saves on a separate copy
 
-1. Make a test copy of the workbook. Share the copy with the service account email (`client_email` in the local JSON key) as **Editor**. No project IAM change is needed. [Google Drive sharing](https://support.google.com/drive/answer/2494822?hl=en)
+1. Make a test copy of Content Tracker. Share the copy with the service account email (`client_email` in the local JSON key) as **Editor**. No project IAM change is needed. [Google Drive sharing](https://support.google.com/drive/answer/2494822?hl=en)
 2. In the project’s private `.env`, set `GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID` to the copy's ID between `/d/` and `/edit`. Keep `GOOGLE_SHEETS_SPREADSHEET_ID` unchanged. The editor now reads and saves to the copy. Sync still reads the original. Remove the editor variable to disable saves.
 3. Run `npm run editor` or click **Refresh**. Verify the workbook ID suffix in the status and confirmation. Test **Shoots → Add video** and **Posts → Add cross-post** with **Save to Google Sheets**. Check Posts for the new rows, dates, checkbox, credits and metrics. Confirm the editor shows the new card and platform icons. Only the public portfolio needs a separate sync.
-4. When ready, share the original with the account as Editor and set the editor variable to the same actual ID as the sync variable. Refresh and check the suffix. Use `npm run sheets:sync` separately to import saved rows. Download covers separately. Test rows in the copy stay there.
+4. After testing, restore the editor variable to the Content Tracker ID used by sync. Refresh and check the suffix. Use `npm run sheets:sync` separately to import saved rows. Download covers separately. Test rows in the copy stay there.
 
 Editor access applies across the workbook. Protect sensitive ranges and unrelated tabs in Sheets. Only the local save handler requests write scope. Browsing and sync request read-only scope. Revert sharing to Viewer to revoke write access. [Sheets scopes](https://developers.google.com/workspace/sheets/api/scopes)
 
@@ -177,10 +179,10 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 ### Sheets sync and local cross-post editor
 
 1. **Working in Sheets.** Pasting a URL in `Content Creation - Shoots` → `URL(s)` appends an editable `Posts` row using Apps Script. It assigns the next `video-####`, skips duplicates, copies `Other Actors` to `tagged_accounts`, and shows a toast. Cross-posts share the finished video's ID.
-2. **Verify `npm run sheets:sync` against live Sheets.** Check appended rows, preserved metrics and manually downloaded Instagram covers in the CSV preview.
-3. **Local editor preview available.** Run `npm run editor` to search, check duplicates and copy a cross-post row. See [Local cross-post editor](#local-cross-post-editor).
+2. **Content Tracker is connected.** Both the editor and sync use this workbook.
+3. **Local editor available.** Run `npm run editor` to add or edit uploads and review shoot progress. See [Local cross-post editor](#local-cross-post-editor).
 4. **Direct saves are opt-in.** Verify both forms on a workbook copy before enabling production writes. Keep gallery sync separate.
-5. Verify a real cross-post and per-upload edits end to end after switching workbooks.
+5. Verify the next real cross-post and edits through publication.
 
 ### Existing roadmap
 
