@@ -75,14 +75,13 @@ export default function Shoots({ videos, bookings, onSelect, onAdd }: Props) {
                 onClick={() => {
                   onAdd(shoot);
                 }}>+ Add video</button>
-              {linked.length < count && <p>Run npm run sheets:sync to load new cards.</p>}
               {count > 0 ? <div className="shoot-videos">
                 {linked.map(video => (
                   <button type="button" key={video.videoId} aria-haspopup="dialog"
                     onClick={() => {
                       onSelect(video);
                     }}>
-                    {video.thumbnail && <img alt="" src={video.thumbnail} />}
+                    {video.thumbnail ? <img alt="" src={video.thumbnail} /> : <span>No thumbnail</span>}
                     {video.videoId}
                   </button>
                 ))}

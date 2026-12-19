@@ -60,13 +60,14 @@ export function metric(value) {
 }
 
 // Use the current Posts column order and only carry over shared video details.
-export function prepareRow(video, url, posters, { headers, uploads }, counts = {}) {
+export function prepareValues(video, url, posters, { headers, uploads }, counts = {}) {
   const parsed = parsePostUrl(url);
   if (!video.shared || !parsed || findDuplicate(url, uploads)) return null;
   const values = {
     video_id: video.videoId, post_id: parsed.postId, url: url.trim(), include: 'TRUE',
     ...video.shared, posting_creators: posters.trim(),
   };
+  if (counts.appearances) values.appearances = counts.appearances;
   for (const key of ['likes', 'views']) {
     const value = metric(counts[key] ?? '');
     if (value === null) return null;
@@ -75,7 +76,13 @@ export function prepareRow(video, url, posters, { headers, uploads }, counts = {
   if (new Set(headers).size !== headers.length || !Object.keys(values).every(key => headers.includes(key))) {
     return null;
   }
-  return headers.map(key => {
+  return values;
+}
+
+export function prepareRow(video, url, posters, catalog, counts) {
+  const values = prepareValues(video, url, posters, catalog, counts);
+  if (!values) return null;
+  return catalog.headers.map(key => {
     if (!Object.hasOwn(values, key)) return '';
     const text = values[key].replace(/[\t\r\n]+/g, ' ').trim();
     return /^[=+@"-]/.test(text) ? "'" + text : text;

@@ -1,18 +1,34 @@
 import { csvRecords, parseCsv } from './csv.mjs';
 import { parsePostUrl } from './editor-url.mjs';
 
+// Only return the contact fields used by the local picker.
+export function editorPeople([headers = [], ...rows] = []) {
+  const platforms = ['Instagram', 'TikTok', 'Twitter', 'YouTube', 'LinkedIn', 'Display Handle'];
+  return rows.flatMap(row => {
+    const get = field => row[headers.indexOf(field)]?.trim() || '';
+    const name = get('Name');
+    if (!name) return [];
+    const handles = platforms.map(field => get(field).replace(/^@/, '')).filter(Boolean);
+    return [{ name, handles: [...new Set(handles)] }];
+  });
+}
+
 // Keep private fields off disk and send only what's needed to the local editor.
-export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = []) {
+export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = [], covers = new Map()) {
   const displayNames = new Map(profiles.map(p => [p.sourceName, p.name]));
   const name = value => displayNames.get(value) || value;
   const local = csvRecords(csv);
   const live = sheet ? csvRecords(sheet) : [];
   const headers = sheet ? parseCsv(sheet)[0] : [];
-  const byId = new Map(live.map(row => [row.post_id, row]));
+  const included = live.filter(row => row.include?.trim().toUpperCase() === 'TRUE'
+    && row.video_id && row.post_id && /^https?:\/\//i.test(row.url));
+  const byId = new Map(included.map(row => [row.post_id, row]));
+  const localIds = new Map(local.map(row => [row.post_id, row.video_id]));
   function sharedFields(video) {
     const source = video.posts.map(post => byId.get(post.postId))
       .find(row => row?.video_id === video.videoId);
-    if (!source) return null;
+    if (!source || video.posts.some(post =>
+      localIds.has(post.postId) && localIds.get(post.postId) !== video.videoId)) return null;
     const { creator, shoot_date, roles, sponsors } = source;
     return { creator, shoot_date, roles, sponsors };
   }
@@ -22,7 +38,8 @@ export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = []) {
     const { post_id: postId, url, video_id: videoId } = row;
     if (postId || url || videoId) uploads.set(JSON.stringify([postId, url]), { postId, url, videoId });
   }
-  const videos = gallery.videos.map(video => ({
+  const source = sheet ? liveVideos(included, gallery, covers) : gallery.videos;
+  const videos = source.map(video => ({
     videoId: video.videoId,
     creator: name(video.creator),
     shared: sharedFields(video),
@@ -41,12 +58,49 @@ export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = []) {
       postingCreators: (post.postingCreators?.length ? post.postingCreators : [post.creator]).map(name),
     })),
   }));
-  return { videos, uploads: [...uploads.values()], headers, shoots: shootCatalog(shoots, live) };
+  return { videos, uploads: [...uploads.values()], headers, shoots: shootCatalog(shoots, included) };
+}
+
+// The sheet controls membership. Local data supplies cached dates and covers only.
+function liveVideos(rows, gallery, covers) {
+  const cached = new Map(gallery.videos.flatMap(video => video.posts.map(post => [post.postId, post])));
+  const groups = new Map();
+  for (const row of rows) {
+    if (!groups.has(row.video_id)) groups.set(row.video_id, []);
+    groups.get(row.video_id).push(row);
+  }
+  const list = (value = '') => value.split(',').map(item => item.trim()).filter(Boolean);
+  return Array.from(groups, ([videoId, group]) => {
+    const posts = group.map(row => {
+      const local = cached.get(row.post_id);
+      return {
+        postId: row.post_id, url: row.url, creator: row.creator,
+        platform: parsePostUrl(row.url)?.platform || local?.platform || 'Other',
+        postingCreators: list(row.posting_creators),
+        publishDate: day(row.publish_date) || local?.publishDate,
+        thumbnail: covers.get(row.post_id) || local?.thumbnail,
+      };
+    });
+    return {
+      videoId, posts, creator: group[0].creator,
+      shootDate: group.map(row => day(row.shoot_date)).find(Boolean),
+      roles: [...new Set(group.flatMap(row => list(row.roles)))],
+      sponsors: [...new Set(group.flatMap(row => list(row.sponsors)))],
+      thumbnail: posts.find(post => post.platform === 'Instagram' && post.thumbnail)?.thumbnail
+        || posts.find(post => post.thumbnail)?.thumbnail || null,
+    };
+  });
 }
 
 function day(value = '') {
-  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
-  if (match) return [match[3], match[1].padStart(2, '0'), match[2].padStart(2, '0')].join('-');
+  if (!value) return '';
+  if (/^\d{4}-\d\d-\d\dT/.test(value)) value = value.slice(0, 10);
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(value);
+  if (match) {
+    const year = match[3].length === 2 ? '20' + match[3] : match[3];
+    value = [year, match[1].padStart(2, '0'), match[2].padStart(2, '0')].join('-');
+  }
+  if (!Number.isFinite(Date.parse(value))) return '';
   return /^\d{4}-\d\d-\d\d$/.test(value) ? value : '';
 }
 
@@ -82,7 +136,6 @@ function shootCatalog([headers = [], ...rows], posts) {
     if (owner) owners.set(post.video_id, owner);
   }
   for (const post of posts) {
-    if (!post.video_id || !post.url || post.include?.toUpperCase() !== 'TRUE') continue;
     const owner = owners.get(post.video_id) || byBooking.get(booking(day(post.shoot_date), post.creator || ''));
     if (!owner) continue;
     owners.set(post.video_id, owner);

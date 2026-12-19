@@ -36,7 +36,14 @@ export interface Shoot {
   sponsors: string;
 }
 
+export interface Person {
+  name: string;
+  handles: string[];
+}
+
 export interface Catalog {
+  people: Person[];
+  destination?: string;
   shoots: Shoot[];
   videos: EditorVideo[];
   uploads: Upload[];

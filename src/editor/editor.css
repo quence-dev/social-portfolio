@@ -122,3 +122,64 @@ dialog .warning { color: #ffbe91; }
 .count-fields label { min-width: 0; }
 .count-fields [aria-invalid=true] { border-color: #ffbe91; }
 .paste-note { color: var(--accent); text-align: center; padding: 0 16px; }
+
+fieldset#upload-form { min-width: 0; border: 0; margin: 0; padding: 0; }
+dialog .copy.secondary { background: transparent; color: inherit; }
+
+.people-field { position: relative; }
+.people-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  padding: 6px;
+  margin-top: 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.people-chips:focus-within { border-color: var(--accent); }
+.people-chips button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 18px;
+  background: #333;
+}
+.people-chips button span { font-size: 1.15rem; line-height: 1; }
+.people-chips input {
+  flex: 1 0 145px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 6px;
+  border: 0;
+  margin: 0;
+}
+dialog .people-chips input:focus-visible { outline: none; }
+.people-field [role=listbox] {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  max-height: min(180px, 28dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #0006;
+}
+.people-field [role=option] {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  width: 100%;
+  text-align: left;
+}
+.people-field [role=option] span { opacity: .7; }
+.people-field [role=option]:is(:hover, [aria-selected=true]) {
+  color: var(--bg);
+  background: var(--accent);
+  text-decoration: none;
+}

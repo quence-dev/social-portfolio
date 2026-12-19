@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { editorCatalog } from './editor-catalog.mjs';
+import { editorCatalog, editorPeople } from './editor-catalog.mjs';
 import { findDuplicate, nextVideoId, prepareRow } from './editor-url.mjs';
 
 const post = { postId: 'instagram-Ab_C', creator: 'Ann', url: 'https://instagram.com/reel/Ab_C' };
@@ -30,7 +30,9 @@ test('live preview limits caption exposure and checks unsynced uploads', () => {
   const catalog = editorCatalog(gallery, profiles, csv, sheet);
   const [video] = catalog.videos;
   assert.equal(video.posts[0].caption, 'one\ntwo');
-  assert.doesNotMatch(JSON.stringify(catalog), /private|unpublished/);
+  assert.doesNotMatch(JSON.stringify(catalog), /private/);
+  assert.equal(video.originalUpload, '2026-12-15');
+  assert.equal(catalog.videos[1].posts[0].caption, 'unpublished');
   assert.equal(prepareRow(video, 'https://youtube.com/watch?v=new', '', catalog), null);
   assert.equal(prepareRow(video, 'https://instagram.com/p/Ab_C', '', catalog), null);
   assert.equal(prepareRow(video, 'https://example.org', '', catalog), null);
@@ -112,4 +114,48 @@ test('optional upload metrics keep zero, normalize commas and prevent silent dat
     assert.equal(fields[catalog.headers.indexOf('appearances')], target.shared.appearances || '');
     assert.equal(prepareRow(target, url, '', catalog, { views: ' ' }).split('\t')[catalog.headers.indexOf('views')], '');
   }
+});
+
+test('new live video accepts immediate cross-posts, groups uploads and prefers Instagram covers', () => {
+  const newVideo = editorCatalog(gallery, profiles, csv, sheet).videos[1];
+  const row = prepareRow(newVideo, url, 'Jo', editorCatalog(gallery, profiles, csv, sheet));
+  const updated = sheet + '\n' + row.replaceAll('\t', ',');
+  const covers = new Map([['youtube-new', 'yt.jpg'], ['instagram-ReUpload', 'ig.jpg']]);
+  const { videos } = editorCatalog(gallery, profiles, csv, updated, [], covers);
+  assert.equal(videos.length, 2);
+  assert.equal(videos[1].videoId, 'video-0003');
+  assert.equal(videos[1].thumbnail, 'ig.jpg');
+  assert.deepEqual(videos[1].posts.map(p => p.platform), ['YouTube', 'Instagram']);
+});
+
+test('live exclusions remove local cards while cached publish dates fill blanks', () => {
+  const cached = { videos: [{ ...gallery.videos[0], posts: [{ ...post, publishDate: '2025-12-01' }] }] };
+  const live = sheet.replace('12/15/26', '');
+  assert.equal(editorCatalog(cached, profiles, csv, live).videos[0].originalUpload, '2025-12-01');
+  const catalog = editorCatalog(cached, profiles, csv, live.replace('TRUE', 'FALSE'));
+  assert.deepEqual(catalog.videos.map(v => v.videoId), ['video-0003']);
+  assert.ok(findDuplicate(post.url, catalog.uploads));
+});
+
+test('editor contacts include unfeatured people and only expose names and distinct handles', () => {
+  const people = [
+    ['Name', 'Featured', 'Instagram', 'TikTok', 'LinkedIn', 'Notes'],
+    ['Jo', 'TRUE', '@jo', 'jo', 'jo-work', 'private'],
+    ['Guest', 'FALSE'],
+    ['', 'FALSE'],
+  ];
+  assert.deepEqual(editorPeople(people), [
+    { name: 'Jo', handles: ['jo', 'jo-work'] },
+    { name: 'Guest', handles: [] },
+  ]);
+  assert.deepEqual(editorPeople(), []);
+});
+
+test('copied cross-post rows keep freeform appearances separate from posting accounts', () => {
+  const catalog = editorCatalog(gallery, profiles, csv, sheet);
+  catalog.headers.push('appearances');
+  const row = prepareRow(catalog.videos[0], url, 'Anne, Jo', catalog, { appearances: 'Jo, Guest' });
+  const cells = row.split('\t');
+  assert.equal(cells[catalog.headers.indexOf('appearances')], 'Jo, Guest');
+  assert.equal(cells[catalog.headers.indexOf('posting_creators')], 'Anne, Jo');
 });

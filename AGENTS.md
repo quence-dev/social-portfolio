@@ -35,7 +35,7 @@ npm run build
 
 Normal installation, lint, tests, and builds require no project API keys. Package installation requires network access. Platform embeds, authenticated Instagram refreshes, and third-party thumbnail tools need external network/browser access and are not prerequisites for an ordinary build. Playwright workflows may require `npx playwright install chromium` and, for Instagram login, a local authenticated session. Never commit `.auth/`, `local-metrics.json`, credentials, or personal session data.
 
-Keep `google-sheets.json`, `.env`, and all credentials private. Sheets sync uses a local read-only service account.
+Keep `google-sheets.json`, `.env`, and all credentials private. Sheets sync and browsing use read-only scopes. Only the local editor save endpoint may request write scope for the explicitly configured editor workbook.
 
 ## Production build
 

@@ -7,14 +7,14 @@ import { csvLine } from './csv.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
-async function sheetsToken(local) {
+async function sheetsToken(local, write) {
   const configured = process.env.GOOGLE_APPLICATION_CREDENTIALS || local.GOOGLE_APPLICATION_CREDENTIALS;
   const keyPath = configured || path.join(homedir(), '.config/social-portfolio/google-sheets.json');
   let key;
   try {
     key = JSON.parse(await fs.readFile(keyPath, 'utf8'));
   } catch (error) {
-    if (error.code === 'ENOENT' && !configured) {
+    if (error.code === 'ENOENT' && !configured && !write) {
       const token = process.env.GOOGLE_SHEETS_ACCESS_TOKEN || local.GOOGLE_SHEETS_ACCESS_TOKEN;
       if (token) return token;
     }
@@ -27,7 +27,7 @@ async function sheetsToken(local) {
   const client = new JWT({
     email: key.client_email,
     key: key.private_key,
-    scopes: ['https://www.googleapis.com/auth/spreadsheets.readonly'],
+    scopes: ['https://www.googleapis.com/auth/spreadsheets' + (write ? '' : '.readonly')],
   });
   try {
     const { token } = await client.getAccessToken();
@@ -38,27 +38,41 @@ async function sheetsToken(local) {
   throw new Error('Google authentication failed. Check your service account key and network connection.');
 }
 
-export async function readSheet({ includeShoots = false } = {}) {
+export async function sheetsClient({ editor = false, write = false } = {}) {
   let local = {};
   try {
     local = parseEnv(await fs.readFile(path.join(root, '.env'), 'utf8'));
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
-  const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID || local.GOOGLE_SHEETS_SPREADSHEET_ID;
+  const destination = process.env.GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID || local.GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID;
+  if (write && (!editor || !destination)) throw new Error('Editor saves are disabled.');
+  const spreadsheetId = (editor && destination) || process.env.GOOGLE_SHEETS_SPREADSHEET_ID || local.GOOGLE_SHEETS_SPREADSHEET_ID;
   if (!spreadsheetId) throw new Error('Set GOOGLE_SHEETS_SPREADSHEET_ID in .env or pass --input /path/to/posts.csv.');
-  const token = await sheetsToken(local);
+  const token = await sheetsToken(local, write);
 
-  const url = new URL(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values:batchGet`);
+  const base = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}`;
+  function request(path, body) {
+    if (body && !write) throw new Error('Read-only Sheets client.');
+    return fetch(base + path, {
+      redirect: 'error',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(30_000),
+      method: body ? 'POST' : 'GET',
+      body: JSON.stringify(body),
+    });
+  }
+  return { request, spreadsheetId, enabled: Boolean(editor && destination) };
+}
+
+export async function readSheet({ includeShoots = false, client } = {}) {
+  const { request } = client ?? await sheetsClient();
+  const params = new URLSearchParams();
   const tabs = ['Posts', 'People'];
   if (includeShoots) tabs.push('Content Creation - Shoots');
-  for (const tab of tabs) url.searchParams.append('ranges', `'${tab}'`);
-  url.searchParams.set('valueRenderOption', 'FORMATTED_VALUE');
-  const response = await fetch(url, {
-    redirect: 'error',
-    headers: { Authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(30_000),
-  });
+  for (const tab of tabs) params.append('ranges', `'${tab}'`);
+  params.set('valueRenderOption', 'FORMATTED_VALUE');
+  const response = await request('/values:batchGet?' + params);
   if (response.status === 403) throw new Error('Enable the Google Sheets API in the service account project and share the spreadsheet with its email as Viewer.');
   if (!response.ok) throw new Error(`Could not read the Posts tab (HTTP ${response.status}).`);
   const { valueRanges } = await response.json();
