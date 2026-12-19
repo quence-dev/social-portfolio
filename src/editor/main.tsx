@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { createRoot } from 'react-dom/client';
-import { findDuplicate, parsePostUrl, prepareRow } from '../../scripts/editor-url.mjs';
+import { findDuplicate, metric, nextVideoId, parsePostUrl, prepareRow } from '../../scripts/editor-url.mjs';
 import Gallery from './Gallery';
 import Shoots from './Shoots';
-import type { Catalog, EditorVideo } from './types';
+import type { Catalog, EditorVideo, Shoot } from './types';
 import './editor.css';
 
-function CopyRow({ row }: { row: string }) {
+function CopyRow({ row, onCopy }: { row: string; onCopy: () => void }) {
   const [status, setStatus] = useState('ready');
   async function copy() {
+    onCopy();
     try {
       await navigator.clipboard.writeText(row);
       setStatus('copied');
@@ -42,20 +43,40 @@ function CopyRow({ row }: { row: string }) {
 }
 
 interface PreviewProps {
-  video: EditorVideo;
+  video?: EditorVideo;
+  shoot?: Shoot;
+  onCopy: () => void;
+  needsRefresh: boolean;
   catalog: Catalog;
   onClose: () => void;
 }
 
-function Preview({ video, catalog, onClose }: PreviewProps) {
+function Preview({ video, shoot, catalog, onClose, onCopy, needsRefresh }: PreviewProps) {
+  const [copied, setCopied] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState('');
-  const [posters, setPosters] = useState('');
-  const caption = video.posts.find(post => post.caption)?.caption;
+  const [posters, setPosters] = useState(shoot?.who ?? '');
+  const [roles, setRoles] = useState('videographer');
+  const [sponsors, setSponsors] = useState(shoot?.sponsors ?? '');
+  const [appearances, setAppearances] = useState(
+    [shoot?.who, shoot?.actors].filter(Boolean).join(', '),
+  );
+  const [likes, setLikes] = useState('');
+  const [views, setViews] = useState('');
+  const invalid = metric(likes) === null || metric(views) === null;
+  const missing = (likes.trim() && !catalog.headers.includes('likes')) ||
+    (views.trim() && !catalog.headers.includes('views'));
+  const target = shoot ? {
+    videoId: nextVideoId(catalog.uploads),
+    shared: {
+      creator: shoot.who, shoot_date: shoot.date, roles: roles.trim(), sponsors, appearances,
+    },
+  } : video;
+  const caption = video?.posts.find(post => post.caption)?.caption;
   const parsed = parsePostUrl(url);
   const match = findDuplicate(url, catalog.uploads);
-  const row = prepareRow(video, url, posters, catalog);
+  const row = target && prepareRow(target, url, posters, catalog, { likes, views });
 
   useEffect(() => {
     const element = dialog.current;
@@ -67,10 +88,13 @@ function Preview({ video, catalog, onClose }: PreviewProps) {
   }, []);
 
   return (
-    <dialog ref={dialog} aria-labelledby="title" onClose={onClose}>
+    <dialog ref={dialog} aria-labelledby="title" onClose={() => {
+      if (copied) onCopy();
+      onClose();
+    }}>
       <header>
-        <h2 id="title">Video details</h2>
-        <button type="button" className="close" aria-label="Close video details"
+        <h2 id="title">{shoot ? 'Add video' : 'Video details'}</h2>
+        <button type="button" className="close" aria-label="Close dialog"
           onClick={() => {
             dialog.current?.close();
           }}>
@@ -79,33 +103,41 @@ function Preview({ video, catalog, onClose }: PreviewProps) {
           </svg>
         </button>
       </header>
-      <div className="target">
-        {video.thumbnail && <img src={video.thumbnail} alt="" />}
+      {shoot && <div className="target">
         <div>
-          <strong>{video.creator}</strong>
-          <small>{video.videoId}</small>
-          <small>Shoot date · {video.shootDate ?? 'Unknown'}</small>
-          <small>Original upload · {video.originalUpload ?? 'Unknown'}</small>
-          <p>{[...video.roles, ...video.sponsors].join(' · ')}</p>
+          <strong>{shoot.who}</strong>
+          <small>{shoot.date} · {target?.videoId}</small>
         </div>
-      </div>
-      {caption && <p className="caption">{caption}</p>}
-      <div className="uploads">
-        {video.posts.map((post, index) => (
-          <a key={post.postId} href={post.url} target="_blank" rel="noreferrer"
-            title={post.postId}>
-            {post.platform}
-            {video.posts.filter(p => p.platform === post.platform).length > 1 &&
-              ' ' + String(video.posts.slice(0, index + 1)
-                .filter(p => p.platform === post.platform).length)}
-            {' ↗'}
-          </a>
-        ))}
-      </div>
-      <h3>Add cross-post</h3>
+      </div>}
+      {video && <>
+        <div className="target">
+          {video.thumbnail && <img src={video.thumbnail} alt="" />}
+          <div>
+            <strong>{video.creator}</strong>
+            <small>{video.videoId}</small>
+            <small>Shoot date · {video.shootDate ?? 'Unknown'}</small>
+            <small>Original upload · {video.originalUpload ?? 'Unknown'}</small>
+            <p>{[...video.roles, ...video.sponsors].join(' · ')}</p>
+          </div>
+        </div>
+        {caption && <p className="caption">{caption}</p>}
+        <div className="uploads">
+          {video.posts.map((post, index) => (
+            <a key={post.postId} href={post.url} target="_blank" rel="noreferrer"
+              title={post.postId}>
+              {post.platform}
+              {video.posts.filter(p => p.platform === post.platform).length > 1 &&
+                ' ' + String(video.posts.slice(0, index + 1)
+                  .filter(p => p.platform === post.platform).length)}
+              {' ↗'}
+            </a>
+          ))}
+        </div>
+        <h3>Add cross-post</h3>
+      </>}
       <label>
         New post URL
-        <input ref={input} type="url" placeholder="Paste a link to the new upload"
+        <input ref={input} readOnly={copied} type="url" placeholder="Paste a link to the new upload"
           value={url} onChange={event => {
             setUrl(event.target.value);
           }} />
@@ -116,24 +148,72 @@ function Preview({ video, catalog, onClose }: PreviewProps) {
         {!parsed && url.trim() && 'Use a direct post link from a supported platform.'}
         {!url.trim() && 'Instagram, YouTube, TikTok, X, LinkedIn, Threads or Facebook Reels'}
       </small>
-      {parsed && !match && (
-        row ? (
-          <>
-            <label>
-              Posting creators (optional)
-              <input placeholder="Names from People, separated by commas" value={posters}
-                onChange={event => {
-                  setPosters(event.target.value);
-                }} />
-            </label>
-            <small>
-              Copies {video.shared?.creator}, shoot date, roles and sponsors from Sheets.
-              Include is checked. Publish date and counts stay blank.
-            </small>
-            <CopyRow key={row} row={row} />
-          </>
-        ) : <p>Preview only. Refresh to check the video and column names in Posts.</p>
-      )}
+      {needsRefresh && <p>Close and refresh after pasting the previous video into Posts.</p>}
+      {parsed && !match && !needsRefresh && <>
+        {shoot && <>
+          <label>
+            Roles
+            <select value={roles} onChange={event => {
+              setRoles(event.target.value);
+            }}>
+              <option value="videographer">Videographer</option>
+              <option value="editor">Editor</option>
+              <option value="videographer, editor">Videographer and editor</option>
+            </select>
+          </label>
+          <label>
+            Sponsors
+            <input value={sponsors} onChange={event => {
+              setSponsors(event.target.value);
+            }} />
+          </label>
+          <label>
+            Appearances
+            <input value={appearances} onChange={event => {
+              setAppearances(event.target.value);
+            }} />
+          </label>
+        </>}
+        <label>
+          Posting creators (optional)
+          <input placeholder="Names from People, separated by commas" value={posters}
+            onChange={event => {
+              setPosters(event.target.value);
+            }} />
+        </label>
+        <div className="count-fields">
+          <label>
+            Likes (optional)
+            <input inputMode="numeric" value={likes} aria-invalid={metric(likes) === null}
+              onChange={event => {
+                setLikes(event.target.value);
+              }} />
+          </label>
+          <label>
+            Views (optional)
+            <input inputMode="numeric" value={views} aria-invalid={metric(views) === null}
+              onChange={event => {
+                setViews(event.target.value);
+              }} />
+          </label>
+        </div>
+        {invalid && <small role="alert" className="warning">
+          Use whole numbers, such as 12,345. Leave unknown counts blank.
+        </small>}
+        {!invalid && missing && <small role="alert" className="warning">
+          The corresponding likes or views column is missing in Posts.
+        </small>}
+        {row ? <>
+          <small>
+            {video && <>Copies {video.shared?.creator}, shoot date, roles and sponsors. </>}
+            Include is checked. Publish date stays blank.
+            {shoot && ' Paste this row before creating another video. This ID is not reserved.'}
+          </small>
+          <CopyRow key={row} row={row} onCopy={() => {
+            setCopied(true);
+          }} />
+        </> : !invalid && !missing && <p>Preview only. Refresh to check the Posts columns.</p>}
+      </>}
     </dialog>
   );
 }
@@ -155,6 +235,8 @@ function Editor() {
 
   const [catalog, setCatalog] = useState<Catalog>();
   const [status, setStatus] = useState('loading');
+  const [shoot, setShoot] = useState<Shoot>();
+  const [needsRefresh, setNeedsRefresh] = useState(false);
   const [selectedId, setSelectedId] = useState('');
   const video = catalog?.videos.find(item => item.videoId === selectedId);
 
@@ -167,6 +249,7 @@ function Editor() {
       return loadCatalog('/catalog?live').then(live => {
         if (!active) return;
         setCatalog(live);
+        setNeedsRefresh(false);
         setStatus('live');
       }, () => {
         if (active) setStatus('local');
@@ -191,29 +274,42 @@ function Editor() {
             }}>{name}</button>
         ))}
       </nav>
+      <div className="connection">
+        <span role="status">
+          {status === 'loading' && 'Checking Google Sheets…'}
+          {status === 'live' && 'Google Sheets · Read-only snapshot'}
+          {status === 'local' && 'Sheets unavailable · Checking local uploads only'}
+          {status === 'error' && 'Local catalog unavailable. Run npm run import and retry.'}
+        </span>
+        <button type="button" disabled={status === 'loading'}
+          onClick={() => {
+            setStatus('loading');
+            // Preserve search and filters while invalidating the previous copy action.
+            setCatalog(current => current && { ...current, headers: [] });
+          }}>Refresh</button>
+      </div>
+      {needsRefresh && <p className="paste-note">
+        Paste the row into Posts, then refresh before preparing another row.
+      </p>}
       <div hidden={section !== 'Posts'}>
-        <div className="connection">
-          <span role="status">
-            {status === 'loading' && 'Checking Google Sheets…'}
-            {status === 'live' && 'Google Sheets · Read-only snapshot'}
-            {status === 'local' && 'Sheets unavailable · Checking local uploads only'}
-            {status === 'error' && 'Local catalog unavailable. Run npm run import and retry.'}
-          </span>
-          <button type="button" disabled={status === 'loading'}
-            onClick={() => {
-              setStatus('loading');
-              // Preserve search and filters while invalidating the previous copy action.
-              setCatalog(current => current && { ...current, headers: [] });
-            }}>Refresh</button>
-        </div>
         {catalog && <Gallery videos={catalog.videos} onSelect={selectVideo} />}
       </div>
       <div hidden={section !== 'Shoots'}>
-        <Shoots videos={catalog?.videos ?? []} onSelect={selectVideo} />
+        {status === 'live' && catalog
+          ? <Shoots videos={catalog.videos} bookings={catalog.shoots}
+              onSelect={selectVideo} onAdd={setShoot} />
+          : <p className="paste-note">
+              {status === 'loading' ? 'Loading shoots…' : 'Refresh to load shoots from Sheets.'}
+            </p>}
       </div>
-      {catalog && video && <Preview video={video} catalog={catalog}
+      {catalog && (video ?? shoot) && <Preview video={video} shoot={shoot}
+        catalog={catalog} needsRefresh={needsRefresh}
+        onCopy={() => {
+          setNeedsRefresh(true);
+        }}
         onClose={() => {
           setSelectedId('');
+          setShoot(undefined);
         }} />}
     </>
   );

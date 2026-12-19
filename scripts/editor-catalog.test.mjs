@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { editorCatalog } from './editor-catalog.mjs';
-import { findDuplicate, prepareRow } from './editor-url.mjs';
+import { findDuplicate, nextVideoId, prepareRow } from './editor-url.mjs';
 
 const post = { postId: 'instagram-Ab_C', creator: 'Ann', url: 'https://instagram.com/reel/Ab_C' };
 const gallery = { videos: [{ videoId: 'video-0001', creator: 'Ann', posts: [post] }] };
@@ -62,4 +62,54 @@ test('original upload uses the earliest dated post and never falls back to the s
     { ...post, publishDate: '2025-03-03T11:00:00.000Z' }];
   const { videos } = editorCatalog({ videos: [video, { ...video, posts }] }, profiles, csv);
   assert.deepEqual(videos.map(item => item.originalUpload), [null, '2025-03-03']);
+});
+
+test('bookings link once per video, prefer explicit links and ignore totals and excluded posts', () => {
+  const bookings = [
+    ['Who', 'When', 'Other Actors', 'Sponsors', '# vids', 'URL(s)'],
+    ['Jo', '1/2/2026', 'Ann', 'ABC', '2', 'https://instagram.com/p/Ab_C'],
+    ['Ann', '1/2/2026'],
+    ['', 'Sponsored'],
+  ];
+  const posts = [
+    'video_id,post_id,url,creator,shoot_date,include',
+    'video-0001,youtube-abc,https://youtu.be/abc,Ann,1/2/2026,TRUE',
+    'video-0001,instagram-Ab_C,https://instagram.com/reel/Ab_C,Ann,1/2/2026,TRUE',
+    'video-0002,youtube-def,https://youtu.be/def,Ann,2026-01-02,TRUE',
+    'video-0003,youtube-ghi,https://youtu.be/ghi,Ann,1/2/2026,FALSE',
+  ].join('\n');
+  const { shoots } = editorCatalog(gallery, profiles, csv, posts, bookings);
+  assert.deepEqual(shoots.map(s => s.ids), [['video-0001'], ['video-0002']]);
+  assert.equal(shoots[0].actors, 'Ann');
+  assert.equal(shoots[0].sponsors, 'ABC');
+  assert.equal(shoots[0].expected, 2);
+  assert.equal(shoots[1].expected, null);
+});
+
+test('new videos use the highest ID across local and live rows, including unfinished rows', () => {
+  const catalog = editorCatalog(gallery, profiles, csv, sheet + '\nvideo-0010,');
+  assert.equal(nextVideoId(catalog.uploads), 'video-0011');
+  assert.equal(nextVideoId([{ videoId: 'video-9999' }]), 'video-10000');
+  assert.equal(nextVideoId([]), 'video-0001');
+});
+
+test('optional upload metrics keep zero, normalize commas and prevent silent data loss', () => {
+  const catalog = editorCatalog(gallery, profiles, csv, sheet);
+  const [video] = catalog.videos;
+  assert.equal(prepareRow(video, url, '', catalog, { likes: '1' }), null);
+  catalog.headers.push('likes', 'appearances');
+  for (const value of ['-1', '1.5', '1,2', '12K', '=1+1']) {
+    assert.equal(prepareRow(video, url, '', catalog, { views: value }), null);
+  }
+  const draft = { videoId: nextVideoId(catalog.uploads),
+    shared: { ...video.shared, roles: 'videographer', appearances: 'Anne, Jo' } };
+  for (const target of [video, draft]) {
+    const line = prepareRow(target, url, 'Anne', catalog, { likes: '0', views: '12,345' });
+    const fields = line.split('\t');
+    assert.equal(fields[0], target.videoId);
+    assert.equal(fields[catalog.headers.indexOf('views')], '12345');
+    assert.equal(fields[catalog.headers.indexOf('likes')], '0');
+    assert.equal(fields[catalog.headers.indexOf('appearances')], target.shared.appearances || '');
+    assert.equal(prepareRow(target, url, '', catalog, { views: ' ' }).split('\t')[catalog.headers.indexOf('views')], '');
+  }
 });

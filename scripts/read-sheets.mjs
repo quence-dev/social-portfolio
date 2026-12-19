@@ -38,7 +38,7 @@ async function sheetsToken(local) {
   throw new Error('Google authentication failed. Check your service account key and network connection.');
 }
 
-export async function readSheet() {
+export async function readSheet({ includeShoots = false } = {}) {
   let local = {};
   try {
     local = parseEnv(await fs.readFile(path.join(root, '.env'), 'utf8'));
@@ -50,7 +50,9 @@ export async function readSheet() {
   const token = await sheetsToken(local);
 
   const url = new URL(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values:batchGet`);
-  for (const tab of ['Posts', 'People']) url.searchParams.append('ranges', `'${tab}'`);
+  const tabs = ['Posts', 'People'];
+  if (includeShoots) tabs.push('Content Creation - Shoots');
+  for (const tab of tabs) url.searchParams.append('ranges', `'${tab}'`);
   url.searchParams.set('valueRenderOption', 'FORMATTED_VALUE');
   const response = await fetch(url, {
     redirect: 'error',
@@ -60,7 +62,7 @@ export async function readSheet() {
   if (response.status === 403) throw new Error('Enable the Google Sheets API in the service account project and share the spreadsheet with its email as Viewer.');
   if (!response.ok) throw new Error(`Could not read the Posts tab (HTTP ${response.status}).`);
   const { valueRanges } = await response.json();
-  const [posts, people] = valueRanges.map(range => range.values);
+  const [posts, people, shoots] = valueRanges.map(range => range.values);
   if (!posts?.length || !people?.length) throw new Error('Posts and People must both have data.');
-  return { incoming: posts.map(csvLine).join('\n') + '\n', people };
+  return { incoming: posts.map(csvLine).join('\n') + '\n', people, shoots };
 }

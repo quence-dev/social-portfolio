@@ -15,9 +15,9 @@ async function catalog(live) {
     readFile('src/data/gallery.generated.json', 'utf8'),
     readFile('src/data/creator-profiles.json', 'utf8'),
     readFile('data/posts.csv', 'utf8'),
-    live ? readSheet() : null,
+    live ? readSheet({ includeShoots: true }) : null,
   ]);
-  return editorCatalog(JSON.parse(gallery), JSON.parse(profiles), csv, sheet?.incoming);
+  return editorCatalog(JSON.parse(gallery), JSON.parse(profiles), csv, sheet?.incoming, sheet?.shoots);
 }
 
 // A separate dev entry keeps the editor, Sheets data and API out of Pages builds.

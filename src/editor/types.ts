@@ -24,7 +24,20 @@ export interface EditorVideo {
   posts: EditorPost[];
 }
 
+export interface Shoot {
+  id: string;
+  date: string;
+  who: string;
+  where: string;
+  expected: number | null;
+  ids: string[];
+  note: string;
+  actors: string;
+  sponsors: string;
+}
+
 export interface Catalog {
+  shoots: Shoot[];
   videos: EditorVideo[];
   uploads: Upload[];
   headers: string[];

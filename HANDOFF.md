@@ -6,7 +6,7 @@ Google Sheets supplies new uploads, featured profiles, appearances and posting c
 
 On `feature/local-cross-post-editor`, `npm run editor` opens a separate local preview on port 5173. The editor searches the generated gallery with live captions and checks duplicates against both the CSV and Posts. The existing Viewer credentials were sufficient to match all 218 local videos. It can copy a prepared row for manual pasting. No live writes or sharing changes have been made. See the README for the access and testing steps.
 
-The local Shoots tab uses example bookings and explicit links to gallery videos for layout review. Confirm the design before connecting live shoot data.
+Shoots reads live bookings with Viewer access. Expand a shoot to draft a new video or open a linked video to add a cross-post. Both forms accept optional likes and views. Paste one row at a time into Posts and refresh. The editor cannot reserve an ID or write to Sheets.
 
 ## Next priorities
 

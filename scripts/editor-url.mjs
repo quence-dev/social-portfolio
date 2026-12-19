@@ -43,14 +43,35 @@ export function findDuplicate(url, uploads) {
     || parsePostUrl(upload.url)?.postId === parsed.postId);
 }
 
+export function nextVideoId(uploads) {
+  const highest = uploads.reduce((max, { videoId }) => {
+    const match = /^video-(\d+)$/.exec(videoId?.trim());
+    return match ? Math.max(max, Number(match[1])) : max;
+  }, 0);
+  return 'video-' + String(highest + 1).padStart(4, '0');
+}
+
+export function metric(value) {
+  const text = value.trim();
+  if (!text) return '';
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(text)) return null;
+  const count = Number(text.replaceAll(',', ''));
+  return Number.isSafeInteger(count) ? String(count) : null;
+}
+
 // Use the current Posts column order and only carry over shared video details.
-export function prepareRow(video, url, posters, { headers, uploads }) {
+export function prepareRow(video, url, posters, { headers, uploads }, counts = {}) {
   const parsed = parsePostUrl(url);
   if (!video.shared || !parsed || findDuplicate(url, uploads)) return null;
   const values = {
     video_id: video.videoId, post_id: parsed.postId, url: url.trim(), include: 'TRUE',
     ...video.shared, posting_creators: posters.trim(),
   };
+  for (const key of ['likes', 'views']) {
+    const value = metric(counts[key] ?? '');
+    if (value === null) return null;
+    if (value !== '') values[key] = value;
+  }
   if (new Set(headers).size !== headers.length || !Object.keys(values).every(key => headers.includes(key))) {
     return null;
   }

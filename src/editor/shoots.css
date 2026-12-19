@@ -40,7 +40,7 @@
 }
 .shoot-row:hover strong { color: var(--accent); }
 .booking, .shoot-progress { display: grid; gap: 4px; }
-.booking { font-size: .88rem; color: var(--muted); }
+.booking { overflow-wrap: anywhere; font-size: .88rem; color: var(--muted); }
 .booking strong { color: var(--text); font-size: 1.15rem; }
 .shoot-status { font-size: .85rem; color: #b4ccef; }
 .shoot-status[data-status="Waiting"] { color: #f0c48c; }
@@ -64,10 +64,18 @@
   .shoot-row .booking { grid-area: 2 / 1; }
   .booking strong { font-size: 1rem; }
   .shoot-status { grid-area: 1 / 2; }
-  .shoot-progress { grid-area: 2 / 2; min-width: 88px; }
+  .shoot-progress { grid-area: 2 / 2; width: 98px; }
   .disclosure { grid-area: 1 / 3 / 3; }
   .shoot-detail { padding-left: 0; }
   .shoots .eg-sort { justify-content: space-between; gap: 4px; }
   .shoots .eg-sort button { font-size: clamp(.74rem, 3.45vw, .9rem); }
   .shoots .sample, .shoots .shoot-videos button { font-size: .72rem; }
+}
+.shoots article .add-video {
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 7px;
+  padding: 11px 16px;
+  margin-bottom: 14px;
+  font-weight: 600;
 }

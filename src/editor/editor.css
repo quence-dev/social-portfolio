@@ -64,7 +64,7 @@ dialog p, dialog small {
 .caption { margin-top: 16px; max-height: 6em; overflow: auto; color: var(--text); }
 .uploads { padding: 10px 0; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
 dialog label { display: block; font-size: .9rem; margin-top: 18px; }
-dialog input, dialog textarea, dialog .copy {
+dialog input, dialog select, dialog textarea, dialog .copy {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -79,3 +79,7 @@ dialog input, dialog textarea, dialog .copy {
 dialog .copy { background: var(--accent); color: var(--bg); font-weight: bold; margin-top: 20px; }
 dialog .warning { color: #ffbe91; }
 :is(dialog, .connection) :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.count-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.count-fields label { min-width: 0; }
+.count-fields [aria-invalid=true] { border-color: #ffbe91; }
+.paste-note { color: var(--accent); text-align: center; padding: 0 16px; }

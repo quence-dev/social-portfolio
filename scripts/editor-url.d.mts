@@ -2,4 +2,6 @@ import type { Upload, Catalog, EditorVideo } from '../src/editor/types';
 
 export function parsePostUrl(url: string): { postId: string; platform: string } | null;
 export function findDuplicate(url: string, uploads: Upload[]): Upload | undefined;
-export function prepareRow(video: EditorVideo, url: string, posters: string, catalog: Catalog): string | null;
+export function prepareRow(video: Pick<EditorVideo, 'videoId' | 'shared'>, url: string, posters: string, catalog: Catalog, counts?: { likes: string; views: string }): string | null;
+export function nextVideoId(uploads: Upload[]): string;
+export function metric(value: string): string | null;
