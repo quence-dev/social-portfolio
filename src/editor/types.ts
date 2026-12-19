@@ -16,6 +16,7 @@ export interface EditorVideo {
   videoId: string;
   creator: string;
   shared: Record<'creator' | 'shoot_date' | 'roles' | 'sponsors', string> | null;
+  originalUpload: string | null;
   shootDate: string | null;
   thumbnail: string | null;
   roles: string[];

@@ -55,3 +55,11 @@ test('missing or ambiguous headers and mismatched video IDs prevent a row copy',
     assert.equal(prepareRow(catalog.videos[0], url, '', catalog), null);
   }
 });
+
+test('original upload uses the earliest dated post and never falls back to the shoot', () => {
+  const video = { ...gallery.videos[0], shootDate: '2025-02-02', publishDate: '2026-05-05' };
+  const posts = [post, { ...post, publishDate: '2026-05-05' },
+    { ...post, publishDate: '2025-03-03T11:00:00.000Z' }];
+  const { videos } = editorCatalog({ videos: [video, { ...video, posts }] }, profiles, csv);
+  assert.deepEqual(videos.map(item => item.originalUpload), [null, '2025-03-03']);
+});

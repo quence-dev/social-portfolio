@@ -56,8 +56,8 @@ Sync keeps the higher count for each metric independently. A stale Sheets value 
 
 Run `npm run editor` and open [the editor](http://127.0.0.1:5173/). It uses the same port as `npm run dev`. Stop the other server with Ctrl+C first. This separate Vite entry runs only on loopback. GitHub Pages gets the normal portfolio.
 
-1. Search by caption, creator, video ID, sponsor or upload URL. Filter by posting creator or shoot date. Each card represents one finished video in the generated local gallery. A count beside an icon means the platform has multiple uploads.
-2. Choose **Add cross-post** and paste a direct Instagram, YouTube, TikTok, X, LinkedIn, Threads or Facebook Reel link. Check the detected ID and the existing upload links. A new ID on an existing platform is a valid re-upload. Short LinkedIn URLs cannot be matched to a different destination URL without resolving them.
+1. Search by caption, creator, video ID, sponsor or upload URL. Filter by creator or date. Switch between shoot date and earliest known upload across included posts. Both views sort newest first with undated videos last. Each card represents one finished video in the generated local gallery. A count beside an icon means the platform has multiple uploads.
+2. Select a video card. In the **Add cross-post** form below its details, paste a direct Instagram, YouTube, TikTok, X, LinkedIn, Threads or Facebook Reel link. Check the detected ID and the existing upload links. A new ID on an existing platform is a valid re-upload. Short LinkedIn URLs cannot be matched to a different destination URL without resolving them.
 3. Optionally enter the new posting creators using comma-separated names from People. **Copy Posts row** prepares a tab-separated row using the current Posts headers. Paste into column A of a completely blank Posts row. Check the values before moving on. The editor never writes to Sheets.
 4. Close the dialog and click **Refresh** after pasting. Refresh rereads Sheets for duplicate detection and captions. Run `npm run sheets:sync` to update the actual gallery cards and platform counts, then refresh again. Thumbnails still use the separate download workflow.
 

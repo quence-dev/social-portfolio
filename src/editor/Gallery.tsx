@@ -19,10 +19,6 @@ const formatDate = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 });
 
-function shootLabel(date: string) {
-  return date ? formatDate.format(new Date(date)) : 'No shoot date';
-}
-
 function creditedNames(video: EditorVideo) {
   return [video.creator, ...video.posts.flatMap(post => post.postingCreators)];
 }
@@ -61,14 +57,20 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
   const [search, setSearch] = useState('');
   const [creator, setCreator] = useState('');
   const [date, setDate] = useState('all');
+  const [dateKey, setDateKey] = useState<'shootDate' | 'originalUpload'>('shootDate');
+  const dateName = dateKey === 'shootDate' ? 'shoot' : 'upload';
+  function dateLabel(day: string) {
+    return day ? formatDate.format(new Date(day)) : `No ${dateName} date`;
+  }
+
   const query = search.trim().toLowerCase();
   const creators = [...new Set(videos.flatMap(creditedNames))].sort();
-  const dates = [...new Set(videos.map(video => video.shootDate ?? ''))].sort().reverse();
+  const dates = [...new Set(videos.map(video => video[dateKey] ?? ''))].sort().reverse();
   const groups = new Map<string, EditorVideo[]>();
   let total = 0;
 
   for (const video of videos) {
-    const day = video.shootDate ?? '';
+    const day = video[dateKey] ?? '';
     if (date !== 'all' && date !== day) continue;
     if (creator && !creditedNames(video).includes(creator)) continue;
     if (query && ![
@@ -115,16 +117,29 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
           </select>
         </label>
         <label>
-          Shoot date
+          {dateKey === 'shootDate' ? 'Shoot date' : 'Upload date'}
           <select value={date} onChange={event => {
             setDate(event.target.value);
           }}>
-            <option value="all">All shoot dates</option>
-            {dates.map(day => <option key={day} value={day}>{shootLabel(day)}</option>)}
+            <option value="all">All {dateName} dates</option>
+            {dates.map(day => <option key={day} value={day}>{dateLabel(day)}</option>)}
           </select>
         </label>
         <button type="button" onClick={clearFilters}
           disabled={!search && !creator && date === 'all'}>Clear filters</button>
+      </div>
+
+      <div className="eg-sort" role="group" aria-label="Sort and group by date">
+        {(['shootDate', 'originalUpload'] as const).map(key => (
+          <button key={key} type="button" aria-pressed={dateKey === key} onClick={() => {
+            if (key !== dateKey) {
+              setDateKey(key);
+              setDate('all');
+            }
+          }}>
+            {key === 'shootDate' ? 'Shoot date' : 'Original upload date'}
+          </button>
+        ))}
       </div>
 
       {!total && <p className="eg-empty">
@@ -136,7 +151,7 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
           if (!group) return null;
           return (
             <section key={day} style={{ '--items': group.length } as CSSProperties}>
-              <h2>{shootLabel(day)}</h2>
+              <h2>{dateLabel(day)}</h2>
               <div className="eg-cards">
                 {group.map(video => (
                   <button type="button" key={video.videoId} className="eg-card"
@@ -153,7 +168,6 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
                       </span>
                     </span>
                     <Platforms video={video} />
-                    <span className="eg-action"><span aria-hidden="true">+</span> Add cross-post</span>
                   </button>
                 ))}
               </div>

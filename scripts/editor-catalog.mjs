@@ -27,6 +27,9 @@ export function editorCatalog(gallery, profiles, csv, sheet = '') {
     creator: name(video.creator),
     shared: sharedFields(video),
     shootDate: video.shootDate || null,
+    // The gallery-level publishDate can be a shoot date or a newer repost.
+    originalUpload: video.posts.map(post => post.publishDate?.slice(0, 10))
+      .filter(Boolean).sort()[0] || null,
     roles: video.roles,
     sponsors: video.sponsors,
     thumbnail: video.thumbnail,

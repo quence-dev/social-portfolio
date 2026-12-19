@@ -67,7 +67,7 @@ function Preview({ video, catalog, onClose }: PreviewProps) {
   return (
     <dialog ref={dialog} aria-labelledby="title" onClose={onClose}>
       <header>
-        <h2 id="title">Add cross-post</h2>
+        <h2 id="title">Video details</h2>
         <button type="button" onClick={() => {
           dialog.current?.close();
         }}>Close</button>
@@ -76,7 +76,9 @@ function Preview({ video, catalog, onClose }: PreviewProps) {
         {video.thumbnail && <img src={video.thumbnail} alt="" />}
         <div>
           <strong>{video.creator}</strong>
-          <small>{video.videoId} · {video.shootDate ?? 'No shoot date'}</small>
+          <small>{video.videoId}</small>
+          <small>Shoot date · {video.shootDate ?? 'Unknown'}</small>
+          <small>Original upload · {video.originalUpload ?? 'Unknown'}</small>
           <p>{[...video.roles, ...video.sponsors].join(' · ')}</p>
         </div>
       </div>
@@ -93,6 +95,7 @@ function Preview({ video, catalog, onClose }: PreviewProps) {
           </a>
         ))}
       </div>
+      <h3>Add cross-post</h3>
       <label>
         New post URL
         <input ref={input} type="url" placeholder="Paste a link to the new upload"

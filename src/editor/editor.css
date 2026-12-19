@@ -36,6 +36,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: rgb(0 0 0 / .74); }
+dialog h3 { margin: 18px 0 -6px; font-size: 1.1rem; }
 dialog h2 { margin: 0; letter-spacing: -.04em; }
 .target { margin-top: 20px; gap: 18px; }
 .target img { width: 80px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
