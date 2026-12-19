@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { createRoot } from 'react-dom/client';
-import { findDuplicate, metric, nextVideoId, parsePostUrl, prepareRow } from '../../scripts/editor-url.mjs';
+import {
+  cleanPostUrl, findDuplicate, metric, nextVideoId, parsePostUrl, prepareRow,
+} from '../../scripts/editor-url.mjs';
 import PlatformIcon from './PlatformIcon';
+import useEditorDialog from './useEditorDialog';
 import { SaveProgress, useSheetSave } from './useSheetSave';
 import PeopleInput, { normalizeNames } from './PeopleInput';
 import EditPost from './EditPost';
@@ -91,6 +94,7 @@ function UploadRow({ post, edit }: { post: EditorPost; edit?: () => void }) {
 }
 
 interface PreviewProps {
+  onReconnect: (live: Catalog) => void;
   onEdit: (row: EditablePost) => void;
   video?: EditorVideo;
   shoot?: Shoot;
@@ -105,7 +109,6 @@ function Preview(props: PreviewProps) {
   const { video, shoot, catalog, onClose, onCopy, onSaved, onEdit, needsRefresh } = props;
   const [showForm, setShowForm] = useState(Boolean(shoot));
   const [copied, setCopied] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState('');
   const [posters, setPosters] = useState(() => normalizeNames(shoot?.who ?? '', catalog.people));
@@ -117,8 +120,28 @@ function Preview(props: PreviewProps) {
   const [likes, setLikes] = useState('');
   const [views, setViews] = useState('');
   const invalid = metric(likes) === null || metric(views) === null;
-  const missing = (likes.trim() && !catalog.headers.includes('likes')) ||
-    (views.trim() && !catalog.headers.includes('views'));
+  const offline = catalog.headers.length === 0;
+  const missing = (['likes', 'views'] as const).filter(field =>
+    !offline && { likes, views }[field].trim() && !catalog.headers.includes(field));
+  const [reconnecting, setReconnecting] = useState(false);
+  const [connectionError, setConnectionError] = useState('');
+
+  async function reconnect() {
+    setReconnecting(true);
+    setConnectionError('');
+    try {
+      const live = await loadCatalog('/catalog?live');
+      if (!live.videos.some(item => item.videoId === video?.videoId)) {
+        setConnectionError('This video is missing or excluded in Posts. Check Sheets and retry.');
+        return;
+      }
+      props.onReconnect(live);
+    } catch {
+      setConnectionError('Still unable to reach Sheets. Your draft is here. Try again shortly.');
+    } finally {
+      setReconnecting(false);
+    }
+  }
   const target = shoot ? {
     videoId: nextVideoId(catalog.uploads),
     shared: {
@@ -139,13 +162,7 @@ function Preview(props: PreviewProps) {
     }, `Added ${parsed.postId} to ${target.videoId}`);
   }
 
-  useEffect(() => {
-    const element = dialog.current;
-    element?.showModal();
-    return () => {
-      element?.close();
-    };
-  }, []);
+  const dialog = useEditorDialog(saving);
 
   useEffect(() => {
     if (showForm) input.current?.focus();
@@ -195,23 +212,20 @@ function Preview(props: PreviewProps) {
                 onEdit(row);
               } : undefined} />;
           })}
-          <li>
-            <button type="button" className="add-upload" disabled={saving} aria-expanded={showForm}
-              aria-controls="upload-form" onClick={() => {
-                setShowForm(!showForm);
-              }}>
-              <span aria-hidden="true">{showForm ? '−' : '+'}</span>
-              Add cross-post
-            </button>
-          </li>
         </ul>
+        <button type="button" className="add-upload" disabled={saving} aria-expanded={showForm}
+          aria-controls="upload-form" onClick={() => {
+            setShowForm(!showForm);
+          }}>
+          {showForm ? '− Hide' : '+ Add'}
+        </button>
       </>}
       <fieldset id="upload-form" disabled={saving} hidden={!showForm}>
         <label>
           New post URL
           <input ref={input} readOnly={copied} type="url" placeholder="Paste a link to the new upload"
             value={url} onChange={event => {
-              setUrl(event.target.value);
+              setUrl(cleanPostUrl(event.target.value));
             }} />
         </label>
         <small role="status" className={match || (!parsed && url.trim()) ? 'warning' : ''}>
@@ -263,8 +277,16 @@ function Preview(props: PreviewProps) {
           {invalid && <small role="alert" className="warning">
             Use whole numbers, such as 12,345. Leave unknown counts blank.
           </small>}
-          {!invalid && missing && <small role="alert" className="warning">
-            The corresponding likes or views column is missing in Posts.
+          {offline && <div>
+            <small role="status" className="warning">
+              {connectionError || 'Viewing local data. Reconnect to Google Sheets to save this draft.'}
+            </small>
+            <button type="button" className="copy" disabled={reconnecting} onClick={() => {
+              void reconnect();
+            }}>{reconnecting ? 'Connecting…' : 'Reconnect to Google Sheets'}</button>
+          </div>}
+          {!invalid && missing.length > 0 && <small role="alert" className="warning">
+            Missing Posts {missing.length === 1 ? 'column' : 'columns'} ({missing.join(', ')}).
           </small>}
           {row ? <>
             <small>
@@ -282,7 +304,8 @@ function Preview(props: PreviewProps) {
             <CopyRow key={row} row={row} onCopy={() => {
               setCopied(true);
             }} />
-          </> : !invalid && !missing && <p>Preview only. Refresh to check the Posts columns.</p>}
+          </> : !offline && !invalid && !missing.length &&
+            <p>Preview only. Refresh to check the Posts columns.</p>}
         </>}
       </fieldset>
     </dialog>
@@ -407,6 +430,11 @@ function Editor() {
         }} />}
       {catalog && !editing && (video ?? shoot) && <Preview video={video} shoot={shoot}
         catalog={catalog} needsRefresh={needsRefresh} onEdit={setEditing} onSaved={saved}
+        onReconnect={live => {
+          setCatalog(live);
+          setStatus('live');
+          setNeedsRefresh(false);
+        }}
         onCopy={() => {
           setNeedsRefresh(true);
         }}

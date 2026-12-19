@@ -100,7 +100,7 @@ dialog p, dialog small {
 }
 .uploads a svg { width: 18px; height: 18px; }
 .uploads a:hover, .uploads button:hover { color: var(--accent); }
-.add-upload span { font: 1.4rem/1 var(--font-sans); text-align: center; }
+dialog .add-upload { display: block; margin: 8px auto 0; min-height: 44px; padding: 8px 16px; }
 
 dialog label { display: block; font-size: .9rem; margin-top: 18px; }
 dialog input, dialog select, dialog textarea, dialog .copy {

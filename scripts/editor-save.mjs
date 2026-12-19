@@ -1,5 +1,5 @@
 import { day } from './editor-catalog.mjs';
-import { findDuplicate, metric, nextVideoId, prepareValues } from './editor-url.mjs';
+import { cleanPostUrl, findDuplicate, metric, nextVideoId, prepareValues } from './editor-url.mjs';
 
 export class SaveError extends Error {}
 
@@ -156,7 +156,7 @@ export async function savePost(draft, client, load, timings = {}) {
         ['views', 'likes'].includes(key) ? metric(row.values[key]) === metric(value) : row.values[key] === value)) return;
     }
     const match = !draft.original && findDuplicate(draft.url, fresh.uploads);
-    if (match?.videoId === draft.videoId && match.url === draft.url.trim()) return;
+    if (match?.videoId === draft.videoId && match.url === cleanPostUrl(draft.url)) return;
   } catch {
     // Keep the uncertainty visible if the verification read also failed.
   }

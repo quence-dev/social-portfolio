@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import { metric } from '../../scripts/editor-url.mjs';
+import useEditorDialog from './useEditorDialog';
 import { SaveProgress, useSheetSave } from './useSheetSave';
 import PeopleInput from './PeopleInput';
 import type { Catalog, EditablePost } from './types';
@@ -13,7 +14,6 @@ interface Props {
 }
 
 export default function EditPost({ catalog, original, onClose, onSaved }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const [values, setValues] = useState(original.values);
   const { saving, error, clearError, submit } = useSheetSave(catalog, onSaved);
   const changes = Object.entries(values).filter(([key, value]) =>
@@ -24,13 +24,7 @@ export default function EditPost({ catalog, original, onClose, onSaved }: Props)
     setValues(previous => ({ ...previous, [key]: value }));
     clearError();
   }
-  useEffect(() => {
-    const element = dialog.current;
-    element?.showModal();
-    return () => {
-      element?.close();
-    };
-  }, []);
+  const dialog = useEditorDialog(saving);
 
   function save() {
     if (!changes.length || invalid) return;

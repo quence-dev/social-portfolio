@@ -29,12 +29,13 @@ function clientWith(append) {
 }
 
 test('appends a typed cross-post to the table with literal strings and blank caption', () => {
-  const cross = { ...draft, appearances: 'A, Guest' };
+  const cross = { ...draft, url: draft.url + '?si=test', appearances: 'A, Guest' };
   const { appendCells } = buildAppend(cross, fixture(), sheets).requests[0];
   assert.equal(appendCells.tableId, '42');
   assert.equal(appendCells.sheetId, 123);
   const cells = appendCells.rows[0].values.map(cell => cell.userEnteredValue);
   assert.deepEqual(cells[1], { stringValue: 'youtube-Ab_C' });
+  assert.deepEqual(cells[2], { stringValue: draft.url });
   assert.deepEqual(cells[4], { numberValue: 46023 });
   assert.deepEqual(cells[6], { boolValue: true });
   assert.deepEqual(cells[7], { stringValue: '=example' });

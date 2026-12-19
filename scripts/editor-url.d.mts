@@ -1,5 +1,6 @@
 import type { Upload, Catalog, EditorVideo } from '../src/editor/types';
 
+export function cleanPostUrl(url: string): string;
 export function parsePostUrl(url: string): { postId: string; platform: string } | null;
 export function findDuplicate(url: string, uploads: Upload[]): Upload | undefined;
 export function prepareRow(video: Pick<EditorVideo, 'videoId' | 'shared'>, url: string, posters: string, catalog: Catalog, counts?: { likes: string; views: string; appearances?: string }): string | null;

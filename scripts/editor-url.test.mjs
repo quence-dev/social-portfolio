@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { findDuplicate, parsePostUrl } from './editor-url.mjs';
+import { cleanPostUrl, findDuplicate, parsePostUrl, prepareRow } from './editor-url.mjs';
 
 test('matches the Sheets upload ID format and preserves case and large numeric IDs', () => {
   const cases = [
@@ -40,4 +40,27 @@ test('duplicates match either exact IDs or equivalent permalinks, including lega
   assert.equal(findDuplicate('https://linkedin.com/feed/update/urn:li:ugcPost:7474829661005574144/', uploads), legacy);
   assert.equal(findDuplicate('https://instagram.com/p/ab_c', uploads), undefined);
   assert.equal(findDuplicate('https://instagram.com/', uploads), undefined);
+});
+
+test('only cleans supported upload links and keeps YouTube watch IDs intact', () => {
+  for (const path of [
+    'instagram.com/reel/Ab_C-/', 'youtu.be/Ab_C-', 'youtube.com/shorts/Ab_C-',
+    'www.tiktok.com/@name/video/123', 'x.com/name/status/123', 'twitter.com/name/status/123',
+    'linkedin.com/feed/update/urn%3Ali%3Aactivity%3A123/', 'lnkd.in/p/A_b-',
+    'threads.net/@user/post/A_b-', 'facebook.com/reel/123/',
+  ]) {
+    const url = 'https://' + path;
+    assert.equal(cleanPostUrl(url + '?si=abc&utm_source=test#tracking'), url);
+  }
+  const watch = 'https://m.youtube.com/watch?list=abc&v=Jn_a-9&t=12';
+  const clean = 'https://m.youtube.com/watch?v=Jn_a-9';
+  assert.equal(cleanPostUrl(watch), clean);
+  assert.equal(cleanPostUrl(clean), clean);
+  for (const url of ['https://youtube.com/watch?list=x', 'https://example.com/post?x=1',
+    'https://instagram.com/username?igsh=test', 'https://youtu.be.evil.test/id?x=1']) {
+    assert.equal(cleanPostUrl(url), url);
+  }
+  const catalog = { headers: ['video_id', 'post_id', 'url', 'include', 'posting_creators'], uploads: [] };
+  const row = prepareRow({ videoId: 'video-1', shared: {} }, watch, '', catalog);
+  assert.equal(row.split('\t')[2], clean);
 });

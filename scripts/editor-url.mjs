@@ -13,7 +13,7 @@ const patterns = new Map([
 patterns.set('twitter.com', patterns.get('x.com'));
 patterns.set('threads.net', patterns.get('threads.com'));
 
-export function parsePostUrl(value) {
+function matchPostUrl(value) {
   if (typeof value !== 'string') return null;
   const input = value.trim();
   if (!/^https?:\/\/[^/]/i.test(input) || /[\s\\]/.test(input)) return null;
@@ -28,11 +28,21 @@ export function parsePostUrl(value) {
   const pattern = patterns.get(host);
   if (!pattern) return null;
   const [platform, path] = pattern;
-  const code = host === 'youtube.com' && /^\/watch\/?$/.test(url.pathname)
-    ? url.searchParams.get('v') : path.exec(url.pathname)?.[1];
+  const watch = host === 'youtube.com' && /^\/watch\/?$/.test(url.pathname);
+  const code = watch ? url.searchParams.get('v') : path.exec(url.pathname)?.[1];
   if (!code || !/^[\w-]+$/.test(code)) return null;
   const prefix = platform === 'X' ? 'twitter' : platform.toLowerCase();
-  return { postId: `${prefix}-${code}`, platform };
+  const cleanUrl = input.split(/[?#]/, 1)[0] + (watch ? `?v=${code}` : '');
+  return { postId: `${prefix}-${code}`, platform, cleanUrl };
+}
+
+export function parsePostUrl(value) {
+  const match = matchPostUrl(value);
+  return match && { postId: match.postId, platform: match.platform };
+}
+
+export function cleanPostUrl(value) {
+  return matchPostUrl(value)?.cleanUrl ?? value;
 }
 
 export function findDuplicate(url, uploads) {
@@ -61,10 +71,10 @@ export function metric(value) {
 
 // Use the current Posts column order and only carry over shared video details.
 export function prepareValues(video, url, posters, { headers, uploads }, counts = {}) {
-  const parsed = parsePostUrl(url);
+  const parsed = matchPostUrl(url);
   if (!video.shared || !parsed || findDuplicate(url, uploads)) return null;
   const values = {
-    video_id: video.videoId, post_id: parsed.postId, url: url.trim(), include: 'TRUE',
+    video_id: video.videoId, post_id: parsed.postId, url: parsed.cleanUrl, include: 'TRUE',
     ...video.shared, posting_creators: posters.trim(),
   };
   if (counts.appearances) values.appearances = counts.appearances;
