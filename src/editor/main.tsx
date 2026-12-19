@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { findDuplicate, parsePostUrl, prepareRow } from '../../scripts/editor-url.mjs';
 import Gallery from './Gallery';
+import Shoots from './Shoots';
 import type { Catalog, EditorVideo } from './types';
 import './editor.css';
 
@@ -141,6 +142,11 @@ async function loadCatalog(path: string) {
 }
 
 function Editor() {
+  const [section, setSection] = useState('Posts');
+  function selectVideo(item: EditorVideo) {
+    setSelectedId(item.videoId);
+  }
+
   const [catalog, setCatalog] = useState<Catalog>();
   const [status, setStatus] = useState('loading');
   const [selectedId, setSelectedId] = useState('');
@@ -171,24 +177,34 @@ function Editor() {
 
   return (
     <>
-      <div className="connection">
-        <span role="status">
-          {status === 'loading' && 'Checking Google Sheets…'}
-          {status === 'live' && 'Google Sheets · Read-only snapshot'}
-          {status === 'local' && 'Sheets unavailable · Checking local uploads only'}
-          {status === 'error' && 'Local catalog unavailable. Run npm run import and retry.'}
-        </span>
-        <button type="button" disabled={status === 'loading'}
-          onClick={() => {
-            setStatus('loading');
-            // Preserve search and filters while invalidating the previous copy action.
-            setCatalog(current => current && { ...current, headers: [] });
-          }}>Refresh</button>
+      <nav className="editor-nav" aria-label="Editor pages">
+        {['Posts', 'Shoots'].map(name => (
+          <button type="button" key={name} aria-current={section === name ? 'page' : undefined}
+            onClick={() => {
+              setSection(name);
+            }}>{name}</button>
+        ))}
+      </nav>
+      <div hidden={section !== 'Posts'}>
+        <div className="connection">
+          <span role="status">
+            {status === 'loading' && 'Checking Google Sheets…'}
+            {status === 'live' && 'Google Sheets · Read-only snapshot'}
+            {status === 'local' && 'Sheets unavailable · Checking local uploads only'}
+            {status === 'error' && 'Local catalog unavailable. Run npm run import and retry.'}
+          </span>
+          <button type="button" disabled={status === 'loading'}
+            onClick={() => {
+              setStatus('loading');
+              // Preserve search and filters while invalidating the previous copy action.
+              setCatalog(current => current && { ...current, headers: [] });
+            }}>Refresh</button>
+        </div>
+        {catalog && <Gallery videos={catalog.videos} onSelect={selectVideo} />}
       </div>
-      {catalog && <Gallery videos={catalog.videos}
-        onSelect={item => {
-          setSelectedId(item.videoId);
-        }} />}
+      <div hidden={section !== 'Shoots'}>
+        <Shoots videos={catalog?.videos ?? []} onSelect={selectVideo} />
+      </div>
       {catalog && video && <Preview video={video} catalog={catalog}
         onClose={() => {
           setSelectedId('');
