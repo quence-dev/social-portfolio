@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-test('sync validates before saving and picks up local covers without running the downloader or duplicating uploads', async (t) => {
+async function setup(t) {
   const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'sheets-sync-'));
   t.after(() => fs.rm(cwd, { recursive: true, force: true }));
   await fs.mkdir(path.join(cwd, 'scripts'));
@@ -23,6 +23,11 @@ test('sync validates before saving and picks up local covers without running the
   const input = path.join(cwd, 'sheet.csv');
   const downloader = path.join(cwd, 'scripts/download-fastvideosave-thumbnails.mjs');
   const sync = () => spawnSync(process.execPath, ['scripts/sync-sheets-posts.mjs', '--input', input], { cwd, encoding: 'utf8' });
+  return { cwd, catalog, input, downloader, sync };
+}
+
+test('sync validates before saving and picks up local covers without running the downloader or duplicating uploads', async (t) => {
+  const { cwd, catalog, input, downloader, sync } = await setup(t);
   const original = 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes,posting_creators,appearances\nvideo-0001,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,,2026-11-01,,42,8,,\n';
   const sheet = 'video_id,post_id,url,creator,roles,include,posting_creators,appearances\nvideo-0001,instagram-A,https://instagram.com/reel/A,A,editor,TRUE\nvideo-0001,instagram-B,https://instagram.com/reel/B,Al,editor,TRUE,"@alice1, B, Al","Alice, Casey"\n';
   await fs.writeFile(catalog, original);
@@ -68,4 +73,25 @@ test('sync validates before saving and picks up local covers without running the
   await fs.writeFile(input, counts.replace('1,234', '1.2K'));
   assert.notEqual(sync().status, 0);
   assert.equal(await fs.readFile(catalog, 'utf8'), result);
+});
+
+test('existing row edits reach the gallery without additions or metric changes', async t => {
+  const { cwd, catalog, input, sync } = await setup(t);
+  const csv = 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes\n' +
+    'video-1,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,,2026-01-01T05:00:00Z,Old,10,2\n';
+  await fs.writeFile(catalog, csv);
+  for (const include of ['FALSE', 'TRUE']) {
+    await fs.writeFile(input, 'post_id,url,roles,include,publish_date,sponsors\n' +
+      `instagram-A,https://instagram.com/reel/A,videographer,${include},2/1/2026,New\n`);
+    const result = sync();
+    assert.equal(result.status, 0, result.stderr);
+    const { videos } = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
+    if (include === 'FALSE') assert.equal(videos.length, 0);
+    else {
+      assert.equal(videos[0].publishDate, '2026-02-01');
+      assert.deepEqual(videos[0].roles, ['videographer']);
+      assert.deepEqual(videos[0].sponsors, ['New']);
+      assert.equal(videos[0].views, 10);
+    }
+  }
 });

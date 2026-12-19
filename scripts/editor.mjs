@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
-import { SaveError, savePost, serialize } from './editor-save.mjs';
+import { editRows, SaveError, savePost, serialize } from './editor-save.mjs';
 import { readSheet, sheetsClient } from './read-sheets.mjs';
 import { editorCatalog, editorPeople } from './editor-catalog.mjs';
 
@@ -26,7 +26,10 @@ async function catalog(client) {
   }
   const data = editorCatalog(JSON.parse(gallery), JSON.parse(profiles), csv, sheet?.incoming, sheet?.shoots, covers);
   data.people = editorPeople(sheet?.people);
-  if (client?.enabled) data.destination = client.spreadsheetId;
+  if (client?.enabled) {
+    data.destination = client.spreadsheetId;
+    data.editRows = editRows(sheet.posts);
+  }
   return data;
 }
 
@@ -43,7 +46,7 @@ async function readDraft(req) {
     if (body.length > 32000) throw new SaveError('Draft too large.');
   }
   const draft = JSON.parse(body);
-  if (draft?.confirmed !== true) throw new SaveError('Confirm the append first.');
+  if (draft?.confirmed !== true) throw new SaveError('Confirm the save first.');
   return draft;
 }
 

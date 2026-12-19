@@ -183,3 +183,16 @@ dialog .people-chips input:focus-visible { outline: none; }
   background: var(--accent);
   text-decoration: none;
 }
+
+.uploads button.edit-action { display: block; flex: none; padding: 0 10px; }
+.edit-fields { margin: 0; padding: 0; border: 0; min-width: 0; }
+.edit-fields .include { display: flex; align-items: center; gap: 10px; }
+.edit-fields .include input { width: 18px; min-height: 18px; margin: 0; accent-color: white; }
+.edit-fields .copy:disabled { opacity: .45; cursor: default; }
+.excluded { max-width: 1440px; margin: auto; padding: 0 3vw; color: var(--muted); font-size: .88rem; }
+.excluded summary { cursor: pointer; }
+.excluded button {
+  display: block; background: transparent; border: 0; font: inherit; color: var(--text);
+  cursor: pointer; padding: 12px 0; text-align: left; overflow-wrap: anywhere;
+}
+.excluded button:hover { text-decoration: underline; }

@@ -1,4 +1,5 @@
-import { findDuplicate, nextVideoId, prepareValues } from './editor-url.mjs';
+import { day } from './editor-catalog.mjs';
+import { findDuplicate, metric, nextVideoId, prepareValues } from './editor-url.mjs';
 
 export class SaveError extends Error {}
 
@@ -13,23 +14,22 @@ export function serialize(save) {
 
 function cell(key, value) {
   if (!value) return {};
-  if (key === 'include') return { boolValue: true };
+  if (key === 'include') return { boolValue: value === 'TRUE' };
   if (key === 'likes' || key === 'views') return { numberValue: Number(value) };
-  if (key === 'shoot_date') {
+  if (key === 'shoot_date' || key === 'publish_date') {
     const iso = value.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, (_, m, d, y) =>
       [y, m.padStart(2, '0'), d.padStart(2, '0')].join('-'));
     const date = new Date(iso);
     if (!/^\d{4}-\d\d-\d\d$/.test(iso) || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== iso) {
-      throw new SaveError('Check the shoot date in Sheets.');
+      throw new SaveError('Check the date in Sheets.');
     }
     return { numberValue: (+date - Date.UTC(1899, 11, 30)) / 86400000 };
   }
   return { stringValue: value.trim() };
 }
 
-export function buildAppend(draft, catalog, sheets) {
-  const { headers, uploads } = catalog;
-  const { videoId, shootId, url, posters, likes, views, roles, sponsors, appearances } = draft;
+function postsTable(draft, catalog, sheets) {
+  const { headers } = catalog;
   if (!catalog.destination || draft.destination !== catalog.destination ||
       JSON.stringify(draft.headers) !== JSON.stringify(headers)) {
     throw new SaveError('Destination or columns changed. Refresh before saving.');
@@ -39,6 +39,63 @@ export function buildAppend(draft, catalog, sheets) {
     !range.startRowIndex && !range.startColumnIndex && range.endColumnIndex === headers.length &&
     JSON.stringify(columnProperties?.map(column => column.columnName)) === JSON.stringify(headers));
   if (!table?.tableId) throw new SaveError('Check the Posts table and its column names in Sheets.');
+  return table;
+}
+
+const editable = ['include', 'roles', 'sponsors', 'shoot_date', 'publish_date',
+  'appearances', 'posting_creators', 'likes', 'views'];
+
+// Preserve physical row offsets, including empty rows skipped by CSV parsing.
+export function editRows([headers, ...rows]) {
+  return rows.flatMap((row, index) => {
+    const get = key => row[headers.indexOf(key)] ?? '';
+    if (!get('post_id') || !get('url') || !get('video_id')) return [];
+    const values = Object.fromEntries(editable.map(key => {
+      const value = get(key);
+      return [key, key.endsWith('_date') ? day(value) || value : value];
+    }));
+    return [{ index: index + 1, postId: get('post_id'), videoId: get('video_id'),
+      url: get('url'), creator: get('creator'), values }];
+  });
+}
+
+export function buildEdit(draft, catalog, sheets) {
+  const table = postsTable(draft, catalog, sheets);
+  const matches = catalog.editRows.filter(row => row.postId === draft.original?.postId);
+  const [row] = matches;
+  if (matches.length !== 1 || row.index >= table.range.endRowIndex ||
+      JSON.stringify(row) !== JSON.stringify(draft.original)) {
+    throw new SaveError('This upload changed or moved. Refresh and review it before saving.');
+  }
+  const requests = [];
+  for (const [key, raw] of Object.entries(draft.changes)) {
+    const columnIndex = catalog.headers.indexOf(key);
+    if (!editable.includes(key) || columnIndex < 0 || typeof raw !== 'string') {
+      throw new SaveError('Unsupported field.');
+    }
+    let value = raw.trim();
+    if (key === 'include' && !['TRUE', 'FALSE'].includes(value)) throw new SaveError('Invalid inclusion.');
+    if (key === 'roles' && !['videographer', 'editor', 'videographer, editor'].includes(value)) {
+      throw new SaveError('Choose a valid role.');
+    }
+    if (key === 'views' || key === 'likes') {
+      value = metric(value);
+      if (value === null) throw new SaveError('Enter whole counts or leave them blank.');
+    }
+    const entry = value ? { userEnteredValue: cell(key, value) } : {};
+    requests.push({ updateCells: {
+      start: { sheetId: table.range.sheetId ?? 0, rowIndex: row.index, columnIndex },
+      fields: 'userEnteredValue', rows: [{ values: [entry] }],
+    } });
+  }
+  if (!requests.length) throw new SaveError('No changes to save.');
+  return { requests };
+}
+
+export function buildAppend(draft, catalog, sheets) {
+  const { headers, uploads } = catalog;
+  const { videoId, shootId, url, posters, likes, views, roles, sponsors, appearances } = draft;
+  const table = postsTable(draft, catalog, sheets);
   if (![url, posters, likes, views, roles, sponsors, appearances].every(v => typeof v === 'string')) {
     throw new SaveError('Incomplete draft.');
   }
@@ -71,7 +128,8 @@ export async function savePost(draft, client, load) {
   const metadata = await client.request('?fields=sheets(properties(title),tables(tableId,range,columnProperties(columnName)))');
   if (!metadata.ok) throw new SaveError('Cannot read the Posts table. Check sharing.');
   const { sheets } = await metadata.json();
-  const body = buildAppend(draft, await load(client), sheets);
+  const build = draft.original ? buildEdit : buildAppend;
+  const body = build(draft, await load(client), sheets);
   let result;
   try {
     result = await client.request(':batchUpdate', body);
@@ -82,7 +140,13 @@ export async function savePost(draft, client, load) {
   if (result?.status === 403) throw new SaveError('Check Editor access and protected ranges on Posts.');
   if (result?.status === 400) throw new SaveError('Sheets rejected the row. Check column types and dropdown values.');
   try {
-    const match = findDuplicate(draft.url, (await load(client)).uploads);
+    const fresh = await load(client);
+    if (draft.original) {
+      const row = fresh.editRows.find(item => item.postId === draft.original.postId);
+      if (row && Object.entries(draft.changes).every(([key, value]) =>
+        ['views', 'likes'].includes(key) ? metric(row.values[key]) === metric(value) : row.values[key] === value)) return;
+    }
+    const match = !draft.original && findDuplicate(draft.url, fresh.uploads);
     if (match?.videoId === draft.videoId && match.url === draft.url.trim()) return;
   } catch {
     // Keep the uncertainty visible if the verification read also failed.

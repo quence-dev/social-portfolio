@@ -4,9 +4,10 @@ import { createRoot } from 'react-dom/client';
 import { findDuplicate, metric, nextVideoId, parsePostUrl, prepareRow } from '../../scripts/editor-url.mjs';
 import PlatformIcon from './PlatformIcon';
 import PeopleInput, { normalizeNames } from './PeopleInput';
+import EditPost from './EditPost';
 import Gallery from './Gallery';
 import Shoots from './Shoots';
-import type { Catalog, EditorPost, EditorVideo, Shoot } from './types';
+import type { Catalog, EditablePost, EditorPost, EditorVideo, Shoot } from './types';
 import './editor.css';
 
 function CopyRow({ row, onCopy }: { row: string; onCopy: () => void }) {
@@ -44,7 +45,7 @@ function CopyRow({ row, onCopy }: { row: string; onCopy: () => void }) {
   );
 }
 
-function UploadRow({ post }: { post: EditorPost }) {
+function UploadRow({ post, edit }: { post: EditorPost; edit?: () => void }) {
   const [feedback, setFeedback] = useState('');
   useEffect(() => {
     if (feedback !== 'Copied') return;
@@ -75,6 +76,8 @@ function UploadRow({ post }: { post: EditorPost }) {
         <span>{post.postId}</span>
         <span role="status">{feedback}</span>
       </button>
+      {edit && <button type="button" className="edit-action" aria-label={`Edit ${post.postId}`}
+        onClick={edit}>Edit</button>}
       <a href={post.url} target="_blank" rel="noreferrer"
         title={`Open on ${post.platform}`} aria-label={`Open ${post.postId} in a new tab`}>
         <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor"
@@ -87,6 +90,7 @@ function UploadRow({ post }: { post: EditorPost }) {
 }
 
 interface PreviewProps {
+  onEdit: (row: EditablePost) => void;
   video?: EditorVideo;
   shoot?: Shoot;
   onSaved: (message: string) => void;
@@ -96,7 +100,8 @@ interface PreviewProps {
   onClose: () => void;
 }
 
-function Preview({ video, shoot, catalog, onClose, onCopy, onSaved, needsRefresh }: PreviewProps) {
+function Preview(props: PreviewProps) {
+  const { video, shoot, catalog, onClose, onCopy, onSaved, onEdit, needsRefresh } = props;
   const [showForm, setShowForm] = useState(Boolean(shoot));
   const [copied, setCopied] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -201,7 +206,13 @@ function Preview({ video, shoot, catalog, onClose, onCopy, onSaved, needsRefresh
         </div>
         {caption && <p className="caption">{caption}</p>}
         <ul className="uploads" aria-label="Uploads">
-          {video.posts.map(post => <UploadRow key={post.postId} post={post} />)}
+          {video.posts.map(post => {
+            const row = catalog.editRows?.find(item => item.postId === post.postId);
+            return <UploadRow key={post.postId} post={post}
+              edit={row && !saving ? () => {
+                onEdit(row);
+              } : undefined} />;
+          })}
           <li>
             <button type="button" className="add-upload" aria-expanded={showForm}
               aria-controls="upload-form" onClick={() => {
@@ -304,6 +315,7 @@ async function loadCatalog(path: string) {
 
 function Editor() {
   const [notice, setNotice] = useState('');
+  const [editing, setEditing] = useState<EditablePost>();
   const [section, setSection] = useState('Posts');
   function selectVideo(item: EditorVideo) {
     setSelectedId(item.videoId);
@@ -341,6 +353,15 @@ function Editor() {
     };
   }, [status]);
 
+  const excluded = catalog?.editRows?.filter(row => row.values.include === 'FALSE') ?? [];
+  function saved(message: string) {
+    setEditing(undefined);
+    setSelectedId('');
+    setShoot(undefined);
+    setNotice(message);
+    setStatus('loading');
+  }
+
   return (
     <>
       <nav className="editor-nav" aria-label="Editor pages">
@@ -370,6 +391,12 @@ function Editor() {
         Paste the row into Posts, then refresh before preparing another row.
       </p>}
       <div hidden={section !== 'Posts'} inert={status === 'loading'}>
+        {excluded.length > 0 && <details className="excluded">
+          <summary>Excluded uploads ({excluded.length})</summary>
+          {excluded.map(row => <button type="button" key={row.postId} onClick={() => {
+            setEditing(row);
+          }}>{row.creator} · {row.videoId} · {row.postId}</button>)}
+        </details>}
         {catalog && <Gallery videos={catalog.videos} onSelect={selectVideo} />}
       </div>
       <div hidden={section !== 'Shoots'} inert={status === 'loading'}>
@@ -380,14 +407,12 @@ function Editor() {
               {status === 'loading' ? 'Loading shoots…' : 'Refresh to load shoots from Sheets.'}
             </p>}
       </div>
-      {catalog && (video ?? shoot) && <Preview video={video} shoot={shoot}
-        catalog={catalog} needsRefresh={needsRefresh}
-        onSaved={message => {
-          setSelectedId('');
-          setShoot(undefined);
-          setNotice(message);
-          setStatus('loading');
-        }}
+      {catalog && editing && <EditPost original={editing} catalog={catalog} onSaved={saved}
+        onClose={() => {
+          setEditing(undefined);
+        }} />}
+      {catalog && !editing && (video ?? shoot) && <Preview video={video} shoot={shoot}
+        catalog={catalog} needsRefresh={needsRefresh} onEdit={setEditing} onSaved={saved}
         onCopy={() => {
           setNeedsRefresh(true);
         }}

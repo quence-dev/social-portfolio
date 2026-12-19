@@ -126,7 +126,7 @@ for (const [index, values] of csvRows.slice(1).entries()) {
     creator: resolveCreator(raw.creator),
     ...(raw.posting_creators ? { postingCreators: creatorList(raw.posting_creators) } : {}),
     shootDate: asDate(raw.shoot_date),
-    publishDate: cached.publishDate || asDate(raw.publish_date),
+    publishDate: asDate(raw.publish_date_override) || cached.publishDate || asDate(raw.publish_date),
     roles: list(raw.roles),
     sponsors: list(raw.sponsors),
     thumbnail,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildAppend, savePost, serialize } from './editor-save.mjs';
+import { buildAppend, buildEdit, editRows, savePost, serialize } from './editor-save.mjs';
 
 const headers = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles', 'include',
   'sponsors', 'appearances', 'posting_creators', 'likes', 'views', 'caption'];
@@ -73,4 +73,26 @@ test('shows permission errors and refuses stale shared details', async () => {
   const client = clientWith(() => new Response(null, { status: 403 }));
   await assert.rejects(savePost(draft, client, fixture), /Editor access/);
   await assert.rejects(savePost({ ...draft, shared: {} }, client, fixture), /details changed/);
+});
+
+test('edits target only changed cells in the actual sheet row, including clears and zero', () => {
+  const rows = editRows([headers, [], ['video-0001', 'youtube-Ab_C', draft.url, 'A', '1/1/2026',
+    'editor', 'TRUE', 'Brand']]);
+  const original = rows[0];
+  const catalog = { ...fixture(), editRows: rows };
+  const input = { ...draft, original, changes: { include: 'FALSE', sponsors: '', likes: '0' } };
+  const { requests } = buildEdit(input, catalog, sheets);
+  assert.deepEqual(requests.map(r => r.updateCells.start), [6, 7, 10].map(columnIndex =>
+    ({ sheetId: 123, rowIndex: 2, columnIndex })));
+  assert.deepEqual(requests.map(r => r.updateCells.rows[0].values[0]), [
+    { userEnteredValue: { boolValue: false } }, {}, { userEnteredValue: { numberValue: 0 } },
+  ]);
+  assert.equal(original.values.shoot_date, '2026-01-01');
+  for (const changes of [{ url: 'different' }, { likes: '-1' }, { roles: '' }, { include: 'maybe' }]) {
+    assert.throws(() => buildEdit({ ...input, changes }, catalog, sheets));
+  }
+  for (const editRows of [[], [original, original], [{ ...original, index: 3 }],
+    [{ ...original, values: { ...original.values, sponsors: 'Another' } }]]) {
+    assert.throws(() => buildEdit(input, { ...catalog, editRows }, sheets), /changed or moved/);
+  }
 });

@@ -75,3 +75,20 @@ test('Sheets keeps the higher views and likes independently for each upload', ()
   assert.equal(sync(second.output, 99, 11).output, second.output);
   assert.match(sync(existing.replace(',50,5\n', ',,\n'), 0, 0).output, /,0,0\n$/);
 });
+
+test('sync edits only matching uploads, keeps creator and timestamps, and supports restoration', () => {
+  const timestamp = '2026-01-02T03:15:00Z';
+  const source = existing.replace('2026-01-02,TRUE,,', timestamp + ',TRUE,Brand,');
+  const edit = header + '\nvideo-1,instagram-one,https://instagram.com/reel/one,B,,videographer,1/1/2026,FALSE,,12,9\n';
+  const options = { syncEdits: true, syncMetrics: true };
+  const result = mergePosts(source, edit, options);
+  assert.ok(result.output.includes(',A,,videographer,' + timestamp + ',FALSE,,50,9,2026-01-01'));
+  assert.deepEqual(mergePosts(result.output, edit, options).edits, []);
+  const restored = mergePosts(result.output, edit.replace('1/1/2026,FALSE', ',TRUE'), options);
+  assert.ok(restored.output.includes(timestamp + ',TRUE,,50,9,\n'));
+  assert.equal(mergePosts(source, edit).output, source);
+  for (const invalid of [edit.replace('video-1', 'video-2'), edit.replace('FALSE', 'F'),
+    edit.replace('1/1/2026', '2/30/2026'), edit.replace('/reel/one', '/reel/two')]) {
+    assert.throws(() => mergePosts(source, invalid, options));
+  }
+});

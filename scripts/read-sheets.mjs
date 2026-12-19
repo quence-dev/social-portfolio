@@ -78,5 +78,5 @@ export async function readSheet({ includeShoots = false, client } = {}) {
   const { valueRanges } = await response.json();
   const [posts, people, shoots] = valueRanges.map(range => range.values);
   if (!posts?.length || !people?.length) throw new Error('Posts and People must both have data.');
-  return { incoming: posts.map(csvLine).join('\n') + '\n', people, shoots };
+  return { posts, incoming: posts.map(csvLine).join('\n') + '\n', people, shoots };
 }

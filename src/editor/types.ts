@@ -44,8 +44,16 @@ export interface Person {
 export interface Catalog {
   people: Person[];
   destination?: string;
+  editRows?: EditablePost[];
   shoots: Shoot[];
   videos: EditorVideo[];
   uploads: Upload[];
   headers: string[];
+}
+
+export interface EditablePost extends Upload {
+  index: number;
+  creator: string;
+  values: Record<'include' | 'roles' | 'sponsors' | 'shoot_date' | 'publish_date' |
+    'appearances' | 'posting_creators' | 'likes' | 'views', string>;
 }

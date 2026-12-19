@@ -44,7 +44,7 @@ This validates the catalog, updates `src/data/gallery.generated.json`, and lists
 
 For an exported Posts tab, run `npm run sheets:sync -- --input /path/to/posts.csv` without Google credentials.
 
-The sync validates new uploads before appending them to the local catalog and preserves publish dates, exclusions and corrected primary credits. It rebuilds the CSV gallery using local thumbnails and reports missing data. To download Instagram covers separately, run `npm run thumbnails:fastvideosave`, then `npm run import` to pick up the files. Preview using `npm run dev`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets.
+Sync validates the candidate catalog before saving. It appends new uploads and updates matching existing posts while preserving corrected primary credits. It rebuilds the CSV gallery using local thumbnails and reports missing data. To download Instagram covers separately, run `npm run thumbnails:fastvideosave`, then `npm run import` to pick up the files. Preview using `npm run dev`. Only columns in the local catalog are copied. Extra fields such as `tagged_accounts` stay in Sheets. Threads and Facebook Reels use the existing Other platform fallback. Sync never writes to Sheets.
 
 ### Optional manual counts
 
@@ -69,6 +69,16 @@ Progress counts each video with an included upload once. A saved shoot URL takes
 
 The editor reuses the sync credentials above. By default it only reads Sheets. Each load checks local and live uploads, including excluded and unsynced rows. The check is a snapshot. Changes made after loading require a refresh. Without Sheets, browsing and local duplicate warnings still work. Cross-post copying requires a matching live post and video ID, plus the expected column names. The draft copies creator, shoot date, roles and sponsors from the first included upload in sheet order. It sets include to TRUE and leaves publication date, captions and any unspecified metrics empty. Live captions stay out of the public catalog.
 
+### Editing existing uploads
+
+Open a video and choose **Edit** beside the upload. Review the fields, click **Save changes** and confirm. Uncheck **Include** to hide an upload. Restore it from **Posts → Excluded uploads**. The editor only writes changed cells and refuses to save if the row moved or changed since loading. Refresh and reopen the upload if that happens.
+
+- Edits apply to one upload. The public card combines roles and sponsors across included uploads. If a sponsor applies to none of them, remove it from each relevant row. Shoot sponsors are editable defaults.
+- Sync matches the post ID and normalized URL. It checks the video ID when supplied. IDs, URLs, primary creator and group membership stay fixed. Deleting a row in Sheets does not remove it locally.
+- Roles, sponsors, shoot date and explicit TRUE/FALSE inclusion sync to existing uploads. Blank sponsors and shoot dates clear those fields. Missing columns leave existing values untouched. A manual publish date can override a stored timestamp via the local `publish_date_override` column. Clearing that override in Sheets restores the timestamp. Otherwise a blank publish date keeps the local date.
+- Counts use the higher value. The form shows Sheets values, so a blank count can still have a saved local value. Live sync also resolves posting creators and featured appearances against People. A CSV-only sync does not refresh existing people credits.
+- Run `npm run sheets:sync` to rebuild the public catalog from the sync workbook. Review changes before committing. The separate `posts:merge` command remains append-only.
+
 ### Direct Google Sheets saves
 
 1. Make a test copy of the workbook. Share the copy with the service account email (`client_email` in the local JSON key) as **Editor**. No project IAM change is needed. [Google Drive sharing](https://support.google.com/drive/answer/2494822?hl=en)
@@ -78,7 +88,7 @@ The editor reuses the sync credentials above. By default it only reads Sheets. E
 
 Editor access applies across the workbook. Protect sensitive ranges and unrelated tabs in Sheets. Only the local save handler requests write scope. Browsing and sync request read-only scope. Revert sharing to Viewer to revoke write access. [Sheets scopes](https://developers.google.com/workspace/sheets/api/scopes)
 
-Saves append typed values to the Posts table and never update existing rows or Shoots. [API edits do not trigger Apps Script onEdit](https://developers.google.com/apps-script/guides/triggers). Saves queue in one editor process and recheck live details and duplicates. Avoid simultaneous manual edits or other writers during a save. If a save is unconfirmed, check Posts and refresh before retrying.
+New uploads append to Posts. Edits update only the selected Posts row. Neither changes Shoots. [API edits do not trigger Apps Script onEdit](https://developers.google.com/apps-script/guides/triggers). Saves queue in one editor process and recheck live details and duplicates. Avoid simultaneous manual edits or other writers during a save. If a save is unconfirmed, check Posts and refresh before retrying.
 
 ## Creator profiles
 
@@ -170,7 +180,7 @@ It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` option
 2. **Verify `npm run sheets:sync` against live Sheets.** Check appended rows, preserved metrics and manually downloaded Instagram covers in the CSV preview.
 3. **Local editor preview available.** Run `npm run editor` to search, check duplicates and copy a cross-post row. See [Local cross-post editor](#local-cross-post-editor).
 4. **Direct saves are opt-in.** Verify both forms on a workbook copy before enabling production writes. Keep gallery sync separate.
-5. Verify a real cross-post end to end and review existing-row differences before adding any automatic updates.
+5. Verify a real cross-post and per-upload edits end to end after switching workbooks.
 
 ### Existing roadmap
 

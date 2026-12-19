@@ -25,14 +25,14 @@ if (args.length && (args.length !== 2 || args[0] !== '--input' || args[1].starts
 
 const { incoming, people } = args.length ? { incoming: await fs.readFile(args[1], 'utf8') } : await readSheet();
 const previous = await fs.readFile(catalog, 'utf8');
-const { additions, updatedMetrics, output: merged } = mergePosts(previous, incoming.replace(/^\uFEFF/, ''), { syncMetrics: true });
+const { additions, updatedMetrics, edits, output: merged } = mergePosts(previous, incoming.replace(/^\uFEFF/, ''), { syncMetrics: true, syncEdits: true });
 
 const { output, profiles } = people
   ? (await import('./sheets-people.mjs')).syncPeople(people, incoming, merged)
   : { output: merged };
 const profilePath = path.join(root, 'src/data/creator-profiles.json');
 
-if (profiles || additions.length || updatedMetrics) {
+if (profiles || additions.length || updatedMetrics || edits.length) {
   const temp = await fs.mkdtemp(path.join(path.dirname(catalog), '.sheets-sync-'));
   const candidate = path.join(temp, 'posts.csv');
   try {
@@ -52,6 +52,7 @@ if (profiles || additions.length || updatedMetrics) {
   run('import-posts.mjs', '--check');
 }
 
+for (const { postId, field } of edits) console.log(`Updated ${field} for ${postId}.`);
 console.log(`Added ${additions.length} new upload(s).`);
 console.log(`Updated ${updatedMetrics} view or like count(s) on existing uploads.`);
 run('import-posts.mjs');

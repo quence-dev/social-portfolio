@@ -92,7 +92,7 @@ function liveVideos(rows, gallery, covers) {
   });
 }
 
-function day(value = '') {
+export function day(value = '') {
   if (!value) return '';
   if (/^\d{4}-\d\d-\d\dT/.test(value)) value = value.slice(0, 10);
   const match = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(value);

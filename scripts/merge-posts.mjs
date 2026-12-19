@@ -48,9 +48,20 @@ function sheetCount(value, field, postId) {
   return String(count);
 }
 
-export function mergePosts(sourceText, incomingText, { syncMetrics = false } = {}) {
+function dateOnly(value, postId) {
+  if (!value) return '';
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+  const iso = match ? [match[3], match[1].padStart(2, '0'), match[2].padStart(2, '0')].join('-')
+    : value.split('T')[0];
+  if (!/^\d{4}-\d\d-\d\d$/.test(iso) || !Number.isFinite(Date.parse(iso)) ||
+      new Date(iso).toISOString().slice(0, 10) !== iso) throw new Error(`Invalid date for ${postId}.`);
+  return iso;
+}
+
+export function mergePosts(sourceText, incomingText, { syncMetrics = false, syncEdits = false } = {}) {
   const [headers, ...sourceRows] = parseCsv(sourceText);
   const [incomingHeaders, ...incomingRows] = parseCsv(incomingText);
+  if (syncEdits && new Set(incomingHeaders).size !== incomingHeaders?.length) throw new Error('Ambiguous Posts columns.');
   if (!headers?.length || !incomingHeaders?.length) throw new Error('Both CSV files need a header row.');
   for (const required of ['post_id', 'url']) {
     if (!headers.includes(required) || !incomingHeaders.includes(required)) {
@@ -64,10 +75,54 @@ export function mergePosts(sourceText, incomingText, { syncMetrics = false } = {
   const additions = [];
   const byId = new Map(existing.map((row, i) => [row.post_id, i]));
   let updatedMetrics = 0;
+  const edits = [];
+  const seen = new Set();
+  function update(i, field, value) {
+    const column = headers.indexOf(field);
+    if (column < 0 || (sourceRows[i][column] || '') === value) return;
+    edits.push({ postId: existing[i].post_id, field });
+    sourceRows[i][column] = value;
+  }
 
   for (const row of incoming) {
     const url = urlKey(row.url);
     const duplicate = row.url && urls.has(url);
+    if (syncEdits) {
+      const i = byId.get(row.post_id);
+      if (seen.has(row.post_id)) throw new Error(`Duplicate Posts ID: ${row.post_id}`);
+      seen.add(row.post_id);
+      if (i !== undefined && (urlKey(existing[i].url) !== url ||
+          (row.video_id && existing[i].video_id !== row.video_id))) {
+        throw new Error(`Conflicting URL or video ID for ${row.post_id}.`);
+      }
+      if (row.include && !/^(true|false)$/i.test(row.include)) throw new Error(`Invalid include for ${row.post_id}.`);
+      if (row.shoot_date) dateOnly(row.shoot_date, row.post_id);
+      const published = dateOnly(row.publish_date, row.post_id);
+      if (i !== undefined) {
+        if (row.include) update(i, 'include', row.include.toUpperCase());
+        if (Object.hasOwn(row, 'roles') && !row.roles && (row.include || existing[i].include).toUpperCase() === 'TRUE') {
+          throw new Error(`Missing roles for ${row.post_id}.`);
+        }
+        for (const field of ['roles', 'sponsors', 'shoot_date']) {
+          if (Object.hasOwn(row, field)) update(i, field, row[field]);
+        }
+        if (Object.hasOwn(row, 'publish_date')) {
+          const saved = existing[i].publish_date;
+          // Retain the original timestamp when a manual calendar date overrides it.
+          if (saved?.includes('T') && published && published !== saved.slice(0, 10) &&
+              !headers.includes('publish_date_override')) {
+            headers.push('publish_date_override');
+            for (const values of sourceRows) values.push('');
+            for (const values of additions) values.push('');
+          }
+          const override = saved?.includes('T') && published !== saved.slice(0, 10) ? published : '';
+          update(i, 'publish_date_override', override);
+          if (published && !saved?.includes('T') && published !== dateOnly(saved, row.post_id)) {
+            update(i, 'publish_date', published);
+          }
+        }
+      }
+    }
     if (syncMetrics) {
       const i = byId.get(row.post_id);
       if (duplicate && (i === undefined || urlKey(existing[i].url) !== url)) continue;
@@ -91,7 +146,7 @@ export function mergePosts(sourceText, incomingText, { syncMetrics = false } = {
     urls.add(urlKey(row.url));
   }
 
-  return { additions, updatedMetrics, output: `${[headers, ...sourceRows, ...additions].map(csvLine).join('\n')}\n` };
+  return { additions, updatedMetrics, edits, output: `${[headers, ...sourceRows, ...additions].map(csvLine).join('\n')}\n` };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
