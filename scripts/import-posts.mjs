@@ -34,6 +34,7 @@ function platformFor(url) {
   if (host.includes('youtu')) return 'youtube';
   if (host === 'linkedin.com' || host.endsWith('.linkedin.com') || host === 'lnkd.in') return 'linkedin';
   if (host === 'tiktok.com' || host.endsWith('.tiktok.com')) return 'tiktok';
+  if (host === 'facebook.com' || host.endsWith('.facebook.com')) return 'facebook';
   if (['x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 'mobile.twitter.com'].includes(host)) return 'twitter';
   return 'other';
 }

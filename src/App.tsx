@@ -35,6 +35,7 @@ const platformNames: Record<Platform, string> = {
   linkedin: 'LinkedIn',
   twitter: 'X / Twitter',
   tiktok: 'TikTok',
+  facebook: 'Facebook',
   other: 'Open post',
 };
 const focusableSelector = 'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
@@ -76,6 +77,13 @@ function linkedinEmbed(url: string) {
   if (!match) return null;
   const type = match[0].toLowerCase().startsWith('ugcpost') ? 'ugcPost' : 'activity';
   return `https://www.linkedin.com/embed/feed/update/urn:li:${type}:${match[1]}?compact=1`;
+}
+
+function facebookEmbed(url: string) {
+  const match = /facebook\.com\/reel\/(\d+)/i.exec(url);
+  if (!match) return null;
+  const href = `https://www.facebook.com/reel/${match[1]}/`;
+  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(href)}&show_text=false&t=0`;
 }
 
 function thumbnailUrl(path: string) {
@@ -231,6 +239,7 @@ function Embed({ post, hidden, discard }: {
   if (post.platform === 'youtube') source = youtubeEmbed(post.url);
   if (post.platform === 'tiktok') source = tiktokEmbed(post.url);
   if (post.platform === 'linkedin') source = linkedinEmbed(post.url);
+  if (post.platform === 'facebook') source = facebookEmbed(post.url);
   if (!source) {
     return (
       <a className="embed-fallback" href={post.url} target="_blank" rel="noreferrer">
@@ -246,7 +255,7 @@ function Embed({ post, hidden, discard }: {
     <div className="embed-shell" hidden={hidden}>
       {!loaded && post.thumbnail && <img className="embed-placeholder" src={thumbnailUrl(post.thumbnail)} alt="" />}
       {!loaded && <span className="embed-loading" role="status">Loading video…</span>}
-      <iframe ref={frame} className={`embed${loaded ? ' loaded' : ''}`} src={source} title={`${platformName(post.platform)} post`} allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowFullScreen onLoad={() => {
+      <iframe ref={frame} className={`embed${loaded ? ' loaded' : ''}`} src={source} title={`${platformName(post.platform)} post`} allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen onLoad={() => {
         setLoaded(true);
       }} />
     </div>
