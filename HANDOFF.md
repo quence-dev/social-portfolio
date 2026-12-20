@@ -1,22 +1,30 @@
 # Development handoff
 
-## Current state
+Read [AGENTS.md](AGENTS.md) for project rules, the [README](README.md) for setup and priorities, and the [catalog guide](docs/catalog.md) for operational details. Check the current branch and working tree before editing. Preserve unrelated catalog and thumbnail changes.
 
-The Content Tracker Google workbook supplies new uploads, featured profiles, appearances and posting credits through `npm run sheets:sync`. Existing uploads sync roles, sponsors, shoot and publish dates, inclusion and credits. Blank publish dates fall back to local data. An explicit Sheets date can override an exact local timestamp without discarding it. Primary creator corrections remain local. Download thumbnails separately, run `npm run import`, and preview with `npm run dev`. The default Pages build uses the committed catalog. The sync matches posts by post ID and keeps the higher view and like counts independently. See README for authentication and publishing.
+## Current baseline
 
-On `main`, `npm run editor` opens a loopback editor for adding new videos from Shoots and cross-posts from Posts. Both forms accept publish dates and save directly to Sheets. Video details edits apply appearances, roles and sponsors across related uploads. A private snapshot and durable per-workbook queue in `.auth/editor/` support offline saves. The running editor retries pending writes and stops on conflicts or unconfirmed writes. Setting `GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID` opts the editor into reading, appending and editing individual uploads in that workbook. Both local spreadsheet ID settings now point to Content Tracker. Sync remains read-only. Resume Elements is retired from this workflow. See README for testing and permissions. After a save, editor cards and upload lists refresh from included Posts rows. Local files supply thumbnails, cached dates and offline browsing. Public gallery updates still require sync.
+The Content Tracker cutover is complete on `main`. The local editor and the public site are separate Vite entries. The editor writes to Sheets, sync pulls changes into the repository, and Pages builds from committed files. No Notion integration or live database is required. Running sync alone does not publish changes.
 
-## Next priorities
+| Area | Where to start | Behavior to preserve |
+| --- | --- | --- |
+| Gallery | `src/App.tsx`, `src/player.ts`, `src/styles.css` | One card per work. Platform buttons select uploads. Loaded YouTube and TikTok players pause and stay mounted until modal close. Other embeds reload on switch. |
+| Editor | `src/editor/main.tsx`, `Shoots.tsx`, `VideoDetails.tsx`, `EditPost.tsx` | Posts supports grid and calendar. View shoot expands the linked booking. Shoots filters by booking creator, status and search. The plus tile adds another video. |
+| Matching | `scripts/editor-catalog.mjs`, `scripts/editor-url.mjs` | Explicit shoot URLs outrank a unique creator/date match. Avoid guessing when bookings collide. Preserve platform ID case, underscores and meaningful query parameters. |
+| Writes | `scripts/editor.mjs`, `scripts/editor-save.mjs`, `scripts/editor-queue.mjs` | Recheck live headers, destination, duplicates and original rows. Edits to appearances, roles and sponsors apply across all uploads, including excluded ones. Dates, posting credits, counts and inclusion belong to each upload. |
+| Sync | `scripts/sync-sheets-posts.mjs`, `scripts/merge-posts.mjs`, `scripts/sheets-people.mjs` | Match by post ID and normalized URL. Preserve local primary credit corrections, exact timestamps and higher counts. Missing metrics stay unknown. Live sync regenerates featured profiles. |
+| Build | `scripts/import-posts.mjs`, `src/data/` | Regenerate rather than hand-edit the gallery. Review generated diffs after tests and builds. Check `npm run posts:status` for current coverage instead of relying on old counts. |
 
-The switch to Content Tracker is complete locally. Posts, People and Shoots matched Resume Elements after the seven test rows were removed. At cutover the catalog held 402 uploads, 389 included across 218 videos. The next ID was video-0227. API and browser checks covered new video creation, cross-posting, editing, exclusions, duplicates and people chips. Use a separate copy for future test writes.
+## Verification still needed
 
-1. Restart the local editor after backend changes. Verify online and offline saves against a separate workbook copy. Never use fake posts for production testing.
-2. Verify the next real upload through the editor, sync and thumbnail workflow.
-3. Explore converting Google Calendar shoot invitations into draft shoot records, with deduplication and review before relying on them.
-4. Later: improve modal information hierarchy, social graph, transcript-based topic visualization, and consider Astro migration / clean GitHub Pages URLs on a separate branch. `experiment/creator-word-cloud` contains a fake-data interactive prototype. Decap, Sanity, or no CMS remain options for the broader portfolio; do not assume a migration decision has been made.
+- **Offline recovery** has automated and simulated coverage. Use a [separate workbook copy](docs/catalog.md#testing-direct-google-sheets-saves-on-a-separate-copy) for an end-to-end test. Change only `GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID`, restart the editor and verify the suffix. Load online once, queue a save while disconnected, restart, reconnect and confirm exactly one write. Check a stale row stops for review. Resolve pending drafts before restoring the original setting and restarting.
+- **Next real upload** — Check the editor save, sync summary, cover selection, generated diff and local preview together. Never add fake uploads to production. Run sync only when a catalog update is intended.
+- **Editor changes** — The public build does not bundle the editor. Check `npm run editor` separately, including a linked video, an empty shoot and a populated shoot. Stop the other server first. Both use port 5173.
 
-## Working preferences and boundaries
+## Constraints for future work
 
-The owner wants a clear, editable site and as few manually maintained sources of truth as possible. The `README.md` roadmap lists further detail. Ask before publishing, pushing, or migrating/deleting production data unless the user has explicitly authorized the action. A local dev server should not be duplicated or left running when no longer needed. The current embeds remain in use; downloading and self-hosting the videos is on hold. Copying a video into a portfolio must not create duplicate public-post totals.
+- The queue and last editor snapshot are private, per workbook, under `.auth/editor/`. Retries run in the editor server every 15 seconds. A conflict or uncertain write requires review. Never blindly replay an unconfirmed append. Keep credentials, cached drafts and private notes out of Git and public assets.
+- For the proposed creator graph, distinguish the booking contact, publishing accounts and on-camera participants. A booking credit or Instagram tag alone does not establish an appearance. Audit historical defaults first. Use featured identities only and deduplicate collaborations by video ID. Creator totals may overlap. Site-wide totals count each included upload once.
+- Google Calendar import, Astro, clean URLs and CMS choices remain exploratory. Keep current hash links and the static deployment working. Video self-hosting is on hold.
 
-Keep `AGENTS.md` for stable project rules and commands. Update this handoff when branch status, decisions, tests, blockers, or next steps materially change; remove stale information rather than building an activity log. Keep the roadmap in `README.md` in sync with durable priorities.
+Update this file when the baseline, risks or next verification steps change. Keep durable priorities in the README and detailed procedures in the catalog guide.
