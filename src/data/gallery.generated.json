@@ -1,9 +1,9 @@
 {
   "refreshedAt": null,
-  "postCount": 562,
+  "postCount": 623,
   "metricCoverage": {
-    "views": 451,
-    "likes": 470
+    "views": 512,
+    "likes": 530
   },
   "videos": [
     {
@@ -341,6 +341,22 @@
         },
         {
           "videoId": "video-0217",
+          "postId": "facebook-3277156799342827",
+          "url": "https://www.facebook.com/reel/3277156799342827",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-12-09",
+          "publishDate": "2026-12-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 30000,
+          "likes": 229
+        },
+        {
+          "videoId": "video-0217",
           "postId": "instagram-Dgx_Jx9Rwvc",
           "url": "https://www.instagram.com/reel/Dgx_Jx9Rwvc",
           "platform": "instagram",
@@ -368,8 +384,8 @@
       "thumbnail": "/thumbnails/instagram-Dgx_Jx9Rwvc.jpg",
       "publishDate": "2026-12-10",
       "shootDate": "2026-12-09",
-      "views": 70000,
-      "likes": 528
+      "views": 100000,
+      "likes": 757
     },
     {
       "videoId": "video-0216",
@@ -485,6 +501,22 @@
         },
         {
           "videoId": "video-0215",
+          "postId": "facebook-1146405621530796",
+          "url": "https://www.facebook.com/reel/1146405621530796",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-04",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 16000,
+          "likes": 146
+        },
+        {
+          "videoId": "video-0215",
           "postId": "twitter-2130126439416504506",
           "url": "https://x.com/the_varunrana/status/2130126439416504506",
           "platform": "twitter",
@@ -524,8 +556,8 @@
       "thumbnail": "/thumbnails/instagram-Dgq6lOctRUQ.jpg",
       "publishDate": "2026-12-07",
       "shootDate": "2026-12-04",
-      "views": 109300,
-      "likes": 7377
+      "views": 125300,
+      "likes": 7523
     },
     {
       "videoId": "video-0212",
@@ -1234,69 +1266,6 @@
       "likes": null
     },
     {
-      "videoId": "video-0200",
-      "posts": [
-        {
-          "videoId": "video-0200",
-          "postId": "twitter-2123522084030521666",
-          "url": "https://x.com/albertadevs/status/2123522084030521666",
-          "platform": "twitter",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-18",
-          "publishDate": "2026-11-19",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 53900,
-          "likes": 560
-        },
-        {
-          "videoId": "video-0200",
-          "postId": "instagram-Df7_MsJPR-V",
-          "url": "https://www.instagram.com/reel/Df7_MsJPR-V",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-18",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Df7_MsJPR-V.jpg",
-          "views": null,
-          "likes": null
-        },
-        {
-          "videoId": "video-0200",
-          "postId": "tiktok-7709990505802681614",
-          "url": "https://www.tiktok.com/@alberta.nyc/video/7709990505802681614",
-          "platform": "tiktok",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-18",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Alberta.Tech",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-Df7_MsJPR-V.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-18",
-      "views": 53900,
-      "likes": 560
-    },
-    {
       "videoId": "video-0202",
       "posts": [
         {
@@ -1607,6 +1576,85 @@
       "likes": null
     },
     {
+      "videoId": "video-0200",
+      "posts": [
+        {
+          "videoId": "video-0200",
+          "postId": "facebook-1811173100159291",
+          "url": "https://www.facebook.com/reel/1811173100159291",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-18",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 107000,
+          "likes": 922
+        },
+        {
+          "videoId": "video-0200",
+          "postId": "twitter-2123522084030521666",
+          "url": "https://x.com/albertadevs/status/2123522084030521666",
+          "platform": "twitter",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-18",
+          "publishDate": "2026-11-19",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 53900,
+          "likes": 560
+        },
+        {
+          "videoId": "video-0200",
+          "postId": "instagram-Df7_MsJPR-V",
+          "url": "https://www.instagram.com/reel/Df7_MsJPR-V",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-18",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Df7_MsJPR-V.jpg",
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0200",
+          "postId": "tiktok-7709990505802681614",
+          "url": "https://www.tiktok.com/@alberta.nyc/video/7709990505802681614",
+          "platform": "tiktok",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-18",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Alberta.Tech",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-Df7_MsJPR-V.jpg",
+      "publishDate": "2026-11-18",
+      "shootDate": "2026-11-18",
+      "views": 160900,
+      "likes": 1482
+    },
+    {
       "videoId": "video-0201",
       "posts": [
         {
@@ -1821,57 +1869,6 @@
       "likes": 31300
     },
     {
-      "videoId": "video-0195",
-      "posts": [
-        {
-          "videoId": "video-0195",
-          "postId": "tiktok-7709195152279080206",
-          "url": "https://www.tiktok.com/@alberta.nyc/video/7709195152279080206",
-          "platform": "tiktok",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-13",
-          "publishDate": "2026-11-17",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 17900,
-          "likes": 1633
-        },
-        {
-          "videoId": "video-0195",
-          "postId": "twitter-2122744765011677410",
-          "url": "https://x.com/albertadevs/status/2122744765011677410",
-          "platform": "twitter",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-13",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Alberta.Tech",
-      "featuredCreators": [
-        "Alberta.Tech",
-        "MyTechCEO"
-      ],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
-      "publishDate": "2026-11-17",
-      "shootDate": "2026-11-13",
-      "views": 17900,
-      "likes": 1633
-    },
-    {
       "videoId": "video-0198",
       "posts": [
         {
@@ -1985,6 +1982,22 @@
         },
         {
           "videoId": "video-0194",
+          "postId": "facebook-1122548907234925",
+          "url": "https://www.facebook.com/reel/1122548907234925",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-11-13",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 1300000,
+          "likes": 24200
+        },
+        {
+          "videoId": "video-0194",
           "postId": "twitter-2122027359763411369",
           "url": "https://x.com/mytechceoo/status/2122027359763411369",
           "platform": "twitter",
@@ -2001,6 +2014,10 @@
         }
       ],
       "creator": "MyTechCEO",
+      "featuredCreators": [
+        "MyTechCEO",
+        "Alberta.Tech"
+      ],
       "roles": [
         "videographer"
       ],
@@ -2008,8 +2025,75 @@
       "thumbnail": "/thumbnails/instagram-DfxUMICpp9i.jpg",
       "publishDate": "2026-11-13",
       "shootDate": "2026-11-13",
-      "views": 8306000,
-      "likes": 304200
+      "views": 9606000,
+      "likes": 328400
+    },
+    {
+      "videoId": "video-0195",
+      "posts": [
+        {
+          "videoId": "video-0195",
+          "postId": "facebook-2269354843625615",
+          "url": "https://www.facebook.com/reel/2269354843625615",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-13",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 27000,
+          "likes": 172
+        },
+        {
+          "videoId": "video-0195",
+          "postId": "tiktok-7709195152279080206",
+          "url": "https://www.tiktok.com/@alberta.nyc/video/7709195152279080206",
+          "platform": "tiktok",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-13",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 17900,
+          "likes": 1633
+        },
+        {
+          "videoId": "video-0195",
+          "postId": "twitter-2122744765011677410",
+          "url": "https://x.com/albertadevs/status/2122744765011677410",
+          "platform": "twitter",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-13",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Alberta.Tech",
+      "featuredCreators": [
+        "Alberta.Tech",
+        "MyTechCEO"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+      "publishDate": "2026-11-13",
+      "shootDate": "2026-11-13",
+      "views": 44900,
+      "likes": 1805
     },
     {
       "videoId": "video-0232",
@@ -2072,6 +2156,24 @@
         },
         {
           "videoId": "video-0188",
+          "postId": "facebook-3391444441057205",
+          "url": "https://www.facebook.com/reel/3391444441057205",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-05",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "AWS reinvent"
+          ],
+          "thumbnail": null,
+          "views": 127000,
+          "likes": 905
+        },
+        {
+          "videoId": "video-0188",
           "postId": "instagram-DfpZAOJR504",
           "url": "https://www.instagram.com/reel/DfpZAOJR504",
           "platform": "instagram",
@@ -2099,8 +2201,8 @@
       "thumbnail": "/thumbnails/instagram-DfpZAOJR504.jpg",
       "publishDate": "2026-11-12",
       "shootDate": "2026-11-05",
-      "views": 436952,
-      "likes": 12992
+      "views": 563952,
+      "likes": 13897
     },
     {
       "videoId": "video-0186",
@@ -2120,6 +2222,22 @@
           "thumbnail": "/thumbnails/youtube-4VzPstO8AMg.jpg",
           "views": 530744,
           "likes": 15701
+        },
+        {
+          "videoId": "video-0186",
+          "postId": "facebook-1125786703551065",
+          "url": "https://www.facebook.com/reel/1125786703551065",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 77000,
+          "likes": 824
         },
         {
           "videoId": "video-0186",
@@ -2203,6 +2321,10 @@
         }
       ],
       "creator": "Alberta.Tech",
+      "featuredCreators": [
+        "Alberta.Tech",
+        "Spencer Wright"
+      ],
       "roles": [
         "videographer"
       ],
@@ -2210,8 +2332,8 @@
       "thumbnail": "/thumbnails/instagram-Dfnzt4aRE9a.jpg",
       "publishDate": "2026-11-11",
       "shootDate": "2026-11-10",
-      "views": 549044,
-      "likes": 17238
+      "views": 626044,
+      "likes": 18062
     },
     {
       "videoId": "video-0176",
@@ -2247,6 +2369,22 @@
           "thumbnail": "/thumbnails/youtube-6F3iD0ITWZg.jpg",
           "views": 1057119,
           "likes": 30745
+        },
+        {
+          "videoId": "video-0176",
+          "postId": "facebook-28869795739369228",
+          "url": "https://www.facebook.com/reel/28869795739369228",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 162000,
+          "likes": 1500
         },
         {
           "videoId": "video-0176",
@@ -2314,6 +2452,10 @@
         }
       ],
       "creator": "Alberta.Tech",
+      "featuredCreators": [
+        "Alberta.Tech",
+        "Varun Rana"
+      ],
       "roles": [
         "videographer"
       ],
@@ -2321,8 +2463,8 @@
       "thumbnail": "/thumbnails/instagram-DflhV5WRyr9.jpg",
       "publishDate": "2026-11-10",
       "shootDate": "2026-11-10",
-      "views": 2302419,
-      "likes": 62198
+      "views": 2464419,
+      "likes": 63698
     },
     {
       "videoId": "video-0233",
@@ -3128,6 +3270,22 @@
         },
         {
           "videoId": "video-0169",
+          "postId": "facebook-1691807862528768",
+          "url": "https://www.facebook.com/reel/1691807862528768",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 72000,
+          "likes": 811
+        },
+        {
+          "videoId": "video-0169",
           "postId": "youtube-UI-QhpGn7x8",
           "url": "https://www.youtube.com/shorts/UI-QhpGn7x8",
           "platform": "youtube",
@@ -3167,8 +3325,8 @@
       "thumbnail": "/thumbnails/instagram-DfGER_OuGMt.jpg",
       "publishDate": "2026-10-29",
       "shootDate": "2026-10-22",
-      "views": 302280,
-      "likes": 13672
+      "views": 374280,
+      "likes": 14483
     },
     {
       "videoId": "video-0164",
@@ -3359,6 +3517,22 @@
           "thumbnail": null,
           "views": 77400,
           "likes": 5015
+        },
+        {
+          "videoId": "video-0168",
+          "postId": "facebook-2807540016306748",
+          "url": "https://www.facebook.com/reel/2807540016306748",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 36000,
+          "likes": 148
         }
       ],
       "creator": "Varun Rana",
@@ -3369,8 +3543,8 @@
       "thumbnail": "/thumbnails/instagram-De-Sut8Ofa1.jpg",
       "publishDate": "2026-10-26",
       "shootDate": "2026-10-22",
-      "views": 288177,
-      "likes": 8091
+      "views": 324177,
+      "likes": 8239
     },
     {
       "videoId": "video-0123",
@@ -3406,6 +3580,22 @@
           "thumbnail": "/thumbnails/instagram-DcTnCKVRzSU.jpg",
           "views": 79589,
           "likes": 1326
+        },
+        {
+          "videoId": "video-0123",
+          "postId": "facebook-956483900314719",
+          "url": "https://www.facebook.com/reel/956483900314719",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-08-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 61000,
+          "likes": 422
         },
         {
           "videoId": "video-0123",
@@ -3448,8 +3638,8 @@
       "thumbnail": "/thumbnails/instagram-DcTnCKVRzSU.jpg",
       "publishDate": "2026-10-22",
       "shootDate": "2026-08-10",
-      "views": 623187,
-      "likes": 21099
+      "views": 684187,
+      "likes": 21521
     },
     {
       "videoId": "video-0197",
@@ -4094,6 +4284,22 @@
         },
         {
           "videoId": "video-0153",
+          "postId": "facebook-1097982596283937",
+          "url": "https://www.facebook.com/reel/1097982596283937",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-09",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 61000,
+          "likes": 642
+        },
+        {
+          "videoId": "video-0153",
           "postId": "linkedin-gKssmgrE",
           "url": "https://lnkd.in/p/gKssmgrE",
           "platform": "linkedin",
@@ -4133,8 +4339,8 @@
       "thumbnail": "/thumbnails/instagram-DeSOFX9O2rM.jpg",
       "publishDate": "2026-10-09",
       "shootDate": "2026-10-09",
-      "views": 506677,
-      "likes": 20475
+      "views": 567677,
+      "likes": 21117
     },
     {
       "videoId": "video-0139",
@@ -4240,6 +4446,24 @@
         },
         {
           "videoId": "video-0149",
+          "postId": "facebook-2127976084510219",
+          "url": "https://www.facebook.com/reel/2127976084510219",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-10-01",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "ChatGPT"
+          ],
+          "thumbnail": null,
+          "views": 114000,
+          "likes": 1200
+        },
+        {
+          "videoId": "video-0149",
           "postId": "tiktok-7694309026661715213",
           "url": "https://www.tiktok.com/@alberta.nyc/video/7694309026661715213",
           "platform": "tiktok",
@@ -4267,8 +4491,8 @@
       "thumbnail": "/thumbnails/instagram-DePLL6ERpla.jpg",
       "publishDate": "2026-10-08",
       "shootDate": "2026-10-01",
-      "views": 1584598,
-      "likes": 35543
+      "views": 1698598,
+      "likes": 36743
     },
     {
       "videoId": "video-0137",
@@ -5014,6 +5238,24 @@
         },
         {
           "videoId": "video-0133",
+          "postId": "facebook-2265346067370773",
+          "url": "https://www.facebook.com/reel/2265346067370773",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-09-06",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Twilio"
+          ],
+          "thumbnail": null,
+          "views": 24000,
+          "likes": 232
+        },
+        {
+          "videoId": "video-0133",
           "postId": "linkedin-esZrFB9k",
           "url": "https://lnkd.in/p/esZrFB9k",
           "platform": "linkedin",
@@ -5059,8 +5301,8 @@
       "thumbnail": "/thumbnails/instagram-DdmNXevRaK5.jpg",
       "publishDate": "2026-09-22",
       "shootDate": "2026-09-06",
-      "views": 119984,
-      "likes": 2434
+      "views": 143984,
+      "likes": 2666
     },
     {
       "videoId": "video-0142",
@@ -5100,6 +5342,22 @@
           "thumbnail": "/thumbnails/youtube-DY6IAnM2bJ8.jpg",
           "views": 269715,
           "likes": 2756
+        },
+        {
+          "videoId": "video-0142",
+          "postId": "facebook-2435847670275149",
+          "url": "https://www.facebook.com/reel/2435847670275149",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-09-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 39000,
+          "likes": 223
         }
       ],
       "creator": "MyTechCEO",
@@ -5114,8 +5372,8 @@
       "thumbnail": "/thumbnails/instagram-DdmK4KhJ3qP.jpg",
       "publishDate": "2026-09-22",
       "shootDate": "2026-09-10",
-      "views": 604467,
-      "likes": 8853
+      "views": 643467,
+      "likes": 9076
     },
     {
       "videoId": "video-0191",
@@ -5308,6 +5566,24 @@
           "thumbnail": "/thumbnails/instagram-DdW_58sPwzV.jpg",
           "views": 104569,
           "likes": 1860
+        },
+        {
+          "videoId": "video-0146",
+          "postId": "facebook-1548025077343539",
+          "url": "https://www.facebook.com/reel/1548025077343539",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-09-14",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Whisperflow"
+          ],
+          "thumbnail": null,
+          "views": 11000,
+          "likes": 84
         }
       ],
       "creator": "MyTechCEO",
@@ -5320,8 +5596,8 @@
       "thumbnail": "/thumbnails/instagram-DdW_58sPwzV.jpg",
       "publishDate": "2026-09-16",
       "shootDate": "2026-09-14",
-      "views": 104569,
-      "likes": 1860
+      "views": 115569,
+      "likes": 1944
     },
     {
       "videoId": "video-0130",
@@ -5555,12 +5831,32 @@
           "thumbnail": "/thumbnails/instagram-DdRbBa9RRgm.jpg",
           "views": 114990,
           "likes": 3119
+        },
+        {
+          "videoId": "video-0141",
+          "postId": "facebook-2141104350114612",
+          "url": "https://www.facebook.com/reel/2141104350114612",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "postingCreators": [
+            "Alberta.Tech"
+          ],
+          "shootDate": "2026-09-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 30000,
+          "likes": 198
         }
       ],
       "creator": "Alberta.Tech",
       "featuredCreators": [
         "Alberta.Tech",
-        "MyTechCEO"
+        "MyTechCEO",
+        "Varun Rana"
       ],
       "roles": [
         "videographer"
@@ -5569,8 +5865,8 @@
       "thumbnail": "/thumbnails/instagram-DdRbBa9RRgm.jpg",
       "publishDate": "2026-09-14",
       "shootDate": "2026-09-10",
-      "views": 114990,
-      "likes": 3119
+      "views": 144990,
+      "likes": 3317
     },
     {
       "videoId": "video-0140",
@@ -6009,6 +6305,26 @@
         },
         {
           "videoId": "video-0114",
+          "postId": "facebook-1115246921166187",
+          "url": "https://www.facebook.com/reel/1115246921166187",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "postingCreators": [
+            "Alberta.Tech",
+            "MyTechCEO"
+          ],
+          "shootDate": "2026-08-05",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 44000,
+          "likes": 120
+        },
+        {
+          "videoId": "video-0114",
           "postId": "twitter-2092365758344937553",
           "url": "https://x.com/albertadevs/status/2092365758344937553",
           "platform": "twitter",
@@ -6068,8 +6384,8 @@
       "thumbnail": "/thumbnails/instagram-DcenPurPOip.jpg",
       "publishDate": "2026-08-25",
       "shootDate": "2026-08-05",
-      "views": 2832649,
-      "likes": 44430
+      "views": 2876649,
+      "likes": 44550
     },
     {
       "videoId": "video-0180",
@@ -6152,41 +6468,6 @@
       "likes": 3160
     },
     {
-      "videoId": "video-0108",
-      "posts": [
-        {
-          "videoId": "video-0108",
-          "postId": "instagram-DcRqI0POFyZ",
-          "url": "https://www.instagram.com/reel/DcRqI0POFyZ",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-07-24",
-          "publishDate": "2026-08-20",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
-          "views": 4987,
-          "likes": 35
-        }
-      ],
-      "creator": "Varun Rana",
-      "featuredCreators": [
-        "Varun Rana",
-        "Alberta.Tech"
-      ],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
-      "publishDate": "2026-08-20",
-      "shootDate": "2026-07-24",
-      "views": 4987,
-      "likes": 35
-    },
-    {
       "videoId": "video-0116",
       "posts": [
         {
@@ -6220,41 +6501,6 @@
       "shootDate": "2026-08-06",
       "views": 97234,
       "likes": 980
-    },
-    {
-      "videoId": "video-0122",
-      "posts": [
-        {
-          "videoId": "video-0122",
-          "postId": "instagram-DcRtroJut_J",
-          "url": "https://www.instagram.com/reel/DcRtroJut_J",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-08-10",
-          "publishDate": "2026-08-20",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
-          "views": 9955,
-          "likes": 143
-        }
-      ],
-      "creator": "Varun Rana",
-      "featuredCreators": [
-        "Varun Rana",
-        "Alberta.Tech"
-      ],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
-      "publishDate": "2026-08-20",
-      "shootDate": "2026-08-10",
-      "views": 9955,
-      "likes": 143
     },
     {
       "videoId": "video-0121",
@@ -6313,6 +6559,22 @@
         },
         {
           "videoId": "video-0121",
+          "postId": "facebook-38311658588447397",
+          "url": "https://www.facebook.com/reel/38311658588447397",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-08-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 34000,
+          "likes": 236
+        },
+        {
+          "videoId": "video-0121",
           "postId": "twitter-2090125582163980709",
           "url": "https://x.com/albertadevs/status/2090125582163980709",
           "platform": "twitter",
@@ -6340,8 +6602,8 @@
       "thumbnail": "/thumbnails/instagram-DcMBEKBOJd-.jpg",
       "publishDate": "2026-08-19",
       "shootDate": "2026-08-10",
-      "views": 1131081,
-      "likes": 36458
+      "views": 1165081,
+      "likes": 36694
     },
     {
       "videoId": "video-0107",
@@ -6581,6 +6843,22 @@
         },
         {
           "videoId": "video-0113",
+          "postId": "facebook-2099616990930832",
+          "url": "https://www.facebook.com/reel/2099616990930832",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-08-05",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 53000,
+          "likes": 206
+        },
+        {
+          "videoId": "video-0113",
           "postId": "twitter-2089009830946066539",
           "url": "https://x.com/albertadevs/status/2089009830946066539",
           "platform": "twitter",
@@ -6608,8 +6886,8 @@
       "thumbnail": "/thumbnails/instagram-DcGxtdQxyS9.jpg",
       "publishDate": "2026-08-16",
       "shootDate": "2026-08-05",
-      "views": 1865221,
-      "likes": 45172
+      "views": 1918221,
+      "likes": 45378
     },
     {
       "videoId": "video-0105",
@@ -6943,6 +7221,22 @@
         },
         {
           "videoId": "video-0120",
+          "postId": "facebook-4260628960914748",
+          "url": "https://www.facebook.com/reel/4260628960914748",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-08-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 22000,
+          "likes": 134
+        },
+        {
+          "videoId": "video-0120",
           "postId": "twitter-2087209354759946570",
           "url": "https://x.com/albertadevs/status/2087209354759946570",
           "platform": "twitter",
@@ -7002,8 +7296,62 @@
       "thumbnail": "/thumbnails/instagram-Db5-HBlxJ-c.jpg",
       "publishDate": "2026-08-11",
       "shootDate": "2026-08-10",
-      "views": 1246021,
-      "likes": 44413
+      "views": 1268021,
+      "likes": 44547
+    },
+    {
+      "videoId": "video-0122",
+      "posts": [
+        {
+          "videoId": "video-0122",
+          "postId": "facebook-2325383631566580",
+          "url": "https://www.facebook.com/reel/2325383631566580",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "postingCreators": [
+            "Varun Rana"
+          ],
+          "shootDate": "2026-08-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 14000,
+          "likes": 29
+        },
+        {
+          "videoId": "video-0122",
+          "postId": "instagram-DcRtroJut_J",
+          "url": "https://www.instagram.com/reel/DcRtroJut_J",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-08-10",
+          "publishDate": "2026-08-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
+          "views": 9955,
+          "likes": 143
+        }
+      ],
+      "creator": "Varun Rana",
+      "featuredCreators": [
+        "Varun Rana",
+        "Alberta.Tech"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
+      "publishDate": "2026-08-10",
+      "shootDate": "2026-08-10",
+      "views": 23955,
+      "likes": 172
     },
     {
       "videoId": "video-0112",
@@ -7207,6 +7555,22 @@
           "thumbnail": "/thumbnails/instagram-DbtDnx6xGoh.jpg",
           "views": 281353,
           "likes": 5705
+        },
+        {
+          "videoId": "video-0096",
+          "postId": "facebook-1528635819064718",
+          "url": "https://www.facebook.com/reel/1528635819064718",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-07-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 75000,
+          "likes": 735
         }
       ],
       "creator": "Alberta.Tech",
@@ -7217,8 +7581,8 @@
       "thumbnail": "/thumbnails/instagram-DbtDnx6xGoh.jpg",
       "publishDate": "2026-08-06",
       "shootDate": "2026-07-10",
-      "views": 281353,
-      "likes": 5705
+      "views": 356353,
+      "likes": 6440
     },
     {
       "videoId": "video-0097",
@@ -7261,6 +7625,24 @@
         },
         {
           "videoId": "video-0097",
+          "postId": "facebook-1349560640647084",
+          "url": "https://www.facebook.com/reel/1349560640647084",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-07-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "CodeRabbit"
+          ],
+          "thumbnail": null,
+          "views": 116000,
+          "likes": 1400
+        },
+        {
+          "videoId": "video-0097",
           "postId": "twitter-2092235537092317607",
           "url": "https://x.com/mytechceoo/status/2092235537092317607",
           "platform": "twitter",
@@ -7288,8 +7670,8 @@
       "thumbnail": "/thumbnails/instagram-Dbn-AvjJxRA.jpg",
       "publishDate": "2026-08-04",
       "shootDate": "2026-07-10",
-      "views": 570213,
-      "likes": 8801
+      "views": 686213,
+      "likes": 10201
     },
     {
       "videoId": "video-0110",
@@ -7345,6 +7727,22 @@
           "thumbnail": "/thumbnails/tiktok-7670240006182685965.jpg",
           "views": 1500000,
           "likes": 169400
+        },
+        {
+          "videoId": "video-0110",
+          "postId": "facebook-1278250932038003",
+          "url": "https://www.facebook.com/reel/1278250932038003",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-07-24",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 1000000,
+          "likes": 19200
         },
         {
           "videoId": "video-0110",
@@ -7407,8 +7805,8 @@
       "thumbnail": "/thumbnails/instagram-DboKoH2x1Kv.jpg",
       "publishDate": "2026-08-04",
       "shootDate": "2026-07-24",
-      "views": 13925537,
-      "likes": 893500
+      "views": 14925537,
+      "likes": 912700
     },
     {
       "videoId": "video-0208",
@@ -7513,6 +7911,22 @@
         },
         {
           "videoId": "video-0104",
+          "postId": "facebook-1408263811400505",
+          "url": "https://www.facebook.com/reel/1408263811400505",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-07-17",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 9300,
+          "likes": 31
+        },
+        {
+          "videoId": "video-0104",
           "postId": "tiktok-7668648920267902238",
           "url": "https://www.tiktok.com/@the_varunrana/video/7668648920267902238",
           "platform": "tiktok",
@@ -7536,8 +7950,8 @@
       "thumbnail": "/thumbnails/instagram-DbcI8fTNPmD.jpg",
       "publishDate": "2026-07-31",
       "shootDate": "2026-07-17",
-      "views": 47168,
-      "likes": 1246
+      "views": 56468,
+      "likes": 1277
     },
     {
       "videoId": "video-0111",
@@ -7577,6 +7991,24 @@
           "thumbnail": "/thumbnails/instagram-DbeTWNrv4Zq.jpg",
           "views": 222576,
           "likes": 6452
+        },
+        {
+          "videoId": "video-0111",
+          "postId": "facebook-1592282582287655",
+          "url": "https://www.facebook.com/reel/1592282582287655",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-07-28",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Codex"
+          ],
+          "thumbnail": null,
+          "views": 79000,
+          "likes": 690
         }
       ],
       "creator": "MyTechCEO",
@@ -7589,8 +8021,8 @@
       "thumbnail": "/thumbnails/instagram-DbeTWNrv4Zq.jpg",
       "publishDate": "2026-07-31",
       "shootDate": "2026-07-28",
-      "views": 479405,
-      "likes": 9887
+      "views": 558405,
+      "likes": 10577
     },
     {
       "videoId": "video-0109",
@@ -7716,6 +8148,22 @@
         },
         {
           "videoId": "video-0094",
+          "postId": "facebook-1608922324364632",
+          "url": "https://www.facebook.com/reel/1608922324364632",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-07-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 158000,
+          "likes": 941
+        },
+        {
+          "videoId": "video-0094",
           "postId": "twitter-2104275877236203985",
           "url": "https://x.com/albertadevs/status/2104275877236203985",
           "platform": "twitter",
@@ -7743,8 +8191,8 @@
       "thumbnail": "/thumbnails/instagram-DbPS9Mqxo_I.jpg",
       "publishDate": "2026-07-29",
       "shootDate": "2026-07-10",
-      "views": 1668680,
-      "likes": 56878
+      "views": 1826680,
+      "likes": 57819
     },
     {
       "videoId": "video-0103",
@@ -7808,6 +8256,57 @@
       "shootDate": "2026-07-17",
       "views": 138040,
       "likes": 5067
+    },
+    {
+      "videoId": "video-0108",
+      "posts": [
+        {
+          "videoId": "video-0108",
+          "postId": "facebook-1075509721611287",
+          "url": "https://www.facebook.com/reel/1075509721611287",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-07-24",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 20000,
+          "likes": 31
+        },
+        {
+          "videoId": "video-0108",
+          "postId": "instagram-DcRqI0POFyZ",
+          "url": "https://www.instagram.com/reel/DcRqI0POFyZ",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-07-24",
+          "publishDate": "2026-08-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
+          "views": 4987,
+          "likes": 35
+        }
+      ],
+      "creator": "Varun Rana",
+      "featuredCreators": [
+        "Varun Rana",
+        "Alberta.Tech"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
+      "publishDate": "2026-07-24",
+      "shootDate": "2026-07-24",
+      "views": 24987,
+      "likes": 66
     },
     {
       "videoId": "video-0102",
@@ -7975,6 +8474,22 @@
         },
         {
           "videoId": "video-0093",
+          "postId": "facebook-1688548339100891",
+          "url": "https://www.facebook.com/reel/1688548339100891",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-07-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 68000,
+          "likes": 549
+        },
+        {
+          "videoId": "video-0093",
           "postId": "twitter-2078119837910319553",
           "url": "https://x.com/albertadevs/status/2078119837910319553",
           "platform": "twitter",
@@ -8002,8 +8517,8 @@
       "thumbnail": "/thumbnails/instagram-Da0hecNRs1i.jpg",
       "publishDate": "2026-07-17",
       "shootDate": "2026-07-10",
-      "views": 1564074,
-      "likes": 45821
+      "views": 1632074,
+      "likes": 46370
     },
     {
       "videoId": "video-0067",
@@ -8076,6 +8591,24 @@
           "thumbnail": "/thumbnails/youtube-TdgPaMvfg3U.jpg",
           "views": 262336,
           "likes": 3866
+        },
+        {
+          "videoId": "video-0078",
+          "postId": "facebook-1034938212320673",
+          "url": "https://www.facebook.com/reel/1034938212320673",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-06-05",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Vanta"
+          ],
+          "thumbnail": null,
+          "views": 47000,
+          "likes": 312
         }
       ],
       "creator": "MyTechCEO",
@@ -8088,8 +8621,8 @@
       "thumbnail": "/thumbnails/instagram-Da0Jlw9JD6S.jpg",
       "publishDate": "2026-07-15",
       "shootDate": "2026-06-05",
-      "views": 822885,
-      "likes": 10009
+      "views": 869885,
+      "likes": 10321
     },
     {
       "videoId": "video-0087",
@@ -8644,6 +9177,22 @@
         },
         {
           "videoId": "video-0074",
+          "postId": "facebook-1007028085418965",
+          "url": "https://www.facebook.com/reel/1007028085418965",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-05-26",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 844000,
+          "likes": 10900
+        },
+        {
+          "videoId": "video-0074",
           "postId": "tiktok-7657729837301304590",
           "url": "https://www.tiktok.com/@alberta.nyc/video/7657729837301304590",
           "platform": "tiktok",
@@ -8687,8 +9236,8 @@
       "thumbnail": "/thumbnails/instagram-DaRMEoGRuAO.jpg",
       "publishDate": "2026-07-01",
       "shootDate": "2026-05-26",
-      "views": 5300862,
-      "likes": 134735
+      "views": 6144862,
+      "likes": 145635
     },
     {
       "videoId": "video-0085",
@@ -9116,6 +9665,22 @@
         },
         {
           "videoId": "video-0082",
+          "postId": "facebook-1975547783163886",
+          "url": "https://www.facebook.com/reel/1975547783163886",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-06-08",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 130000,
+          "likes": 1100
+        },
+        {
+          "videoId": "video-0082",
           "postId": "tiktok-7650680365341822222",
           "url": "https://www.tiktok.com/@alberta.nyc/video/7650680365341822222",
           "platform": "tiktok",
@@ -9155,8 +9720,8 @@
       "thumbnail": "/thumbnails/instagram-DZgcUBPRn6E.jpg",
       "publishDate": "2026-06-13",
       "shootDate": "2026-06-08",
-      "views": 2166854,
-      "likes": 42991
+      "views": 2296854,
+      "likes": 44091
     },
     {
       "videoId": "video-0068",
@@ -9319,6 +9884,22 @@
         },
         {
           "videoId": "video-0071",
+          "postId": "facebook-2936431146733384",
+          "url": "https://www.facebook.com/reel/2936431146733384",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-05-26",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 415000,
+          "likes": 3300
+        },
+        {
+          "videoId": "video-0071",
           "postId": "twitter-2061867828689379740",
           "url": "https://x.com/albertadevs/status/2061867828689379740",
           "platform": "twitter",
@@ -9346,8 +9927,8 @@
       "thumbnail": "/thumbnails/instagram-DZF54g1Riz_.jpg",
       "publishDate": "2026-06-02",
       "shootDate": "2026-05-26",
-      "views": 16099969,
-      "likes": 487660
+      "views": 16514969,
+      "likes": 490960
     },
     {
       "videoId": "video-0072",
@@ -9371,6 +9952,22 @@
           "thumbnail": "/thumbnails/instagram-DZDDVuEAT04.jpg",
           "views": 489446,
           "likes": 10565
+        },
+        {
+          "videoId": "video-0072",
+          "postId": "facebook-1520983939647264",
+          "url": "https://www.facebook.com/reel/1520983939647264",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-05-26",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 208000,
+          "likes": 1400
         }
       ],
       "creator": "MyTechCEO",
@@ -9385,8 +9982,8 @@
       "thumbnail": "/thumbnails/instagram-DZDDVuEAT04.jpg",
       "publishDate": "2026-06-01",
       "shootDate": "2026-05-26",
-      "views": 489446,
-      "likes": 10565
+      "views": 697446,
+      "likes": 11965
     },
     {
       "videoId": "video-0070",
@@ -9446,6 +10043,22 @@
         },
         {
           "videoId": "video-0070",
+          "postId": "facebook-2325390114868142",
+          "url": "https://www.facebook.com/reel/2325390114868142",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-05-21",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 25000,
+          "likes": 84
+        },
+        {
+          "videoId": "video-0070",
           "postId": "twitter-2061112965294592179",
           "url": "https://x.com/albertadevs/status/2061112965294592179",
           "platform": "twitter",
@@ -9474,8 +10087,8 @@
       "thumbnail": "/thumbnails/instagram-DZAiHGmxtp9.jpg",
       "publishDate": "2026-05-31",
       "shootDate": "2026-05-21",
-      "views": 922535,
-      "likes": 28799
+      "views": 947535,
+      "likes": 28883
     },
     {
       "videoId": "video-0069",
@@ -9516,6 +10129,48 @@
       "shootDate": "2026-05-21",
       "views": 41019,
       "likes": 621
+    },
+    {
+      "videoId": "video-0234",
+      "posts": [
+        {
+          "videoId": "video-0234",
+          "postId": "facebook-1517287802675580",
+          "url": "https://www.facebook.com/reel/1517287802675580",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "postingCreators": [
+            "MyTechCEO"
+          ],
+          "shootDate": "2026-05-26",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Fox ONE"
+          ],
+          "thumbnail": "/thumbnails/facebook-1517287802675580.png",
+          "views": 888000,
+          "likes": 11600
+        }
+      ],
+      "creator": "MyTechCEO",
+      "featuredCreators": [
+        "MyTechCEO",
+        "Alberta.Tech"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Fox ONE"
+      ],
+      "thumbnail": "/thumbnails/facebook-1517287802675580.png",
+      "publishDate": "2026-05-26",
+      "shootDate": "2026-05-26",
+      "views": 888000,
+      "likes": 11600
     },
     {
       "videoId": "video-0058",
@@ -9684,6 +10339,38 @@
         },
         {
           "videoId": "video-0042",
+          "postId": "facebook-1196762502479574",
+          "url": "https://www.facebook.com/reel/1196762502479574",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2026-03-03",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 11000,
+          "likes": 148
+        },
+        {
+          "videoId": "video-0042",
+          "postId": "facebook-1419689686672800",
+          "url": "https://www.facebook.com/reel/1419689686672800",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2026-03-03",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 4800,
+          "likes": 80
+        },
+        {
+          "videoId": "video-0042",
           "postId": "twitter-2092716231568888044",
           "url": "https://x.com/austinnasso/status/2092716231568888044",
           "platform": "twitter",
@@ -9723,8 +10410,8 @@
       "thumbnail": "/thumbnails/instagram-DYfFeyEB6GN.jpg",
       "publishDate": "2026-05-18",
       "shootDate": "2026-03-03",
-      "views": 1596734,
-      "likes": 72205
+      "views": 1612534,
+      "likes": 72433
     },
     {
       "videoId": "video-0056",
@@ -10001,6 +10688,24 @@
         },
         {
           "videoId": "video-0055",
+          "postId": "facebook-26873375478965047",
+          "url": "https://www.facebook.com/reel/26873375478965047",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-04-02",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Lindy"
+          ],
+          "thumbnail": null,
+          "views": 535000,
+          "likes": 3000
+        },
+        {
+          "videoId": "video-0055",
           "postId": "twitter-2046999048926998874",
           "url": "https://x.com/mytechceoo/status/2046999048926998874",
           "platform": "twitter",
@@ -10028,8 +10733,8 @@
       "thumbnail": "/thumbnails/instagram-DXcOy5riYPS.jpg",
       "publishDate": "2026-04-22",
       "shootDate": "2026-04-02",
-      "views": 3671887,
-      "likes": 67134
+      "views": 4206887,
+      "likes": 70134
     },
     {
       "videoId": "video-0053",
@@ -10327,6 +11032,22 @@
           "thumbnail": "/thumbnails/tiktok-7628702982703418638.jpg",
           "views": 15900,
           "likes": 957
+        },
+        {
+          "videoId": "video-0040",
+          "postId": "facebook-1947799302559646",
+          "url": "https://www.facebook.com/reel/1947799302559646",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2026-03-03",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 9800,
+          "likes": 127
         }
       ],
       "creator": "Austin Nasso",
@@ -10337,8 +11058,8 @@
       "thumbnail": "/thumbnails/instagram-DXHm_5MDRYI.jpg",
       "publishDate": "2026-04-14",
       "shootDate": "2026-03-03",
-      "views": 203437,
-      "likes": 5430
+      "views": 213237,
+      "likes": 5557
     },
     {
       "videoId": "video-0228",
@@ -10451,6 +11172,22 @@
         },
         {
           "videoId": "video-0041",
+          "postId": "facebook-786651744234718",
+          "url": "https://www.facebook.com/reel/786651744234718",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2026-03-03",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 7800,
+          "likes": 54
+        },
+        {
+          "videoId": "video-0041",
           "postId": "youtube-V4VnosNpEbw",
           "url": "https://www.youtube.com/shorts/V4VnosNpEbw",
           "platform": "youtube",
@@ -10464,6 +11201,22 @@
           "thumbnail": "/thumbnails/youtube-V4VnosNpEbw.jpg",
           "views": 5050,
           "likes": 223
+        },
+        {
+          "videoId": "video-0041",
+          "postId": "facebook-1816791982786194",
+          "url": "https://www.facebook.com/reel/1816791982786194",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2026-03-03",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 2900,
+          "likes": 33
         }
       ],
       "creator": "Austin Nasso",
@@ -10474,8 +11227,8 @@
       "thumbnail": "/thumbnails/instagram-DW9QWRgjS-e.jpg",
       "publishDate": "2026-04-10",
       "shootDate": "2026-03-03",
-      "views": 409048,
-      "likes": 14820
+      "views": 419748,
+      "likes": 14907
     },
     {
       "videoId": "video-0054",
@@ -10653,6 +11406,22 @@
           "thumbnail": null,
           "views": 15500,
           "likes": 61
+        },
+        {
+          "videoId": "video-0050",
+          "postId": "facebook-2097461574433612",
+          "url": "https://www.facebook.com/reel/2097461574433612",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-03-27",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 2600,
+          "likes": 18
         }
       ],
       "creator": "MyTechCEO",
@@ -10663,8 +11432,8 @@
       "thumbnail": "/thumbnails/youtube-nS5pEXkk_kE.jpg",
       "publishDate": "2026-03-28",
       "shootDate": "2026-03-27",
-      "views": 159049,
-      "likes": 1678
+      "views": 161649,
+      "likes": 1696
     },
     {
       "videoId": "video-0048",
@@ -11179,6 +11948,22 @@
         },
         {
           "videoId": "video-0037",
+          "postId": "facebook-1112453617796709",
+          "url": "https://www.facebook.com/reel/1112453617796709",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-02-20",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 5100,
+          "likes": 27
+        },
+        {
+          "videoId": "video-0037",
           "postId": "youtube-ya99Wi3R-vo",
           "url": "https://www.youtube.com/shorts/ya99Wi3R-vo",
           "platform": "youtube",
@@ -11202,8 +11987,8 @@
       "thumbnail": "/thumbnails/instagram-DVhMgOHgqOV.jpg",
       "publishDate": "2026-03-05",
       "shootDate": "2026-02-20",
-      "views": 594896,
-      "likes": 30300
+      "views": 599996,
+      "likes": 30327
     },
     {
       "videoId": "video-0028",
@@ -11360,6 +12145,22 @@
         },
         {
           "videoId": "video-0189",
+          "postId": "facebook-1554134256377875",
+          "url": "https://www.facebook.com/reel/1554134256377875",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-01-30",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 682000,
+          "likes": 8100
+        },
+        {
+          "videoId": "video-0189",
           "postId": "instagram-DU9cO6Tke19",
           "url": "https://www.instagram.com/reel/DU9cO6Tke19",
           "platform": "instagram",
@@ -11403,8 +12204,8 @@
       "thumbnail": "/thumbnails/instagram-DU9cO6Tke19.jpg",
       "publishDate": "2026-02-21",
       "shootDate": "2026-01-30",
-      "views": 7108711,
-      "likes": 156334
+      "views": 7790711,
+      "likes": 164434
     },
     {
       "videoId": "video-0027",
@@ -11705,6 +12506,22 @@
           "thumbnail": "/thumbnails/instagram-DUO7tOtj1dj.jpg",
           "views": 1144188,
           "likes": 36189
+        },
+        {
+          "videoId": "video-0030",
+          "postId": "facebook-1397442141638107",
+          "url": "https://www.facebook.com/reel/1397442141638107",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-01-30",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 2500,
+          "likes": 24
         }
       ],
       "creator": "MyTechCEO",
@@ -11719,8 +12536,8 @@
       "thumbnail": "/thumbnails/instagram-DUO7tOtj1dj.jpg",
       "publishDate": "2026-02-01",
       "shootDate": "2026-01-30",
-      "views": 2612285,
-      "likes": 72637
+      "views": 2614785,
+      "likes": 72661
     },
     {
       "videoId": "video-0029",
@@ -11780,6 +12597,22 @@
           "thumbnail": null,
           "views": 624700,
           "likes": 7700
+        },
+        {
+          "videoId": "video-0029",
+          "postId": "facebook-883318477893079",
+          "url": "https://www.facebook.com/reel/883318477893079",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-01-30",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 3100,
+          "likes": 18
         }
       ],
       "creator": "MyTechCEO",
@@ -11794,8 +12627,8 @@
       "thumbnail": "/thumbnails/instagram-DULsaCuDwR3.jpg",
       "publishDate": "2026-01-31",
       "shootDate": "2026-01-30",
-      "views": 7620612,
-      "likes": 175433
+      "views": 7623712,
+      "likes": 175451
     },
     {
       "videoId": "video-0026",
@@ -11851,6 +12684,22 @@
           "thumbnail": "/thumbnails/youtube-AiifsNpUUIo.jpg",
           "views": 4499,
           "likes": 159
+        },
+        {
+          "videoId": "video-0026",
+          "postId": "facebook-3431374077023542",
+          "url": "https://www.facebook.com/reel/3431374077023542",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-01-21",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 2500,
+          "likes": 21
         }
       ],
       "creator": "Varun Rana",
@@ -11865,8 +12714,8 @@
       "thumbnail": "/thumbnails/instagram-DT-0RGCjgfW.jpg",
       "publishDate": "2026-01-26",
       "shootDate": "2026-01-21",
-      "views": 1481747,
-      "likes": 51473
+      "views": 1484247,
+      "likes": 51494
     },
     {
       "videoId": "video-0023",
@@ -11906,6 +12755,24 @@
           "thumbnail": null,
           "views": 25400,
           "likes": 206
+        },
+        {
+          "videoId": "video-0023",
+          "postId": "facebook-721891870780153",
+          "url": "https://www.facebook.com/reel/721891870780153",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-01-19",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Moonpay"
+          ],
+          "thumbnail": null,
+          "views": 1400,
+          "likes": 10
         }
       ],
       "creator": "MyTechCEO",
@@ -11922,8 +12789,8 @@
       "thumbnail": "/thumbnails/instagram-DT28vyWDVw-.jpg",
       "publishDate": "2026-01-23",
       "shootDate": "2026-01-19",
-      "views": 978537,
-      "likes": 20438
+      "views": 979937,
+      "likes": 20448
     },
     {
       "videoId": "video-0024",
@@ -12016,6 +12883,41 @@
       "shootDate": "2026-01-21",
       "views": 50256,
       "likes": 1278
+    },
+    {
+      "videoId": "video-0022",
+      "posts": [
+        {
+          "videoId": "video-0022",
+          "postId": "facebook-1415435946852520",
+          "url": "https://www.facebook.com/reel/1415435946852520",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-01-18",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Emergent Labs"
+          ],
+          "thumbnail": "/thumbnails/facebook-1415435946852520.png",
+          "views": 1900,
+          "likes": 5
+        }
+      ],
+      "creator": "MyTechCEO",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Emergent Labs"
+      ],
+      "thumbnail": "/thumbnails/facebook-1415435946852520.png",
+      "publishDate": "2026-01-18",
+      "shootDate": "2026-01-18",
+      "views": 1900,
+      "likes": 5
     },
     {
       "videoId": "video-0020",
@@ -12127,6 +13029,22 @@
           "thumbnail": null,
           "views": 766000,
           "likes": 3200
+        },
+        {
+          "videoId": "video-0017",
+          "postId": "facebook-2010301779812728",
+          "url": "https://www.facebook.com/reel/2010301779812728",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "shootDate": "2025-12-05",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 830,
+          "likes": 4
         }
       ],
       "creator": "MyTechCEO",
@@ -12142,8 +13060,8 @@
       "thumbnail": "/thumbnails/instagram-DSnd4pIkkur.jpg",
       "publishDate": "2025-12-23",
       "shootDate": "2025-12-05",
-      "views": 9359314,
-      "likes": 157865
+      "views": 9360144,
+      "likes": 157869
     },
     {
       "videoId": "video-0021",
@@ -12310,6 +13228,22 @@
           "thumbnail": "/thumbnails/tiktok-7583040767514479927.jpg",
           "views": 289000,
           "likes": 30200
+        },
+        {
+          "videoId": "video-0018",
+          "postId": "facebook-2097694061172024",
+          "url": "https://www.facebook.com/reel/2097694061172024",
+          "platform": "facebook",
+          "creator": "Alberta.Tech",
+          "shootDate": "2025-12-05",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 215000,
+          "likes": 2800
         }
       ],
       "creator": "Alberta.Tech",
@@ -12325,8 +13259,8 @@
       "thumbnail": "/thumbnails/instagram-DSLGp5_kanb.jpg",
       "publishDate": "2025-12-12",
       "shootDate": "2025-12-05",
-      "views": 7542892,
-      "likes": 306763
+      "views": 7757892,
+      "likes": 309563
     },
     {
       "videoId": "video-0016",
@@ -12398,6 +13332,49 @@
       "shootDate": "2025-12-02",
       "views": 887096,
       "likes": 2812
+    },
+    {
+      "videoId": "video-0235",
+      "posts": [
+        {
+          "videoId": "video-0235",
+          "postId": "facebook-862478446374048",
+          "url": "https://www.facebook.com/reel/862478446374048",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "postingCreators": [
+            "MyTechCEO"
+          ],
+          "shootDate": "2025-12-05",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Lindy"
+          ],
+          "thumbnail": "/thumbnails/facebook-862478446374048.png",
+          "views": 919,
+          "likes": 3
+        }
+      ],
+      "creator": "MyTechCEO",
+      "featuredCreators": [
+        "MyTechCEO",
+        "Varun Rana",
+        "Alberta.Tech"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Lindy"
+      ],
+      "thumbnail": "/thumbnails/facebook-862478446374048.png",
+      "publishDate": "2025-12-05",
+      "shootDate": "2025-12-05",
+      "views": 919,
+      "likes": 3
     },
     {
       "videoId": "video-0013",
@@ -12477,6 +13454,22 @@
         },
         {
           "videoId": "video-0177",
+          "postId": "facebook-2273155849825336",
+          "url": "https://www.facebook.com/reel/2273155849825336",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": null,
+          "publishDate": "2025-12-04",
+          "roles": [
+            "editor"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 154000,
+          "likes": 2800
+        },
+        {
+          "videoId": "video-0177",
           "postId": "youtube-SreRpHiJAsw",
           "url": "https://www.youtube.com/shorts/SreRpHiJAsw",
           "platform": "youtube",
@@ -12525,6 +13518,22 @@
         },
         {
           "videoId": "video-0177",
+          "postId": "facebook-1957288784908214",
+          "url": "https://www.facebook.com/reel/1957288784908214",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": null,
+          "publishDate": null,
+          "roles": [
+            "editor"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 6600,
+          "likes": 81
+        },
+        {
+          "videoId": "video-0177",
           "postId": "youtube-F2HTpqW5rk0",
           "url": "https://www.youtube.com/shorts/F2HTpqW5rk0",
           "platform": "youtube",
@@ -12548,8 +13557,8 @@
       "thumbnail": "/thumbnails/instagram-DR2WbE4jalZ.jpg",
       "publishDate": "2025-12-04",
       "shootDate": null,
-      "views": 694381,
-      "likes": 28242
+      "views": 854981,
+      "likes": 31123
     },
     {
       "videoId": "video-0014",
@@ -12665,6 +13674,22 @@
         },
         {
           "videoId": "video-0009",
+          "postId": "facebook-598560143320860",
+          "url": "https://www.facebook.com/reel/598560143320860",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2025-10-22",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 329000,
+          "likes": 2800
+        },
+        {
+          "videoId": "video-0009",
           "postId": "tiktok-7571179458623753527",
           "url": "https://www.tiktok.com/@austinnasso/video/7571179458623753527",
           "platform": "tiktok",
@@ -12694,6 +13719,22 @@
           "thumbnail": "/thumbnails/tiktok-7611221819395214606.jpg",
           "views": 28200,
           "likes": 880
+        },
+        {
+          "videoId": "video-0009",
+          "postId": "facebook-1439883397792517",
+          "url": "https://www.facebook.com/reel/1439883397792517",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2025-10-22",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 10000,
+          "likes": 110
         },
         {
           "videoId": "video-0009",
@@ -12740,8 +13781,8 @@
       "thumbnail": "/thumbnails/instagram-DQ4xR5NgXI1.jpg",
       "publishDate": "2025-11-10",
       "shootDate": "2025-10-22",
-      "views": 1784757,
-      "likes": 41553
+      "views": 2123757,
+      "likes": 44463
     },
     {
       "videoId": "video-0010",
@@ -12894,6 +13935,22 @@
           "thumbnail": null,
           "views": 18400,
           "likes": 1441
+        },
+        {
+          "videoId": "video-0012",
+          "postId": "facebook-593114400531569",
+          "url": "https://www.facebook.com/reel/593114400531569",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2025-10-31",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 282,
+          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -12904,7 +13961,7 @@
       "thumbnail": "/thumbnails/instagram-DQmjRZxCTU1.jpg",
       "publishDate": "2025-11-03",
       "shootDate": "2025-10-31",
-      "views": 299344,
+      "views": 299626,
       "likes": 10628
     },
     {
@@ -13107,6 +14164,22 @@
         },
         {
           "videoId": "video-0001",
+          "postId": "facebook-4115228862078760",
+          "url": "https://www.facebook.com/reel/4115228862078760",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2025-09-30",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 15000,
+          "likes": 79
+        },
+        {
+          "videoId": "video-0001",
           "postId": "youtube-4bykEkrlUzU",
           "url": "https://www.youtube.com/shorts/4bykEkrlUzU",
           "platform": "youtube",
@@ -13146,8 +14219,8 @@
       "thumbnail": "/thumbnails/instagram-DP10YoSkrse.jpg",
       "publishDate": "2025-10-15",
       "shootDate": "2025-09-30",
-      "views": 284658,
-      "likes": 3356
+      "views": 299658,
+      "likes": 3435
     },
     {
       "videoId": "video-0002",
@@ -13240,6 +14313,24 @@
           "thumbnail": "/thumbnails/tiktok-7558893534028320014.jpg",
           "views": 11800,
           "likes": 497
+        },
+        {
+          "videoId": "video-0003",
+          "postId": "facebook-1587040842679324",
+          "url": "https://www.facebook.com/reel/1587040842679324",
+          "platform": "facebook",
+          "creator": "Austin Nasso",
+          "shootDate": "2025-09-30",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "DUB"
+          ],
+          "thumbnail": null,
+          "views": 7400,
+          "likes": 30
         }
       ],
       "creator": "Austin Nasso",
@@ -13252,8 +14343,8 @@
       "thumbnail": "/thumbnails/instagram-DPjfTslEX2j.jpg",
       "publishDate": "2025-10-08",
       "shootDate": "2025-09-30",
-      "views": 128927,
-      "likes": 497
+      "views": 136327,
+      "likes": 527
     }
   ]
 }
