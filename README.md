@@ -32,7 +32,7 @@ Open [localhost:5173](http://localhost:5173/) or the address Vite prints. The co
 ## Update the portfolio
 
 1. Follow the [Sheets setup guide](docs/catalog.md#syncing-posts-from-google-sheets) once. Stop the dev server with Ctrl+C before starting `npm run editor`. The [local editor](docs/catalog.md#local-cross-post-editor) shares port 5173 with the site.
-2. Add or edit uploads and wait for pending saves to reach Sheets. Run `npm run sheets:sync` to update the local catalog. Use `npm run posts:status` for a detailed list of missing covers, dates and metrics.
+2. Add or edit uploads and wait for pending saves to reach Sheets. Run `npm run sheets:sync` to update the local catalog. Use `npm run posts:status` for a detailed list of missing covers, dates and metrics, or `npm run posts:status -- --gallery` for only videos with no usable gallery thumbnail.
 3. Add [thumbnails](docs/catalog.md#downloading-thumbnails-with-fastvideosave) separately, then run `npm run import`. Stop the editor and run `npm run dev` to review the gallery.
 4. Run the checks above. Review and commit the catalog, generated data, profiles and assets that changed. Push to `main` to publish.
 

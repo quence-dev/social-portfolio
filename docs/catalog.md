@@ -167,3 +167,5 @@ npm run posts:status
 ```
 
 This validates the catalog, updates `src/data/gallery.generated.json`, and lists posts missing thumbnails, publish dates, views, or likes. Some missing likes are expected for posts where Instagram does not expose them. Add thumbnails as `public/thumbnails/<post_id>.jpg` and import metrics using the [metrics importer](#importing-instagram-metrics), then run the status command again. `npm run import` remains available when you only need to rebuild the gallery data.
+
+To focus on gallery cards with no thumbnail on any upload, use `npm run posts:status -- --gallery`.

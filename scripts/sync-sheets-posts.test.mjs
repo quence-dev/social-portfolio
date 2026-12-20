@@ -46,6 +46,11 @@ test('sync validates before saving and picks up local covers without running the
   assert.equal(details.status, 0, details.stderr);
   assert.match(details.stdout, /instagram-A: thumbnail/);
   assert.match(details.stdout, /https:\/\/instagram.com\/reel\/B/);
+  const galleryDetails = spawnSync(process.execPath, ['scripts/posts-status.mjs', '--gallery'], { cwd, encoding: 'utf8' });
+  assert.equal(galleryDetails.status, 0, galleryDetails.stderr);
+  assert.match(galleryDetails.stdout, /Showing 2 uploads from 1 gallery card with no thumbnail/);
+  assert.match(galleryDetails.stdout, /instagram-A: thumbnail/);
+  assert.match(galleryDetails.stdout, /instagram-B: thumbnail/);
   const gallery = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
   const video = gallery.videos[0];
   const added = video.posts.find((post) => post.postId === 'instagram-B');
@@ -62,6 +67,10 @@ test('sync validates before saving and picks up local covers without running the
   assert.equal(retry.status, 0, retry.stderr);
   assert.match(retry.stdout, /Added 0 new upload/);
   assert.match(retry.stdout, /uploads: 1, gallery cards: 0/);
+  const coveredGalleryDetails = spawnSync(process.execPath, ['scripts/posts-status.mjs', '--gallery'], { cwd, encoding: 'utf8' });
+  assert.equal(coveredGalleryDetails.status, 0, coveredGalleryDetails.stderr);
+  assert.match(coveredGalleryDetails.stdout, /Showing 0 uploads from 0 gallery cards with no thumbnail/);
+  assert.doesNotMatch(coveredGalleryDetails.stdout, /instagram-A: thumbnail/);
   assert.equal(await fs.readFile(catalog, 'utf8'), saved);
 
   // No new uploads. Match each platform upload independently, even on one video.
