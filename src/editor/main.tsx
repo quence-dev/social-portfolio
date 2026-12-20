@@ -414,7 +414,8 @@ function Editor() {
             setEditing(row);
           }}>{row.creator} · {row.videoId} · {row.postId}</button>)}
         </details>}
-        {catalog && <Gallery videos={catalog.videos} onSelect={selectVideo} />}
+        {catalog && <Gallery videos={catalog.videos} shoots={catalog.shoots}
+          onSelect={selectVideo} />}
       </div>
       <div hidden={section !== 'Shoots'} inert={loading}>
         {catalog && (status !== 'local' || catalog.destination)

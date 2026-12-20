@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import PlatformIcon from './PlatformIcon';
-import type { EditorVideo } from './types';
+import type { EditorVideo, Shoot } from './types';
 import './gallery.css';
 import Calendar from './Calendar';
 
@@ -34,10 +34,11 @@ function Platforms({ video }: { video: EditorVideo }) {
 
 interface GalleryProps {
   videos: EditorVideo[];
+  shoots: Shoot[];
   onSelect: (video: EditorVideo) => void;
 }
 
-export default function Gallery({ videos, onSelect }: GalleryProps) {
+export default function Gallery({ videos, shoots, onSelect }: GalleryProps) {
   const [calendar, setCalendar] = useState(false);
   const [search, setSearch] = useState('');
   const [creator, setCreator] = useState('');
@@ -49,6 +50,15 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
   }
 
   const query = search.trim().toLowerCase();
+  const locationsByVideo = new Map<string, string[]>();
+  for (const shoot of shoots) {
+    if (!shoot.where) continue;
+    for (const id of shoot.ids) {
+      const list = locationsByVideo.get(id) ?? [];
+      list.push(shoot.where);
+      locationsByVideo.set(id, list);
+    }
+  }
   const creators = [...new Set(videos.flatMap(creditedNames))].sort();
   const dates = [...new Set(videos.map(video => video[dateKey] ?? ''))].sort().reverse();
   const groups = new Map<string, EditorVideo[]>();
@@ -60,6 +70,7 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
     if (creator && !creditedNames(video).includes(creator)) continue;
     if (query && ![
       video.videoId, ...creditedNames(video), ...video.sponsors,
+      ...(locationsByVideo.get(video.videoId) ?? []),
       ...video.posts.flatMap(post => [post.postId, post.url, post.caption]),
     ].some(value => value.toLowerCase().includes(query))) continue;
 
@@ -100,7 +111,7 @@ export default function Gallery({ videos, onSelect }: GalleryProps) {
       <div className="eg-filters" data-calendar={calendar} role="search" aria-label="Find a video">
         <label>
           Search
-          <input type="search" placeholder="Caption, creator, video ID or URL"
+          <input type="search" placeholder="Caption, creator, location, video ID or URL"
             value={search} onChange={event => {
               setSearch(event.target.value);
             }} />
