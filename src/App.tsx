@@ -7,6 +7,7 @@ import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import creatorProfiles from './data/creator-profiles.json';
 import gallery from './data/gallery.generated.json';
+import { pausePlayer, watchPlayback } from './player';
 import siteConfig from './config';
 import type {
   CreatorProfile, GalleryData, Platform, Post, Video,
@@ -62,7 +63,7 @@ function instagramEmbed(url: string) {
 
 function youtubeEmbed(url: string) {
   const match = /(?:youtu\.be\/|shorts\/|[?&]v=)([^?&#/]+)/.exec(url);
-  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+  return match ? `https://www.youtube.com/embed/${match[1]}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}` : null;
 }
 
 function tiktokEmbed(url: string) {
@@ -213,8 +214,17 @@ function TwitterEmbed({ url }: { url: string }) {
   return <div className="twitter-embed" ref={containerRef} />;
 }
 
-function Embed({ post }: { post: Post }) {
+function Embed({ post, hidden, discard }: {
+  post: Post; hidden: boolean; discard: (id: string) => void;
+}) {
+  const frame = useRef<HTMLIFrameElement>(null);
   const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    if (loaded && frame.current) return watchPlayback(frame.current, () => {
+      discard(post.postId);
+    });
+    return undefined;
+  }, [loaded, discard, post.postId]);
   if (post.platform === 'twitter') return <TwitterEmbed url={post.url} />;
   let source = null;
   if (post.platform === 'instagram') source = instagramEmbed(post.url);
@@ -233,10 +243,10 @@ function Embed({ post }: { post: Post }) {
     );
   }
   return (
-    <div className="embed-shell">
+    <div className="embed-shell" hidden={hidden}>
       {!loaded && post.thumbnail && <img className="embed-placeholder" src={thumbnailUrl(post.thumbnail)} alt="" />}
       {!loaded && <span className="embed-loading" role="status">Loading video…</span>}
-      <iframe className={`embed${loaded ? ' loaded' : ''}`} src={source} title={`${platformName(post.platform)} post`} allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowFullScreen onLoad={() => {
+      <iframe ref={frame} className={`embed${loaded ? ' loaded' : ''}`} src={source} title={`${platformName(post.platform)} post`} allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowFullScreen onLoad={() => {
         setLoaded(true);
       }} />
     </div>
@@ -284,14 +294,34 @@ function Modal({ video, close, pageCreator }: {
   video: Video; close: () => void; pageCreator: string | null;
 }) {
   const [activePost, setActivePost] = useState(video.posts[0]);
+  const [mounted, setMounted] = useState([activePost.postId]);
   const platforms = [...new Set(video.posts.map((post) => post.platform))];
   const platformPosts = video.posts.filter((post) => post.platform === activePost.platform)
     .sort((a, b) => (a.publishDate ?? '9999').localeCompare(b.publishDate ?? '9999'));
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const discard = useCallback((id: string) => {
+    setMounted(ids => ids.filter(item => item !== id));
+  }, []);
+
+  function selectPost(next: Post) {
+    if (next.postId === activePost.postId) return;
+    const frame = dialogRef.current?.querySelector<HTMLIFrameElement>(
+      '.embed-shell:not([hidden]) iframe.loaded',
+    );
+    // Tear down players we cannot pause, including those still loading.
+    const retain = frame && pausePlayer(frame, activePost.platform);
+    setMounted(ids => [
+      ...ids.filter(id => id !== next.postId && (id !== activePost.postId || retain)),
+      next.postId,
+    ]);
+    setActivePost(next);
+  }
+
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    document.body.style.setProperty('overflow', 'hidden');
     closeButtonRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -301,7 +331,7 @@ function Modal({ video, close, pageCreator }: {
       if (event.key !== 'Tab') return;
       const focusable = [
         ...(dialogRef.current?.querySelectorAll<HTMLElement>(focusableSelector) ?? []),
-      ];
+      ].filter(element => !element.closest('[hidden]'));
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -315,7 +345,7 @@ function Modal({ video, close, pageCreator }: {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.setProperty('overflow', previousOverflow);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [close]);
@@ -330,7 +360,12 @@ function Modal({ video, close, pageCreator }: {
             <path d={typeof faXmark.icon[4] === 'string' ? faXmark.icon[4] : faXmark.icon[4].join(' ')} />
           </svg>
         </button>
-        <div className="modal-video"><Embed key={activePost.postId} post={activePost} /></div>
+        <div className="modal-video">
+          {video.posts.map(post => mounted.includes(post.postId) && (
+            <Embed discard={discard} key={post.postId} post={post}
+              hidden={post.postId !== activePost.postId} />
+          ))}
+        </div>
         <div className="modal-info">
           <PostCreators key={activePost.postId} post={activePost}
             video={video} pageCreator={pageCreator} />
@@ -353,7 +388,7 @@ function Modal({ video, close, pageCreator }: {
               <button type="button" key={platform} aria-pressed={activePost.platform === platform}
                 className={activePost.platform === platform ? 'active' : ''} onClick={() => {
                   const nextPost = video.posts.find((post) => post.platform === platform);
-                  if (nextPost) setActivePost(nextPost);
+                  if (nextPost) selectPost(nextPost);
                 }}>
                 {platformName(platform)}
               </button>
@@ -377,7 +412,7 @@ function Modal({ video, close, pageCreator }: {
                 return (
                   <button type="button" key={post.postId} aria-pressed={activePost.postId === post.postId}
                     className={activePost.postId === post.postId ? 'active' : ''} onClick={() => {
-                      setActivePost(post);
+                      selectPost(post);
                     }}>
                     {dateText && <span className="upload-date">{dateText}</span>}
                     {(post.views !== null || post.likes !== null) && (

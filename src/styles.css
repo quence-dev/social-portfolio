@@ -622,6 +622,8 @@ select:focus-visible {
   place-items: center;
 }
 
+.embed-shell[hidden] { display: none; }
+
 .embed {
   display: block;
   position: relative;
