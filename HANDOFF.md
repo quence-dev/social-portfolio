@@ -17,7 +17,7 @@ The Content Tracker cutover is complete on `main`. The local editor and the publ
 
 ## Public metrics experiment
 
-See the [preview and apply workflow](docs/catalog.md#previewing-public-metrics). One live preview per supported platform and an X apply on a disposable copy passed. Full-catalog coverage remains unverified. Keep Instagram and Facebook date-only. X matches the status via `display_id`.
+See the [preview and apply workflow](docs/catalog.md#previewing-public-metrics). One live preview per supported platform and an X apply on a disposable copy passed. The command now selects due uploads using local history. Inspect the first run with `--plan` and use `--all` to bypass timing. Full-catalog coverage remains unverified. Keep Instagram and Facebook date-only. X matches the status via `display_id`.
 
 ## Verification still needed
 

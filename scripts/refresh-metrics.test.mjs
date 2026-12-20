@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { applyPreview, changesFor, refresh } from './refresh-metrics.mjs';
+import { applyPreview, changesFor, refresh, schedule } from './refresh-metrics.mjs';
 
 const row = {
   post_id: 'youtube-Ab_CdEfGh12', url: 'https://youtu.be/Ab_CdEfGh12',
@@ -79,4 +79,49 @@ test('preview skips complete rows, applies only reviewed data and rejects stale 
   assert.deepEqual(calls, [row.post_id]);
   assert.equal(applyPreview(source, preview), source.replace(',,,150,,', ',' + date.publish_date + ',,150,12,'));
   assert.throws(() => applyPreview(source + '\n', preview), /Catalog changed/);
+});
+
+const now = Date.parse('2026-12-20T00:00:00Z');
+const ago = days => new Date(now - days * 86400000).toISOString();
+function catalog(...entries) {
+  return ['post_id,url,include,publish_date,publish_date_override,views,likes',
+    ...entries.map(([id, age, views = '100', likes = '0', override = '']) =>
+      ['youtube-' + id, 'https://youtu.be/' + id, 'TRUE', age === null ? '' : ago(age), override, views, likes].join(',')),
+  ].join('\n') + '\n';
+}
+
+test('refresh intervals include exact due times and use the current publication age', () => {
+  for (const [age, interval] of [[6, 1], [7, 7], [29, 7], [30, 30], [90, 30], [91, 90]]) {
+    const source = catalog(['a', age]);
+    const history = { 'youtube-a': ago(interval) };
+    assert.equal(schedule(source, {}, history, now).length, 1);
+    history['youtube-a'] = ago(interval - 0.01);
+    assert.equal(schedule(source, {}, history, now).length, 0);
+    assert.equal(schedule(source, { all: true }, history, now).length, 1);
+    assert.equal(schedule(source, { post: 'youtube-a' }, history, now).length, 1);
+  }
+});
+
+test('gaps bypass history, dates respect overrides, and limits follow priority', () => {
+  const source = catalog(['old', 100], ['new', 1], ['blank', null], ['gap', 60, '', '0'],
+    ['manual', 200, '10', '', '12/18/2026']);
+  const history = { 'youtube-gap': ago(0), 'youtube-blank': ago(0) };
+  const ids = options => schedule(source, options, history, now).map(item => item.row.post_id.slice(8));
+  assert.deepEqual(ids({}), ['manual', 'gap', 'blank', 'new', 'old']);
+  assert.deepEqual(ids({ missing: true, limit: 2 }), ['manual', 'gap']);
+  assert.deepEqual(ids({ days: 2 }), ['manual', 'new']);
+  assert.deepEqual(ids({ platform: 'twitter' }), []);
+});
+
+test('unchanged checks count immediately, preview changes wait for apply, failures remain due', async () => {
+  const source = catalog(['a', 1], ['b', 2], ['c', 3]);
+  const { preview, unchanged, failed } = await refresh(source, {}, async post => {
+    if (post.post_id === 'youtube-c') throw new Error('Offline');
+    return { ...info, id: post.post_id.slice(8), like_count: post.post_id === 'youtube-a' ? 0 : 1 };
+  }, async () => {});
+  assert.equal(failed, 1);
+  assert.deepEqual(Object.keys(unchanged), ['youtube-a']);
+  assert.deepEqual(Object.keys(preview.checked), ['youtube-b']);
+  assert.deepEqual(schedule(applyPreview(source, preview), {}, { ...unchanged, ...preview.checked })
+    .map(item => item.row.post_id), ['youtube-c']);
 });

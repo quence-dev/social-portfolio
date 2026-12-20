@@ -66,22 +66,72 @@ function readRows(source) {
   return { headers, rows };
 }
 
-export async function refresh(source, options, fetch = fetchInfo, pause = wait) {
-  const { rows } = readRows(source);
-  const results = {};
-  let attempted = 0, failed = 0;
-  for (const row of rows) {
+const day = 86400000;
+const historyFile = path.join(root, '.auth/metrics-history.json');
+
+async function readHistory() {
+  try {
+    return JSON.parse(await fs.readFile(historyFile, 'utf8'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return {};
+    throw error;
+  }
+}
+
+async function recordChecks(checks) {
+  if (!checks || !Object.keys(checks).length) return;
+  const history = await readHistory();
+  for (const [id, time] of Object.entries(checks)) {
+    if (!history[id] || time > history[id]) history[id] = time;
+  }
+  await fs.mkdir(path.dirname(historyFile), { recursive: true });
+  const temp = historyFile + '.' + randomUUID();
+  await fs.writeFile(temp, JSON.stringify(history, null, 2), { mode: 0o600 });
+  await fs.rename(temp, historyFile);
+}
+
+function publishedAt(row) {
+  const value = row.publish_date_override || row.publish_date;
+  const parts = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+  return parts ? Date.UTC(+parts[3], +parts[1] - 1, +parts[2]) : Date.parse(value);
+}
+
+export function schedule(source, options, history = {}, now = Date.now()) {
+  const queue = [];
+  for (const row of readRows(source).rows) {
     const platform = platformFor(row);
     if (!platform || (options.platform && platform !== options.platform) ||
         (options.post && row.post_id !== options.post)) continue;
     const missing = needsDate(row) || (!datesOnly(platform) && (!row.views || !row.likes));
     if ((datesOnly(platform) || options.missing) && !missing) continue;
-    if (attempted >= Number(options.limit ?? Infinity)) break;
+    const published = publishedAt(row);
+    const age = (now - published) / day;
+    if (options.days && !(age >= 0 && age <= Number(options.days))) continue;
+    const interval = age < 7 ? 1 : age < 30 ? 7 : age <= 90 ? 30 : 90;
+    const last = Date.parse(history[row.post_id]);
+    if (!missing && !options.all && !options.post && now >= last && now - last < interval * day) continue;
+    queue.push({ row, platform, missing, published: published || 0 });
+  }
+  queue.sort((a, b) => Number(b.missing) - Number(a.missing) || b.published - a.published);
+  return queue.slice(0, options.limit === undefined ? queue.length : Number(options.limit));
+}
+
+export async function refresh(source, options, fetch = fetchInfo, pause = wait, history = {}) {
+  const results = {}, checked = {}, unchanged = {};
+  let attempted = 0, failed = 0;
+  for (const { row, platform } of schedule(source, options, history)) {
     if (attempted++) await pause(1500);
     try {
       const info = await fetch(row, platform);
       const changes = changesFor(row, info);
-      if (!Object.keys(changes).length) continue;
+      const time = new Date().toISOString();
+      if (!Object.keys(changes).length) {
+        if (!datesOnly(platform) && [info.view_count, info.like_count].some(n => Number.isSafeInteger(n) && n >= 0)) {
+          unchanged[row.post_id] = time;
+        }
+        continue;
+      }
+      checked[row.post_id] = time;
       results[row.post_id] = { ...info, timestamp: changes.publish_date ? info.timestamp : null };
       const diff = Object.entries(changes).map(([key, value]) => key + ' ' + (row[key] || '?') + ' → ' + value);
       console.log(row.post_id, diff.join(', '));
@@ -93,7 +143,7 @@ export async function refresh(source, options, fetch = fetchInfo, pause = wait) 
     }
   }
   console.log('Checked %d, changed %d, failed %d.', attempted, Object.keys(results).length, failed);
-  return { preview: { digest: digest(source), results }, failed };
+  return { preview: { digest: digest(source), results, checked }, unchanged, failed };
 }
 
 export function applyPreview(source, preview) {
@@ -113,10 +163,12 @@ export function applyPreview(source, preview) {
 async function main() {
   const string = { type: 'string' };
   const { values } = parseArgs({ options: {
+    days: string, all: { type: 'boolean' }, plan: { type: 'boolean' },
     platform: string, post: string, limit: string, missing: { type: 'boolean' }, apply: string,
   } });
   if (values.platform === 'x') values.platform = 'twitter';
   if (values.platform !== undefined && !platforms.includes(values.platform)) throw new Error('Unknown platform');
+  if (values.days !== undefined && !/^[1-9]\d*$/.test(values.days)) throw new Error('Expected positive whole days');
   if (values.limit !== undefined && !/^[1-9]\d*$/.test(values.limit)) throw new Error('Expected a positive limit');
   const source = await fs.readFile(catalog, 'utf8');
   if (values.apply !== undefined) {
@@ -132,10 +184,19 @@ async function main() {
     } finally {
       await fs.rm(temp, { force: true });
     }
+    await recordChecks(preview.checked);
     console.log('Updated data/posts.csv. Run npm run import to rebuild the gallery.');
     return;
   }
-  const { preview, failed } = await refresh(source, values);
+  const history = await readHistory();
+  if (values.plan) {
+    const queue = schedule(source, values, history);
+    for (const { row, missing } of queue) console.log(row.post_id, missing ? 'missing' : 'complete');
+    console.log('Selected %d uploads. No requests made.', queue.length);
+    return;
+  }
+  const { preview, failed, unchanged } = await refresh(source, values, fetchInfo, wait, history);
+  await recordChecks(unchanged);
   if (Object.keys(preview.results).length) {
     const file = '.auth/metrics-' + randomUUID() + '.json';
     await fs.mkdir(path.join(root, '.auth'), { recursive: true });
