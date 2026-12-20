@@ -59,6 +59,20 @@
 .shoot-videos span { display: grid; place-items: center; aspect-ratio: 4/5; background: var(--bg); color: var(--muted); margin-bottom: 6px; border-radius: 8px; }
 .shoot-videos img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
 .shoot-videos button:hover img { outline: 1px solid var(--accent); }
+.shoots .shoot-videos .add-video-tile {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4/5;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+}
+.shoot-videos .add-video-tile:is(:hover, :focus-visible) {
+  color: var(--accent);
+  border-color: currentColor;
+}
 @media (max-width: 650px) {
   .shoots article .shoot-row { grid-template-columns: 1fr auto 18px; gap: 6px 10px; padding: 14px 0; }
   .shoot-row time { grid-column: 1; }

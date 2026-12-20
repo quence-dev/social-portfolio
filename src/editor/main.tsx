@@ -60,6 +60,7 @@ function UploadRow({ post, edit }: { post: EditorPost; edit?: () => void }) {
 }
 
 interface PreviewProps {
+  onViewShoot: (id: string) => void;
   onEdit: (row: EditablePost) => void;
   video?: EditorVideo;
   shoot?: Shoot;
@@ -70,6 +71,7 @@ interface PreviewProps {
 
 function Preview(props: PreviewProps) {
   const { video, shoot, catalog, onClose, onSaved, onEdit } = props;
+  const booking = video && catalog.shoots.find(item => item.ids.includes(video.videoId));
   const [showForm, setShowForm] = useState(Boolean(shoot));
   const input = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState('');
@@ -143,8 +145,13 @@ function Preview(props: PreviewProps) {
           <div>
             <strong>{video.creator}</strong>
             <small>{video.videoId}</small>
-            <small>Shoot date · {video.shootDate ?? 'Unknown'}</small>
+            <small>Shoot date · {booking?.date ?? video.shootDate ?? 'Unknown'}</small>
             <small>Original upload · {video.originalUpload ?? 'Unknown'}</small>
+            {booking && !editingVideo && !showForm && (
+              <button type="button" onClick={() => {
+                props.onViewShoot(booking.id);
+              }}>View shoot →</button>
+            )}
           </div>
         </div>
         {caption && <p className="caption">{caption}</p>}
@@ -278,6 +285,7 @@ function Editor() {
     };
   }, [notice]);
   const [editing, setEditing] = useState<EditablePost>();
+  const [jump, setJump] = useState({ id: '', sequence: 0 });
   const [section, setSection] = useState('Posts');
   function selectVideo(item: EditorVideo) {
     setSelectedId(item.videoId);
@@ -410,7 +418,8 @@ function Editor() {
       </div>
       <div hidden={section !== 'Shoots'} inert={loading}>
         {catalog && (status !== 'local' || catalog.destination)
-          ? <Shoots videos={catalog.videos} bookings={catalog.shoots}
+          ? <Shoots key={jump.sequence} initialShoot={jump.id}
+              videos={catalog.videos} bookings={catalog.shoots}
               onSelect={selectVideo} onAdd={setShoot} />
           : <p className="editor-note">
               {loading ? 'Loading shoots…' : 'Refresh to load shoots from Sheets.'}
@@ -422,6 +431,11 @@ function Editor() {
         }} />}
       {catalog && !editing && (video ?? shoot) && <Preview video={video} shoot={shoot}
         catalog={catalog} onEdit={setEditing} onSaved={saved}
+        onViewShoot={id => {
+          setSelectedId('');
+          setSection('Shoots');
+          setJump(previous => ({ id, sequence: previous.sequence + 1 }));
+        }}
         onClose={() => {
           setSelectedId('');
           setShoot(undefined);
