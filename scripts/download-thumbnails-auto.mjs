@@ -7,6 +7,7 @@ import { csvRecords } from './csv.mjs';
 import {
   downloaderOptions, relativePath, root, thumbnailDir, thumbnailTarget,
 } from './thumbnail-downloader.mjs';
+import { existingThumbnail } from './thumbnail-file.mjs';
 
 const execFileAsync = promisify(execFile);
 const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -89,22 +90,38 @@ export async function downloadThumbnailForPost(postId, url, { overwrite = false,
 async function main(argv = process.argv) {
   const options = downloaderOptions(argv);
   const dryRun = argv.includes('--dry-run');
+  const allPosts = argv.includes('--all-posts');
   const platformFlag = argv.indexOf('--platform');
   const platformFilter = platformFlag >= 0 ? argv[platformFlag + 1] : null;
   const inputFlag = argv.indexOf('--input');
   const csvPath = inputFlag >= 0 ? path.resolve(argv[inputFlag + 1]) : path.join(root, 'data/posts.csv');
 
-  const rows = csvRecords(await fs.readFile(csvPath, 'utf8'))
-    .filter((row) => row.include.toLowerCase() === 'true' && row.url)
-    .filter((row) => !platformFilter || detectPlatform(row.url) === platformFilter);
+  const included = csvRecords(await fs.readFile(csvPath, 'utf8'))
+    .filter((row) => row.include.toLowerCase() === 'true' && row.url);
 
   await fs.mkdir(thumbnailDir, { recursive: true });
+
+  const videosWithCover = new Set();
+  if (!allPosts && !options.overwrite) {
+    for (const row of included) {
+      if (row.video_id && !videosWithCover.has(row.video_id) && await existingThumbnail(thumbnailDir, row.post_id)) {
+        videosWithCover.add(row.video_id);
+      }
+    }
+  }
+
+  const platformRank = { instagram: 0, youtube: 1, tiktok: 2, twitter: 3, facebook: 4, other: 5 };
+  const rows = included
+    .filter((row) => !platformFilter || detectPlatform(row.url) === platformFilter)
+    .sort((a, b) => (platformRank[detectPlatform(a.url)] ?? 5) - (platformRank[detectPlatform(b.url)] ?? 5));
+
   let attempted = 0;
   let saved = 0;
   let failed = 0;
 
   for (const row of rows) {
     if (attempted >= options.limit) break;
+    if (!allPosts && !options.overwrite && row.video_id && videosWithCover.has(row.video_id)) continue;
     const target = await thumbnailTarget(row.post_id, options.overwrite);
     if (!target) continue;
     attempted += 1;
@@ -117,10 +134,12 @@ async function main(argv = process.argv) {
       }
       if (dryRun) {
         saved += 1;
+        if (row.video_id) videosWithCover.add(row.video_id);
         console.log(`[dry-run] ${row.post_id} (${result.method}) -> ${result.imageUrl.slice(0, 80)}`);
       } else {
         const bytes = await downloadImage(result.imageUrl, target);
         saved += 1;
+        if (row.video_id) videosWithCover.add(row.video_id);
         console.log(`[saved] ${relativePath(target)} (${result.method}, ${bytes} bytes)`);
       }
     } catch (error) {
