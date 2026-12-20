@@ -112,6 +112,25 @@ npm run build
 
 The import merges matching included Instagram posts and leaves all other catalog metrics untouched. It does not overwrite an existing metric with an unavailable API value.
 
+## Auto-downloading thumbnails (`yt-dlp`)
+
+`npm run thumbnails:auto` downloads missing covers into `public/thumbnails/<post_id>.jpg` across YouTube, TikTok, X/Twitter, Facebook, and public Instagram posts without third-party downloader websites. YouTube uses `i.ytimg.com` / oEmbed directly; other platforms use [`yt-dlp`](https://github.com/yt-dlp/yt-dlp).
+
+Install the standalone macOS binary once:
+
+```sh
+curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos -o /opt/homebrew/bin/yt-dlp && chmod +x /opt/homebrew/bin/yt-dlp
+```
+
+Run a batch download (or dry run):
+
+```sh
+npm run thumbnails:auto
+npm run thumbnails:auto -- --dry-run --limit 5 --platform tiktok
+```
+
+When saving a new upload URL in `npm run editor`, the local editor also triggers this downloader in the background after the Sheets write succeeds and logs the result (`Auto-thumbnail { status: 'saved', ... }`) in the editor terminal. Existing thumbnails are never overwritten unless `--overwrite` is passed.
+
 ## Downloading thumbnails with Trendsee
 
 This uses the public Trendsee downloader to save each included Instagram thumbnail as `public/thumbnails/<post_id>.jpg`. It skips files already on disk and intentionally runs one request at a time.
