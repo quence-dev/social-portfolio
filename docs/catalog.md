@@ -83,6 +83,43 @@ Live sync refreshes both fields by post ID. A missing upload stays unchanged. A 
 
 Use dropdown chips or comma-separated names. Sync never copies shoot notes or tagged accounts. With `sheets:sync -- --input`, the CSV can update existing fields and metrics but cannot refresh People or existing creator credits. Use [posts:merge](#append-only-csv-import) to append only.
 
+## Previewing public metrics
+
+After Sheets sync, use the existing locally installed `yt-dlp` to check public uploads. No account or API key is needed. Start small.
+
+```sh
+# Inspect the queue offline, then try a small live preview
+npm run metrics:refresh -- --plan
+npm run metrics:refresh -- --missing --limit 5
+```
+
+Review the printed changes. Run the exact `--apply` command printed at the end to apply the saved preview, then run `npm run import` and review the CSV and gallery diff. Previews live under ignored `.auth/`. Apply validates the updated catalog and stops if the source CSV has changed. It makes no network requests and never writes to Sheets. Applying one preview invalidates other previews of the old CSV.
+
+For a routine refresh, run `npm run metrics:refresh` without filters. To discard a preview, skip the apply step. If sync or another edit changes the CSV, generate a fresh preview. If a run reports failures, the saved preview can still contain successful lookups. Review and apply those first, then retry the failed IDs with `--post` after any rate limit has cleared. With no changes there is no apply command.
+
+After applying, check `git diff -- data/posts.csv` and `npm run metrics:refresh -- --missing --plan`. Review and commit the CSV and regenerated gallery together when ready to publish. Keep previews and history private. A blank publish date in Sheets preserves the local timestamp. The editor calendar can use the regenerated gallery date even when the individual Sheets edit field is blank.
+
+Each invocation selects due uploads. It installs no background job. Included YouTube, TikTok and X uploads support views, likes and missing publish timestamps. Instagram and Facebook are eligible only when missing a publish date. LinkedIn and Threads are skipped.
+
+| Upload age | Time between successful checks |
+| --- | --- |
+| Missing supported data or never checked | Due immediately |
+| Under 7 days | 1 day |
+| 7 to under 30 days | 7 days |
+| 30 through 90 days | 30 days |
+| Over 90 days | 90 days |
+
+Age uses the manual publish override first, then the stored timestamp or date at midnight UTC. Missing data comes first, newest first within each group, with undated rows last in their group. A real zero counts as known. A persistently unavailable count stays eligible every run.
+
+Local history lives in ignored `.auth/metrics-history.json`, keyed by upload ID. Successful checks with unchanged counts are recorded after the run. Changed uploads count only once applied, using the lookup time. Failed requests stay due. The first run can be large because uploads without history are due immediately.
+
+- `--plan` lists selected IDs without requests or writes. `--limit 5` caps the selection after sorting.
+- `--missing` selects only gaps and can still raise known counts on those uploads. `--days 30` restricts selection to known publication times within the past 30 days.
+- `--all` bypasses timing while respecting filters. Combine `--all --days 30` to force a check of recent uploads.
+- `--platform` accepts `youtube`, `tiktok`, `x`, `instagram` or `facebook`. A specific `--post twitter-2018528334917877972` bypasses timing for that upload.
+- Counts can fill blanks with zero. Missing values never erase saved data. Existing dates and overrides are preserved. New timestamps use UTC. A successful lookup may still lack some fields.
+- Requests run sequentially with a pause and limited retries. Failed lookups produce a nonzero exit status. Rate limits stop the run. Review any partial preview before applying. This command is separate from `refresh:all` and the older Instagram tools below.
+
 ## Refreshing Instagram data
 
 Install Playwright's Chromium once, then create a local, gitignored Instagram session:

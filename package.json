@@ -16,6 +16,7 @@
     "posts:status": "npm run import && node scripts/posts-status.mjs",
     "validate": "node scripts/import-posts.mjs --check",
     "refresh": "node scripts/refresh-instagram.mjs",
+    "metrics:refresh": "node scripts/refresh-metrics.mjs",
     "metrics:instagram": "node scripts/import-instagram-metrics.mjs",
     "refresh:all": "npm run sheets:sync && npm run thumbnails:auto && npm run import && npm run posts:status -- --gallery",
     "thumbnails:auto": "node scripts/download-thumbnails-auto.mjs",
