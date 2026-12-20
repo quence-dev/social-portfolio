@@ -17,6 +17,7 @@
     "validate": "node scripts/import-posts.mjs --check",
     "refresh": "node scripts/refresh-instagram.mjs",
     "metrics:instagram": "node scripts/import-instagram-metrics.mjs",
+    "thumbnails:auto": "node scripts/download-thumbnails-auto.mjs",
     "thumbnails": "node scripts/download-trendsee-thumbnails.mjs",
     "thumbnails:toolzin": "node scripts/download-toolzin-thumbnails.mjs",
     "thumbnails:fastvideosave": "node scripts/download-fastvideosave-thumbnails.mjs",

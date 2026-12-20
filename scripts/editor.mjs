@@ -3,6 +3,8 @@ import { resolve } from 'node:path';
 import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { editRows, SaveError, savePost } from './editor-save.mjs';
+import { parsePostUrl } from './editor-url.mjs';
+import { downloadThumbnailForPost } from './download-thumbnails-auto.mjs';
 import { editorQueue } from './editor-queue.mjs';
 import { readSheet, sheetsClient, sheetsSettings } from './read-sheets.mjs';
 import { editorCatalog, editorPeople } from './editor-catalog.mjs';
@@ -40,6 +42,18 @@ async function save(draft) {
   const timings = { auth: Math.round(performance.now() - start) };
   try {
     await savePost(draft, client, catalog, timings);
+    if (!draft.original && draft.url) {
+      const parsed = parsePostUrl(draft.url);
+      if (parsed?.postId) {
+        downloadThumbnailForPost(parsed.postId, parsed.url)
+          .then((result) => {
+            console.log('Auto-thumbnail', result);
+          })
+          .catch((error) => {
+            console.log('Auto-thumbnail failed', parsed.postId, error instanceof Error ? error.message : String(error));
+          });
+      }
+    }
   } finally {
     console.log('Sheets save timing (ms)', { ...timings, total: Math.round(performance.now() - start) });
   }
