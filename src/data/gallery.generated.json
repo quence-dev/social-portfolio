@@ -7,6 +7,135 @@
   },
   "videos": [
     {
+      "videoId": "video-0226",
+      "posts": [
+        {
+          "videoId": "video-0226",
+          "postId": "instagram-DhGB4CgpYR7",
+          "url": "https://www.instagram.com/reel/DhGB4CgpYR7/",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "postingCreators": [
+            "Varun Rana"
+          ],
+          "shootDate": "2026-12-15",
+          "publishDate": "2026-12-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
+          "views": 231000,
+          "likes": 5548
+        },
+        {
+          "videoId": "video-0226",
+          "postId": "twitter-2133940998153580814",
+          "url": "https://x.com/the_varunrana/status/2133940998153580814",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-15",
+          "publishDate": "2026-12-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 57500,
+          "likes": 273
+        },
+        {
+          "videoId": "video-0226",
+          "postId": "tiktok-7720659475236998413",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7720659475236998413",
+          "platform": "tiktok",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-15",
+          "publishDate": "2026-12-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 35200,
+          "likes": 2674
+        },
+        {
+          "videoId": "video-0226",
+          "postId": "facebook-2254161512189116",
+          "url": "https://www.facebook.com/reel/2254161512189116",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-15",
+          "publishDate": "2026-12-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 9500,
+          "likes": 73
+        },
+        {
+          "videoId": "video-0226",
+          "postId": "linkedin-7539706951371407362",
+          "url": "https://www.linkedin.com/posts/varunr96_bros-in-it-to-win-it-ugcPost-7539706951371407362-ZAZW",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-15",
+          "publishDate": "2026-12-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": 54
+        }
+      ],
+      "creator": "Varun Rana",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
+      "publishDate": "2026-12-18",
+      "shootDate": "2026-12-15",
+      "views": 333200,
+      "likes": 8622
+    },
+    {
+      "videoId": "video-0222",
+      "posts": [
+        {
+          "videoId": "video-0222",
+          "postId": "instagram-DhBc1t4hXmG",
+          "url": "https://www.instagram.com/reel/DhBc1t4hXmG/",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-16",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DhBc1t4hXmG.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DhBc1t4hXmG.jpg",
+      "publishDate": "2026-12-16",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
+    },
+    {
       "videoId": "video-0223",
       "posts": [
         {
@@ -32,7 +161,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2026-10-22",
-          "publishDate": null,
+          "publishDate": "2026-12-16",
           "roles": [
             "videographer"
           ],
@@ -48,7 +177,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-10-22",
-          "publishDate": null,
+          "publishDate": "2026-12-16",
           "roles": [
             "videographer"
           ],
@@ -64,7 +193,7 @@
           "platform": "instagram",
           "creator": "Varun Rana",
           "shootDate": "2026-10-22",
-          "publishDate": null,
+          "publishDate": "2026-12-16",
           "roles": [
             "videographer"
           ],
@@ -108,6 +237,24 @@
         },
         {
           "videoId": "video-0224",
+          "postId": "instagram-DhBk4UIOq8M",
+          "url": "https://www.instagram.com/reel/DhBk4UIOq8M/",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-11",
+          "publishDate": "2026-12-16",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "ChatGPT"
+          ],
+          "thumbnail": "/thumbnails/instagram-DhBk4UIOq8M.jpg",
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0224",
           "postId": "linkedin-7539080208935538688",
           "url": "https://www.linkedin.com/posts/varunr96_chatgptabrpartner-ugcPost-7539080208935538688-8pdT",
           "platform": "linkedin",
@@ -123,24 +270,6 @@
           "thumbnail": null,
           "views": null,
           "likes": 45
-        },
-        {
-          "videoId": "video-0224",
-          "postId": "instagram-DhBk4UIOq8M",
-          "url": "https://www.instagram.com/reel/DhBk4UIOq8M/",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-11",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "ChatGPT"
-          ],
-          "thumbnail": "/thumbnails/instagram-DhBk4UIOq8M.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -157,102 +286,66 @@
       "likes": 2980
     },
     {
-      "videoId": "video-0226",
+      "videoId": "video-0221",
       "posts": [
         {
-          "videoId": "video-0226",
-          "postId": "instagram-DhGB4CgpYR7",
-          "url": "https://www.instagram.com/reel/DhGB4CgpYR7/",
+          "videoId": "video-0221",
+          "postId": "instagram-Dg-4jQxJJ8s",
+          "url": "https://www.instagram.com/reel/Dg-4jQxJJ8s/",
           "platform": "instagram",
-          "creator": "Varun Rana",
-          "postingCreators": [
-            "Varun Rana"
-          ],
-          "shootDate": "2026-12-15",
-          "publishDate": null,
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-15",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
-          "views": 231000,
-          "likes": 5548
-        },
-        {
-          "videoId": "video-0226",
-          "postId": "twitter-2133940998153580814",
-          "url": "https://x.com/the_varunrana/status/2133940998153580814",
-          "platform": "twitter",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-15",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 57500,
-          "likes": 273
-        },
-        {
-          "videoId": "video-0226",
-          "postId": "tiktok-7720659475236998413",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7720659475236998413",
-          "platform": "tiktok",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-15",
-          "publishDate": "2026-12-18",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 35200,
-          "likes": 2674
-        },
-        {
-          "videoId": "video-0226",
-          "postId": "facebook-2254161512189116",
-          "url": "https://www.facebook.com/reel/2254161512189116",
-          "platform": "facebook",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-15",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 9500,
-          "likes": 73
-        },
-        {
-          "videoId": "video-0226",
-          "postId": "linkedin-7539706951371407362",
-          "url": "https://www.linkedin.com/posts/varunr96_bros-in-it-to-win-it-ugcPost-7539706951371407362-ZAZW",
-          "platform": "linkedin",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-15",
-          "publishDate": "2026-12-18",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
+          "thumbnail": "/thumbnails/instagram-Dg-4jQxJJ8s.jpg",
           "views": null,
-          "likes": 54
+          "likes": null
         }
       ],
-      "creator": "Varun Rana",
+      "creator": "Hot Guys In Love",
       "roles": [
         "videographer"
       ],
       "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
+      "thumbnail": "/thumbnails/instagram-Dg-4jQxJJ8s.jpg",
       "publishDate": "2026-12-15",
-      "shootDate": "2026-12-15",
-      "views": 333200,
-      "likes": 8622
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
+    },
+    {
+      "videoId": "video-0220",
+      "posts": [
+        {
+          "videoId": "video-0220",
+          "postId": "instagram-Dg8TuAJpXGe",
+          "url": "https://www.instagram.com/reel/Dg8TuAJpXGe",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-14",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Dg8TuAJpXGe.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-Dg8TuAJpXGe.jpg",
+      "publishDate": "2026-12-14",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
     },
     {
       "videoId": "video-0217",
@@ -322,6 +415,101 @@
       "likes": 757
     },
     {
+      "videoId": "video-0225",
+      "posts": [
+        {
+          "videoId": "video-0225",
+          "postId": "instagram-DgyOGiLI53F",
+          "url": "https://www.instagram.com/reel/DgyOGiLI53F",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
+          "views": 2600000,
+          "likes": 117000
+        },
+        {
+          "videoId": "video-0225",
+          "postId": "facebook-4748578432030382",
+          "url": "https://www.facebook.com/reel/4748578432030382",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 1300000,
+          "likes": 17400
+        },
+        {
+          "videoId": "video-0225",
+          "postId": "tiktok-7717804819636931853",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7717804819636931853",
+          "platform": "tiktok",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 749100,
+          "likes": 83500
+        },
+        {
+          "videoId": "video-0225",
+          "postId": "twitter-2131153172253016506",
+          "url": "https://x.com/the_varunrana/status/2131153172253016506",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 196800,
+          "likes": 2700
+        },
+        {
+          "videoId": "video-0225",
+          "postId": "linkedin-7536918902736498688",
+          "url": "https://www.linkedin.com/posts/varunr96_on-the-7th-day-ramesh-rested-ugcPost-7536918902736498688-1I9y",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": 102
+        }
+      ],
+      "creator": "Varun Rana",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
+      "publishDate": "2026-12-10",
+      "shootDate": "2026-11-24",
+      "views": 4845900,
+      "likes": 220702
+    },
+    {
       "videoId": "video-0216",
       "posts": [
         {
@@ -344,6 +532,24 @@
         },
         {
           "videoId": "video-0216",
+          "postId": "instagram-DgvlTvRssal",
+          "url": "https://www.instagram.com/reel/DgvlTvRssal",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-06",
+          "publishDate": "2026-12-09",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": "/thumbnails/instagram-DgvlTvRssal.jpg",
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0216",
           "postId": "linkedin-7536552631457153024",
           "url": "https://www.linkedin.com/posts/varunr96_techguru-ripplingpartner-ugcPost-7536552631457153024-3QM-",
           "platform": "linkedin",
@@ -359,24 +565,6 @@
           "thumbnail": null,
           "views": null,
           "likes": 80
-        },
-        {
-          "videoId": "video-0216",
-          "postId": "instagram-DgvlTvRssal",
-          "url": "https://www.instagram.com/reel/DgvlTvRssal",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-06",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Rippling"
-          ],
-          "thumbnail": "/thumbnails/instagram-DgvlTvRssal.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -395,6 +583,99 @@
       "shootDate": "2026-11-06",
       "views": 37400,
       "likes": 1483
+    },
+    {
+      "videoId": "video-0219",
+      "posts": [
+        {
+          "videoId": "video-0219",
+          "postId": "instagram-DgvdNaqJeDM",
+          "url": "https://www.instagram.com/reel/DgvdNaqJeDM",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-09",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgvdNaqJeDM.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DgvdNaqJeDM.jpg",
+      "publishDate": "2026-12-09",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
+    },
+    {
+      "videoId": "video-0218",
+      "posts": [
+        {
+          "videoId": "video-0218",
+          "postId": "instagram-Dgsl8MLpyVi",
+          "url": "https://www.instagram.com/reel/Dgsl8MLpyVi",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-08",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Dgsl8MLpyVi.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-Dgsl8MLpyVi.jpg",
+      "publishDate": "2026-12-08",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
+    },
+    {
+      "videoId": "video-0214",
+      "posts": [
+        {
+          "videoId": "video-0214",
+          "postId": "instagram-Dgp9VVPJh0o",
+          "url": "https://www.instagram.com/reel/Dgp9VVPJh0o",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-07",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Dgp9VVPJh0o.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-Dgp9VVPJh0o.jpg",
+      "publishDate": "2026-12-07",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
     },
     {
       "videoId": "video-0215",
@@ -422,7 +703,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2026-12-04",
-          "publishDate": null,
+          "publishDate": "2026-12-08",
           "roles": [
             "videographer"
           ],
@@ -438,7 +719,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-12-04",
-          "publishDate": null,
+          "publishDate": "2026-12-08",
           "roles": [
             "videographer"
           ],
@@ -454,7 +735,7 @@
           "platform": "instagram",
           "creator": "Varun Rana",
           "shootDate": "2026-12-04",
-          "publishDate": null,
+          "publishDate": "2026-12-08",
           "roles": [
             "videographer"
           ],
@@ -503,7 +784,7 @@
           "platform": "instagram",
           "creator": "Varun Rana",
           "shootDate": "2026-11-20",
-          "publishDate": null,
+          "publishDate": "2026-12-04",
           "roles": [
             "videographer"
           ],
@@ -529,6 +810,213 @@
       "likes": 991
     },
     {
+      "videoId": "video-0211",
+      "posts": [
+        {
+          "videoId": "video-0211",
+          "postId": "instagram-DgfjwzDC3aV",
+          "url": "https://www.instagram.com/reel/DgfjwzDC3aV",
+          "platform": "instagram",
+          "creator": "Evie",
+          "shootDate": "2026-11-20",
+          "publishDate": "2026-12-03",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Grok Bot"
+          ],
+          "thumbnail": "/thumbnails/instagram-DgfjwzDC3aV.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Evie",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Grok Bot"
+      ],
+      "thumbnail": "/thumbnails/instagram-DgfjwzDC3aV.jpg",
+      "publishDate": "2026-12-03",
+      "shootDate": "2026-11-20",
+      "views": null,
+      "likes": null
+    },
+    {
+      "videoId": "video-0213",
+      "posts": [
+        {
+          "videoId": "video-0213",
+          "postId": "instagram-DggQuLqqNwM",
+          "url": "https://www.instagram.com/reel/DggQuLqqNwM",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-03",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DggQuLqqNwM.jpg",
+          "views": 398000,
+          "likes": 10800
+        },
+        {
+          "videoId": "video-0213",
+          "postId": "tiktok-7715216550894079246",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7715216550894079246",
+          "platform": "tiktok",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-03",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 89800,
+          "likes": 10200
+        },
+        {
+          "videoId": "video-0213",
+          "postId": "twitter-2128625607705612321",
+          "url": "https://x.com/the_varunrana/status/2128625607705612321",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-03",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 9555,
+          "likes": 118
+        },
+        {
+          "videoId": "video-0213",
+          "postId": "youtube-gRMVS2aECgM",
+          "url": "https://www.youtube.com/shorts/gRMVS2aECgM",
+          "platform": "youtube",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-03",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Varun Rana",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DggQuLqqNwM.jpg",
+      "publishDate": "2026-12-03",
+      "shootDate": "2026-11-24",
+      "views": 497355,
+      "likes": 21118
+    },
+    {
+      "videoId": "video-0210",
+      "posts": [
+        {
+          "videoId": "video-0210",
+          "postId": "instagram-DgdScfrSd6C",
+          "url": "https://www.instagram.com/p/DgdScfrSd6C",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-02",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgdScfrSd6C.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DgdScfrSd6C.jpg",
+      "publishDate": "2026-12-02",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
+    },
+    {
+      "videoId": "video-0209",
+      "posts": [
+        {
+          "videoId": "video-0209",
+          "postId": "instagram-DgatKWeOndo",
+          "url": "https://www.instagram.com/p/DgatKWeOndo",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-01",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgatKWeOndo.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DgatKWeOndo.jpg",
+      "publishDate": "2026-12-01",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
+    },
+    {
+      "videoId": "video-0206",
+      "posts": [
+        {
+          "videoId": "video-0206",
+          "postId": "instagram-DgYEVnTpk10",
+          "url": "https://www.instagram.com/reel/DgYEVnTpk10",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-11-30",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgYEVnTpk10.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DgYEVnTpk10.jpg",
+      "publishDate": "2026-11-30",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
+    },
+    {
       "videoId": "video-0207",
       "posts": [
         {
@@ -549,28 +1037,12 @@
         },
         {
           "videoId": "video-0207",
-          "postId": "instagram-DgYphwuCb4Z",
-          "url": "https://www.instagram.com/reel/DgYphwuCb4Z",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-30",
-          "publishDate": "2026-11-30",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgYphwuCb4Z.jpg",
-          "views": null,
-          "likes": null
-        },
-        {
-          "videoId": "video-0207",
           "postId": "twitter-2127553901624713564",
           "url": "https://x.com/the_varunrana/status/2127553901624713564",
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-11-30",
-          "publishDate": null,
+          "publishDate": "2026-12-01",
           "roles": [
             "videographer"
           ],
@@ -586,12 +1058,28 @@
           "platform": "youtube",
           "creator": "Varun Rana",
           "shootDate": "2026-11-30",
-          "publishDate": null,
+          "publishDate": "2026-12-01",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
           "thumbnail": null,
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0207",
+          "postId": "instagram-DgYphwuCb4Z",
+          "url": "https://www.instagram.com/reel/DgYphwuCb4Z",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-30",
+          "publishDate": "2026-11-30",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgYphwuCb4Z.jpg",
           "views": null,
           "likes": null
         }
@@ -633,7 +1121,7 @@
           "platform": "instagram",
           "creator": "Varun Rana",
           "shootDate": "2026-11-20",
-          "publishDate": null,
+          "publishDate": "2026-11-25",
           "roles": [
             "videographer"
           ],
@@ -649,7 +1137,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-11-20",
-          "publishDate": null,
+          "publishDate": "2026-11-25",
           "roles": [
             "videographer"
           ],
@@ -665,7 +1153,7 @@
           "platform": "youtube",
           "creator": "Varun Rana",
           "shootDate": "2026-11-20",
-          "publishDate": null,
+          "publishDate": "2026-11-25",
           "roles": [
             "videographer"
           ],
@@ -714,7 +1202,7 @@
           "platform": "instagram",
           "creator": "Varun Rana",
           "shootDate": "2026-11-20",
-          "publishDate": null,
+          "publishDate": "2026-11-24",
           "roles": [
             "videographer"
           ],
@@ -732,7 +1220,7 @@
           "platform": "youtube",
           "creator": "Varun Rana",
           "shootDate": "2026-11-20",
-          "publishDate": null,
+          "publishDate": "2026-11-24",
           "roles": [
             "videographer"
           ],
@@ -756,180 +1244,6 @@
       "shootDate": "2026-11-20",
       "views": 11000,
       "likes": 530
-    },
-    {
-      "videoId": "video-0213",
-      "posts": [
-        {
-          "videoId": "video-0213",
-          "postId": "instagram-DggQuLqqNwM",
-          "url": "https://www.instagram.com/reel/DggQuLqqNwM",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DggQuLqqNwM.jpg",
-          "views": 398000,
-          "likes": 10800
-        },
-        {
-          "videoId": "video-0213",
-          "postId": "tiktok-7715216550894079246",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7715216550894079246",
-          "platform": "tiktok",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": "2026-12-03",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 89800,
-          "likes": 10200
-        },
-        {
-          "videoId": "video-0213",
-          "postId": "twitter-2128625607705612321",
-          "url": "https://x.com/the_varunrana/status/2128625607705612321",
-          "platform": "twitter",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": "2026-12-03",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 9555,
-          "likes": 118
-        },
-        {
-          "videoId": "video-0213",
-          "postId": "youtube-gRMVS2aECgM",
-          "url": "https://www.youtube.com/shorts/gRMVS2aECgM",
-          "platform": "youtube",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Varun Rana",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DggQuLqqNwM.jpg",
-      "publishDate": "2026-11-24",
-      "shootDate": "2026-11-24",
-      "views": 497355,
-      "likes": 21118
-    },
-    {
-      "videoId": "video-0225",
-      "posts": [
-        {
-          "videoId": "video-0225",
-          "postId": "instagram-DgyOGiLI53F",
-          "url": "https://www.instagram.com/reel/DgyOGiLI53F",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
-          "views": 2600000,
-          "likes": 117000
-        },
-        {
-          "videoId": "video-0225",
-          "postId": "facebook-4748578432030382",
-          "url": "https://www.facebook.com/reel/4748578432030382",
-          "platform": "facebook",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 1300000,
-          "likes": 17400
-        },
-        {
-          "videoId": "video-0225",
-          "postId": "tiktok-7717804819636931853",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7717804819636931853",
-          "platform": "tiktok",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": "2026-12-10",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 749100,
-          "likes": 83500
-        },
-        {
-          "videoId": "video-0225",
-          "postId": "twitter-2131153172253016506",
-          "url": "https://x.com/the_varunrana/status/2131153172253016506",
-          "platform": "twitter",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 196800,
-          "likes": 2700
-        },
-        {
-          "videoId": "video-0225",
-          "postId": "linkedin-7536918902736498688",
-          "url": "https://www.linkedin.com/posts/varunr96_on-the-7th-day-ramesh-rested-ugcPost-7536918902736498688-1I9y",
-          "platform": "linkedin",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-24",
-          "publishDate": "2026-12-10",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": null,
-          "likes": 102
-        }
-      ],
-      "creator": "Varun Rana",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
-      "publishDate": "2026-11-24",
-      "shootDate": "2026-11-24",
-      "views": 4845900,
-      "likes": 220702
     },
     {
       "videoId": "video-0196",
@@ -957,7 +1271,7 @@
           "platform": "instagram",
           "creator": "Varun Rana",
           "shootDate": "2026-10-07",
-          "publishDate": null,
+          "publishDate": "2026-11-24",
           "roles": [
             "videographer"
           ],
@@ -973,7 +1287,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-10-07",
-          "publishDate": null,
+          "publishDate": "2026-11-24",
           "roles": [
             "videographer"
           ],
@@ -989,7 +1303,7 @@
           "platform": "youtube",
           "creator": "Varun Rana",
           "shootDate": "2026-10-07",
-          "publishDate": null,
+          "publishDate": "2026-11-24",
           "roles": [
             "videographer"
           ],
@@ -1009,6 +1323,37 @@
       "shootDate": "2026-10-07",
       "views": 27000,
       "likes": 2383
+    },
+    {
+      "videoId": "video-0202",
+      "posts": [
+        {
+          "videoId": "video-0202",
+          "postId": "instagram-DgGTH9aJxPZ",
+          "url": "https://www.instagram.com/reel/DgGTH9aJxPZ",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-11-23",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgGTH9aJxPZ.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DgGTH9aJxPZ.jpg",
+      "publishDate": "2026-11-23",
+      "shootDate": "2026-11-19",
+      "views": null,
+      "likes": null
     },
     {
       "videoId": "video-0230",
@@ -1084,7 +1429,7 @@
             "Alexis"
           ],
           "shootDate": "2026-09-07",
-          "publishDate": null,
+          "publishDate": "2026-11-23",
           "roles": [
             "videographer"
           ],
@@ -1131,347 +1476,33 @@
       "likes": 223
     },
     {
-      "videoId": "video-0211",
+      "videoId": "video-0205",
       "posts": [
         {
-          "videoId": "video-0211",
-          "postId": "instagram-DgfjwzDC3aV",
-          "url": "https://www.instagram.com/reel/DgfjwzDC3aV",
+          "videoId": "video-0205",
+          "postId": "instagram-DgB6Gqcxewl",
+          "url": "https://www.instagram.com/reel/DgB6Gqcxewl",
           "platform": "instagram",
-          "creator": "Evie",
-          "shootDate": "2026-11-20",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Grok Bot"
-          ],
-          "thumbnail": "/thumbnails/instagram-DgfjwzDC3aV.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Evie",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [
-        "Grok Bot"
-      ],
-      "thumbnail": "/thumbnails/instagram-DgfjwzDC3aV.jpg",
-      "publishDate": "2026-11-20",
-      "shootDate": "2026-11-20",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0202",
-      "posts": [
-        {
-          "videoId": "video-0202",
-          "postId": "instagram-DgGTH9aJxPZ",
-          "url": "https://www.instagram.com/reel/DgGTH9aJxPZ",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-18",
+          "publishDate": "2026-11-22",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgGTH9aJxPZ.jpg",
+          "thumbnail": "/thumbnails/instagram-DgB6Gqcxewl.jpg",
           "views": null,
           "likes": null
         }
       ],
-      "creator": "Hot Guys In Love",
+      "creator": "Alberta.Tech",
       "roles": [
         "videographer"
       ],
       "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DgGTH9aJxPZ.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0206",
-      "posts": [
-        {
-          "videoId": "video-0206",
-          "postId": "instagram-DgYEVnTpk10",
-          "url": "https://www.instagram.com/reel/DgYEVnTpk10",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgYEVnTpk10.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DgYEVnTpk10.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0209",
-      "posts": [
-        {
-          "videoId": "video-0209",
-          "postId": "instagram-DgatKWeOndo",
-          "url": "https://www.instagram.com/p/DgatKWeOndo",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgatKWeOndo.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DgatKWeOndo.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0210",
-      "posts": [
-        {
-          "videoId": "video-0210",
-          "postId": "instagram-DgdScfrSd6C",
-          "url": "https://www.instagram.com/p/DgdScfrSd6C",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgdScfrSd6C.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DgdScfrSd6C.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0214",
-      "posts": [
-        {
-          "videoId": "video-0214",
-          "postId": "instagram-Dgp9VVPJh0o",
-          "url": "https://www.instagram.com/reel/Dgp9VVPJh0o",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Dgp9VVPJh0o.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-Dgp9VVPJh0o.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0218",
-      "posts": [
-        {
-          "videoId": "video-0218",
-          "postId": "instagram-Dgsl8MLpyVi",
-          "url": "https://www.instagram.com/reel/Dgsl8MLpyVi",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Dgsl8MLpyVi.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-Dgsl8MLpyVi.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0219",
-      "posts": [
-        {
-          "videoId": "video-0219",
-          "postId": "instagram-DgvdNaqJeDM",
-          "url": "https://www.instagram.com/reel/DgvdNaqJeDM",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgvdNaqJeDM.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DgvdNaqJeDM.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0220",
-      "posts": [
-        {
-          "videoId": "video-0220",
-          "postId": "instagram-Dg8TuAJpXGe",
-          "url": "https://www.instagram.com/reel/Dg8TuAJpXGe",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Dg8TuAJpXGe.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-Dg8TuAJpXGe.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0221",
-      "posts": [
-        {
-          "videoId": "video-0221",
-          "postId": "instagram-Dg-4jQxJJ8s",
-          "url": "https://www.instagram.com/reel/Dg-4jQxJJ8s/",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Dg-4jQxJJ8s.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-Dg-4jQxJJ8s.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0222",
-      "posts": [
-        {
-          "videoId": "video-0222",
-          "postId": "instagram-DhBc1t4hXmG",
-          "url": "https://www.instagram.com/reel/DhBc1t4hXmG/",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "shootDate": "2026-11-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DhBc1t4hXmG.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DhBc1t4hXmG.jpg",
-      "publishDate": "2026-11-19",
-      "shootDate": "2026-11-19",
+      "thumbnail": "/thumbnails/instagram-DgB6Gqcxewl.jpg",
+      "publishDate": "2026-11-22",
+      "shootDate": "2026-11-18",
       "views": null,
       "likes": null
     },
@@ -1485,7 +1516,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-18",
-          "publishDate": null,
+          "publishDate": "2026-11-19",
           "roles": [
             "videographer"
           ],
@@ -1517,7 +1548,7 @@
           "platform": "instagram",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-18",
-          "publishDate": null,
+          "publishDate": "2026-11-19",
           "roles": [
             "videographer"
           ],
@@ -1533,7 +1564,7 @@
           "platform": "tiktok",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-18",
-          "publishDate": null,
+          "publishDate": "2026-11-19",
           "roles": [
             "videographer"
           ],
@@ -1549,7 +1580,7 @@
       ],
       "sponsors": [],
       "thumbnail": "/thumbnails/instagram-Df7_MsJPR-V.jpg",
-      "publishDate": "2026-11-18",
+      "publishDate": "2026-11-19",
       "shootDate": "2026-11-18",
       "views": 160900,
       "likes": 1482
@@ -1564,7 +1595,7 @@
           "platform": "instagram",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-18",
-          "publishDate": null,
+          "publishDate": "2026-11-19",
           "roles": [
             "videographer"
           ],
@@ -1580,39 +1611,149 @@
       ],
       "sponsors": [],
       "thumbnail": "/thumbnails/instagram-Df6NSbDR8wY.jpg",
-      "publishDate": "2026-11-18",
+      "publishDate": "2026-11-19",
       "shootDate": "2026-11-18",
       "views": null,
       "likes": null
     },
     {
-      "videoId": "video-0205",
+      "videoId": "video-0197",
       "posts": [
         {
-          "videoId": "video-0205",
-          "postId": "instagram-DgB6Gqcxewl",
-          "url": "https://www.instagram.com/reel/DgB6Gqcxewl",
+          "videoId": "video-0197",
+          "postId": "instagram-Df5h9PahAXI",
+          "url": "https://www.instagram.com/reel/Df5h9PahAXI",
           "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-18",
-          "publishDate": null,
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": "2026-11-18",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgB6Gqcxewl.jpg",
+          "thumbnail": "/thumbnails/instagram-Df5h9PahAXI.jpg",
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0197",
+          "postId": "twitter-2123174576817369283",
+          "url": "https://x.com/the_varunrana/status/2123174576817369283",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": "2026-11-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0197",
+          "postId": "tiktok-7709634759692995854",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7709634759692995854",
+          "platform": "tiktok",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": "2026-11-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/tiktok-7709634759692995854.jpg",
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0197",
+          "postId": "youtube-4F6c_AtzKdg",
+          "url": "https://www.youtube.com/shorts/4F6c_AtzKdg",
+          "platform": "youtube",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": "2026-11-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/youtube-4F6c_AtzKdg.jpg",
           "views": null,
           "likes": null
         }
       ],
-      "creator": "Alberta.Tech",
+      "creator": "Varun Rana",
       "roles": [
         "videographer"
       ],
       "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DgB6Gqcxewl.jpg",
+      "thumbnail": "/thumbnails/instagram-Df5h9PahAXI.jpg",
       "publishDate": "2026-11-18",
-      "shootDate": "2026-11-18",
+      "shootDate": "2026-10-22",
+      "views": null,
+      "likes": null
+    },
+    {
+      "videoId": "video-0198",
+      "posts": [
+        {
+          "videoId": "video-0198",
+          "postId": "instagram-Df5hxV1JwuZ",
+          "url": "https://www.instagram.com/reel/Df5hxV1JwuZ",
+          "platform": "instagram",
+          "creator": "Evie",
+          "shootDate": "2026-11-17",
+          "publishDate": "2026-11-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Df5hxV1JwuZ.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Evie",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-Df5hxV1JwuZ.jpg",
+      "publishDate": "2026-11-18",
+      "shootDate": "2026-11-17",
+      "views": null,
+      "likes": null
+    },
+    {
+      "videoId": "video-0199",
+      "posts": [
+        {
+          "videoId": "video-0199",
+          "postId": "instagram-Df5QHhRp2l_",
+          "url": "https://www.instagram.com/reel/Df5QHhRp2l_",
+          "platform": "instagram",
+          "creator": "Evie",
+          "shootDate": "2026-11-17",
+          "publishDate": "2026-11-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Df5QHhRp2l_.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Evie",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-Df5QHhRp2l_.jpg",
+      "publishDate": "2026-11-18",
+      "shootDate": "2026-11-17",
       "views": null,
       "likes": null
     },
@@ -1639,6 +1780,24 @@
         },
         {
           "videoId": "video-0192",
+          "postId": "instagram-Df2XWR7hFBU",
+          "url": "https://www.instagram.com/reel/Df2XWR7hFBU",
+          "platform": "instagram",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "NinjaOne"
+          ],
+          "thumbnail": "/thumbnails/instagram-Df2XWR7hFBU.jpg",
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0192",
           "postId": "linkedin-7528494595765161984",
           "url": "https://www.linkedin.com/posts/alexisbertholf_ad-ninjaonepartner-ugcPost-7528494595765161984-1fpW",
           "platform": "linkedin",
@@ -1654,24 +1813,6 @@
           "thumbnail": null,
           "views": null,
           "likes": 91
-        },
-        {
-          "videoId": "video-0192",
-          "postId": "instagram-Df2XWR7hFBU",
-          "url": "https://www.instagram.com/reel/Df2XWR7hFBU",
-          "platform": "instagram",
-          "creator": "Alexis",
-          "shootDate": "2026-10-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "NinjaOne"
-          ],
-          "thumbnail": "/thumbnails/instagram-Df2XWR7hFBU.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Alexis",
@@ -1713,7 +1854,7 @@
           "platform": "instagram",
           "creator": "Varun Rana",
           "shootDate": "2026-11-06",
-          "publishDate": null,
+          "publishDate": "2026-11-17",
           "roles": [
             "videographer"
           ],
@@ -1729,7 +1870,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-11-06",
-          "publishDate": null,
+          "publishDate": "2026-11-17",
           "roles": [
             "videographer"
           ],
@@ -1751,97 +1892,71 @@
       "likes": 31300
     },
     {
-      "videoId": "video-0198",
+      "videoId": "video-0195",
       "posts": [
         {
-          "videoId": "video-0198",
-          "postId": "instagram-Df5hxV1JwuZ",
-          "url": "https://www.instagram.com/reel/Df5hxV1JwuZ",
-          "platform": "instagram",
-          "creator": "Evie",
-          "shootDate": "2026-11-17",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Df5hxV1JwuZ.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Evie",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-Df5hxV1JwuZ.jpg",
-      "publishDate": "2026-11-17",
-      "shootDate": "2026-11-17",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0199",
-      "posts": [
-        {
-          "videoId": "video-0199",
-          "postId": "instagram-Df5QHhRp2l_",
-          "url": "https://www.instagram.com/reel/Df5QHhRp2l_",
-          "platform": "instagram",
-          "creator": "Evie",
-          "shootDate": "2026-11-17",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Df5QHhRp2l_.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Evie",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-Df5QHhRp2l_.jpg",
-      "publishDate": "2026-11-17",
-      "shootDate": "2026-11-17",
-      "views": null,
-      "likes": null
-    },
-    {
-      "videoId": "video-0190",
-      "posts": [
-        {
-          "videoId": "video-0190",
-          "postId": "instagram-DfqjOAHR8UL",
-          "url": "https://www.instagram.com/reel/DfqjOAHR8UL",
-          "platform": "instagram",
+          "videoId": "video-0195",
+          "postId": "facebook-2269354843625615",
+          "url": "https://www.facebook.com/reel/2269354843625615",
+          "platform": "facebook",
           "creator": "Alberta.Tech",
-          "shootDate": "2026-11-10",
-          "publishDate": "2026-11-13",
+          "shootDate": "2026-11-13",
+          "publishDate": "2026-11-17",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DfqjOAHR8UL.jpg",
+          "thumbnail": null,
+          "views": 27000,
+          "likes": 172
+        },
+        {
+          "videoId": "video-0195",
+          "postId": "tiktok-7709195152279080206",
+          "url": "https://www.tiktok.com/@alberta.nyc/video/7709195152279080206",
+          "platform": "tiktok",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-13",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 17900,
+          "likes": 1633
+        },
+        {
+          "videoId": "video-0195",
+          "postId": "twitter-2122744765011677410",
+          "url": "https://x.com/albertadevs/status/2122744765011677410",
+          "platform": "twitter",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-13",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
           "views": null,
           "likes": null
         }
       ],
       "creator": "Alberta.Tech",
+      "featuredCreators": [
+        "Alberta.Tech",
+        "MyTechCEO"
+      ],
       "roles": [
         "videographer"
       ],
       "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DfqjOAHR8UL.jpg",
-      "publishDate": "2026-11-13",
-      "shootDate": "2026-11-10",
-      "views": null,
-      "likes": null
+      "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+      "publishDate": "2026-11-17",
+      "shootDate": "2026-11-13",
+      "views": 44900,
+      "likes": 1805
     },
     {
       "videoId": "video-0194",
@@ -1853,7 +1968,7 @@
           "platform": "instagram",
           "creator": "MyTechCEO",
           "shootDate": "2026-11-13",
-          "publishDate": null,
+          "publishDate": "2026-11-15",
           "roles": [
             "videographer"
           ],
@@ -1869,7 +1984,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-11-13",
-          "publishDate": null,
+          "publishDate": "2026-11-15",
           "roles": [
             "videographer"
           ],
@@ -1905,77 +2020,41 @@
       ],
       "sponsors": [],
       "thumbnail": "/thumbnails/instagram-DfxUMICpp9i.jpg",
-      "publishDate": "2026-11-13",
+      "publishDate": "2026-11-15",
       "shootDate": "2026-11-13",
       "views": 9606000,
       "likes": 328400
     },
     {
-      "videoId": "video-0195",
+      "videoId": "video-0190",
       "posts": [
         {
-          "videoId": "video-0195",
-          "postId": "facebook-2269354843625615",
-          "url": "https://www.facebook.com/reel/2269354843625615",
-          "platform": "facebook",
+          "videoId": "video-0190",
+          "postId": "instagram-DfqjOAHR8UL",
+          "url": "https://www.instagram.com/reel/DfqjOAHR8UL",
+          "platform": "instagram",
           "creator": "Alberta.Tech",
-          "shootDate": "2026-11-13",
-          "publishDate": null,
+          "shootDate": "2026-11-10",
+          "publishDate": "2026-11-13",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
-          "thumbnail": null,
-          "views": 27000,
-          "likes": 172
-        },
-        {
-          "videoId": "video-0195",
-          "postId": "tiktok-7709195152279080206",
-          "url": "https://www.tiktok.com/@alberta.nyc/video/7709195152279080206",
-          "platform": "tiktok",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-13",
-          "publishDate": "2026-11-17",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 17900,
-          "likes": 1633
-        },
-        {
-          "videoId": "video-0195",
-          "postId": "twitter-2122744765011677410",
-          "url": "https://x.com/albertadevs/status/2122744765011677410",
-          "platform": "twitter",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-13",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+          "thumbnail": "/thumbnails/instagram-DfqjOAHR8UL.jpg",
           "views": null,
           "likes": null
         }
       ],
       "creator": "Alberta.Tech",
-      "featuredCreators": [
-        "Alberta.Tech",
-        "MyTechCEO"
-      ],
       "roles": [
         "videographer"
       ],
       "sponsors": [],
-      "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+      "thumbnail": "/thumbnails/instagram-DfqjOAHR8UL.jpg",
       "publishDate": "2026-11-13",
-      "shootDate": "2026-11-13",
-      "views": 44900,
-      "likes": 1805
+      "shootDate": "2026-11-10",
+      "views": null,
+      "likes": null
     },
     {
       "videoId": "video-0232",
@@ -2043,7 +2122,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-05",
-          "publishDate": null,
+          "publishDate": "2026-11-12",
           "roles": [
             "videographer"
           ],
@@ -2112,7 +2191,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": null,
+          "publishDate": "2026-11-12",
           "roles": [
             "videographer"
           ],
@@ -2139,28 +2218,12 @@
         },
         {
           "videoId": "video-0186",
-          "postId": "instagram-Dfnzt4aRE9a",
-          "url": "https://www.instagram.com/p/Dfnzt4aRE9a",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-10",
-          "publishDate": "2026-11-11",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Dfnzt4aRE9a.jpg",
-          "views": null,
-          "likes": null
-        },
-        {
-          "videoId": "video-0186",
           "postId": "twitter-2120682357673861573",
           "url": "https://x.com/albertadevs/status/2120682357673861573",
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": null,
+          "publishDate": "2026-11-12",
           "roles": [
             "videographer"
           ],
@@ -2176,12 +2239,28 @@
           "platform": "linkedin",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": null,
+          "publishDate": "2026-11-12",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
           "thumbnail": null,
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0186",
+          "postId": "instagram-Dfnzt4aRE9a",
+          "url": "https://www.instagram.com/p/Dfnzt4aRE9a",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-10",
+          "publishDate": "2026-11-11",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Dfnzt4aRE9a.jpg",
           "views": null,
           "likes": null
         }
@@ -2243,7 +2322,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": null,
+          "publishDate": "2026-11-11",
           "roles": [
             "videographer"
           ],
@@ -2275,7 +2354,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": null,
+          "publishDate": "2026-11-11",
           "roles": [
             "videographer"
           ],
@@ -2291,7 +2370,7 @@
           "platform": "linkedin",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": null,
+          "publishDate": "2026-11-11",
           "roles": [
             "videographer"
           ],
@@ -2523,7 +2602,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-09-08",
-          "publishDate": null,
+          "publishDate": "2026-11-09",
           "roles": [
             "videographer"
           ],
@@ -2602,7 +2681,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-10-30",
-          "publishDate": null,
+          "publishDate": "2026-11-06",
           "roles": [
             "videographer"
           ],
@@ -2681,7 +2760,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-10-30",
-          "publishDate": null,
+          "publishDate": "2026-11-05",
           "roles": [
             "videographer"
           ],
@@ -2760,7 +2839,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-10-30",
-          "publishDate": null,
+          "publishDate": "2026-11-04",
           "roles": [
             "videographer"
           ],
@@ -3125,7 +3204,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2026-10-22",
-          "publishDate": null,
+          "publishDate": "2026-10-29",
           "roles": [
             "videographer"
           ],
@@ -3157,7 +3236,7 @@
           "platform": "twitter",
           "creator": "Varun Rana",
           "shootDate": "2026-10-22",
-          "publishDate": null,
+          "publishDate": "2026-10-29",
           "roles": [
             "videographer"
           ],
@@ -3375,7 +3454,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2026-10-22",
-          "publishDate": null,
+          "publishDate": "2026-10-26",
           "roles": [
             "videographer"
           ],
@@ -3438,7 +3517,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-10",
-          "publishDate": null,
+          "publishDate": "2026-10-02",
           "roles": [
             "videographer"
           ],
@@ -3470,7 +3549,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-10",
-          "publishDate": null,
+          "publishDate": "2026-10-22",
           "roles": [
             "videographer"
           ],
@@ -3490,85 +3569,6 @@
       "shootDate": "2026-08-10",
       "views": 684187,
       "likes": 21521
-    },
-    {
-      "videoId": "video-0197",
-      "posts": [
-        {
-          "videoId": "video-0197",
-          "postId": "instagram-Df5h9PahAXI",
-          "url": "https://www.instagram.com/reel/Df5h9PahAXI",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-10-22",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Df5h9PahAXI.jpg",
-          "views": null,
-          "likes": null
-        },
-        {
-          "videoId": "video-0197",
-          "postId": "twitter-2123174576817369283",
-          "url": "https://x.com/the_varunrana/status/2123174576817369283",
-          "platform": "twitter",
-          "creator": "Varun Rana",
-          "shootDate": "2026-10-22",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": null,
-          "likes": null
-        },
-        {
-          "videoId": "video-0197",
-          "postId": "tiktok-7709634759692995854",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7709634759692995854",
-          "platform": "tiktok",
-          "creator": "Varun Rana",
-          "shootDate": "2026-10-22",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/tiktok-7709634759692995854.jpg",
-          "views": null,
-          "likes": null
-        },
-        {
-          "videoId": "video-0197",
-          "postId": "youtube-4F6c_AtzKdg",
-          "url": "https://www.youtube.com/shorts/4F6c_AtzKdg",
-          "platform": "youtube",
-          "creator": "Varun Rana",
-          "shootDate": "2026-10-22",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/youtube-4F6c_AtzKdg.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Varun Rana",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-Df5h9PahAXI.jpg",
-      "publishDate": "2026-10-22",
-      "shootDate": "2026-10-22",
-      "views": null,
-      "likes": null
     },
     {
       "videoId": "video-0160",
@@ -3834,7 +3834,7 @@
           "platform": "tiktok",
           "creator": "Alexis",
           "shootDate": "2026-09-07",
-          "publishDate": null,
+          "publishDate": "2026-10-15",
           "roles": [
             "videographer"
           ],
@@ -4139,7 +4139,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2026-10-09",
-          "publishDate": null,
+          "publishDate": "2026-10-09",
           "roles": [
             "videographer"
           ],
@@ -4285,7 +4285,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-10-01",
-          "publishDate": null,
+          "publishDate": "2026-10-08",
           "roles": [
             "videographer"
           ],
@@ -4356,7 +4356,7 @@
           "platform": "tiktok",
           "creator": "Alexis",
           "shootDate": "2026-09-07",
-          "publishDate": null,
+          "publishDate": "2026-10-07",
           "roles": [
             "videographer"
           ],
@@ -4574,7 +4574,7 @@
           "platform": "facebook",
           "creator": "Alexis",
           "shootDate": "2026-09-07",
-          "publishDate": null,
+          "publishDate": "2026-10-03",
           "roles": [
             "videographer"
           ],
@@ -4953,7 +4953,7 @@
             "Alexis"
           ],
           "shootDate": "2026-09-07",
-          "publishDate": null,
+          "publishDate": "2026-09-26",
           "roles": [
             "videographer"
           ],
@@ -5077,7 +5077,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-09-06",
-          "publishDate": null,
+          "publishDate": "2026-09-22",
           "roles": [
             "videographer"
           ],
@@ -5095,7 +5095,7 @@
           "platform": "linkedin",
           "creator": "Alberta.Tech",
           "shootDate": "2026-09-06",
-          "publishDate": null,
+          "publishDate": "2026-09-22",
           "roles": [
             "videographer"
           ],
@@ -5166,7 +5166,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-09-10",
-          "publishDate": null,
+          "publishDate": "2026-09-22",
           "roles": [
             "videographer"
           ],
@@ -5390,7 +5390,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-09-14",
-          "publishDate": null,
+          "publishDate": "2026-09-16",
           "roles": [
             "videographer"
           ],
@@ -5658,7 +5658,7 @@
             "Alberta.Tech"
           ],
           "shootDate": "2026-09-10",
-          "publishDate": null,
+          "publishDate": "2026-09-27",
           "roles": [
             "videographer"
           ],
@@ -6130,7 +6130,7 @@
             "MyTechCEO"
           ],
           "shootDate": "2026-08-05",
-          "publishDate": null,
+          "publishDate": "2026-08-25",
           "roles": [
             "videographer"
           ],
@@ -6146,7 +6146,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-05",
-          "publishDate": null,
+          "publishDate": "2026-08-25",
           "roles": [
             "videographer"
           ],
@@ -6162,7 +6162,7 @@
           "platform": "linkedin",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-05",
-          "publishDate": null,
+          "publishDate": "2026-08-25",
           "roles": [
             "videographer"
           ],
@@ -6268,6 +6268,57 @@
       "likes": 3160
     },
     {
+      "videoId": "video-0108",
+      "posts": [
+        {
+          "videoId": "video-0108",
+          "postId": "facebook-1075509721611287",
+          "url": "https://www.facebook.com/reel/1075509721611287",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "shootDate": "2026-07-24",
+          "publishDate": "2026-08-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 20000,
+          "likes": 31
+        },
+        {
+          "videoId": "video-0108",
+          "postId": "instagram-DcRqI0POFyZ",
+          "url": "https://www.instagram.com/reel/DcRqI0POFyZ",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-07-24",
+          "publishDate": "2026-08-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
+          "views": 4987,
+          "likes": 35
+        }
+      ],
+      "creator": "Varun Rana",
+      "featuredCreators": [
+        "Varun Rana",
+        "Alberta.Tech"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
+      "publishDate": "2026-08-20",
+      "shootDate": "2026-07-24",
+      "views": 24987,
+      "likes": 66
+    },
+    {
       "videoId": "video-0116",
       "posts": [
         {
@@ -6301,6 +6352,60 @@
       "shootDate": "2026-08-06",
       "views": 97234,
       "likes": 980
+    },
+    {
+      "videoId": "video-0122",
+      "posts": [
+        {
+          "videoId": "video-0122",
+          "postId": "facebook-2325383631566580",
+          "url": "https://www.facebook.com/reel/2325383631566580",
+          "platform": "facebook",
+          "creator": "Varun Rana",
+          "postingCreators": [
+            "Varun Rana"
+          ],
+          "shootDate": "2026-08-10",
+          "publishDate": "2026-08-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 14000,
+          "likes": 29
+        },
+        {
+          "videoId": "video-0122",
+          "postId": "instagram-DcRtroJut_J",
+          "url": "https://www.instagram.com/reel/DcRtroJut_J",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-08-10",
+          "publishDate": "2026-08-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
+          "views": 9955,
+          "likes": 143
+        }
+      ],
+      "creator": "Varun Rana",
+      "featuredCreators": [
+        "Varun Rana",
+        "Alberta.Tech"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
+      "publishDate": "2026-08-20",
+      "shootDate": "2026-08-10",
+      "views": 23955,
+      "likes": 172
     },
     {
       "videoId": "video-0121",
@@ -6364,7 +6469,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-10",
-          "publishDate": null,
+          "publishDate": "2026-08-25",
           "roles": [
             "videographer"
           ],
@@ -6380,7 +6485,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-10",
-          "publishDate": null,
+          "publishDate": "2026-08-19",
           "roles": [
             "videographer"
           ],
@@ -6648,7 +6753,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-05",
-          "publishDate": null,
+          "publishDate": "2026-08-16",
           "roles": [
             "videographer"
           ],
@@ -6664,7 +6769,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-05",
-          "publishDate": null,
+          "publishDate": "2026-08-16",
           "roles": [
             "videographer"
           ],
@@ -7026,7 +7131,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-10",
-          "publishDate": null,
+          "publishDate": "2026-08-11",
           "roles": [
             "videographer"
           ],
@@ -7042,7 +7147,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-10",
-          "publishDate": null,
+          "publishDate": "2026-08-11",
           "roles": [
             "videographer"
           ],
@@ -7058,7 +7163,7 @@
           "platform": "linkedin",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-10",
-          "publishDate": null,
+          "publishDate": "2026-08-11",
           "roles": [
             "videographer"
           ],
@@ -7082,60 +7187,6 @@
       "shootDate": "2026-08-10",
       "views": 1268021,
       "likes": 44547
-    },
-    {
-      "videoId": "video-0122",
-      "posts": [
-        {
-          "videoId": "video-0122",
-          "postId": "facebook-2325383631566580",
-          "url": "https://www.facebook.com/reel/2325383631566580",
-          "platform": "facebook",
-          "creator": "Varun Rana",
-          "postingCreators": [
-            "Varun Rana"
-          ],
-          "shootDate": "2026-08-10",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 14000,
-          "likes": 29
-        },
-        {
-          "videoId": "video-0122",
-          "postId": "instagram-DcRtroJut_J",
-          "url": "https://www.instagram.com/reel/DcRtroJut_J",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-08-10",
-          "publishDate": "2026-08-20",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
-          "views": 9955,
-          "likes": 143
-        }
-      ],
-      "creator": "Varun Rana",
-      "featuredCreators": [
-        "Varun Rana",
-        "Alberta.Tech"
-      ],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
-      "publishDate": "2026-08-10",
-      "shootDate": "2026-08-10",
-      "views": 23955,
-      "likes": 172
     },
     {
       "videoId": "video-0112",
@@ -7347,7 +7398,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-07-10",
-          "publishDate": null,
+          "publishDate": "2026-08-09",
           "roles": [
             "videographer"
           ],
@@ -7414,7 +7465,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-07-10",
-          "publishDate": null,
+          "publishDate": "2026-08-04",
           "roles": [
             "videographer"
           ],
@@ -7519,7 +7570,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-07-24",
-          "publishDate": null,
+          "publishDate": "2026-08-04",
           "roles": [
             "videographer"
           ],
@@ -7535,7 +7586,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-07-24",
-          "publishDate": null,
+          "publishDate": "2026-08-04",
           "roles": [
             "videographer"
           ],
@@ -7551,7 +7602,7 @@
           "platform": "linkedin",
           "creator": "Alberta.Tech",
           "shootDate": "2026-07-24",
-          "publishDate": null,
+          "publishDate": "2026-08-04",
           "roles": [
             "videographer"
           ],
@@ -7684,7 +7735,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2026-07-17",
-          "publishDate": null,
+          "publishDate": "2026-07-31",
           "roles": [
             "videographer"
           ],
@@ -7767,7 +7818,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-07-28",
-          "publishDate": null,
+          "publishDate": "2026-07-31",
           "roles": [
             "videographer"
           ],
@@ -7921,7 +7972,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-07-10",
-          "publishDate": null,
+          "publishDate": "2026-09-27",
           "roles": [
             "videographer"
           ],
@@ -7937,7 +7988,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-07-10",
-          "publishDate": null,
+          "publishDate": "2026-09-27",
           "roles": [
             "videographer"
           ],
@@ -8024,57 +8075,6 @@
       "shootDate": "2026-07-17",
       "views": 138040,
       "likes": 5067
-    },
-    {
-      "videoId": "video-0108",
-      "posts": [
-        {
-          "videoId": "video-0108",
-          "postId": "facebook-1075509721611287",
-          "url": "https://www.facebook.com/reel/1075509721611287",
-          "platform": "facebook",
-          "creator": "Varun Rana",
-          "shootDate": "2026-07-24",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 20000,
-          "likes": 31
-        },
-        {
-          "videoId": "video-0108",
-          "postId": "instagram-DcRqI0POFyZ",
-          "url": "https://www.instagram.com/reel/DcRqI0POFyZ",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-07-24",
-          "publishDate": "2026-08-20",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
-          "views": 4987,
-          "likes": 35
-        }
-      ],
-      "creator": "Varun Rana",
-      "featuredCreators": [
-        "Varun Rana",
-        "Alberta.Tech"
-      ],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
-      "publishDate": "2026-07-24",
-      "shootDate": "2026-07-24",
-      "views": 24987,
-      "likes": 66
     },
     {
       "videoId": "video-0102",
@@ -8247,7 +8247,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-07-10",
-          "publishDate": null,
+          "publishDate": "2026-07-17",
           "roles": [
             "videographer"
           ],
@@ -8263,7 +8263,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-07-10",
-          "publishDate": null,
+          "publishDate": "2026-07-17",
           "roles": [
             "videographer"
           ],
@@ -8367,7 +8367,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-06-05",
-          "publishDate": null,
+          "publishDate": "2026-07-15",
           "roles": [
             "videographer"
           ],
@@ -8950,7 +8950,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-05-26",
-          "publishDate": null,
+          "publishDate": "2026-07-12",
           "roles": [
             "videographer"
           ],
@@ -8982,7 +8982,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-05-26",
-          "publishDate": null,
+          "publishDate": "2026-07-02",
           "roles": [
             "videographer"
           ],
@@ -9147,6 +9147,48 @@
       "shootDate": "2026-06-23",
       "views": 415483,
       "likes": 19784
+    },
+    {
+      "videoId": "video-0234",
+      "posts": [
+        {
+          "videoId": "video-0234",
+          "postId": "facebook-1517287802675580",
+          "url": "https://www.facebook.com/reel/1517287802675580",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "postingCreators": [
+            "MyTechCEO"
+          ],
+          "shootDate": "2026-05-26",
+          "publishDate": "2026-06-29",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Fox ONE"
+          ],
+          "thumbnail": "/thumbnails/facebook-1517287802675580.png",
+          "views": 888000,
+          "likes": 11600
+        }
+      ],
+      "creator": "MyTechCEO",
+      "featuredCreators": [
+        "MyTechCEO",
+        "Alberta.Tech"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Fox ONE"
+      ],
+      "thumbnail": "/thumbnails/facebook-1517287802675580.png",
+      "publishDate": "2026-06-29",
+      "shootDate": "2026-05-26",
+      "views": 888000,
+      "likes": 11600
     },
     {
       "videoId": "video-0063",
@@ -9438,7 +9480,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-06-08",
-          "publishDate": null,
+          "publishDate": "2026-07-19",
           "roles": [
             "videographer"
           ],
@@ -9470,7 +9512,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-06-08",
-          "publishDate": null,
+          "publishDate": "2026-06-13",
           "roles": [
             "videographer"
           ],
@@ -9657,7 +9699,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-05-26",
-          "publishDate": null,
+          "publishDate": "2026-07-13",
           "roles": [
             "videographer"
           ],
@@ -9673,7 +9715,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-05-26",
-          "publishDate": null,
+          "publishDate": "2026-06-02",
           "roles": [
             "videographer"
           ],
@@ -9728,7 +9770,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-05-26",
-          "publishDate": null,
+          "publishDate": "2026-06-01",
           "roles": [
             "videographer"
           ],
@@ -9816,7 +9858,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-05-21",
-          "publishDate": null,
+          "publishDate": "2026-08-09",
           "roles": [
             "videographer"
           ],
@@ -9832,7 +9874,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-05-21",
-          "publishDate": null,
+          "publishDate": "2026-05-31",
           "roles": [
             "videographer"
           ],
@@ -9897,48 +9939,6 @@
       "shootDate": "2026-05-21",
       "views": 41019,
       "likes": 621
-    },
-    {
-      "videoId": "video-0234",
-      "posts": [
-        {
-          "videoId": "video-0234",
-          "postId": "facebook-1517287802675580",
-          "url": "https://www.facebook.com/reel/1517287802675580",
-          "platform": "facebook",
-          "creator": "MyTechCEO",
-          "postingCreators": [
-            "MyTechCEO"
-          ],
-          "shootDate": "2026-05-26",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Fox ONE"
-          ],
-          "thumbnail": "/thumbnails/facebook-1517287802675580.png",
-          "views": 888000,
-          "likes": 11600
-        }
-      ],
-      "creator": "MyTechCEO",
-      "featuredCreators": [
-        "MyTechCEO",
-        "Alberta.Tech"
-      ],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [
-        "Fox ONE"
-      ],
-      "thumbnail": "/thumbnails/facebook-1517287802675580.png",
-      "publishDate": "2026-05-26",
-      "shootDate": "2026-05-26",
-      "views": 888000,
-      "likes": 11600
     },
     {
       "videoId": "video-0058",
@@ -10112,7 +10112,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2026-03-03",
-          "publishDate": null,
+          "publishDate": "2026-05-18",
           "roles": [
             "videographer"
           ],
@@ -10128,7 +10128,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2026-03-03",
-          "publishDate": null,
+          "publishDate": "2026-08-26",
           "roles": [
             "videographer"
           ],
@@ -10461,7 +10461,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-04-02",
-          "publishDate": null,
+          "publishDate": "2026-04-22",
           "roles": [
             "videographer"
           ],
@@ -10721,7 +10721,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-03-30",
-          "publishDate": null,
+          "publishDate": "2026-04-15",
           "roles": [
             "videographer"
           ],
@@ -10808,7 +10808,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2026-03-03",
-          "publishDate": null,
+          "publishDate": "2026-04-14",
           "roles": [
             "videographer"
           ],
@@ -10945,7 +10945,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2026-03-03",
-          "publishDate": null,
+          "publishDate": "2026-04-10",
           "roles": [
             "videographer"
           ],
@@ -10977,7 +10977,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2026-03-03",
-          "publishDate": null,
+          "publishDate": "2026-10-14",
           "roles": [
             "videographer"
           ],
@@ -11092,30 +11092,12 @@
         },
         {
           "videoId": "video-0049",
-          "postId": "instagram-DWnRd5_ADQz",
-          "url": "https://www.instagram.com/reel/DWnRd5_ADQz/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-03-22",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Mobbin"
-          ],
-          "thumbnail": "/thumbnails/instagram-DWnRd5_ADQz.jpg",
-          "views": null,
-          "likes": null
-        },
-        {
-          "videoId": "video-0049",
           "postId": "twitter-2040086224484925557",
           "url": "https://x.com/albertadevs/status/2040086224484925557",
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-03-22",
-          "publishDate": null,
+          "publishDate": "2026-04-03",
           "roles": [
             "videographer"
           ],
@@ -11123,6 +11105,24 @@
             "Mobbin"
           ],
           "thumbnail": null,
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0049",
+          "postId": "instagram-DWnRd5_ADQz",
+          "url": "https://www.instagram.com/reel/DWnRd5_ADQz/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-03-22",
+          "publishDate": "2026-04-02",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Mobbin"
+          ],
+          "thumbnail": "/thumbnails/instagram-DWnRd5_ADQz.jpg",
           "views": null,
           "likes": null
         }
@@ -11182,7 +11182,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-03-27",
-          "publishDate": null,
+          "publishDate": "2026-03-28",
           "roles": [
             "videographer"
           ],
@@ -11721,7 +11721,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2026-02-20",
-          "publishDate": null,
+          "publishDate": "2026-08-12",
           "roles": [
             "videographer"
           ],
@@ -11918,7 +11918,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2026-01-30",
-          "publishDate": null,
+          "publishDate": "2026-07-07",
           "roles": [
             "videographer"
           ],
@@ -11929,33 +11929,33 @@
         },
         {
           "videoId": "video-0189",
-          "postId": "instagram-DU9cO6Tke19",
-          "url": "https://www.instagram.com/reel/DU9cO6Tke19",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-01-30",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DU9cO6Tke19.jpg",
-          "views": null,
-          "likes": null
-        },
-        {
-          "videoId": "video-0189",
           "postId": "twitter-2025006060369576232",
           "url": "https://x.com/albertadevs/status/2025006060369576232",
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-01-30",
-          "publishDate": null,
+          "publishDate": "2026-02-21",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
           "thumbnail": null,
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0189",
+          "postId": "instagram-DU9cO6Tke19",
+          "url": "https://www.instagram.com/reel/DU9cO6Tke19",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-01-30",
+          "publishDate": "2026-02-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DU9cO6Tke19.jpg",
           "views": null,
           "likes": null
         }
@@ -12184,7 +12184,7 @@
           "platform": "twitter",
           "creator": "Alberta.Tech",
           "shootDate": "2026-02-01",
-          "publishDate": null,
+          "publishDate": "2026-02-03",
           "roles": [
             "videographer"
           ],
@@ -12282,7 +12282,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-01-30",
-          "publishDate": null,
+          "publishDate": "2026-02-01",
           "roles": [
             "videographer"
           ],
@@ -12373,7 +12373,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-01-30",
-          "publishDate": null,
+          "publishDate": "2026-01-31",
           "roles": [
             "videographer"
           ],
@@ -12460,7 +12460,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2026-01-21",
-          "publishDate": null,
+          "publishDate": "2026-01-26",
           "roles": [
             "videographer"
           ],
@@ -12531,7 +12531,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-01-19",
-          "publishDate": null,
+          "publishDate": "2026-01-23",
           "roles": [
             "videographer"
           ],
@@ -12662,7 +12662,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2026-01-18",
-          "publishDate": null,
+          "publishDate": "2026-01-20",
           "roles": [
             "videographer"
           ],
@@ -12682,7 +12682,7 @@
         "Emergent Labs"
       ],
       "thumbnail": "/thumbnails/facebook-1415435946852520.png",
-      "publishDate": "2026-01-18",
+      "publishDate": "2026-01-20",
       "shootDate": "2026-01-18",
       "views": 1900,
       "likes": 5
@@ -12759,6 +12759,49 @@
       "likes": 510
     },
     {
+      "videoId": "video-0235",
+      "posts": [
+        {
+          "videoId": "video-0235",
+          "postId": "facebook-862478446374048",
+          "url": "https://www.facebook.com/reel/862478446374048",
+          "platform": "facebook",
+          "creator": "MyTechCEO",
+          "postingCreators": [
+            "MyTechCEO"
+          ],
+          "shootDate": "2025-12-05",
+          "publishDate": "2025-12-24",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Lindy"
+          ],
+          "thumbnail": "/thumbnails/facebook-862478446374048.png",
+          "views": 919,
+          "likes": 3
+        }
+      ],
+      "creator": "MyTechCEO",
+      "featuredCreators": [
+        "MyTechCEO",
+        "Varun Rana",
+        "Alberta.Tech"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Lindy"
+      ],
+      "thumbnail": "/thumbnails/facebook-862478446374048.png",
+      "publishDate": "2025-12-24",
+      "shootDate": "2025-12-05",
+      "views": 919,
+      "likes": 3
+    },
+    {
       "videoId": "video-0017",
       "posts": [
         {
@@ -12805,7 +12848,7 @@
           "platform": "facebook",
           "creator": "MyTechCEO",
           "shootDate": "2025-12-05",
-          "publishDate": null,
+          "publishDate": "2025-12-23",
           "roles": [
             "videographer"
           ],
@@ -13004,7 +13047,7 @@
           "platform": "facebook",
           "creator": "Alberta.Tech",
           "shootDate": "2025-12-05",
-          "publishDate": null,
+          "publishDate": "2026-07-23",
           "roles": [
             "videographer"
           ],
@@ -13076,7 +13119,7 @@
           "platform": "youtube",
           "creator": "Varun Rana",
           "shootDate": "2025-12-02",
-          "publishDate": null,
+          "publishDate": "2025-12-09",
           "roles": [
             "videographer"
           ],
@@ -13100,49 +13143,6 @@
       "shootDate": "2025-12-02",
       "views": 887096,
       "likes": 2812
-    },
-    {
-      "videoId": "video-0235",
-      "posts": [
-        {
-          "videoId": "video-0235",
-          "postId": "facebook-862478446374048",
-          "url": "https://www.facebook.com/reel/862478446374048",
-          "platform": "facebook",
-          "creator": "MyTechCEO",
-          "postingCreators": [
-            "MyTechCEO"
-          ],
-          "shootDate": "2025-12-05",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Lindy"
-          ],
-          "thumbnail": "/thumbnails/facebook-862478446374048.png",
-          "views": 919,
-          "likes": 3
-        }
-      ],
-      "creator": "MyTechCEO",
-      "featuredCreators": [
-        "MyTechCEO",
-        "Varun Rana",
-        "Alberta.Tech"
-      ],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [
-        "Lindy"
-      ],
-      "thumbnail": "/thumbnails/facebook-862478446374048.png",
-      "publishDate": "2025-12-05",
-      "shootDate": "2025-12-05",
-      "views": 919,
-      "likes": 3
     },
     {
       "videoId": "video-0013",
@@ -13291,7 +13291,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": null,
-          "publishDate": null,
+          "publishDate": "2026-04-30",
           "roles": [
             "editor"
           ],
@@ -13447,7 +13447,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2025-10-22",
-          "publishDate": null,
+          "publishDate": "2025-11-10",
           "roles": [
             "videographer"
           ],
@@ -13495,7 +13495,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2025-10-22",
-          "publishDate": null,
+          "publishDate": "2026-02-26",
           "roles": [
             "videographer"
           ],
@@ -13711,7 +13711,7 @@
           "platform": "facebook",
           "creator": "Varun Rana",
           "shootDate": "2025-10-31",
-          "publishDate": null,
+          "publishDate": "2025-11-03",
           "roles": [
             "videographer"
           ],
@@ -13937,7 +13937,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2025-09-30",
-          "publishDate": null,
+          "publishDate": "2025-10-15",
           "roles": [
             "videographer"
           ],
@@ -14089,7 +14089,7 @@
           "platform": "facebook",
           "creator": "Austin Nasso",
           "shootDate": "2025-09-30",
-          "publishDate": null,
+          "publishDate": "2025-10-08",
           "roles": [
             "videographer"
           ],
