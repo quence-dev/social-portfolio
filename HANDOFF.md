@@ -21,6 +21,18 @@ The Content Tracker cutover is complete on `main`. The local editor and the publ
 - **Next real upload** — Check the editor save, sync summary, cover selection, generated diff and local preview together. Never add fake uploads to production. Run sync only when a catalog update is intended.
 - **Editor changes** — The public build does not bundle the editor. Check `npm run editor` separately, including a linked video, an empty shoot and a populated shoot. Stop the other server first. Both use port 5173.
 
+## Planned metrics refresh
+
+The proposed `npm run metrics:refresh` command is not implemented. Run it locally after `sheets:sync` and before building. Keep thumbnails independent. Reuse the Instagram JSON importer and existing catalog validation. Keep API credentials in the private local environment. Do not write to Sheets or fetch on page load.
+
+1. Start with [FxTwitter](https://github.com/FxEmbed/FxEmbed/wiki/Status-Fetch-API) for X. This unofficial API needs no key. Pace requests and distinguish post views from video plays.
+2. Batch public URLs through Apify’s [Instagram Reel Scraper](https://apify.com/apify/instagram-reel-scraper/pricing) and [TikTok Video Scraper](https://apify.com/clockworks/tiktok-video-scraper/pricing). Verify the response fields on a small sample. Map Instagram `videoPlayCount` and `likesCount`, TikTok `playCount` and `diggCount`, and available publication timestamps.
+3. Estimate credits before submitting, enforce a configurable ceiling and disable paid extras. At the researched free-tier rates, 213 Reels and 138 TikToks cost about $0.97 per pass against [Apify’s shared $5 monthly credit](https://apify.com/pricing). Recheck prices and remaining credits before relying on that estimate.
+4. Support `--missing`, `--platform instagram`, `--days 30` and `--all`. Track the last successful refresh per included post ID. On each invocation, prioritize missing metrics, then refresh uploads under 7 days old daily, 7–29 days weekly, 30–89 days monthly and older uploads quarterly. Back off on blocked or hidden metrics to avoid wasting credits.
+5. Preserve higher manual counts, zeroes and existing timestamps. Leave unavailable metrics unknown. Validate changes before saving, rebuild the gallery and report failures. Test repeat runs, partial failures, budget limits and independent counts for cross-posts with fixtures.
+
+Leave LinkedIn manual. Before using [YouTube batch statistics](https://developers.google.com/youtube/data/reference/rest/v3/videos/batchGetStats), resolve [YouTube’s restrictions on aggregation across channel owners](https://developers.google.com/youtube/terms/developer-policies) for public portfolio totals.
+
 ## Constraints for future work
 
 - The queue and last editor snapshot are private, per workbook, under `.auth/editor/`. Retries run in the editor server every 15 seconds. A conflict or uncertain write requires review. Never blindly replay an unconfirmed append. Keep credentials, cached drafts and private notes out of Git and public assets.

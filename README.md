@@ -42,7 +42,8 @@ The [catalog guide](docs/catalog.md) also covers [offline saves](docs/catalog.md
 
 ### Near term
 
-- Verify offline saves and recovery on a workbook copy. Simplify the remaining manual steps for thumbnails and metrics.
+- Verify offline saves and recovery on a workbook copy.
+- Plan a local `npm run metrics:refresh` command for Instagram and TikTok via Apify and X via FxTwitter. Prioritize missing counts and recent uploads, estimate credit use before fetching, and keep the public gallery static. Leave LinkedIn manual and review YouTube’s aggregation rules before integrating it.
 - Continue matching cross-posts and reuploads, and review who published each upload and who appeared on camera.
 - Build an interactive creator collaboration graph. Select a connection to see shared videos, with each work counted once regardless of upload count.
 
