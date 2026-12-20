@@ -1,0 +1,137 @@
+import { execFile } from 'node:child_process';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { csvRecords } from './csv.mjs';
+import {
+  downloaderOptions, relativePath, root, thumbnailDir, thumbnailTarget,
+} from './thumbnail-downloader.mjs';
+
+const execFileAsync = promisify(execFile);
+const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+export function detectPlatform(url) {
+  if (/youtube\.com|youtu\.be/i.test(url)) return 'youtube';
+  if (/tiktok\.com/i.test(url)) return 'tiktok';
+  if (/instagram\.com/i.test(url)) return 'instagram';
+  if (/twitter\.com|x\.com/i.test(url)) return 'twitter';
+  if (/facebook\.com|fb\.watch/i.test(url)) return 'facebook';
+  return 'other';
+}
+
+export function youtubeVideoId(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes('youtu.be')) return parsed.pathname.split('/').filter(Boolean)[0] ?? null;
+    if (parsed.searchParams.get('v')) return parsed.searchParams.get('v');
+    const parts = parsed.pathname.split('/').filter(Boolean);
+    const idx = parts.findIndex((part) => part === 'shorts' || part === 'embed' || part === 'live');
+    return idx >= 0 ? (parts[idx + 1] ?? null) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function resolveWithYtDlp(url, execImpl = execFileAsync) {
+  try {
+    const { stdout } = await execImpl('yt-dlp', ['--get-thumbnail', '--no-warnings', '--no-playlist', url], {
+      timeout: 30000,
+    });
+    const imageUrl = stdout.trim().split(/\r?\n/).find((line) => /^https?:\/\//i.test(line));
+    return imageUrl ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function resolveThumbnailUrl(url, fetchImpl = fetch, execImpl = execFileAsync) {
+  const platform = detectPlatform(url);
+  if (platform === 'youtube') {
+    const id = youtubeVideoId(url);
+    if (id) {
+      for (const quality of ['maxresdefault', 'hqdefault']) {
+        const candidate = `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
+        const head = await fetchImpl(candidate, { method: 'HEAD' });
+        if (head.ok) return { platform, imageUrl: candidate, method: `ytimg:${quality}` };
+      }
+    }
+    const res = await fetchImpl(`https://www.youtube.com/oembed?url=${encodeURIComponent(url)}&format=json`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.thumbnail_url) return { platform, imageUrl: data.thumbnail_url, method: 'youtube:oembed' };
+    }
+  }
+
+  const imageUrl = await resolveWithYtDlp(url, execImpl);
+  if (imageUrl) return { platform, imageUrl, method: `${platform}:yt-dlp` };
+  return { platform, imageUrl: null, method: `${platform}:none` };
+}
+
+export async function downloadImage(imageUrl, targetPath, fetchImpl = fetch) {
+  const res = await fetchImpl(imageUrl, { headers: { 'user-agent': USER_AGENT } });
+  if (!res.ok) throw new Error(`HTTP ${res.status} downloading ${imageUrl}`);
+  const buffer = Buffer.from(await res.arrayBuffer());
+  await fs.writeFile(targetPath, buffer);
+  return buffer.length;
+}
+
+export async function downloadThumbnailForPost(postId, url, { overwrite = false, directory = thumbnailDir } = {}) {
+  await fs.mkdir(directory, { recursive: true });
+  const target = await thumbnailTarget(postId, overwrite, directory);
+  if (!target) return { status: 'exists', postId };
+  const result = await resolveThumbnailUrl(url);
+  if (!result.imageUrl) return { status: 'miss', postId, method: result.method };
+  const bytes = await downloadImage(result.imageUrl, target);
+  return { status: 'saved', postId, path: relativePath(target), method: result.method, bytes };
+}
+
+async function main(argv = process.argv) {
+  const options = downloaderOptions(argv);
+  const dryRun = argv.includes('--dry-run');
+  const platformFlag = argv.indexOf('--platform');
+  const platformFilter = platformFlag >= 0 ? argv[platformFlag + 1] : null;
+  const inputFlag = argv.indexOf('--input');
+  const csvPath = inputFlag >= 0 ? path.resolve(argv[inputFlag + 1]) : path.join(root, 'data/posts.csv');
+
+  const rows = csvRecords(await fs.readFile(csvPath, 'utf8'))
+    .filter((row) => row.include.toLowerCase() === 'true' && row.url)
+    .filter((row) => !platformFilter || detectPlatform(row.url) === platformFilter);
+
+  await fs.mkdir(thumbnailDir, { recursive: true });
+  let attempted = 0;
+  let saved = 0;
+  let failed = 0;
+
+  for (const row of rows) {
+    if (attempted >= options.limit) break;
+    const target = await thumbnailTarget(row.post_id, options.overwrite);
+    if (!target) continue;
+    attempted += 1;
+    try {
+      const result = await resolveThumbnailUrl(row.url);
+      if (!result.imageUrl) {
+        failed += 1;
+        console.log(`[miss] ${row.post_id} (${result.method})`);
+        continue;
+      }
+      if (dryRun) {
+        saved += 1;
+        console.log(`[dry-run] ${row.post_id} (${result.method}) -> ${result.imageUrl.slice(0, 80)}`);
+      } else {
+        const bytes = await downloadImage(result.imageUrl, target);
+        saved += 1;
+        console.log(`[saved] ${relativePath(target)} (${result.method}, ${bytes} bytes)`);
+      }
+    } catch (error) {
+      failed += 1;
+      console.log(`[error] ${row.post_id}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  console.log(`Done: ${saved} ${dryRun ? 'resolved' : 'saved'}, ${failed} missed/failed (${attempted} attempted).`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}
