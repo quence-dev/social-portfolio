@@ -83,6 +83,21 @@ Live sync refreshes both fields by post ID. A missing upload stays unchanged. A 
 
 Use dropdown chips or comma-separated names. Sync never copies shoot notes or tagged accounts. With `sheets:sync -- --input`, the CSV can update existing fields and metrics but cannot refresh People or existing creator credits. Use [posts:merge](#append-only-csv-import) to append only.
 
+## Previewing public metrics
+
+After Sheets sync, use the existing locally installed `yt-dlp` to check public uploads. No account or API key is needed. Start small.
+
+```sh
+npm run metrics:refresh -- --missing --limit 5
+```
+
+Review the printed changes. Run the exact `--apply` command printed at the end to apply the saved preview, then run `npm run import` and review the CSV and gallery diff. Previews live under ignored `.auth/`. Apply validates the updated catalog and stops if the source CSV has changed. It makes no network requests and never writes to Sheets. Applying one preview invalidates other previews of the old CSV.
+
+- Without filters the command checks included YouTube, TikTok and X uploads for higher views and likes and missing publish timestamps. Instagram and Facebook are checked only for missing dates. LinkedIn and Threads are skipped.
+- Use `--platform youtube`, `tiktok`, `x`, `instagram` or `facebook` to narrow the run, or `--post twitter-2018528334917877972` for one upload. `--missing` selects uploads with gaps and can still raise known counts on those uploads. `--limit` caps requests by upload in catalog order.
+- Counts can fill blanks with zero. Missing values never erase saved data. Existing dates and overrides are preserved. New timestamps use UTC. A successful lookup may still lack some fields.
+- Requests run sequentially with a pause and limited retries. Failed lookups produce a nonzero exit status. Rate limits stop the run. Review any partial preview before applying. This command is separate from `refresh:all` and the older Instagram tools below.
+
 ## Refreshing Instagram data
 
 Install Playwright's Chromium once, then create a local, gitignored Instagram session:

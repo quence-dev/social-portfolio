@@ -15,6 +15,10 @@ The Content Tracker cutover is complete on `main`. The local editor and the publ
 | Sync | `scripts/sync-sheets-posts.mjs`, `scripts/merge-posts.mjs`, `scripts/sheets-people.mjs` | Match by post ID and normalized URL. Preserve local primary credit corrections, exact timestamps and higher counts. Missing metrics stay unknown. Live sync regenerates featured profiles. |
 | Build | `scripts/import-posts.mjs`, `src/data/` | Regenerate rather than hand-edit the gallery. Review generated diffs after tests and builds. Check `npm run posts:status` for current coverage instead of relying on old counts. |
 
+## Public metrics experiment
+
+See the [preview and apply workflow](docs/catalog.md#previewing-public-metrics). One live preview per supported platform and an X apply on a disposable copy passed. Full-catalog coverage remains unverified. Keep Instagram and Facebook date-only. X matches the status via `display_id`.
+
 ## Verification still needed
 
 - **Offline recovery** has automated and simulated coverage. Use a [separate workbook copy](docs/catalog.md#testing-direct-google-sheets-saves-on-a-separate-copy) for an end-to-end test. Change only `GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID`, restart the editor and verify the suffix. Load online once, queue a save while disconnected, restart, reconnect and confirm exactly one write. Check a stale row stops for review. Resolve pending drafts before restoring the original setting and restarting.

@@ -1,0 +1,148 @@
+import { execFile } from 'node:child_process';
+import { createHash, randomUUID } from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
+import { parseArgs, promisify } from 'node:util';
+import { csvLine, parseCsv } from './csv.mjs';
+import { cleanPostUrl, parsePostUrl } from './editor-url.mjs';
+
+const run = promisify(execFile);
+const root = path.resolve(import.meta.dirname, '..');
+const catalog = path.join(root, 'data/posts.csv');
+const platforms = ['youtube', 'tiktok', 'twitter', 'instagram', 'facebook'];
+const digest = source => createHash('sha256').update(source).digest('hex');
+const datesOnly = platform => ['instagram', 'facebook'].includes(platform);
+const needsDate = row => !row.publish_date && !row.publish_date_override;
+
+function platformFor(row) {
+  if (row.include !== 'TRUE') return;
+  const parsed = parsePostUrl(row.url);
+  const platform = parsed?.postId.split('-')[0];
+  if (!platforms.includes(platform)) return;
+  if (parsed.postId !== row.post_id) throw new Error('Catalog URL mismatch for ' + row.post_id);
+  return platform;
+}
+
+export function changesFor(row, info) {
+  const platform = platformFor(row);
+  if (!platform) return {};
+  // X uses id for the attached video and display_id for the status.
+  const id = platform === 'twitter' ? info.display_id : info.id;
+  if (info.extractor?.toLowerCase() !== platform || typeof id !== 'string' ||
+      platform + '-' + id !== row.post_id) throw new Error('Upload identity mismatch');
+  const changes = {};
+  if (needsDate(row) && Number.isSafeInteger(info.timestamp) &&
+      info.timestamp > 0 && info.timestamp * 1000 <= Date.now()) {
+    changes.publish_date = new Date(info.timestamp * 1000).toISOString();
+  }
+  if (!datesOnly(platform)) {
+    for (const [field, value] of [['views', info.view_count], ['likes', info.like_count]]) {
+      if (Number.isSafeInteger(value) && value >= 0 &&
+          (row[field] === '' || value > Number(row[field]))) changes[field] = String(value);
+    }
+  }
+  return changes;
+}
+
+async function fetchInfo(row, platform) {
+  const fields = ['extractor', 'id', 'display_id', 'timestamp'];
+  if (!datesOnly(platform)) fields.push('view_count', 'like_count');
+  const { stdout } = await run('yt-dlp', [
+    '--ignore-config', '--no-cache-dir', '--simulate', '--no-playlist',
+    '--socket-timeout', '10', '--retries', '1', '--extractor-retries', '1',
+    '--retry-sleep', '3', '--print', '%(.{' + fields.join(',') + '})j',
+    '--', cleanPostUrl(row.url),
+  ], { timeout: 45000 });
+  return JSON.parse(stdout);
+}
+
+function readRows(source) {
+  const [headers, ...records] = parseCsv(source);
+  const rows = records.map(values => {
+    if (values.length !== headers.length) throw new Error('Unexpected CSV width');
+    return Object.fromEntries(headers.map((key, i) => [key, values[i]]));
+  });
+  return { headers, rows };
+}
+
+export async function refresh(source, options, fetch = fetchInfo, pause = wait) {
+  const { rows } = readRows(source);
+  const results = {};
+  let attempted = 0, failed = 0;
+  for (const row of rows) {
+    const platform = platformFor(row);
+    if (!platform || (options.platform && platform !== options.platform) ||
+        (options.post && row.post_id !== options.post)) continue;
+    const missing = needsDate(row) || (!datesOnly(platform) && (!row.views || !row.likes));
+    if ((datesOnly(platform) || options.missing) && !missing) continue;
+    if (attempted >= Number(options.limit ?? Infinity)) break;
+    if (attempted++) await pause(1500);
+    try {
+      const info = await fetch(row, platform);
+      const changes = changesFor(row, info);
+      if (!Object.keys(changes).length) continue;
+      results[row.post_id] = { ...info, timestamp: changes.publish_date ? info.timestamp : null };
+      const diff = Object.entries(changes).map(([key, value]) => key + ' ' + (row[key] || '?') + ' → ' + value);
+      console.log(row.post_id, diff.join(', '));
+    } catch (error) {
+      if (error.code === 'ENOENT') throw new Error('Install yt-dlp before previewing.');
+      failed++;
+      console.warn(row.post_id, error.stderr?.match(/^ERROR:.*/m)?.[0]?.slice(0, 160) ?? error.message.split('\n')[0]);
+      if (/429|too many requests|rate.limit/i.test(error.stderr ?? '')) break;
+    }
+  }
+  console.log('Checked %d, changed %d, failed %d.', attempted, Object.keys(results).length, failed);
+  return { preview: { digest: digest(source), results }, failed };
+}
+
+export function applyPreview(source, preview) {
+  if (digest(source) !== preview.digest) throw new Error('Catalog changed. Preview again.');
+  const { headers, rows } = readRows(source);
+  const pending = new Map(Object.entries(preview.results));
+  for (const row of rows) {
+    if (!pending.has(row.post_id)) continue;
+    Object.assign(row, changesFor(row, pending.get(row.post_id)));
+    pending.delete(row.post_id);
+  }
+  if (pending.size) throw new Error('Unknown uploads in preview');
+  const lines = rows.map(row => csvLine(headers.map(key => row[key])));
+  return [csvLine(headers), ...lines, ''].join(source.includes('\r\n') ? '\r\n' : '\n');
+}
+
+async function main() {
+  const string = { type: 'string' };
+  const { values } = parseArgs({ options: {
+    platform: string, post: string, limit: string, missing: { type: 'boolean' }, apply: string,
+  } });
+  if (values.platform === 'x') values.platform = 'twitter';
+  if (values.platform !== undefined && !platforms.includes(values.platform)) throw new Error('Unknown platform');
+  if (values.limit !== undefined && !/^[1-9]\d*$/.test(values.limit)) throw new Error('Expected a positive limit');
+  const source = await fs.readFile(catalog, 'utf8');
+  if (values.apply !== undefined) {
+    if (!values.apply || Object.keys(values).length !== 1) throw new Error('Use --apply with a preview file alone');
+    const preview = JSON.parse(await fs.readFile(values.apply, 'utf8'));
+    const updated = applyPreview(source, preview);
+    const temp = catalog + '.' + randomUUID();
+    await fs.writeFile(temp, updated, { flag: 'wx' });
+    try {
+      await run(process.execPath, [path.join(root, 'scripts/import-posts.mjs'), '--check', '--input', temp]);
+      if (await fs.readFile(catalog, 'utf8') !== source) throw new Error('Catalog changed. Preview again.');
+      await fs.rename(temp, catalog);
+    } finally {
+      await fs.rm(temp, { force: true });
+    }
+    console.log('Updated data/posts.csv. Run npm run import to rebuild the gallery.');
+    return;
+  }
+  const { preview, failed } = await refresh(source, values);
+  if (Object.keys(preview.results).length) {
+    const file = '.auth/metrics-' + randomUUID() + '.json';
+    await fs.mkdir(path.join(root, '.auth'), { recursive: true });
+    await fs.writeFile(path.join(root, file), JSON.stringify(preview, null, 2), { mode: 0o600, flag: 'wx' });
+    console.log('To apply these changes run npm run metrics:refresh -- --apply ' + file);
+  }
+  if (failed) process.exitCode = 1;
+}
+
+if (process.argv[1] && await fs.realpath(process.argv[1]) === import.meta.filename) await main();
