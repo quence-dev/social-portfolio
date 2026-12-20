@@ -1,9 +1,9 @@
 {
   "refreshedAt": null,
-  "postCount": 502,
+  "postCount": 552,
   "metricCoverage": {
-    "views": 417,
-    "likes": 418
+    "views": 441,
+    "likes": 461
   },
   "videos": [
     {
@@ -110,6 +110,24 @@
         },
         {
           "videoId": "video-0224",
+          "postId": "linkedin-7539080208935538688",
+          "url": "https://www.linkedin.com/posts/varunr96_chatgptabrpartner-ugcPost-7539080208935538688-8pdT",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-11",
+          "publishDate": "2026-12-16",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "ChatGPT"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 45
+        },
+        {
+          "videoId": "video-0224",
           "postId": "instagram-DhBk4UIOq8M",
           "url": "https://www.instagram.com/reel/DhBk4UIOq8M/",
           "platform": "instagram",
@@ -138,7 +156,7 @@
       "publishDate": "2026-12-16",
       "shootDate": "2026-12-11",
       "views": 37600,
-      "likes": 2980
+      "likes": 3025
     },
     {
       "videoId": "video-0226",
@@ -209,6 +227,22 @@
           "thumbnail": null,
           "views": null,
           "likes": 54
+        },
+        {
+          "videoId": "video-0226",
+          "postId": "linkedin-7539706951371407362",
+          "url": "https://www.linkedin.com/posts/varunr96_bros-in-it-to-win-it-ugcPost-7539706951371407362-ZAZW",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-15",
+          "publishDate": "2026-12-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": 54
         }
       ],
       "creator": "Varun Rana",
@@ -220,7 +254,7 @@
       "publishDate": "2026-12-15",
       "shootDate": "2026-12-15",
       "views": 323700,
-      "likes": 8549
+      "likes": 8603
     },
     {
       "videoId": "video-0217",
@@ -314,6 +348,24 @@
         },
         {
           "videoId": "video-0216",
+          "postId": "linkedin-7536552631457153024",
+          "url": "https://www.linkedin.com/posts/varunr96_techguru-ripplingpartner-ugcPost-7536552631457153024-3QM-",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-06",
+          "publishDate": "2026-12-09",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 80
+        },
+        {
+          "videoId": "video-0216",
           "postId": "instagram-DgvlTvRssal",
           "url": "https://www.instagram.com/reel/DgvlTvRssal",
           "platform": "instagram",
@@ -346,7 +398,7 @@
       "publishDate": "2026-12-09",
       "shootDate": "2026-11-06",
       "views": 37400,
-      "likes": 1483
+      "likes": 1563
     },
     {
       "videoId": "video-0215",
@@ -838,6 +890,22 @@
           "thumbnail": null,
           "views": null,
           "likes": 102
+        },
+        {
+          "videoId": "video-0225",
+          "postId": "linkedin-7536918902736498688",
+          "url": "https://www.linkedin.com/posts/varunr96_on-the-7th-day-ramesh-rested-ugcPost-7536918902736498688-1I9y",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-24",
+          "publishDate": "2026-12-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": 102
         }
       ],
       "creator": "Varun Rana",
@@ -849,7 +917,7 @@
       "publishDate": "2026-11-24",
       "shootDate": "2026-11-24",
       "views": 3545900,
-      "likes": 203302
+      "likes": 203404
     },
     {
       "videoId": "video-0196",
@@ -929,6 +997,105 @@
       "shootDate": "2026-10-07",
       "views": 27000,
       "likes": 2383
+    },
+    {
+      "videoId": "video-0230",
+      "posts": [
+        {
+          "videoId": "video-0230",
+          "postId": "instagram-DgFjb7QBc3o",
+          "url": "https://www.instagram.com/reel/DgFjb7QBc3o/",
+          "platform": "instagram",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Megaport",
+            "Alexis"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-11-23",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": "/thumbnails/instagram-DgFjb7QBc3o.jpg",
+          "views": 8555,
+          "likes": 134
+        },
+        {
+          "videoId": "video-0230",
+          "postId": "youtube-cNImKzEc0zs",
+          "url": "https://www.youtube.com/shorts/cNImKzEc0zs",
+          "platform": "youtube",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-11-23",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 195,
+          "likes": 2
+        },
+        {
+          "videoId": "video-0230",
+          "postId": "tiktok-7711367516332821773",
+          "url": "https://www.tiktok.com/@megaport.hq/video/7711367516332821773",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Alexis"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 130,
+          "likes": 2
+        },
+        {
+          "videoId": "video-0230",
+          "postId": "linkedin-7530632604455202816",
+          "url": "https://www.linkedin.com/posts/compute-and-network-go-great-together-ugcPost-7530632604455202816-IPmz",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Megaport"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-11-23",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 83
+        }
+      ],
+      "creator": "Alexis",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Megaport"
+      ],
+      "thumbnail": "/thumbnails/instagram-DgFjb7QBc3o.jpg",
+      "publishDate": "2026-11-23",
+      "shootDate": "2026-09-07",
+      "views": 8880,
+      "likes": 221
     },
     {
       "videoId": "video-0211",
@@ -1401,6 +1568,95 @@
       "likes": null
     },
     {
+      "videoId": "video-0192",
+      "posts": [
+        {
+          "videoId": "video-0192",
+          "postId": "tiktok-7709179732411141390",
+          "url": "https://www.tiktok.com/@digital.byte/video/7709179732411141390",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "NinjaOne"
+          ],
+          "thumbnail": null,
+          "views": 1144,
+          "likes": 71
+        },
+        {
+          "videoId": "video-0192",
+          "postId": "linkedin-gBnRfE9k",
+          "url": "https://lnkd.in/p/gBnRfE9k",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "NinjaOne"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 91
+        },
+        {
+          "videoId": "video-0192",
+          "postId": "linkedin-7528494595765161984",
+          "url": "https://www.linkedin.com/posts/alexisbertholf_ad-ninjaonepartner-ugcPost-7528494595765161984-1fpW",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "NinjaOne"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 91
+        },
+        {
+          "videoId": "video-0192",
+          "postId": "instagram-Df2XWR7hFBU",
+          "url": "https://www.instagram.com/reel/Df2XWR7hFBU",
+          "platform": "instagram",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "NinjaOne"
+          ],
+          "thumbnail": "/thumbnails/instagram-Df2XWR7hFBU.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Alexis",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "NinjaOne"
+      ],
+      "thumbnail": "/thumbnails/instagram-Df2XWR7hFBU.jpg",
+      "publishDate": "2026-11-17",
+      "shootDate": "2026-10-19",
+      "views": 1144,
+      "likes": 253
+    },
+    {
       "videoId": "video-0193",
       "posts": [
         {
@@ -1462,6 +1718,57 @@
       "shootDate": "2026-11-06",
       "views": 325500,
       "likes": 31300
+    },
+    {
+      "videoId": "video-0195",
+      "posts": [
+        {
+          "videoId": "video-0195",
+          "postId": "tiktok-7709195152279080206",
+          "url": "https://www.tiktok.com/@alberta.nyc/video/7709195152279080206",
+          "platform": "tiktok",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-13",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 17900,
+          "likes": 1633
+        },
+        {
+          "videoId": "video-0195",
+          "postId": "twitter-2122744765011677410",
+          "url": "https://x.com/albertadevs/status/2122744765011677410",
+          "platform": "twitter",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-13",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+          "views": null,
+          "likes": null
+        }
+      ],
+      "creator": "Alberta.Tech",
+      "featuredCreators": [
+        "Alberta.Tech",
+        "MyTechCEO"
+      ],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+      "publishDate": "2026-11-17",
+      "shootDate": "2026-11-13",
+      "views": 17900,
+      "likes": 1633
     },
     {
       "videoId": "video-0198",
@@ -1604,39 +1911,42 @@
       "likes": 304200
     },
     {
-      "videoId": "video-0195",
+      "videoId": "video-0232",
       "posts": [
         {
-          "videoId": "video-0195",
-          "postId": "twitter-2122744765011677410",
-          "url": "https://x.com/albertadevs/status/2122744765011677410",
-          "platform": "twitter",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-13",
-          "publishDate": null,
+          "videoId": "video-0232",
+          "postId": "linkedin-7527011977257197568",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7527011977257197568/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Alexis"
+          ],
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-11-13",
           "roles": [
             "videographer"
           ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+          "sponsors": [
+            "Cisco"
+          ],
+          "thumbnail": null,
           "views": null,
-          "likes": null
+          "likes": 215
         }
       ],
-      "creator": "Alberta.Tech",
-      "featuredCreators": [
-        "Alberta.Tech",
-        "MyTechCEO"
-      ],
+      "creator": "Alexis",
       "roles": [
         "videographer"
       ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/twitter-2122744765011677410.jpg",
+      "sponsors": [
+        "Cisco"
+      ],
+      "thumbnail": null,
       "publishDate": "2026-11-13",
-      "shootDate": "2026-11-13",
+      "shootDate": "2026-10-19",
       "views": null,
-      "likes": null
+      "likes": 215
     },
     {
       "videoId": "video-0188",
@@ -1773,6 +2083,22 @@
           "thumbnail": null,
           "views": null,
           "likes": null
+        },
+        {
+          "videoId": "video-0186",
+          "postId": "linkedin-7526448042221158400",
+          "url": "https://www.linkedin.com/posts/alberta1_your-co-worker-who-donated-ram-to-a-data-ugcPost-7526448042221158400-MSeN",
+          "platform": "linkedin",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -1828,14 +2154,14 @@
           "platform": "tiktok",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": "2026-11-11",
+          "publishDate": "2026-11-10",
           "roles": [
             "videographer"
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/tiktok-7706752295756729614.jpg",
-          "views": 31600,
-          "likes": 2788
+          "views": 45300,
+          "likes": 4153
         },
         {
           "videoId": "video-0176",
@@ -1868,6 +2194,22 @@
           "thumbnail": null,
           "views": null,
           "likes": null
+        },
+        {
+          "videoId": "video-0176",
+          "postId": "linkedin-7526126898737840128",
+          "url": "https://www.linkedin.com/posts/alberta1_why-does-everyone-think-im-a-spy-ugcPost-7526126898737840128-HOBP",
+          "platform": "linkedin",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -1878,12 +2220,68 @@
       "thumbnail": "/thumbnails/instagram-DflhV5WRyr9.jpg",
       "publishDate": "2026-11-10",
       "shootDate": "2026-11-10",
-      "views": 2288719,
-      "likes": 60833
+      "views": 2302419,
+      "likes": 62198
+    },
+    {
+      "videoId": "video-0233",
+      "posts": [
+        {
+          "videoId": "video-0233",
+          "postId": "linkedin-7525939350988111874",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7525939350988111874/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Alexis"
+          ],
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-11-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Cisco"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 232
+        }
+      ],
+      "creator": "Alexis",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Cisco"
+      ],
+      "thumbnail": null,
+      "publishDate": "2026-11-10",
+      "shootDate": "2026-10-19",
+      "views": null,
+      "likes": 232
     },
     {
       "videoId": "video-0171",
       "posts": [
+        {
+          "videoId": "video-0171",
+          "postId": "facebook-1424503613180874",
+          "url": "https://www.facebook.com/reel/1424503613180874",
+          "platform": "other",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-11-09",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 21000,
+          "likes": 149
+        },
         {
           "videoId": "video-0171",
           "postId": "instagram-DfhmvNoxqWe",
@@ -1905,6 +2303,60 @@
           "thumbnail": "/thumbnails/instagram-DfhmvNoxqWe.jpg",
           "views": 8833,
           "likes": 215
+        },
+        {
+          "videoId": "video-0171",
+          "postId": "tiktok-7706190989886590221",
+          "url": "https://www.tiktok.com/@digital.byte/video/7706190989886590221",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-11-09",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 4337,
+          "likes": 278
+        },
+        {
+          "videoId": "video-0171",
+          "postId": "youtube-dAI3lJ_qHgU",
+          "url": "https://www.youtube.com/shorts/dAI3lJ_qHgU",
+          "platform": "youtube",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-12-08",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 482,
+          "likes": 17
+        },
+        {
+          "videoId": "video-0171",
+          "postId": "linkedin-7525575316195569664",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7525575316195569664/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-11-09",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 129
         }
       ],
       "creator": "Alexis",
@@ -1917,8 +2369,8 @@
       "thumbnail": "/thumbnails/instagram-DfhmvNoxqWe.jpg",
       "publishDate": "2026-11-09",
       "shootDate": "2026-09-07",
-      "views": 8833,
-      "likes": 215
+      "views": 34652,
+      "likes": 788
     },
     {
       "videoId": "video-0172",
@@ -2452,6 +2904,42 @@
           "thumbnail": "/thumbnails/instagram-DfHtl4pRJYd.jpg",
           "views": 12997,
           "likes": 241
+        },
+        {
+          "videoId": "video-0162",
+          "postId": "tiktok-7702456643006631181",
+          "url": "https://www.tiktok.com/@digital.byte/video/7702456643006631181",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-10-30",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Faddom"
+          ],
+          "thumbnail": null,
+          "views": 2804,
+          "likes": 138
+        },
+        {
+          "videoId": "video-0162",
+          "postId": "linkedin-7521927367406219265",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7521927367406219265/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-10-30",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Faddom"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 137
         }
       ],
       "creator": "Alexis",
@@ -2464,8 +2952,8 @@
       "thumbnail": "/thumbnails/instagram-DfHtl4pRJYd.jpg",
       "publishDate": "2026-10-30",
       "shootDate": "2026-10-19",
-      "views": 12997,
-      "likes": 241
+      "views": 15801,
+      "likes": 516
     },
     {
       "videoId": "video-0166",
@@ -2654,6 +3142,42 @@
           "thumbnail": "/thumbnails/instagram-DfADon_xBxt.jpg",
           "views": 13534,
           "likes": 326
+        },
+        {
+          "videoId": "video-0163",
+          "postId": "tiktok-7701353480455261471",
+          "url": "https://www.tiktok.com/@digital.byte/video/7701353480455261471",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-10-27",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "NinjaOne"
+          ],
+          "thumbnail": null,
+          "views": 3378,
+          "likes": 228
+        },
+        {
+          "videoId": "video-0163",
+          "postId": "linkedin-7520851379847020544",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7520851379847020544/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-10-27",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "NinjaOne"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 133
         }
       ],
       "creator": "Alexis",
@@ -2666,8 +3190,8 @@
       "thumbnail": "/thumbnails/instagram-DfADon_xBxt.jpg",
       "publishDate": "2026-10-27",
       "shootDate": "2026-10-19",
-      "views": 13534,
-      "likes": 326
+      "views": 16912,
+      "likes": 687
     },
     {
       "videoId": "video-0167",
@@ -2795,8 +3319,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/tiktok-7699559536578907405.jpg",
-          "views": 49700,
-          "likes": 3838
+          "views": 55500,
+          "likes": 4404
         },
         {
           "videoId": "video-0123",
@@ -2823,8 +3347,8 @@
       "thumbnail": "/thumbnails/instagram-DcTnCKVRzSU.jpg",
       "publishDate": "2026-10-22",
       "shootDate": "2026-08-10",
-      "views": 617387,
-      "likes": 20533
+      "views": 623187,
+      "likes": 21099
     },
     {
       "videoId": "video-0197",
@@ -3079,45 +3603,6 @@
       "likes": 6344
     },
     {
-      "videoId": "video-0192",
-      "posts": [
-        {
-          "videoId": "video-0192",
-          "postId": "instagram-Df2XWR7hFBU",
-          "url": "https://www.instagram.com/reel/Df2XWR7hFBU",
-          "platform": "instagram",
-          "creator": "Alexis",
-          "shootDate": "2026-10-19",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Cisco",
-            "Megaport",
-            "NinjaOne"
-          ],
-          "thumbnail": "/thumbnails/instagram-Df2XWR7hFBU.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Alexis",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [
-        "Cisco",
-        "Megaport",
-        "NinjaOne"
-      ],
-      "thumbnail": "/thumbnails/instagram-Df2XWR7hFBU.jpg",
-      "publishDate": "2026-10-19",
-      "shootDate": "2026-10-19",
-      "views": null,
-      "likes": null
-    },
-    {
       "videoId": "video-0155",
       "posts": [
         {
@@ -3200,6 +3685,60 @@
           "thumbnail": "/thumbnails/instagram-DeiFK4KjFPq.jpg",
           "views": 607,
           "likes": 19
+        },
+        {
+          "videoId": "video-0138",
+          "postId": "tiktok-7697029132433018126",
+          "url": "https://www.tiktok.com/@megaport.hq/video/7697029132433018126",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 167,
+          "likes": 1
+        },
+        {
+          "videoId": "video-0138",
+          "postId": "youtube-UXvONj9HKYI",
+          "url": "https://www.youtube.com/shorts/UXvONj9HKYI",
+          "platform": "youtube",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-15",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 102,
+          "likes": null
+        },
+        {
+          "videoId": "video-0138",
+          "postId": "linkedin-7516630396965539841",
+          "url": "https://www.linkedin.com/posts/weve-closed-23-billion-in-new-contracts-ugcPost-7516630396965539841-N43N",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-12-15",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 71
         }
       ],
       "creator": "Alexis",
@@ -3212,8 +3751,8 @@
       "thumbnail": "/thumbnails/instagram-DeiFK4KjFPq.jpg",
       "publishDate": "2026-10-15",
       "shootDate": "2026-09-07",
-      "views": 607,
-      "likes": 19
+      "views": 876,
+      "likes": 91
     },
     {
       "videoId": "video-0154",
@@ -3446,6 +3985,22 @@
           "thumbnail": null,
           "views": null,
           "likes": 45
+        },
+        {
+          "videoId": "video-0153",
+          "postId": "linkedin-7535892760621498368",
+          "url": "https://www.linkedin.com/posts/varunr96_behind-every-wrapped-is-a-ramesh-ugcPost-7535892760621498368-_DU9",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-09",
+          "publishDate": "2026-12-07",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": 45
         }
       ],
       "creator": "Varun Rana",
@@ -3457,7 +4012,7 @@
       "publishDate": "2026-10-09",
       "shootDate": "2026-10-09",
       "views": 506677,
-      "likes": 20430
+      "likes": 20475
     },
     {
       "videoId": "video-0139",
@@ -3576,8 +4131,8 @@
             "ChatGPT"
           ],
           "thumbnail": "/thumbnails/tiktok-7694309026661715213.jpg",
-          "views": 92200,
-          "likes": 4587
+          "views": 97800,
+          "likes": 4908
         }
       ],
       "creator": "Alberta.Tech",
@@ -3590,8 +4145,8 @@
       "thumbnail": "/thumbnails/instagram-DePLL6ERpla.jpg",
       "publishDate": "2026-10-08",
       "shootDate": "2026-10-01",
-      "views": 1578998,
-      "likes": 35222
+      "views": 1584598,
+      "likes": 35543
     },
     {
       "videoId": "video-0137",
@@ -3613,6 +4168,60 @@
           "thumbnail": "/thumbnails/instagram-DeNW9AgAJ07.jpg",
           "views": 551,
           "likes": 32
+        },
+        {
+          "videoId": "video-0137",
+          "postId": "tiktok-7694077394193222925",
+          "url": "https://www.tiktok.com/@megaport.hq/video/7694077394193222925",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 128,
+          "likes": 3
+        },
+        {
+          "videoId": "video-0137",
+          "postId": "youtube-BM8zGPbBfjQ",
+          "url": "https://www.youtube.com/shorts/BM8zGPbBfjQ",
+          "platform": "youtube",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-07",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 96,
+          "likes": 2
+        },
+        {
+          "videoId": "video-0137",
+          "postId": "linkedin-7513711644615630848",
+          "url": "https://www.linkedin.com/posts/compute-network-and-storage-who-said-they-ugcPost-7513711644615630848-grfc",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-07",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 31
         }
       ],
       "creator": "Alexis",
@@ -3625,8 +4234,8 @@
       "thumbnail": "/thumbnails/instagram-DeNW9AgAJ07.jpg",
       "publishDate": "2026-10-07",
       "shootDate": "2026-09-07",
-      "views": 551,
-      "likes": 32
+      "views": 775,
+      "likes": 68
     },
     {
       "videoId": "video-0147",
@@ -3756,6 +4365,96 @@
           "thumbnail": "/thumbnails/instagram-DeCJL7WvIDL.jpg",
           "views": 12498,
           "likes": 259
+        },
+        {
+          "videoId": "video-0135",
+          "postId": "facebook-935003179300405",
+          "url": "https://www.facebook.com/reel/935003179300405",
+          "platform": "other",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 4800,
+          "likes": 97
+        },
+        {
+          "videoId": "video-0135",
+          "postId": "tiktok-7692276873283325214",
+          "url": "https://www.tiktok.com/@digital.byte/video/7692276873283325214",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-03",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 3457,
+          "likes": 223
+        },
+        {
+          "videoId": "video-0135",
+          "postId": "youtube-VZ-0LGWAPnM",
+          "url": "https://www.youtube.com/shorts/VZ-0LGWAPnM",
+          "platform": "youtube",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-11-29",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 456,
+          "likes": 10
+        },
+        {
+          "videoId": "video-0135",
+          "postId": "youtube-1idhtA74or0",
+          "url": "https://www.youtube.com/shorts/1idhtA74or0",
+          "platform": "youtube",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-05",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 305,
+          "likes": 3
+        },
+        {
+          "videoId": "video-0135",
+          "postId": "linkedin-7512138150706688000",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7512138150706688000/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-02",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 117
         }
       ],
       "creator": "Alexis",
@@ -3768,8 +4467,8 @@
       "thumbnail": "/thumbnails/instagram-DeCJL7WvIDL.jpg",
       "publishDate": "2026-10-03",
       "shootDate": "2026-09-07",
-      "views": 12498,
-      "likes": 259
+      "views": 21516,
+      "likes": 709
     },
     {
       "videoId": "video-0145",
@@ -3846,6 +4545,38 @@
           "thumbnail": "/thumbnails/instagram-Dd1QrwVxfn2.jpg",
           "views": 23695,
           "likes": 455
+        },
+        {
+          "videoId": "video-0148",
+          "postId": "tiktok-7690573567523654942",
+          "url": "https://www.tiktok.com/@digital.byte/video/7690573567523654942",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-09-21",
+          "publishDate": "2026-09-28",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 6314,
+          "likes": 302
+        },
+        {
+          "videoId": "video-0148",
+          "postId": "linkedin-7510324863597817856",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7510324863597817856/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-09-21",
+          "publishDate": "2026-09-28",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": 180
         }
       ],
       "creator": "Alexis",
@@ -3856,8 +4587,8 @@
       "thumbnail": "/thumbnails/instagram-Dd1QrwVxfn2.jpg",
       "publishDate": "2026-09-28",
       "shootDate": "2026-09-21",
-      "views": 23695,
-      "likes": 455
+      "views": 30009,
+      "likes": 937
     },
     {
       "videoId": "video-0136",
@@ -3879,6 +4610,42 @@
           "thumbnail": "/thumbnails/instagram-Ddwek0SRlWc.jpg",
           "views": 13186,
           "likes": 256
+        },
+        {
+          "videoId": "video-0136",
+          "postId": "tiktok-7689885100221173006",
+          "url": "https://www.tiktok.com/@digital.byte/video/7689885100221173006",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-09-26",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Okta"
+          ],
+          "thumbnail": null,
+          "views": 2657,
+          "likes": 141
+        },
+        {
+          "videoId": "video-0136",
+          "postId": "linkedin-7509651756398809088",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7509651756398809088/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-09-26",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Okta"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 104
         }
       ],
       "creator": "Alexis",
@@ -3891,8 +4658,100 @@
       "thumbnail": "/thumbnails/instagram-Ddwek0SRlWc.jpg",
       "publishDate": "2026-09-26",
       "shootDate": "2026-09-07",
-      "views": 13186,
-      "likes": 256
+      "views": 15843,
+      "likes": 501
+    },
+    {
+      "videoId": "video-0231",
+      "posts": [
+        {
+          "videoId": "video-0231",
+          "postId": "youtube-RcatpttYa-I",
+          "url": "https://www.youtube.com/shorts/RcatpttYa-I",
+          "platform": "youtube",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-09-26",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 1100,
+          "likes": 18
+        },
+        {
+          "videoId": "video-0231",
+          "postId": "instagram-DdruCGWum4Q",
+          "url": "https://www.instagram.com/reel/DdruCGWum4Q/",
+          "platform": "instagram",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-09-24",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": "/thumbnails/instagram-DdruCGWum4Q.jpg",
+          "views": 560,
+          "likes": 18
+        },
+        {
+          "videoId": "video-0231",
+          "postId": "tiktok-7689830387710758157",
+          "url": "https://www.tiktok.com/@megaport.hq/video/7689830387710758157",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Alexis"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 146,
+          "likes": 1
+        },
+        {
+          "videoId": "video-0231",
+          "postId": "linkedin-7508983639582343168",
+          "url": "https://www.linkedin.com/posts/object-file-block-flash-nvme-storage-ugcPost-7508983639582343168-ZsUG",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-09-24",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 93
+        }
+      ],
+      "creator": "Alexis",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Megaport"
+      ],
+      "thumbnail": "/thumbnails/instagram-DdruCGWum4Q.jpg",
+      "publishDate": "2026-09-26",
+      "shootDate": "2026-09-07",
+      "views": 1806,
+      "likes": 130
     },
     {
       "videoId": "video-0144",
@@ -3972,6 +4831,24 @@
           "videoId": "video-0133",
           "postId": "linkedin-esZrFB9k",
           "url": "https://lnkd.in/p/esZrFB9k",
+          "platform": "linkedin",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-09-06",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Twilio"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0133",
+          "postId": "linkedin-7508205920280174593",
+          "url": "https://www.linkedin.com/posts/alberta1_twiliopartner-ugcPost-7508205920280174593-3Yww",
           "platform": "linkedin",
           "creator": "Alberta.Tech",
           "shootDate": "2026-09-06",
@@ -4391,6 +5268,42 @@
           "thumbnail": "/thumbnails/instagram-DdTyHB0R-c8.jpg",
           "views": 11781,
           "likes": 275
+        },
+        {
+          "videoId": "video-0134",
+          "postId": "tiktok-7685749322457091342",
+          "url": "https://www.tiktok.com/@digital.byte/video/7685749322457091342",
+          "platform": "tiktok",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-09-15",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Okta"
+          ],
+          "thumbnail": null,
+          "views": 2336,
+          "likes": 128
+        },
+        {
+          "videoId": "video-0134",
+          "postId": "linkedin-7505612783640530944",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7505612783640530944/",
+          "platform": "linkedin",
+          "creator": "Alexis",
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-09-15",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Okta"
+          ],
+          "thumbnail": null,
+          "views": null,
+          "likes": 141
         }
       ],
       "creator": "Alexis",
@@ -4403,8 +5316,8 @@
       "thumbnail": "/thumbnails/instagram-DdTyHB0R-c8.jpg",
       "publishDate": "2026-09-15",
       "shootDate": "2026-09-07",
-      "views": 11781,
-      "likes": 275
+      "views": 14117,
+      "likes": 544
     },
     {
       "videoId": "video-0184",
@@ -4929,6 +5842,22 @@
           "videoId": "video-0114",
           "postId": "linkedin-e8ayy4h6",
           "url": "https://lnkd.in/p/e8ayy4h6",
+          "platform": "linkedin",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-08-05",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
+        },
+        {
+          "videoId": "video-0114",
+          "postId": "linkedin-7498133640799891456",
+          "url": "https://www.linkedin.com/posts/alberta1_last-week-i-almost-resigned-from-my-job-ugcPost-7498133640799891456-kIpv",
           "platform": "linkedin",
           "creator": "Alberta.Tech",
           "shootDate": "2026-08-05",
@@ -5858,6 +6787,22 @@
           "thumbnail": null,
           "views": null,
           "likes": null
+        },
+        {
+          "videoId": "video-0120",
+          "postId": "linkedin-7492976196708827136",
+          "url": "https://www.linkedin.com/posts/alberta1_what-if-an-ai-summary-was-longer-like-ugcPost-7492976196708827136-ClVp",
+          "platform": "linkedin",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-08-10",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -6247,6 +7192,22 @@
           "thumbnail": null,
           "views": null,
           "likes": null
+        },
+        {
+          "videoId": "video-0110",
+          "postId": "linkedin-7490480195133599744",
+          "url": "https://www.linkedin.com/posts/alberta1_today-i-tricked-my-ai-pilled-co-worker-into-ugcPost-7490480195133599744-WOtE",
+          "platform": "linkedin",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-07-24",
+          "publishDate": null,
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": null,
+          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -6499,6 +7460,10 @@
         }
       ],
       "creator": "Alberta.Tech",
+      "featuredCreators": [
+        "Alberta.Tech",
+        "Varun Rana"
+      ],
       "roles": [
         "videographer"
       ],
@@ -8095,7 +9060,7 @@
             "editor"
           ],
           "sponsors": [],
-          "thumbnail": "/thumbnails/linkedin-jeanlebouthillier-genai-nyc-datasecurity-ugcpost-7474829661005574144-l-2w.png",
+          "thumbnail": null,
           "views": null,
           "likes": 76
         }
@@ -8106,7 +9071,7 @@
         "editor"
       ],
       "sponsors": [],
-      "thumbnail": "/thumbnails/linkedin-jeanlebouthillier-genai-nyc-datasecurity-ugcpost-7474829661005574144-l-2w.png",
+      "thumbnail": null,
       "publishDate": "2026-06-03",
       "shootDate": "2026-06-03",
       "views": null,
@@ -10007,7 +10972,7 @@
             "videographer"
           ],
           "sponsors": [],
-          "thumbnail": null,
+          "thumbnail": "/thumbnails/instagram-DdErfjKCWNZ.jpg",
           "views": 66500,
           "likes": 1452
         },
