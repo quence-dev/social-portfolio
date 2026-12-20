@@ -11,9 +11,9 @@ test('recognizes TikTok uploads as TikTok', () => {
   assert.ok(tiktok.every((post) => post.platform === 'tiktok'));
 });
 
-test('recognizes LinkedIn short links', () => {
+test('recognizes LinkedIn links', () => {
   const posts = gallery.videos.flatMap((video) => video.posts);
-  const linkedin = posts.filter((post) => /^https?:\/\/lnkd\.in\//i.test(post.url));
+  const linkedin = posts.filter((post) => /^https?:\/\/(?:(?:www\.)?linkedin\.com|lnkd\.in)\//i.test(post.url));
   assert.ok(linkedin.length > 0);
   assert.ok(linkedin.every((post) => post.platform === 'linkedin'));
 });
