@@ -13,7 +13,7 @@ export function editorPeople([headers = [], ...rows] = []) {
   });
 }
 
-// Keep private fields off disk and send only what's needed to the local editor.
+// Limit private fields to what the local editor uses.
 export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = [], covers = new Map()) {
   const displayNames = new Map(profiles.map(p => [p.sourceName, p.name]));
   const name = value => displayNames.get(value) || value;
@@ -30,7 +30,8 @@ export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = [], c
     if (!source || video.posts.some(post =>
       localIds.has(post.postId) && localIds.get(post.postId) !== video.videoId)) return null;
     const { creator, shoot_date, roles, sponsors } = source;
-    return { creator, shoot_date, roles, sponsors };
+    return { creator, shoot_date, roles, sponsors,
+      ...(headers.includes('appearances') ? { appearances: source.appearances || '' } : {}) };
   }
   // Exclusions and unsynced uploads must still block duplicates.
   const uploads = new Map();

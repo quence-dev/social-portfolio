@@ -45,7 +45,7 @@ async function sheetsToken(local, write) {
   throw new Error('Google authentication failed. Check your service account key and network connection.');
 }
 
-export async function sheetsClient({ editor = false, write = false } = {}) {
+export async function sheetsSettings() {
   let local = {};
   try {
     local = parseEnv(await fs.readFile(path.join(root, '.env'), 'utf8'));
@@ -53,6 +53,11 @@ export async function sheetsClient({ editor = false, write = false } = {}) {
     if (error.code !== 'ENOENT') throw error;
   }
   const destination = process.env.GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID || local.GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID;
+  return { local, destination };
+}
+
+export async function sheetsClient({ editor = false, write = false } = {}) {
+  const { local, destination } = await sheetsSettings();
   if (write && (!editor || !destination)) throw new Error('Editor saves are disabled.');
   const spreadsheetId = (editor && destination) || process.env.GOOGLE_SHEETS_SPREADSHEET_ID || local.GOOGLE_SHEETS_SPREADSHEET_ID;
   if (!spreadsheetId) throw new Error('Set GOOGLE_SHEETS_SPREADSHEET_ID in .env or pass --input /path/to/posts.csv.');

@@ -154,7 +154,8 @@ test('editor contacts include unfeatured people and only expose names and distin
 test('copied cross-post rows keep freeform appearances separate from posting accounts', () => {
   const catalog = editorCatalog(gallery, profiles, csv, sheet);
   catalog.headers.push('appearances');
-  const row = prepareRow(catalog.videos[0], url, 'Anne, Jo', catalog, { appearances: 'Jo, Guest' });
+  catalog.videos[0].shared.appearances = 'Jo, Guest';
+  const row = prepareRow(catalog.videos[0], url, 'Anne, Jo', catalog);
   const cells = row.split('\t');
   assert.equal(cells[catalog.headers.indexOf('appearances')], 'Jo, Guest');
   assert.equal(cells[catalog.headers.indexOf('posting_creators')], 'Anne, Jo');

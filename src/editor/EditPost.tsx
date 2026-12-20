@@ -62,22 +62,6 @@ export default function EditPost({ catalog, original, onClose, onSaved }: Props)
               update('publish_date', event.target.value);
             }} /></label>
         </div>
-        <label>Roles
-          <select value={values.roles} onChange={event => {
-            update('roles', event.target.value);
-          }}>
-            <option value="videographer">Videographer</option>
-            <option value="editor">Editor</option>
-            <option value="videographer, editor">Videographer and editor</option>
-          </select>
-        </label>
-        <label>Sponsors<input value={values.sponsors} onChange={event => {
-          update('sponsors', event.target.value);
-        }} /></label>
-        <PeopleInput label="Appearances" people={catalog.people} value={values.appearances}
-          onChange={value => {
-            update('appearances', value);
-          }} />
         <PeopleInput label="Posting creators" people={catalog.people} posting
           value={values.posting_creators} onChange={value => {
             update('posting_creators', value);

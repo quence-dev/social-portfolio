@@ -42,6 +42,7 @@ function postsTable(draft, catalog, sheets) {
   return table;
 }
 
+const videoFields = ['roles', 'sponsors', 'appearances'];
 const editable = ['include', 'roles', 'sponsors', 'shoot_date', 'publish_date',
   'appearances', 'posting_creators', 'likes', 'views'];
 
@@ -61,16 +62,20 @@ export function editRows([headers, ...rows]) {
 
 export function buildEdit(draft, catalog, sheets) {
   const table = postsTable(draft, catalog, sheets);
-  const matches = catalog.editRows.filter(row => row.postId === draft.original?.postId);
-  const [row] = matches;
-  if (matches.length !== 1 || row.index >= table.range.endRowIndex ||
-      JSON.stringify(row) !== JSON.stringify(draft.original)) {
-    throw new SaveError('This upload changed or moved. Refresh and review it before saving.');
+  const group = Array.isArray(draft.original);
+  const originals = group ? draft.original : [draft.original];
+  const matches = catalog.editRows.filter(row => group
+    ? row.videoId === originals[0]?.videoId : row.postId === originals[0]?.postId);
+  if (!matches.length || (!group && matches.length !== 1) ||
+      matches.some(row => row.index >= table.range.endRowIndex) ||
+      JSON.stringify(matches) !== JSON.stringify(originals)) {
+    throw new SaveError('Uploads changed or moved. Refresh and review before saving.');
   }
   const requests = [];
   for (const [key, raw] of Object.entries(draft.changes)) {
     const columnIndex = catalog.headers.indexOf(key);
-    if (!editable.includes(key) || columnIndex < 0 || typeof raw !== 'string') {
+    if (!editable.includes(key) || videoFields.includes(key) !== group ||
+        columnIndex < 0 || typeof raw !== 'string') {
       throw new SaveError('Unsupported field.');
     }
     let value = raw.trim();
@@ -83,10 +88,13 @@ export function buildEdit(draft, catalog, sheets) {
       if (value === null) throw new SaveError('Enter whole counts or leave them blank.');
     }
     const entry = value ? { userEnteredValue: cell(key, value) } : {};
-    requests.push({ updateCells: {
-      start: { sheetId: table.range.sheetId ?? 0, rowIndex: row.index, columnIndex },
-      fields: 'userEnteredValue', rows: [{ values: [entry] }],
-    } });
+    for (const row of matches) {
+      if (row.values[key] === value) continue;
+      requests.push({ updateCells: {
+        start: { sheetId: table.range.sheetId ?? 0, rowIndex: row.index, columnIndex },
+        fields: 'userEnteredValue', rows: [{ values: [entry] }],
+      } });
+    }
   }
   if (!requests.length) throw new SaveError('No changes to save.');
   return { requests };
@@ -94,9 +102,10 @@ export function buildEdit(draft, catalog, sheets) {
 
 export function buildAppend(draft, catalog, sheets) {
   const { headers, uploads } = catalog;
-  const { videoId, shootId, url, posters, likes, views, roles, sponsors, appearances } = draft;
+  const { videoId, shootId, url, posters, likes, views, roles, sponsors, appearances = '' } = draft;
+  const { publishDate = '' } = draft;
   const table = postsTable(draft, catalog, sheets);
-  if (![url, posters, likes, views, roles, sponsors, appearances].every(v => typeof v === 'string')) {
+  if (![url, posters, likes, views, publishDate, roles, sponsors, appearances].every(v => typeof v === 'string')) {
     throw new SaveError('Incomplete draft.');
   }
   if (findDuplicate(url, uploads)) throw new SaveError('Upload already exists. Refresh to check Posts.');
@@ -114,7 +123,7 @@ export function buildAppend(draft, catalog, sheets) {
   if (!target?.shared || JSON.stringify(target.shared) !== JSON.stringify(draft.shared)) {
     throw new SaveError('Video details changed. Refresh before saving.');
   }
-  const values = prepareValues(target, url, posters, catalog, { likes, views, appearances });
+  const values = prepareValues(target, url, posters, catalog, { likes, views, publishDate });
   if (!values) throw new SaveError('Check the URL, metrics and Posts columns.');
   const cells = headers.map(key => Object.hasOwn(values, key) && values[key]
     ? { userEnteredValue: cell(key, values[key]) } : {});
@@ -126,6 +135,7 @@ export function buildAppend(draft, catalog, sheets) {
 
 async function tableMetadata(client) {
   const metadata = await client.request('?fields=sheets(properties(title),tables(tableId,range,columnProperties(columnName)))');
+  if (metadata.status === 429 || metadata.status >= 500) throw new Error('Sheets unavailable.');
   if (!metadata.ok) throw new SaveError('Cannot read the Posts table. Check sharing.');
   return metadata.json();
 }
@@ -145,15 +155,19 @@ export async function savePost(draft, client, load, timings = {}) {
   }
   timings.write = Math.round(performance.now() - ready);
   if (result?.ok) return;
+  if (result?.status === 429) throw new Error('Sheets rate limit reached.');
   if (result?.status === 403) throw new SaveError('Check Editor access and protected ranges on Posts.');
   if (result?.status === 400) throw new SaveError('Sheets rejected the row. Check column types and dropdown values.');
   try {
     timings.verification = true;
     const fresh = await load(client);
     if (draft.original) {
-      const row = fresh.editRows.find(item => item.postId === draft.original.postId);
-      if (row && Object.entries(draft.changes).every(([key, value]) =>
-        ['views', 'likes'].includes(key) ? metric(row.values[key]) === metric(value) : row.values[key] === value)) return;
+      const originals = Array.isArray(draft.original) ? draft.original : [draft.original];
+      if (originals.every(original => {
+        const row = fresh.editRows.find(item => item.postId === original.postId);
+        return row?.videoId === original.videoId && Object.entries(draft.changes).every(([key, value]) =>
+          ['views', 'likes'].includes(key) ? metric(row.values[key]) === metric(value) : row.values[key] === value.trim());
+      })) return;
     }
     const match = !draft.original && findDuplicate(draft.url, fresh.uploads);
     if (match?.videoId === draft.videoId && match.url === cleanPostUrl(draft.url)) return;

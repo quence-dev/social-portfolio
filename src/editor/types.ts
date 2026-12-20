@@ -15,7 +15,7 @@ export interface EditorPost {
 export interface EditorVideo {
   videoId: string;
   creator: string;
-  shared: Record<'creator' | 'shoot_date' | 'roles' | 'sponsors', string> | null;
+  shared: Record<'creator' | 'shoot_date' | 'roles' | 'sponsors', string> & { appearances?: string } | null;
   originalUpload: string | null;
   shootDate: string | null;
   thumbnail: string | null;
@@ -44,6 +44,8 @@ export interface Person {
 export interface Catalog {
   people: Person[];
   destination?: string;
+  offline?: boolean;
+  pending?: { id: string; label: string; error?: string; details: Record<string, string> }[];
   editRows?: EditablePost[];
   shoots: Shoot[];
   videos: EditorVideo[];

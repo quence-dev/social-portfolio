@@ -8,6 +8,7 @@ import PlatformIcon from './PlatformIcon';
 import useEditorDialog from './useEditorDialog';
 import { SaveProgress, useSheetSave } from './useSheetSave';
 import PeopleInput, { normalizeNames } from './PeopleInput';
+import VideoDetails from './VideoDetails';
 import EditPost from './EditPost';
 import Gallery from './Gallery';
 import Shoots from './Shoots';
@@ -94,7 +95,6 @@ function UploadRow({ post, edit }: { post: EditorPost; edit?: () => void }) {
 }
 
 interface PreviewProps {
-  onReconnect: (live: Catalog) => void;
   onEdit: (row: EditablePost) => void;
   video?: EditorVideo;
   shoot?: Shoot;
@@ -117,31 +117,16 @@ function Preview(props: PreviewProps) {
   const [appearances, setAppearances] = useState(
     () => normalizeNames([shoot?.who, shoot?.actors].filter(Boolean).join(', '), catalog.people),
   );
+  const [publishDate, setPublishDate] = useState('');
   const [likes, setLikes] = useState('');
   const [views, setViews] = useState('');
   const invalid = metric(likes) === null || metric(views) === null;
   const offline = catalog.headers.length === 0;
-  const missing = (['likes', 'views'] as const).filter(field =>
-    !offline && { likes, views }[field].trim() && !catalog.headers.includes(field));
-  const [reconnecting, setReconnecting] = useState(false);
-  const [connectionError, setConnectionError] = useState('');
-
-  async function reconnect() {
-    setReconnecting(true);
-    setConnectionError('');
-    try {
-      const live = await loadCatalog('/catalog?live');
-      if (!live.videos.some(item => item.videoId === video?.videoId)) {
-        setConnectionError('This video is missing or excluded in Posts. Check Sheets and retry.');
-        return;
-      }
-      props.onReconnect(live);
-    } catch {
-      setConnectionError('Still unable to reach Sheets. Your draft is here. Try again shortly.');
-    } finally {
-      setReconnecting(false);
-    }
-  }
+  const optional = { likes, views, publish_date: publishDate };
+  const missing = Object.entries(optional)
+    .filter(([field, value]) => !offline && value.trim() && !catalog.headers.includes(field))
+    .map(([field]) => field);
+  const [editingVideo, setEditingVideo] = useState(false);
   const target = shoot ? {
     videoId: nextVideoId(catalog.uploads),
     shared: {
@@ -151,14 +136,15 @@ function Preview(props: PreviewProps) {
   const caption = video?.posts.find(post => post.caption)?.caption;
   const parsed = parsePostUrl(url);
   const match = findDuplicate(url, catalog.uploads);
-  const row = target && prepareRow(target, url, posters, catalog, { likes, views, appearances });
+  const row = target && prepareRow(target, url, posters, catalog, { likes, views, publishDate });
 
-  const { saving, error, submit } = useSheetSave(catalog, onSaved);
+  const sheetSave = useSheetSave(catalog, onSaved);
+  const { saving, error, submit } = sheetSave;
   function save() {
     if (!target || !parsed || !row) return;
     void submit({
       videoId: target.videoId, shared: target.shared, shootId: shoot?.id,
-      url, posters, likes, views, roles, sponsors, appearances,
+      url, posters, likes, views, publishDate, roles, sponsors, appearances,
     }, `Added ${parsed.postId} to ${target.videoId}`);
   }
 
@@ -200,25 +186,28 @@ function Preview(props: PreviewProps) {
             <small>{video.videoId}</small>
             <small>Shoot date · {video.shootDate ?? 'Unknown'}</small>
             <small>Original upload · {video.originalUpload ?? 'Unknown'}</small>
-            <p>{[...video.roles, ...video.sponsors].join(' · ')}</p>
           </div>
         </div>
         {caption && <p className="caption">{caption}</p>}
-        <ul className="uploads" aria-label="Uploads">
-          {video.posts.map(post => {
-            const row = catalog.editRows?.find(item => item.postId === post.postId);
-            return <UploadRow key={post.postId} post={post}
-              edit={row && !saving ? () => {
-                onEdit(row);
-              } : undefined} />;
-          })}
-        </ul>
-        <button type="button" className="add-upload" disabled={saving} aria-expanded={showForm}
-          aria-controls="upload-form" onClick={() => {
-            setShowForm(!showForm);
-          }}>
-          {showForm ? '− Hide' : '+ Add'}
-        </button>
+        <VideoDetails video={video} catalog={catalog} save={sheetSave} editing={editingVideo}
+          onEdit={showForm ? undefined : setEditingVideo} />
+        {!editingVideo && <>
+          <ul className="uploads" aria-label="Uploads">
+            {video.posts.map(post => {
+              const row = catalog.editRows?.find(item => item.postId === post.postId);
+              return <UploadRow key={post.postId} post={post}
+                edit={row && !saving ? () => {
+                  onEdit(row);
+                } : undefined} />;
+            })}
+          </ul>
+          <button type="button" className="add-upload" disabled={saving} aria-expanded={showForm}
+            aria-controls="upload-form" onClick={() => {
+              setShowForm(!showForm);
+            }}>
+            {showForm ? '− Hide' : '+ Add'}
+          </button>
+        </>}
       </>}
       <fieldset id="upload-form" disabled={saving} hidden={!showForm}>
         <label>
@@ -254,10 +243,16 @@ function Preview(props: PreviewProps) {
               }} />
             </label>
           </>}
-          <PeopleInput label="Appearances" people={catalog.people}
-            value={appearances} onChange={setAppearances} />
+          {shoot && <PeopleInput label="Appearances" people={catalog.people}
+            value={appearances} onChange={setAppearances} />}
           <PeopleInput label="Posting creators (optional)" people={catalog.people}
             value={posters} onChange={setPosters} posting />
+          <label>
+            Publish date (optional)
+            <input type="date" value={publishDate} onChange={event => {
+              setPublishDate(event.target.value);
+            }} />
+          </label>
           <div className="count-fields">
             <label>
               Likes (optional)
@@ -277,27 +272,22 @@ function Preview(props: PreviewProps) {
           {invalid && <small role="alert" className="warning">
             Use whole numbers, such as 12,345. Leave unknown counts blank.
           </small>}
-          {offline && <div>
-            <small role="status" className="warning">
-              {connectionError || 'Viewing local data. Reconnect to Google Sheets to save this draft.'}
-            </small>
-            <button type="button" className="copy" disabled={reconnecting} onClick={() => {
-              void reconnect();
-            }}>{reconnecting ? 'Connecting…' : 'Reconnect to Google Sheets'}</button>
-          </div>}
+          {offline && <small role="status" className="warning">
+            Connect to Sheets once to enable offline saves for this workbook.
+          </small>}
           {!invalid && missing.length > 0 && <small role="alert" className="warning">
             Missing Posts {missing.length === 1 ? 'column' : 'columns'} ({missing.join(', ')}).
           </small>}
           {row ? <>
             <small>
-              {video && <>Copies {video.shared?.creator}, shoot date, roles and sponsors. </>}
-              Include is checked. Publish date stays blank.
+              {video && <>Copies the shared details from {video.videoId}. </>}
+              Include is checked.
               {shoot && ' This ID is not reserved.'}
               {catalog.destination && !copied &&
-                <> Saves directly to Posts in …{catalog.destination.slice(-6)}.</>}
+                <> Saves to Posts in …{catalog.destination.slice(-6)}.</>}
             </small>
             {catalog.destination && !copied && <button type="button" className="copy" onClick={save}>
-              {saving ? 'Saving to Google Sheets…' : 'Save to Google Sheets'}
+              {saving ? 'Saving…' : catalog.offline ? 'Queue for Google Sheets' : 'Save to Google Sheets'}
             </button>}
             {saving && <SaveProgress />}
             {error && <p className="warning" role="alert">{error}</p>}
@@ -346,13 +336,13 @@ function Editor() {
   const video = catalog?.videos.find(item => item.videoId === selectedId);
 
   useEffect(() => {
-    if (status !== 'loading') return;
+    if (status !== 'loading' && status !== 'queued') return;
     let active = true;
-    void loadCatalog('/catalog?live').then(live => {
+    void loadCatalog(status === 'queued' ? '/catalog' : '/catalog?live').then(live => {
       if (!active) return;
       setCatalog(live);
       setNeedsRefresh(false);
-      setStatus('live');
+      setStatus(live.offline ? 'local' : 'live');
     }, () => {
       if (!active) return;
       void loadCatalog('/catalog').then(local => {
@@ -370,13 +360,51 @@ function Editor() {
     };
   }, [status]);
 
+  const loading = status === 'loading' || status === 'queued';
+
+  // Defer refresh while a dialog is open so retries never replace an active draft.
+  useEffect(() => {
+    if (!catalog?.pending?.length || loading || selectedId || shoot || editing) return;
+    const controller = new AbortController();
+    const timer = window.setInterval(() => {
+      void fetch('/queue', { headers: { 'X-Local-Editor': '1' }, signal: controller.signal })
+        .then(async response => {
+          if (!response.ok) return;
+          const pending: unknown = await response.json();
+          if (!controller.signal.aborted
+              && JSON.stringify(pending) !== JSON.stringify(catalog.pending)) {
+            setStatus('loading');
+          }
+        }).catch(() => {
+          // The editor server may be restarting. Keep pending saves visible.
+        });
+    }, 5000);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+    };
+  }, [catalog, loading, selectedId, shoot, editing]);
+
+  async function discard(id: string) {
+    try {
+      const response = await fetch('/posts', {
+        method: 'POST', headers: { 'X-Local-Editor': '1', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ confirmed: true, discard: id }),
+      });
+      if (!response.ok) throw new Error();
+      setStatus('loading');
+    } catch {
+      setNotice('Could not remove this draft. Refresh to check pending saves.');
+    }
+  }
+
   const excluded = catalog?.editRows?.filter(row => row.values.include === 'FALSE') ?? [];
-  function saved(message: string) {
+  function saved(message: string, queued = false) {
     setEditing(undefined);
     setSelectedId('');
     setShoot(undefined);
     setNotice(message);
-    setStatus('loading');
+    setStatus(queued ? 'queued' : 'loading');
   }
 
   return (
@@ -391,23 +419,37 @@ function Editor() {
       </nav>
       <div className="connection">
         <span role="status">
-          {status === 'loading' && 'Checking Google Sheets…'}
+          {loading && 'Checking Google Sheets…'}
           {status === 'live' && (catalog?.destination
             ? `Google Sheets · Posts …${catalog.destination.slice(-6)}` : 'Google Sheets · Read-only snapshot')}
-          {status === 'local' && 'Sheets unavailable · Checking local uploads only'}
+          {status === 'local' && (catalog?.destination
+            ? 'Offline · Using last Sheets snapshot · Saves will queue locally'
+            : 'Sheets unavailable · Checking local uploads only')}
           {status === 'error' && 'Local catalog unavailable. Run npm run import and retry.'}
         </span>
-        <button type="button" disabled={status === 'loading'}
+        <button type="button" disabled={loading}
           onClick={() => {
             setStatus('loading');
             setNotice('');
           }}>Refresh</button>
       </div>
+      {catalog?.pending?.map(item => <div className="connection" key={item.id}>
+        <details style={{ overflowWrap: 'anywhere' }}>
+          <summary>{item.label} · {item.error ?? 'Queued locally · Retrying automatically'}</summary>
+          {Object.entries(item.details).map(([field, value]) =>
+            <div key={field}>{field} · {value || '—'}</div>)}
+        </details>
+        <button type="button" onClick={() => {
+          if (window.confirm('Remove this local draft? This will not undo any Sheets write.')) {
+            void discard(item.id);
+          }
+        }}>Discard</button>
+      </div>)}
       {notice && <p role="status" className="save-notice">{notice}</p>}
       {needsRefresh && <p className="paste-note">
         Paste the row into Posts, then refresh before preparing another row.
       </p>}
-      <div hidden={section !== 'Posts'} inert={status === 'loading'}>
+      <div hidden={section !== 'Posts'} inert={loading}>
         {excluded.length > 0 && <details className="excluded">
           <summary>Excluded uploads ({excluded.length})</summary>
           {excluded.map(row => <button type="button" key={row.postId} onClick={() => {
@@ -416,12 +458,12 @@ function Editor() {
         </details>}
         {catalog && <Gallery videos={catalog.videos} onSelect={selectVideo} />}
       </div>
-      <div hidden={section !== 'Shoots'} inert={status === 'loading'}>
-        {catalog && status !== 'local'
+      <div hidden={section !== 'Shoots'} inert={loading}>
+        {catalog && (status !== 'local' || catalog.destination)
           ? <Shoots videos={catalog.videos} bookings={catalog.shoots}
               onSelect={selectVideo} onAdd={setShoot} />
           : <p className="paste-note">
-              {status === 'loading' ? 'Loading shoots…' : 'Refresh to load shoots from Sheets.'}
+              {loading ? 'Loading shoots…' : 'Refresh to load shoots from Sheets.'}
             </p>}
       </div>
       {catalog && editing && <EditPost original={editing} catalog={catalog} onSaved={saved}
@@ -430,11 +472,6 @@ function Editor() {
         }} />}
       {catalog && !editing && (video ?? shoot) && <Preview video={video} shoot={shoot}
         catalog={catalog} needsRefresh={needsRefresh} onEdit={setEditing} onSaved={saved}
-        onReconnect={live => {
-          setCatalog(live);
-          setStatus('live');
-          setNeedsRefresh(false);
-        }}
         onCopy={() => {
           setNeedsRefresh(true);
         }}

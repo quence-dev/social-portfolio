@@ -2,8 +2,9 @@ import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
-import { editRows, SaveError, savePost, serialize } from './editor-save.mjs';
-import { readSheet, sheetsClient } from './read-sheets.mjs';
+import { editRows, SaveError, savePost } from './editor-save.mjs';
+import { editorQueue } from './editor-queue.mjs';
+import { readSheet, sheetsClient, sheetsSettings } from './read-sheets.mjs';
 import { editorCatalog, editorPeople } from './editor-catalog.mjs';
 
 const root = resolve('src/editor');
@@ -33,16 +34,32 @@ async function catalog(client) {
   return data;
 }
 
-const save = serialize(async ({ draft, queued }) => {
+async function save(draft) {
   const start = performance.now();
   const client = await sheetsClient({ editor: true, write: true });
-  const timings = { queue: Math.round(start - queued), auth: Math.round(performance.now() - start) };
+  const timings = { auth: Math.round(performance.now() - start) };
   try {
     await savePost(draft, client, catalog, timings);
   } finally {
-    console.log('Sheets save timing (ms)', { ...timings, total: Math.round(performance.now() - queued) });
+    console.log('Sheets save timing (ms)', { ...timings, total: Math.round(performance.now() - start) });
   }
-});
+}
+
+const { destination } = await sheetsSettings();
+const queue = destination ? await editorQueue('.auth/editor', destination, save) : null;
+
+async function loadEditor(live) {
+  const client = live ? await sheetsClient({ editor: true }) : null;
+  const cached = !live && queue ? await queue.cached() : null;
+  const data = cached ?? await catalog(client);
+  if (live && data.destination !== (destination || undefined)) throw new SaveError('Workbook changed. Restart the editor.');
+  if (live && queue) await queue.cache(data);
+  const pending = queue?.list() ?? [];
+  for (const { url, postId, videoId } of pending) {
+    if (url) data.uploads.push({ url, postId, videoId });
+  }
+  return { ...data, pending, offline: !live };
+}
 
 async function readDraft(req) {
   let body = '';
@@ -66,7 +83,7 @@ const server = await createServer({
     fs: {
       allow: [root, resolve('node_modules'), resolve('scripts/editor-url.mjs')],
       deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',
-        '**/.git/**', 'google-sheets.json'],
+        '**/.git/**', '**/.auth/**', 'google-sheets.json'],
     },
     headers: { 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' },
   },
@@ -75,7 +92,7 @@ const server = await createServer({
     configureServer(vite) {
       vite.middlewares.use(async (req, res, next) => {
         const saving = req.url === '/posts';
-        if (!saving && req.url !== '/catalog' && req.url !== '/catalog?live') return next();
+        if (!saving && req.url !== '/queue' && req.url !== '/catalog' && req.url !== '/catalog?live') return next();
         res.setHeader('Cache-Control', 'no-store');
         if ((saving && (req.headers.origin !== `http://${address}` ||
             req.headers['content-type'] !== 'application/json')) ||
@@ -87,11 +104,16 @@ const server = await createServer({
         res.setHeader('Content-Type', 'application/json');
         try {
           if (saving) {
-            await save({ draft: await readDraft(req), queued: performance.now() });
-            return res.end('{"saved":true}');
+            if (!queue) throw new SaveError('Editor saves are disabled.');
+            const draft = await readDraft(req);
+            if (draft.discard) {
+              await queue.discard(draft.discard);
+              return res.end('{}');
+            }
+            return res.end(JSON.stringify(await queue.submit(draft)));
           }
-          const client = req.url === '/catalog?live' ? await sheetsClient({ editor: true }) : null;
-          res.end(JSON.stringify(await catalog(client)));
+          if (req.url === '/queue') return res.end(JSON.stringify(queue?.list() ?? []));
+          res.end(JSON.stringify(await loadEditor(req.url === '/catalog?live')));
         } catch (error) {
           res.statusCode = error instanceof SaveError ? 409 : 503;
           res.end(JSON.stringify({ error: error instanceof SaveError ? error.message : 'Check connection and Sheets access.' }));
@@ -102,3 +124,14 @@ const server = await createServer({
 });
 await server.listen();
 server.printUrls();
+
+async function retryPending() {
+  try {
+    if (queue?.list().some(item => !item.error)) await queue.retry();
+  } catch {
+    console.error('Could not process the local Sheets queue. Check .auth/editor permissions.');
+  } finally {
+    setTimeout(retryPending, 15000).unref();
+  }
+}
+void retryPending();
