@@ -1,9 +1,9 @@
 {
   "refreshedAt": null,
-  "postCount": 611,
+  "postCount": 609,
   "metricCoverage": {
-    "views": 512,
-    "likes": 524
+    "views": 510,
+    "likes": 522
   },
   "videos": [
     {
@@ -59,22 +59,6 @@
         },
         {
           "videoId": "video-0223",
-          "postId": "threads-DhBLukaB7ZR",
-          "url": "https://www.threads.com/@the_varunrana/post/DhBLukaB7ZR",
-          "platform": "threads",
-          "creator": "Varun Rana",
-          "shootDate": "2026-10-22",
-          "publishDate": null,
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 512,
-          "likes": 19
-        },
-        {
-          "videoId": "video-0223",
           "postId": "instagram-DhBLAVuOUaV",
           "url": "https://www.instagram.com/reel/DhBLAVuOUaV/",
           "platform": "instagram",
@@ -98,8 +82,8 @@
       "thumbnail": "/thumbnails/instagram-DhBLAVuOUaV.jpg",
       "publishDate": "2026-12-16",
       "shootDate": "2026-10-22",
-      "views": 113712,
-      "likes": 4545
+      "views": 113200,
+      "likes": 4526
     },
     {
       "videoId": "video-0224",
@@ -244,22 +228,6 @@
         },
         {
           "videoId": "video-0226",
-          "postId": "threads-DhGCFurl9jF",
-          "url": "https://www.threads.com/@the_varunrana/post/DhGCFurl9jF",
-          "platform": "threads",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-15",
-          "publishDate": "2026-12-18",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 494,
-          "likes": 22
-        },
-        {
-          "videoId": "video-0226",
           "postId": "linkedin-7539706951371407362",
           "url": "https://www.linkedin.com/posts/varunr96_bros-in-it-to-win-it-ugcPost-7539706951371407362-ZAZW",
           "platform": "linkedin",
@@ -283,8 +251,8 @@
       "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
       "publishDate": "2026-12-15",
       "shootDate": "2026-12-15",
-      "views": 333694,
-      "likes": 8644
+      "views": 333200,
+      "likes": 8622
     },
     {
       "videoId": "video-0217",
