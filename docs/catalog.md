@@ -88,11 +88,16 @@ Use dropdown chips or comma-separated names. Sync never copies shoot notes or ta
 After Sheets sync, use the existing locally installed `yt-dlp` to check public uploads. No account or API key is needed. Start small.
 
 ```sh
+# Inspect the queue offline, then try a small live preview
 npm run metrics:refresh -- --plan
 npm run metrics:refresh -- --missing --limit 5
 ```
 
 Review the printed changes. Run the exact `--apply` command printed at the end to apply the saved preview, then run `npm run import` and review the CSV and gallery diff. Previews live under ignored `.auth/`. Apply validates the updated catalog and stops if the source CSV has changed. It makes no network requests and never writes to Sheets. Applying one preview invalidates other previews of the old CSV.
+
+For a routine refresh, run `npm run metrics:refresh` without filters. To discard a preview, skip the apply step. If sync or another edit changes the CSV, generate a fresh preview. If a run reports failures, the saved preview can still contain successful lookups. Review and apply those first, then retry the failed IDs with `--post` after any rate limit has cleared. With no changes there is no apply command.
+
+After applying, check `git diff -- data/posts.csv` and `npm run metrics:refresh -- --missing --plan`. Review and commit the CSV and regenerated gallery together when ready to publish. Keep previews and history private. A blank publish date in Sheets preserves the local timestamp. The editor calendar can use the regenerated gallery date even when the individual Sheets edit field is blank.
 
 Each invocation selects due uploads. It installs no background job. Included YouTube, TikTok and X uploads support views, likes and missing publish timestamps. Instagram and Facebook are eligible only when missing a publish date. LinkedIn and Threads are skipped.
 

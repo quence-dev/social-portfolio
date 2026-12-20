@@ -34,7 +34,7 @@ Open [localhost:5173](http://localhost:5173/) or the address Vite prints. The co
 1. Follow the [Sheets setup guide](docs/catalog.md#syncing-posts-from-google-sheets) once. Stop the dev server with Ctrl+C before starting `npm run editor`. The [local editor](docs/catalog.md#local-cross-post-editor) shares port 5173 with the site.
 2. Add or edit uploads and wait for pending saves to reach Sheets. Run `npm run sheets:sync` to update the local catalog. Use `npm run posts:status` for a detailed list of missing covers, dates and metrics, or `npm run posts:status -- --gallery` for only videos with no usable gallery thumbnail.
 3. New uploads auto-download thumbnails when saved in the editor (if `yt-dlp` is installed), or run `npm run thumbnails:auto` ([details](docs/catalog.md#auto-downloading-thumbnails-yt-dlp)), then run `npm run import`. Stop the editor and run `npm run dev` to review the gallery.
-4. Optionally [preview public metrics and missing dates](docs/catalog.md#previewing-public-metrics) with `npm run metrics:refresh -- --plan` to see which uploads are due. Run `npm run metrics:refresh` to fetch them. After applying a preview, run `npm run import` again.
+4. Optionally [refresh public metrics and missing dates](docs/catalog.md#previewing-public-metrics) with `yt-dlp`. Run `npm run metrics:refresh -- --plan` to see what’s due. Run `npm run metrics:refresh` to fetch a preview. Review the changes, run the printed `--apply` command and rebuild the gallery with `npm run import`. This updates the local catalog only.
 5. Run the checks above. Review and commit the catalog, generated data, profiles and assets that changed. Push to `main` to publish.
 
 The [catalog guide](docs/catalog.md) also covers [offline saves](docs/catalog.md#offline-saves), [creator credits](docs/catalog.md#creator-profiles), [CSV imports](docs/catalog.md#append-only-csv-import) and [Instagram metrics](docs/catalog.md#importing-instagram-metrics).
@@ -44,7 +44,7 @@ The [catalog guide](docs/catalog.md) also covers [offline saves](docs/catalog.md
 ### Near term
 
 - Verify offline saves and recovery on a workbook copy.
-- Plan a local `npm run metrics:refresh` command for Instagram and TikTok via Apify and X via FxTwitter. Prioritize missing counts and recent uploads, estimate credit use before fetching, and keep the public gallery static. Leave LinkedIn manual and review YouTube’s aggregation rules before integrating it.
+- Verify full-catalog refreshes, reduce repeated lookups for hidden counts and investigate reliable Instagram and Facebook metrics. Both currently support date backfills only.
 - Continue matching cross-posts and reuploads, and review who published each upload and who appeared on camera.
 - Build an interactive creator collaboration graph. Select a connection to see shared videos, with each work counted once regardless of upload count.
 
