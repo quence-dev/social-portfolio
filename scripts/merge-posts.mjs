@@ -23,7 +23,7 @@ function urlKey(value) {
     const twitter = ['twitter.com', 'x.com', 'mobile.twitter.com', 'mobile.x.com'].includes(host)
       && url.pathname.match(/^\/(?:[^/]+|i\/web)\/status\/(\d+)(?:\/|$)/);
     if (twitter) return `twitter:${twitter[1]}`;
-    const threads = ['threads.net', 'threads.com'].includes(host) && url.pathname.match(/^\/@[^/]+\/post\/([^/]+)/);
+    const threads = ['threads.net', 'threads.com'].includes(host) && url.pathname.match(/^\/(?:@[^/]+\/post|t)\/([^/]+)/);
     if (threads) return `threads:${threads[1]}`;
     const facebook = ['facebook.com', 'm.facebook.com'].includes(host) && url.pathname.match(/^\/reel\/(\d+)(?:\/|$)/);
     if (facebook) return `facebook:${facebook[1]}`;

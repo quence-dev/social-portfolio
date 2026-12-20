@@ -1,4 +1,4 @@
-export type Platform = 'instagram' | 'youtube' | 'linkedin' | 'twitter' | 'tiktok' | 'facebook' | 'other';
+export type Platform = 'instagram' | 'youtube' | 'linkedin' | 'twitter' | 'tiktok' | 'facebook' | 'threads' | 'other';
 
 export interface Post {
   postId: string;

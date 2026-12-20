@@ -36,6 +36,7 @@ const platformNames: Record<Platform, string> = {
   twitter: 'X / Twitter',
   tiktok: 'TikTok',
   facebook: 'Facebook',
+  threads: 'Threads',
   other: 'Open post',
 };
 const focusableSelector = 'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
@@ -222,6 +223,37 @@ function TwitterEmbed({ url }: { url: string }) {
   return <div className="twitter-embed" ref={containerRef} />;
 }
 
+function ThreadsEmbed({ url }: { url: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return undefined;
+    const blockquote = document.createElement('blockquote');
+    blockquote.className = 'text-post-media';
+    blockquote.dataset.theme = 'dark';
+    blockquote.dataset.textPostPermalink = url;
+    blockquote.dataset.textPostVersion = '0';
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    link.textContent = 'View on Threads';
+    blockquote.appendChild(link);
+    container.appendChild(blockquote);
+
+    document.querySelector('script[data-threads-embed]')?.remove();
+    const script = document.createElement('script');
+    script.src = 'https://www.threads.com/embed.js';
+    script.async = true;
+    script.dataset.threadsEmbed = 'true';
+    document.head.appendChild(script);
+    return () => {
+      container.replaceChildren();
+    };
+  }, [url]);
+  return <div className="threads-embed" ref={containerRef} />;
+}
+
 function Embed({ post, hidden, discard }: {
   post: Post; hidden: boolean; discard: (id: string) => void;
 }) {
@@ -234,6 +266,7 @@ function Embed({ post, hidden, discard }: {
     return undefined;
   }, [loaded, discard, post.postId]);
   if (post.platform === 'twitter') return <TwitterEmbed url={post.url} />;
+  if (post.platform === 'threads') return <ThreadsEmbed url={post.url} />;
   let source = null;
   if (post.platform === 'instagram') source = instagramEmbed(post.url);
   if (post.platform === 'youtube') source = youtubeEmbed(post.url);

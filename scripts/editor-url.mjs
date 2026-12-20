@@ -7,7 +7,7 @@ const patterns = new Map([
   ['x.com', ['X', /^\/(?:[^/]+|i\/web)\/status\/(\d+)(?:\/(?:video|photo)\/\d+)?\/?$/i]],
   ['linkedin.com', ['LinkedIn', /(?:^|[-/:]|%3A)(?:ugcPost|activity)(?:[-:]|%3A)(\d+)(?:[-/]|$)/i]],
   ['lnkd.in', ['LinkedIn', /^\/p\/([\w-]+)\/?$/]],
-  ['threads.com', ['Threads', /^\/@[^/]+\/post\/([\w-]+)\/?$/i]],
+  ['threads.com', ['Threads', /^\/(?:@[^/]+\/post|t)\/([\w-]+)\/?$/i]],
   ['facebook.com', ['Facebook', /^\/reel\/(\d+)\/?$/i]],
 ]);
 patterns.set('twitter.com', patterns.get('x.com'));
