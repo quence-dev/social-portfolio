@@ -79,12 +79,12 @@ export default function VideoDetails({ video, catalog, save, editing, onEdit }: 
       <small>Changes apply to {original.length === 1 ? 'one upload' : `all ${String(original.length)} uploads`}
         {original.some(row => row.values.include !== 'TRUE') && ', including excluded uploads'}.</small>
       {error && <p className="warning" role="alert">{error}</p>}
-      <button className="copy" type="button" disabled={!changes.length} onClick={() => {
+      <button className="form-action" type="button" disabled={!changes.length} onClick={() => {
         const updates = Object.fromEntries(changes.map(key => [key, values[key]]));
         void submit({ original, changes: updates }, `Updated ${video.videoId}`);
       }}>{saving ? 'Saving to Google Sheets…' : 'Save video changes'}</button>
       {saving && <SaveProgress />}
-      <button className="copy secondary" type="button" onClick={() => {
+      <button className="form-action secondary" type="button" onClick={() => {
         clearError();
         onEdit?.(false);
       }}>Cancel</button>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cleanPostUrl, findDuplicate, parsePostUrl, prepareRow } from './editor-url.mjs';
+import { cleanPostUrl, findDuplicate, parsePostUrl } from './editor-url.mjs';
 
 test('matches the Sheets upload ID format and preserves case and large numeric IDs', () => {
   const cases = [
@@ -60,18 +60,4 @@ test('only cleans supported upload links and keeps YouTube watch IDs intact', ()
     'https://instagram.com/username?igsh=test', 'https://youtu.be.evil.test/id?x=1']) {
     assert.equal(cleanPostUrl(url), url);
   }
-  const catalog = { headers: ['video_id', 'post_id', 'url', 'include', 'posting_creators'], uploads: [] };
-  const row = prepareRow({ videoId: 'video-1', shared: {} }, watch, '', catalog);
-  assert.equal(row.split('\t')[2], clean);
-});
-
-test('copied uploads place an optional publish date in the matching Posts column', () => {
-  const video = { videoId: 'video-0001', shared: {} };
-  const catalog = { headers: ['video_id', 'publish_date', 'post_id', 'url', 'include', 'posting_creators'], uploads: [] };
-  const copy = publishDate => prepareRow(video, 'https://youtu.be/Ab_C', '', catalog, { publishDate });
-  assert.equal(copy('2026-11-03').split('\t')[1], '2026-11-03');
-  assert.equal(copy('').split('\t')[1], '');
-  catalog.headers.splice(1, 1);
-  assert.equal(copy('2026-11-03'), null);
-  assert.ok(copy(''));
 });

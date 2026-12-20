@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { editorCatalog, editorPeople } from './editor-catalog.mjs';
-import { findDuplicate, nextVideoId, prepareRow } from './editor-url.mjs';
+import { findDuplicate, nextVideoId, prepareValues } from './editor-url.mjs';
 
 const post = { postId: 'instagram-Ab_C', creator: 'Ann', url: 'https://instagram.com/reel/Ab_C' };
 const gallery = { videos: [{ videoId: 'video-0001', creator: 'Ann', posts: [post] }] };
@@ -18,12 +18,12 @@ const sheet = [
 ].join('\n');
 const url = 'https://instagram.com/p/ReUpload';
 
-test('offline preview keeps excluded uploads in duplicate checks and disables copying', () => {
+test('offline preview keeps excluded uploads in duplicate checks and blocks unverified saves', () => {
   const catalog = editorCatalog(gallery, profiles, csv);
   assert.equal(catalog.videos.length, 1);
   assert.equal(catalog.videos[0].creator, 'Anne');
   assert.equal(findDuplicate('https://youtube.com/shorts/hidden', catalog.uploads).videoId, 'video-0002');
-  assert.equal(prepareRow(catalog.videos[0], url, '', catalog), null);
+  assert.equal(prepareValues(catalog.videos[0], url, '', catalog), null);
 });
 
 test('live preview limits caption exposure and checks unsynced uploads', () => {
@@ -33,28 +33,16 @@ test('live preview limits caption exposure and checks unsynced uploads', () => {
   assert.doesNotMatch(JSON.stringify(catalog), /private/);
   assert.equal(video.originalUpload, '2026-12-15');
   assert.equal(catalog.videos[1].posts[0].caption, 'unpublished');
-  assert.equal(prepareRow(video, 'https://youtube.com/watch?v=new', '', catalog), null);
-  assert.equal(prepareRow(video, 'https://instagram.com/p/Ab_C', '', catalog), null);
-  assert.equal(prepareRow(video, 'https://example.org', '', catalog), null);
+  assert.equal(prepareValues(video, 'https://youtube.com/watch?v=new', '', catalog), null);
+  assert.equal(prepareValues(video, 'https://instagram.com/p/Ab_C', '', catalog), null);
+  assert.equal(prepareValues(video, 'https://example.org', '', catalog), null);
 });
 
-test('a reupload keeps shared fields in live header order and resets upload details', () => {
-  const catalog = editorCatalog(gallery, profiles, csv, sheet);
-  const [video] = catalog.videos;
-  assert.deepEqual(prepareRow(video, url, 'Ann, Jo', catalog).split('\t'), [
-    'video-0001', url, 'instagram-ReUpload', 'editor', 'Brand', 'Anne', '', 'TRUE',
-    '', '', '', 'Ann, Jo', '',
-  ]);
-  const safe = prepareRow(video, url, '=1+1\t\nmore', catalog);
-  assert.equal(safe.split('\t').length, catalog.headers.length);
-  assert.equal(safe.split('\t')[11], "'=1+1 more");
-});
-
-test('missing or ambiguous headers and mismatched video IDs prevent a row copy', () => {
+test('missing or ambiguous headers and mismatched video IDs prevent saving', () => {
   for (const data of [sheet.replace('roles', 'wrong'), sheet.replace('caption', 'roles'),
     sheet.replace('video-0001', 'video-0009')]) {
     const catalog = editorCatalog(gallery, profiles, csv, data);
-    assert.equal(prepareRow(catalog.videos[0], url, '', catalog), null);
+    assert.equal(prepareValues(catalog.videos[0], url, '', catalog), null);
   }
 });
 
@@ -98,28 +86,25 @@ test('new videos use the highest ID across local and live rows, including unfini
 test('optional upload metrics keep zero, normalize commas and prevent silent data loss', () => {
   const catalog = editorCatalog(gallery, profiles, csv, sheet);
   const [video] = catalog.videos;
-  assert.equal(prepareRow(video, url, '', catalog, { likes: '1' }), null);
+  assert.equal(prepareValues(video, url, '', catalog, { likes: '1' }), null);
   catalog.headers.push('likes', 'appearances');
   for (const value of ['-1', '1.5', '1,2', '12K', '=1+1']) {
-    assert.equal(prepareRow(video, url, '', catalog, { views: value }), null);
+    assert.equal(prepareValues(video, url, '', catalog, { views: value }), null);
   }
   const draft = { videoId: nextVideoId(catalog.uploads),
     shared: { ...video.shared, roles: 'videographer', appearances: 'Anne, Jo' } };
   for (const target of [video, draft]) {
-    const line = prepareRow(target, url, 'Anne', catalog, { likes: '0', views: '12,345' });
-    const fields = line.split('\t');
-    assert.equal(fields[0], target.videoId);
-    assert.equal(fields[catalog.headers.indexOf('views')], '12345');
-    assert.equal(fields[catalog.headers.indexOf('likes')], '0');
-    assert.equal(fields[catalog.headers.indexOf('appearances')], target.shared.appearances || '');
-    assert.equal(prepareRow(target, url, '', catalog, { views: ' ' }).split('\t')[catalog.headers.indexOf('views')], '');
+    const fields = prepareValues(target, url, 'Anne', catalog, { likes: '0', views: '12,345' });
+    assert.equal(fields.video_id, target.videoId);
+    assert.equal(fields.views, '12345');
+    assert.equal(fields.likes, '0');
+    assert.equal(fields.appearances, target.shared.appearances);
+    assert.equal(prepareValues(target, url, '', catalog, { views: ' ' }).views, undefined);
   }
 });
 
 test('new live video accepts immediate cross-posts, groups uploads and prefers Instagram covers', () => {
-  const newVideo = editorCatalog(gallery, profiles, csv, sheet).videos[1];
-  const row = prepareRow(newVideo, url, 'Jo', editorCatalog(gallery, profiles, csv, sheet));
-  const updated = sheet + '\n' + row.replaceAll('\t', ',');
+  const updated = sheet + '\nvideo-0003,' + url + ',instagram-ReUpload,editor,,Jo,,TRUE';
   const covers = new Map([['youtube-new', 'yt.jpg'], ['instagram-ReUpload', 'ig.jpg']]);
   const { videos } = editorCatalog(gallery, profiles, csv, updated, [], covers);
   assert.equal(videos.length, 2);
@@ -151,12 +136,11 @@ test('editor contacts include unfeatured people and only expose names and distin
   assert.deepEqual(editorPeople(), []);
 });
 
-test('copied cross-post rows keep freeform appearances separate from posting accounts', () => {
+test('cross-posts keep freeform appearances separate from posting accounts', () => {
   const catalog = editorCatalog(gallery, profiles, csv, sheet);
   catalog.headers.push('appearances');
   catalog.videos[0].shared.appearances = 'Jo, Guest';
-  const row = prepareRow(catalog.videos[0], url, 'Anne, Jo', catalog);
-  const cells = row.split('\t');
-  assert.equal(cells[catalog.headers.indexOf('appearances')], 'Jo, Guest');
-  assert.equal(cells[catalog.headers.indexOf('posting_creators')], 'Anne, Jo');
+  const row = prepareValues(catalog.videos[0], url, 'Anne, Jo', catalog);
+  assert.equal(row.appearances, 'Jo, Guest');
+  assert.equal(row.posting_creators, 'Anne, Jo');
 });

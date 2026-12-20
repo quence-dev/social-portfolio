@@ -80,7 +80,7 @@ export default function EditPost({ catalog, original, onClose, onSaved }: Props)
         {catalog.destination && <small>
           Saves directly to Posts in …{catalog.destination.slice(-6)}.
         </small>}
-        <button className="copy" type="button" disabled={!changes.length || invalid} onClick={save}>
+        <button className="form-action" type="button" disabled={!changes.length || invalid} onClick={save}>
           {saving ? 'Saving to Google Sheets…' : 'Save changes'}
         </button>
         {saving && <SaveProgress />}

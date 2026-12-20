@@ -88,13 +88,3 @@ export function prepareValues(video, url, posters, { headers, uploads }, options
   }
   return values;
 }
-
-export function prepareRow(video, url, posters, catalog, options) {
-  const values = prepareValues(video, url, posters, catalog, options);
-  if (!values) return null;
-  return catalog.headers.map(key => {
-    if (!Object.hasOwn(values, key)) return '';
-    const text = values[key].replace(/[\t\r\n]+/g, ' ').trim();
-    return /^[=+@"-]/.test(text) ? "'" + text : text;
-  }).join('\t');
-}

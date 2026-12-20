@@ -103,7 +103,7 @@ dialog p, dialog small {
 dialog .add-upload { display: block; margin: 8px auto 0; min-height: 44px; padding: 8px 16px; }
 
 dialog label { display: block; font-size: .9rem; margin-top: 18px; }
-dialog input, dialog select, dialog textarea, dialog .copy {
+dialog input, dialog select, dialog .form-action {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -115,16 +115,16 @@ dialog input, dialog select, dialog textarea, dialog .copy {
   color: var(--text);
   font: 1rem var(--font-sans);
 }
-dialog .copy { background: var(--accent); color: var(--bg); font-weight: bold; margin-top: 20px; }
+dialog .form-action { background: var(--accent); color: var(--bg); font-weight: bold; margin-top: 20px; }
 dialog .warning { color: #ffbe91; }
 :is(dialog, .connection) :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .count-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .count-fields label { min-width: 0; }
 .count-fields [aria-invalid=true] { border-color: #ffbe91; }
-.paste-note { color: var(--accent); text-align: center; padding: 0 16px; }
+.editor-note { color: var(--accent); text-align: center; padding: 0 16px; }
 
 fieldset#upload-form { min-width: 0; border: 0; margin: 0; padding: 0; }
-dialog .copy.secondary { background: transparent; color: inherit; }
+dialog .form-action.secondary { background: transparent; color: inherit; }
 
 .people-field { position: relative; }
 .people-chips {
@@ -188,7 +188,7 @@ dialog .people-chips input:focus-visible { outline: none; }
 .edit-fields { margin: 0; padding: 0; border: 0; min-width: 0; }
 .edit-fields .include { display: flex; align-items: center; gap: 10px; }
 .edit-fields .include input { width: 18px; min-height: 18px; margin: 0; accent-color: white; }
-.edit-fields .copy:disabled { opacity: .45; cursor: default; }
+.edit-fields .form-action:disabled { opacity: .45; cursor: default; }
 .excluded { max-width: 1440px; margin: auto; padding: 0 3vw; color: var(--muted); font-size: .88rem; }
 .excluded summary { cursor: pointer; }
 .excluded button {
