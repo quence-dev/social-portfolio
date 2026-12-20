@@ -1,9 +1,9 @@
 {
   "refreshedAt": null,
-  "postCount": 552,
+  "postCount": 557,
   "metricCoverage": {
-    "views": 441,
-    "likes": 461
+    "views": 446,
+    "likes": 465
   },
   "videos": [
     {
@@ -1043,6 +1043,27 @@
         },
         {
           "videoId": "video-0230",
+          "postId": "twitter-2124866945220514029",
+          "url": "https://x.com/megaportnetwork/status/2124866945220514029",
+          "platform": "twitter",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Megaport"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-11-23",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 147,
+          "likes": 2
+        },
+        {
+          "videoId": "video-0230",
           "postId": "tiktok-7711367516332821773",
           "url": "https://www.tiktok.com/@megaport.hq/video/7711367516332821773",
           "platform": "tiktok",
@@ -1094,8 +1115,8 @@
       "thumbnail": "/thumbnails/instagram-DgFjb7QBc3o.jpg",
       "publishDate": "2026-11-23",
       "shootDate": "2026-09-07",
-      "views": 8880,
-      "likes": 221
+      "views": 9027,
+      "likes": 223
     },
     {
       "videoId": "video-0211",
@@ -3706,6 +3727,27 @@
         },
         {
           "videoId": "video-0138",
+          "postId": "twitter-2110864782752645259",
+          "url": "https://x.com/megaportnetwork/status/2110864782752645259",
+          "platform": "twitter",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Megaport"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-15",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 110,
+          "likes": 3
+        },
+        {
+          "videoId": "video-0138",
           "postId": "youtube-UXvONj9HKYI",
           "url": "https://www.youtube.com/shorts/UXvONj9HKYI",
           "platform": "youtube",
@@ -3751,8 +3793,8 @@
       "thumbnail": "/thumbnails/instagram-DeiFK4KjFPq.jpg",
       "publishDate": "2026-10-15",
       "shootDate": "2026-09-07",
-      "views": 876,
-      "likes": 91
+      "views": 986,
+      "likes": 94
     },
     {
       "videoId": "video-0154",
@@ -4207,6 +4249,27 @@
         },
         {
           "videoId": "video-0137",
+          "postId": "twitter-2107931684247134446",
+          "url": "https://x.com/megaportnetwork/status/2107931684247134446",
+          "platform": "twitter",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Megaport"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-07",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 76,
+          "likes": 1
+        },
+        {
+          "videoId": "video-0137",
           "postId": "linkedin-7513711644615630848",
           "url": "https://www.linkedin.com/posts/compute-network-and-storage-who-said-they-ugcPost-7513711644615630848-grfc",
           "platform": "linkedin",
@@ -4234,8 +4297,8 @@
       "thumbnail": "/thumbnails/instagram-DeNW9AgAJ07.jpg",
       "publishDate": "2026-10-07",
       "shootDate": "2026-09-07",
-      "views": 775,
-      "likes": 68
+      "views": 851,
+      "likes": 69
     },
     {
       "videoId": "video-0147",
@@ -4440,6 +4503,27 @@
         },
         {
           "videoId": "video-0135",
+          "postId": "twitter-2107248573683298695",
+          "url": "https://x.com/megaportnetwork/status/2107248573683298695",
+          "platform": "twitter",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Megaport"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-10-05",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 141,
+          "likes": 3
+        },
+        {
+          "videoId": "video-0135",
           "postId": "linkedin-7512138150706688000",
           "url": "https://www.linkedin.com/feed/update/urn:li:activity:7512138150706688000/",
           "platform": "linkedin",
@@ -4467,8 +4551,8 @@
       "thumbnail": "/thumbnails/instagram-DeCJL7WvIDL.jpg",
       "publishDate": "2026-10-03",
       "shootDate": "2026-09-07",
-      "views": 21516,
-      "likes": 709
+      "views": 21657,
+      "likes": 712
     },
     {
       "videoId": "video-0145",
@@ -4702,6 +4786,27 @@
         },
         {
           "videoId": "video-0231",
+          "postId": "twitter-2103834586551558271",
+          "url": "https://x.com/megaportnetwork/status/2103834586551558271",
+          "platform": "twitter",
+          "creator": "Alexis",
+          "postingCreators": [
+            "Megaport"
+          ],
+          "shootDate": "2026-09-07",
+          "publishDate": "2026-09-26",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Megaport"
+          ],
+          "thumbnail": null,
+          "views": 199,
+          "likes": null
+        },
+        {
+          "videoId": "video-0231",
           "postId": "tiktok-7689830387710758157",
           "url": "https://www.tiktok.com/@megaport.hq/video/7689830387710758157",
           "platform": "tiktok",
@@ -4750,7 +4855,7 @@
       "thumbnail": "/thumbnails/instagram-DdruCGWum4Q.jpg",
       "publishDate": "2026-09-26",
       "shootDate": "2026-09-07",
-      "views": 1806,
+      "views": 2005,
       "likes": 130
     },
     {
@@ -9049,7 +9154,7 @@
       "posts": [
         {
           "videoId": "video-0075",
-          "postId": "linkedin-jeanlebouthillier-genai-nyc-datasecurity-ugcpost-7474829661005574144-l-2w",
+          "postId": "linkedin-7474829661005574144",
           "url": "https://www.linkedin.com/posts/jeanlebouthillier_genai-nyc-datasecurity-ugcPost-7474829661005574144-L_2W",
           "platform": "linkedin",
           "creator": "Supermomos",
@@ -9060,7 +9165,7 @@
             "editor"
           ],
           "sponsors": [],
-          "thumbnail": null,
+          "thumbnail": "/thumbnails/linkedin-7474829661005574144.png",
           "views": null,
           "likes": 76
         }
@@ -9071,7 +9176,7 @@
         "editor"
       ],
       "sponsors": [],
-      "thumbnail": null,
+      "thumbnail": "/thumbnails/linkedin-7474829661005574144.png",
       "publishDate": "2026-06-03",
       "shootDate": "2026-06-03",
       "views": null,
