@@ -4,7 +4,7 @@ Spencer Vilicic’s portfolio of short-form video work. Browse the gallery by cr
 
 ## Run the site
 
-Use **Node.js 22** and **npm**. From the repository root, install the locked dependencies and start Vite.
+Use **Node.js 22.13 or newer in the 22.x series** and **npm**. From the repository root, install the locked dependencies and start Vite.
 
 ```sh
 npm ci
@@ -27,7 +27,7 @@ Open [localhost:5173](http://localhost:5173/) or the address Vite prints. The co
 - **Frontend** — React and TypeScript, bundled by Vite. Tailwind CSS and [custom styles](src/styles.css) handle layout. Font Awesome supplies icons. [App.tsx](src/App.tsx) contains the gallery, creator pages, hash routes and video modal.
 - **Data** — The local editor writes to Google Sheets. A separate sync updates [the catalog](data/posts.csv) and featured creator profiles. The [importer](scripts/import-posts.mjs) groups uploads by `video_id` and generates the gallery JSON used by React. Visitors never connect to Sheets.
 - **Media** — Thumbnails, creator portraits and brand logos live in [public/](public/). Videos play through platform embeds. Optional thumbnail tools use Playwright and require `npx playwright install chromium`.
-- **Hosting** — Pushing to `main` triggers [GitHub Actions](.github/workflows/) to install dependencies, build from committed files and deploy `dist/` to GitHub Pages. For a new repository, select **Settings → Pages → Source → GitHub Actions**.
+- **Hosting** — Pushing to `main` triggers [GitHub Actions](.github/workflows/) to install dependencies, run lint, type checks and tests, then build from committed files and deploy `dist/` to GitHub Pages. For a new repository, select **Settings → Pages → Source → GitHub Actions**.
 
 ## Update the portfolio
 
