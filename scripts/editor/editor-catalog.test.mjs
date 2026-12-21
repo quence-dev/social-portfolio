@@ -184,3 +184,21 @@ test('an edit-only video stays available for cross-posting without a booking', (
   assert.equal(values.roles, 'editor');
   assert.equal(values.shoot_id, undefined);
 });
+
+test('editor picker keeps type and affiliation separate from handles and posting names', () => {
+  assert.deepEqual(editorPeople([
+    ['Name', 'Type', 'Affiliation', 'Instagram', 'Notes'],
+    ['Series', 'Show', 'Studio', '@series', 'private'],
+    ['Studio', 'Company'],
+  ]), [
+    { name: 'Series', type: 'Show', affiliation: 'Studio', handles: ['series'] },
+    { name: 'Studio', type: 'Company', handles: [] },
+  ]);
+});
+
+test('editor validates unfeatured types and resolves affiliation aliases', () => {
+  const headers = ['Name', 'Type', 'Affiliation', 'Aliases'];
+  assert.equal(editorPeople([headers, ['Show', 'Show', 'Old'], ['Studio', 'Company', '', 'Old']])[0].affiliation, 'Studio');
+  assert.throws(() => editorPeople([headers, ['A', 'Compny']]), /Type/);
+  assert.throws(() => editorPeople([headers, ['A', '', 'Old', 'Old']]), /Affiliation/);
+});

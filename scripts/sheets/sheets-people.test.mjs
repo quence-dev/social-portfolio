@@ -56,3 +56,37 @@ test('missing credit columns cannot erase credits', () => {
     assert.throws(() => syncPeople(people, posts.replace(field, 'typo'), catalog), /Missing Posts column/);
   }
 });
+
+test('types survive sync and affiliations require a separately featured profile', () => {
+  const rows = [
+    ['Name', 'Featured', 'Instagram', 'Source Name', 'Type', 'Affiliation'],
+    ['Alberta Tech', 'TRUE', '', 'Alberta.Tech', 'Show', 'Studio'],
+    ['Studio', 'FALSE', '', '', 'Company'],
+  ];
+  const hidden = syncPeople(rows, posts, catalog);
+  assert.equal(hidden.profiles[0].type, 'Show');
+  assert.equal(hidden.profiles[0].affiliation, undefined);
+  rows[2][1] = 'TRUE';
+  const shown = syncPeople(rows, posts, catalog);
+  assert.equal(shown.profiles[0].affiliation, 'Studio');
+  assert.equal(shown.profiles[1].type, 'Company');
+  assert.equal(hidden.output, shown.output);
+  rows[1][4] = 'Typo';
+  assert.throws(() => syncPeople(rows, posts, catalog), /Invalid People Type/);
+});
+
+test('affiliations resolve old names before checking visibility and validate unfeatured rows', () => {
+  const rows = [
+    ['Name', 'Featured', 'Instagram', 'Aliases', 'Source Name', 'Type', 'Affiliation'],
+    ['Alberta Tech', 'TRUE', '', '', 'Alberta.Tech', 'Show', 'Studio'],
+    ['New Studio', 'TRUE', '', 'Studio', '', 'Company', ''],
+  ];
+  assert.equal(syncPeople(rows, posts, catalog).profiles[0].affiliation, 'New Studio');
+  rows[2][1] = 'FALSE';
+  assert.equal(syncPeople(rows, posts, catalog).profiles[0].affiliation, undefined);
+  rows[2][6] = 'Studio';
+  assert.throws(() => syncPeople(rows, posts, catalog), /Affiliation/);
+  rows[2][6] = '';
+  rows[2][5] = 'Compny';
+  assert.throws(() => syncPeople(rows, posts, catalog), /Type/);
+});

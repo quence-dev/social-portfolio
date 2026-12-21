@@ -177,7 +177,7 @@ dialog .people-chips input:focus-visible { outline: none; }
   width: 100%;
   text-align: left;
 }
-.people-field [role=option] span { opacity: .7; }
+.people-field [role=option] span { opacity: .7; text-align: right; overflow-wrap: anywhere; }
 .people-field [role=option]:is(:hover, [aria-selected=true]) {
   color: var(--bg);
   background: var(--accent);

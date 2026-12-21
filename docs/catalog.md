@@ -80,6 +80,8 @@ New uploads append to Posts. Upload edits update one Posts row. Video edits upda
 
 Edit **People** in Sheets. Live sync regenerates `src/data/creator-profiles.json` even when there are no new uploads. Only checked **Featured** profiles are exported. A profile appears on the Creators page when it has an included video. Instagram is optional. Image paths point to files under `public/pfp/`, for example `/pfp/alberta.tech.jpg`.
 
+For a new profile, choose **Individual**, **Company**, or **Show** in **Type**. The initial fill covered existing rows only. **Affiliation** is optional and uses the Name dropdown from People. Update these selections after renaming a linked profile. The editor searches affiliations and displays them beside the name. Affiliation does not grant a posting or appearance credit. Sync exports the affiliation only when both profiles are featured. Older sheets without these columns still work.
+
 - **Name** is the canonical catalog value. Keep **Source Name** stable for existing creator URLs. Aliases and Instagram handles help match old values. Add a previous name as an alias before renaming someone.
 - **Posts → creator** supplies the primary credit on new uploads. Existing primary credits remain local to preserve corrections.
 - **posting_creators** lists all publishers of this upload. For a collaboration, select everyone who posted it. For a different solo publisher, select just that account. Blank defaults to the primary creator.

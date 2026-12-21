@@ -3,14 +3,9 @@ import { csvLine, csvTable, parseCsv } from '../csv.mjs';
 const key = value => value.trim().replace(/^@/, '').toLowerCase();
 const names = value => value.startsWith('[') ? JSON.parse(value) : value.split(',').map(s => s.trim()).filter(Boolean);
 
-export function syncPeople(people, posts, catalog) {
-  const [headers, ...rows] = people;
-  for (const field of ['Name', 'Featured', 'Instagram']) {
-    if (!headers?.includes(field)) throw new Error(`Missing People column: ${field}`);
-  }
-  const profiles = [];
+export function peopleDirectory([headers = [], ...rows] = []) {
+  const entries = [];
   const lookup = new Map();
-  const featured = new Set();
   const peopleNames = new Set();
   for (const row of rows) {
     const get = field => String(row[headers.indexOf(field)] ?? '').trim();
@@ -25,14 +20,41 @@ export function syncPeople(people, posts, catalog) {
       if (previous && previous !== name) throw new Error(`Ambiguous People alias: ${label}`);
       lookup.set(key(label), name);
     }
+    entries.push({ get, name, sourceName, handle });
+  }
+  for (const entry of entries) {
+    const { get, name } = entry;
+    const type = get('Type');
+    if (type && !['Individual', 'Company', 'Show'].includes(type)) {
+      throw new Error('Invalid People Type for ' + name);
+    }
+    const label = get('Affiliation');
+    const affiliation = lookup.get(key(label));
+    if (label && (!affiliation || affiliation === name)) throw new Error('Check People Affiliation for ' + name);
+    entry.details = { ...(type && { type }), ...(affiliation && { affiliation }) };
+  }
+  return { entries, lookup };
+}
+
+export function syncPeople(people, posts, catalog) {
+  for (const field of ['Name', 'Featured', 'Instagram']) {
+    if (!people[0]?.includes(field)) throw new Error(`Missing People column: ${field}`);
+  }
+  const { entries, lookup } = peopleDirectory(people);
+  const profiles = [];
+  const featured = new Set();
+  for (const { get, name, sourceName, handle, details } of entries) {
     if (get('Featured').toUpperCase() !== 'TRUE') continue;
     featured.add(name);
     const image = get('Image');
     if (image && !/^\/pfp\/[\w. -]+$/i.test(image)) throw new Error(`Invalid profile image for ${name}`);
-    profiles.push({ sourceName, name, handle: handle || undefined,
+    profiles.push({ ...details, sourceName, name, handle: handle || undefined,
       displayHandle: get('Display Handle').replace(/^@/, '') || undefined, image: image || undefined });
   }
-  if (!peopleNames.size) throw new Error('People has no names.');
+  for (const profile of profiles) {
+    if (!featured.has(profile.affiliation)) delete profile.affiliation;
+  }
+  if (!entries.length) throw new Error('People has no names.');
   const resolve = value => {
     const name = lookup.get(key(value));
     if (!name) throw new Error(`Add "${value}" to People or its Aliases before syncing.`);
@@ -67,6 +89,6 @@ export function syncPeople(people, posts, catalog) {
       .filter(name => featured.has(name));
     row[index('appearances')] = [...new Set(publicNames)].join(', ');
   }
-  console.log(`People: ${peopleNames.size} names, ${profiles.length} featured profiles.`);
+  console.log(`People: ${entries.length} names, ${profiles.length} featured profiles.`);
   return { profiles, output: [columns, ...records].map(csvLine).join('\n') + '\n' };
 }

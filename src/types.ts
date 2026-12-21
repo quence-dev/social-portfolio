@@ -43,6 +43,8 @@ export interface GalleryData {
 }
 
 export interface CreatorProfile {
+  type?: 'Individual' | 'Company' | 'Show';
+  affiliation?: string;
   sourceName: string;
   aliases?: string[];
   name: string;

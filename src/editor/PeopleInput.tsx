@@ -3,6 +3,18 @@ import type { Person } from './types';
 
 const key = (s: string) => s.trim().toLowerCase().replace(/^@/, '');
 
+export function findPeople(people: Person[], query: string, selected: string[] = []) {
+  const needle = key(query);
+  return people.flatMap(person => {
+    if (selected.includes(person.name)) return [];
+    const labels = [person.name, ...person.handles].map(key);
+    const rank = labels.includes(needle) ? 0 : labels.some(label => label.includes(needle)) ? 1 : 2;
+    if (rank === 2 && !key(person.affiliation ?? '').includes(needle)) return [];
+    return [{ person, rank }];
+  }).sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name))
+    .map(match => match.person);
+}
+
 export function normalizeNames(text: string, people: Person[]) {
   const names = new Map<string, string>();
   for (const part of text.split(',')) {
@@ -33,10 +45,7 @@ export default function PeopleInput({ label, people, value, onChange, posting }:
   const [open, setOpen] = useState(false);
   const selected = value ? value.split(', ') : [];
   const needle = key(query);
-  const matches = people.filter(person => !selected.includes(person.name) &&
-    (key(person.name).includes(needle) ||
-      person.handles.some(handle => key(handle).includes(needle))))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const matches = findPeople(people, needle, selected);
   const expanded = open && matches.length > 0;
   const unknown = posting && selected.some(name => !people.some(person => person.name === name));
 
@@ -65,7 +74,7 @@ export default function PeopleInput({ label, people, value, onChange, posting }:
         <input id={id} ref={input} role="combobox" autoComplete="off" aria-autocomplete="list"
           aria-expanded={expanded} aria-controls={id + '-list'}
           aria-activedescendant={expanded && active >= 0 ? id + '-' + String(active) : undefined}
-          placeholder="Name or @handle" value={query}
+          placeholder="Name, @handle or affiliation" value={query}
           onFocus={() => {
             setOpen(true);
           }}
@@ -107,8 +116,9 @@ export default function PeopleInput({ label, people, value, onChange, posting }:
           }} />
       </div>
       <div id={id + '-list'} role="listbox" aria-label={label} hidden={!expanded}>
-        {matches.map(({ name, handles, profileId }, index) => {
+        {matches.map(({ name, handles, profileId, type, affiliation }, index) => {
           const handle = handles.find(item => key(item).includes(needle)) ?? handles[0];
+          const detail = [type, affiliation, handle && '@' + handle].filter(Boolean).join(' · ');
           return (
             <button type="button" key={profileId ?? name} role="option" tabIndex={-1} id={id + '-' + String(index)}
               aria-selected={index === active} onMouseDown={event => {
@@ -116,7 +126,7 @@ export default function PeopleInput({ label, people, value, onChange, posting }:
               }} onClick={() => {
                 commit(name);
               }}>
-              {name}{handle && <span>@{handle}</span>}
+              {name}{detail && <span>{detail}</span>}
             </button>
           );
         })}

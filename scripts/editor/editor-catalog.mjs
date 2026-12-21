@@ -1,21 +1,19 @@
+import { peopleDirectory } from '../sheets/sheets-people.mjs';
 import { bookingResolver } from './booking.mjs';
 import { day } from '../dates.mjs';
 import { csvRecords, csvTable } from '../csv.mjs';
 import { parsePostUrl, validShootId } from './editor-url.mjs';
 
 // Only return the contact fields used by the local picker.
-export function editorPeople([headers = [], ...rows] = []) {
+export function editorPeople(people) {
   const platforms = ['Instagram', 'TikTok', 'Twitter', 'YouTube', 'LinkedIn', 'Display Handle'];
   const ids = new Set();
-  return rows.flatMap(row => {
-    const get = field => row[headers.indexOf(field)]?.trim() || '';
-    const name = get('Name');
-    if (!name) return [];
+  return peopleDirectory(people).entries.map(({ get, name, details }) => {
     const profileId = get('profile_id');
     if (profileId && ids.has(profileId)) throw new Error('Duplicate profile_id in People.');
     if (profileId) ids.add(profileId);
     const handles = platforms.map(field => get(field).replace(/^@/, '')).filter(Boolean);
-    return [{ ...(profileId && { profileId }), name, handles: [...new Set(handles)] }];
+    return { ...details, ...(profileId && { profileId }), name, handles: [...new Set(handles)] };
   });
 }
 

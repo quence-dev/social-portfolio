@@ -1,3 +1,5 @@
+import type { CreatorProfile } from '../types';
+
 export interface Upload {
   postId: string;
   url: string;
@@ -36,7 +38,7 @@ export interface Shoot {
   sponsors: string;
 }
 
-export interface Person {
+export interface Person extends Pick<CreatorProfile, 'type' | 'affiliation'> {
   profileId?: string;
   name: string;
   handles: string[];

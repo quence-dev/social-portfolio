@@ -45,3 +45,7 @@ Update this file when the baseline, risks or next verification steps change. Kee
 ## Step 10A
 
 Live backfill verified. All 49 profiles and 120 bookings have unique IDs. 617 of 624 Posts matched independently. The seven edit-only uploads of video-0177 have no booking by design. See [Apps Script setup](docs/stable-ids.md) for the private script workflow. Profile credits still use names.
+
+## Step 10B
+
+People has Type and Affiliation dropdowns. The initial fill covered 39 individuals, six companies and four shows. The editor picker reads both. See [catalog guide](docs/catalog.md) for sync rules. The one-time table setup is complete.

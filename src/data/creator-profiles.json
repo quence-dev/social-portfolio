@@ -1,17 +1,20 @@
 [
   {
+    "type": "Individual",
     "sourceName": "Alberta.Tech",
     "name": "Alberta Tech",
     "handle": "alberta.tech",
     "image": "/pfp/alberta.tech.jpg"
   },
   {
+    "type": "Individual",
     "sourceName": "Alexis",
     "name": "Alexis Bertholf",
     "handle": "digital.byte_",
     "image": "/pfp/digital.byte_.jpg"
   },
   {
+    "type": "Show",
     "sourceName": "Ask a Fuckboy",
     "name": "Ask A Fuckboy",
     "handle": "askafuckboy",
@@ -19,54 +22,63 @@
     "image": "/pfp/askafuckboy.jpg"
   },
   {
+    "type": "Individual",
     "sourceName": "Austin Nasso",
     "name": "Austin Nasso",
     "handle": "austinnasso",
     "image": "/pfp/austinnasso.jpg"
   },
   {
+    "type": "Individual",
     "sourceName": "Emma Steuer",
     "name": "Emma Steuer",
     "handle": "emmyxtech",
     "image": "/pfp/emmyxtech.jpg"
   },
   {
+    "type": "Individual",
     "sourceName": "Evie",
     "name": "Evie",
     "handle": "movieevelina",
     "image": "/pfp/movieevelina.jpg"
   },
   {
+    "type": "Show",
     "sourceName": "Hot Guys In Love",
     "name": "Hot Guys In Love",
     "handle": "hotguysinlove",
     "image": "/pfp/hotguysinlove.jpg"
   },
   {
+    "type": "Individual",
     "sourceName": "MyTechCEO",
     "name": "Jason Yeager",
     "handle": "mytechceo",
     "image": "/pfp/mytechceo.jpg"
   },
   {
+    "type": "Individual",
     "sourceName": "Rachel",
     "name": "Rachel Tokar",
     "handle": "racheltokar_",
     "image": "/pfp/racheltokar_.jpg"
   },
   {
+    "type": "Individual",
     "sourceName": "Spencer Wright",
     "name": "Spencer Wright",
     "handle": "speezytaughtme",
     "image": "/pfp/speezytaughtme.jpg"
   },
   {
+    "type": "Company",
     "sourceName": "Trace Space",
     "name": "Trace.Space",
     "handle": "hotguyintech",
     "image": "/pfp/hotguyintech.jpg"
   },
   {
+    "type": "Individual",
     "sourceName": "Varun Rana",
     "name": "Varun Rana",
     "handle": "the_varunrana",
