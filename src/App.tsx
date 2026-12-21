@@ -1,16 +1,17 @@
 import {
-  useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState,
+  lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState,
 } from 'react';
 import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
-import { About } from './About';
 import FaIcon from './FaIcon';
-import { Creators } from './Creators';
 import { CreatorHeader, SiteHeader } from './SiteHeader';
 import { GalleryFilters, VideoGrid } from './VideoGrid';
-import { VideoModal } from './VideoModal';
 import { data, postingCreators, videoCreators } from './catalog';
 import type { Video } from './types';
+
+const About = lazy(() => import('./About').then((m) => ({ default: m.About })));
+const Creators = lazy(() => import('./Creators').then((m) => ({ default: m.Creators })));
+const VideoModal = lazy(() => import('./VideoModal').then((m) => ({ default: m.VideoModal })));
 
 const socialLinks = [
   { name: 'Instagram', url: 'https://www.instagram.com/_quence_art', icon: faInstagram },
@@ -135,9 +136,9 @@ export default function App() {
         </>
       )}
       {route.page === 'about' ? (
-        <About />
+        <Suspense fallback={null}><About /></Suspense>
       ) : route.page === 'creators' ? (
-        <Creators />
+        <Suspense fallback={null}><Creators /></Suspense>
       ) : (
         <>
           <GalleryFilters filters={filters} onChange={setFilters}
@@ -148,7 +149,11 @@ export default function App() {
           }} />
         </>
       )}
-      {selected && <VideoModal video={selected} close={closeModal} pageCreator={routeCreator} />}
+      {selected && (
+        <Suspense fallback={null}>
+          <VideoModal video={selected} close={closeModal} pageCreator={routeCreator} />
+        </Suspense>
+      )}
       <Footer />
     </main>
   );
