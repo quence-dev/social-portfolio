@@ -6,3 +6,4 @@ local-metrics.json
 public/videos/
 .env
 google-sheets.json
+/local-videos/

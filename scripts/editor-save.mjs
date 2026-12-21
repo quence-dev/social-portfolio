@@ -1,4 +1,4 @@
-import { day } from './editor-catalog.mjs';
+import { day } from './dates.mjs';
 import { cleanPostUrl, findDuplicate, metric, nextVideoId, prepareValues } from './editor-url.mjs';
 
 export class SaveError extends Error {}
@@ -17,13 +17,9 @@ function cell(key, value) {
   if (key === 'include') return { boolValue: value === 'TRUE' };
   if (key === 'likes' || key === 'views') return { numberValue: Number(value) };
   if (key === 'shoot_date' || key === 'publish_date') {
-    const iso = value.replace(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/, (_, m, d, y) =>
-      [y, m.padStart(2, '0'), d.padStart(2, '0')].join('-'));
-    const date = new Date(iso);
-    if (!/^\d{4}-\d\d-\d\d$/.test(iso) || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== iso) {
-      throw new SaveError('Check the date in Sheets.');
-    }
-    return { numberValue: (+date - Date.UTC(1899, 11, 30)) / 86400000 };
+    const iso = day(value);
+    if (!iso) throw new SaveError('Check the date in Sheets.');
+    return { numberValue: (Date.parse(iso) - Date.UTC(1899, 11, 30)) / 86400000 };
   }
   return { stringValue: value.trim() };
 }

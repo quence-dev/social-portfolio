@@ -1,3 +1,5 @@
+import { dateOnly } from './dates.mjs';
+import { higherCount } from './counts.mjs';
 import { parsePostUrl } from './editor-url.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -19,16 +21,6 @@ const checkOnly = process.argv.includes('--check');
 
 const requiredColumns = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles', 'publish_date', 'include', 'sponsors', 'views', 'likes'];
 
-function asDate(value) {
-  if (!value) return null;
-  const parts = value.split('/').map(Number);
-  if (parts.length === 3 && parts.every(Number.isFinite)) {
-    return new Date(Date.UTC(parts[2], parts[0] - 1, parts[1])).toISOString().slice(0, 10);
-  }
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.valueOf()) ? null : parsed.toISOString().slice(0, 10);
-}
-
 function platformFor(url) {
   const parsed = parsePostUrl(url);
   if (parsed) return parsed.postId.split('-')[0];
@@ -46,12 +38,6 @@ function platformFor(url) {
 
 function list(value) {
   return value ? value.split(',').map((item) => item.trim()).filter(Boolean) : [];
-}
-
-function metric(value) {
-  if (value === '') return null;
-  const parsed = Number(value);
-  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
 }
 
 function unique(values) {
@@ -107,6 +93,9 @@ const covers = await thumbnailIndex(path.join(root, 'public/thumbnails'));
 
 for (const [index, values] of csvRows.slice(1).entries()) {
   const raw = Object.fromEntries(headers.map((header, column) => [header, (values[column] || '').trim()]));
+  const shootDate = dateOnly(raw.shoot_date, raw.post_id);
+  const publishDate = dateOnly(raw.publish_date, raw.post_id);
+  const override = dateOnly(raw.publish_date_override, raw.post_id);
   if (raw.include.toLowerCase() !== 'true') continue;
   const rowNumber = index + 2;
   for (const key of ['video_id', 'post_id', 'url', 'creator', 'roles']) {
@@ -132,13 +121,13 @@ for (const [index, values] of csvRows.slice(1).entries()) {
     platform: platformFor(raw.url),
     creator: resolveCreator(raw.creator),
     ...(raw.posting_creators ? { postingCreators: creatorList(raw.posting_creators) } : {}),
-    shootDate: asDate(raw.shoot_date),
-    publishDate: asDate(raw.publish_date_override) || cached.publishDate || asDate(raw.publish_date),
+    shootDate: shootDate || null,
+    publishDate: override || dateOnly(cached.publishDate, raw.post_id) || publishDate || null,
     roles: list(raw.roles),
     sponsors: list(raw.sponsors),
     thumbnail,
-    views: metric(cached.views) ?? metric(raw.views),
-    likes: metric(cached.likes) ?? metric(raw.likes),
+    views: higherCount(raw.views, cached.views),
+    likes: higherCount(raw.likes, cached.likes),
   });
 }
 

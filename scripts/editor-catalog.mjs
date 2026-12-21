@@ -1,4 +1,5 @@
-import { csvRecords, parseCsv } from './csv.mjs';
+import { day } from './dates.mjs';
+import { csvRecords, csvTable } from './csv.mjs';
 import { parsePostUrl } from './editor-url.mjs';
 
 // Only return the contact fields used by the local picker.
@@ -18,8 +19,7 @@ export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = [], c
   const displayNames = new Map(profiles.map(p => [p.sourceName, p.name]));
   const name = value => displayNames.get(value) || value;
   const local = csvRecords(csv);
-  const live = sheet ? csvRecords(sheet) : [];
-  const headers = sheet ? parseCsv(sheet)[0] : [];
+  const { headers = [], records: live } = csvTable(sheet, { allowShort: true });
   const included = live.filter(row => row.include?.trim().toUpperCase() === 'TRUE'
     && row.video_id && row.post_id && /^https?:\/\//i.test(row.url));
   const byId = new Map(included.map(row => [row.post_id, row]));
@@ -91,18 +91,6 @@ function liveVideos(rows, gallery, covers) {
         || posts.find(post => post.thumbnail)?.thumbnail || null,
     };
   });
-}
-
-export function day(value = '') {
-  if (!value) return '';
-  if (/^\d{4}-\d\d-\d\dT/.test(value)) value = value.slice(0, 10);
-  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(value);
-  if (match) {
-    const year = match[3].length === 2 ? '20' + match[3] : match[3];
-    value = [year, match[1].padStart(2, '0'), match[2].padStart(2, '0')].join('-');
-  }
-  if (!Number.isFinite(Date.parse(value))) return '';
-  return /^\d{4}-\d\d-\d\d$/.test(value) ? value : '';
 }
 
 function shootCatalog([headers = [], ...rows], posts) {

@@ -2,6 +2,12 @@
 
 [Back to the portfolio README](../README.md)
 
+## Catalog validation
+
+- Keep one field per column in `data/posts.csv`. Quote fields containing commas or line breaks and double any quote inside a quoted field. The Sheets reader allows omitted trailing cells. Malformed quotes and extra columns stop the import.
+- Use `YYYY-MM-DD`, US month/day/year dates or ISO timestamps with a time zone. Two-digit years mean 2000–2099. The gallery groups timestamps by UTC day. Invalid calendar dates fail validation.
+- Leave unknown counts blank. Instagram imports and cached refreshes retain the higher known count for each metric independently. Zero is a known count.
+
 ## Syncing Posts from Google Sheets
 
 **Content Tracker** is the primary workbook for both the local editor and sync. Use its Posts, People and Content Creation - Shoots tabs. Set both spreadsheet ID variables in the private `.env` to the Content Tracker ID for normal operation. Omit the editor variable for read-only use. The GitHub Pages build uses the committed catalog and needs no Sheets credentials.

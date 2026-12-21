@@ -1,10 +1,11 @@
+import { dateOnly } from './dates.mjs';
 import { execFile } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { parseArgs, promisify } from 'node:util';
-import { csvLine, parseCsv } from './csv.mjs';
+import { csvLine, csvTable } from './csv.mjs';
 import { cleanPostUrl, parsePostUrl } from './editor-url.mjs';
 
 const run = promisify(execFile);
@@ -57,15 +58,6 @@ async function fetchInfo(row, platform) {
   return JSON.parse(stdout);
 }
 
-function readRows(source) {
-  const [headers, ...records] = parseCsv(source);
-  const rows = records.map(values => {
-    if (values.length !== headers.length) throw new Error('Unexpected CSV width');
-    return Object.fromEntries(headers.map((key, i) => [key, values[i]]));
-  });
-  return { headers, rows };
-}
-
 const day = 86400000;
 const historyFile = path.join(root, '.auth/metrics-history.json');
 
@@ -92,13 +84,13 @@ async function recordChecks(checks) {
 
 function publishedAt(row) {
   const value = row.publish_date_override || row.publish_date;
-  const parts = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
-  return parts ? Date.UTC(+parts[3], +parts[1] - 1, +parts[2]) : Date.parse(value);
+  const date = dateOnly(value, row.post_id);
+  return Date.parse(value?.includes('T') ? value : date);
 }
 
 export function schedule(source, options, history = {}, now = Date.now()) {
   const queue = [];
-  for (const row of readRows(source).rows) {
+  for (const row of csvTable(source).records) {
     const platform = platformFor(row);
     if (!platform || (options.platform && platform !== options.platform) ||
         (options.post && row.post_id !== options.post)) continue;
@@ -148,7 +140,7 @@ export async function refresh(source, options, fetch = fetchInfo, pause = wait, 
 
 export function applyPreview(source, preview) {
   if (digest(source) !== preview.digest) throw new Error('Catalog changed. Preview again.');
-  const { headers, rows } = readRows(source);
+  const { headers, records: rows } = csvTable(source);
   const pending = new Map(Object.entries(preview.results));
   for (const row of rows) {
     if (!pending.has(row.post_id)) continue;

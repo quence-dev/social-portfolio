@@ -1,3 +1,4 @@
+import { higherCount } from './counts.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import readline from 'node:readline/promises';
@@ -66,11 +67,12 @@ for (const row of rows) {
     } catch {
       // A thumbnail is optional until a download succeeds.
     }
+    const previous = refresh[row.post_id];
     refresh[row.post_id] = {
       publishDate: timestamp ? new Date(timestamp * 1000).toISOString().slice(0, 10) : null,
       thumbnail: imagePath,
-      views,
-      likes,
+      views: higherCount(previous?.views, views),
+      likes: higherCount(previous?.likes, likes),
     };
     console.log(`Refreshed ${row.post_id}`);
   } catch (error) {

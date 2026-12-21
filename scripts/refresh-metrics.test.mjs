@@ -137,3 +137,9 @@ test('unavailable counts give the next gap a turn until the 24-hour boundary', a
   assert.equal(next({ all: true }, 0), 'youtube-a');
   assert.equal(next({ post: 'youtube-a' }, 0), 'youtube-a');
 });
+
+test('scheduler normalizes two-digit dates and retains precise timestamps for age filters', () => {
+  const source = catalog(['a', 1, '10', '0', '12/19/26'], ['b', 1.001]);
+  assert.deepEqual(schedule(source, { days: 1 }, {}, now).map(item => item.row.post_id), ['youtube-a']);
+  assert.throws(() => schedule(source.replace('12/19/26', '2/30/26'), {}, {}, now), /Invalid date/);
+});

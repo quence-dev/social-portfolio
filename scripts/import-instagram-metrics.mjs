@@ -1,3 +1,5 @@
+import { dateOnly } from './dates.mjs';
+import { higherCount } from './counts.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,10 +16,6 @@ if (!inputPath) {
 
 function shortcode(url) {
   return url.match(/instagram\.com\/(?:reel|reels|p)\/([^/?#]+)/)?.[1] || null;
-}
-
-function metric(value) {
-  return Number.isFinite(value) && value >= 0 ? String(value) : '';
 }
 
 const rows = parseCsv(await fs.readFile(sourcePath, 'utf8'));
@@ -45,11 +43,15 @@ for (const post of posts) {
   if (!code) continue;
   const record = apiByCode.get(code);
   if (!record) continue;
-  if (record.timestamp) post[columns.get('publish_date')] = record.timestamp;
-  const views = metric(record.videoPlayCount);
-  const likes = metric(record.likesCount);
-  if (views) post[columns.get('views')] = views;
-  if (likes) post[columns.get('likes')] = likes;
+  if (record.timestamp) {
+    dateOnly(record.timestamp, post[columns.get('post_id')]);
+    post[columns.get('publish_date')] = record.timestamp;
+  }
+  for (const [field, value] of [['views', record.videoPlayCount], ['likes', record.likesCount]]) {
+    const column = columns.get(field);
+    const count = higherCount(post[column], value);
+    if (count !== null) post[column] = String(count);
+  }
   matchedCodes.add(code);
   updated += 1;
 }

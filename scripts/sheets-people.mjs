@@ -1,4 +1,4 @@
-import { csvLine, csvRecords, parseCsv } from './csv.mjs';
+import { csvLine, csvTable, parseCsv } from './csv.mjs';
 
 const key = value => value.trim().replace(/^@/, '').toLowerCase();
 const names = value => value.startsWith('[') ? JSON.parse(value) : value.split(',').map(s => s.trim()).filter(Boolean);
@@ -39,12 +39,12 @@ export function syncPeople(people, posts, catalog) {
     return name;
   };
   const credits = value => JSON.stringify([...new Set(names(value).map(resolve))]);
-  const [postHeaders] = parseCsv(posts);
+  const { headers: postHeaders, records: uploads } = csvTable(posts, { allowShort: true });
   for (const field of ['post_id', 'posting_creators', 'appearances']) {
     if (!postHeaders?.includes(field)) throw new Error(`Missing Posts column: ${field}`);
   }
   const incoming = new Map();
-  for (const row of csvRecords(posts)) {
+  for (const row of uploads) {
     const id = row.post_id.trim();
     if (!id) continue;
     if (incoming.has(id)) throw new Error(`Duplicate Posts ID: ${id}`);

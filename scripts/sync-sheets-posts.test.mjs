@@ -10,7 +10,7 @@ async function setup(t) {
   t.after(() => fs.rm(cwd, { recursive: true, force: true }));
   await fs.mkdir(path.join(cwd, 'scripts'));
   await fs.mkdir(path.join(cwd, 'data'));
-  for (const script of ['sync-sheets-posts', 'read-sheets', 'merge-posts', 'editor-url', 'csv', 'import-posts', 'thumbnail-file', 'posts-status']) {
+  for (const script of ['sync-sheets-posts', 'read-sheets', 'merge-posts', 'editor-url', 'dates', 'counts', 'csv', 'import-instagram-metrics', 'import-posts', 'thumbnail-file', 'posts-status']) {
     await fs.copyFile(new URL(`./${script}.mjs`, import.meta.url), path.join(cwd, 'scripts', `${script}.mjs`));
   }
   await fs.mkdir(path.join(cwd, 'src/data'), { recursive: true });
@@ -111,4 +111,54 @@ test('existing row edits reach the gallery without additions or metric changes',
       assert.equal(videos[0].views, 10);
     }
   }
+});
+
+test('invalid input leaves both the catalog and the last valid gallery intact', async t => {
+  const { cwd, catalog, input, sync } = await setup(t);
+  const csv = 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes\n' +
+    'video-1,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,1/2/26,1/3/26,,100,10\n';
+  await fs.writeFile(catalog, csv);
+  await fs.writeFile(input, 'post_id,url\ninstagram-A,https://instagram.com/reel/A\n');
+  const first = sync();
+  assert.equal(first.status, 0, first.stderr);
+  const file = path.join(cwd, 'src/data/gallery.generated.json');
+  const gallery = await fs.readFile(file, 'utf8');
+  const [video] = JSON.parse(gallery).videos;
+  assert.equal(video.shootDate, '2026-01-02');
+  assert.equal(video.publishDate, '2026-01-03');
+  for (const malformed of [csv.replace('1/3/26', '2/30/26'), csv.replace('100,10', '"100,10'), csv.replace('100,10', '100,10,extra')]) {
+    await fs.writeFile(input, malformed);
+    assert.notEqual(sync().status, 0);
+    assert.equal(await fs.readFile(catalog, 'utf8'), csv);
+    assert.equal(await fs.readFile(file, 'utf8'), gallery);
+  }
+});
+
+test('cached and imported Instagram counts preserve higher values, unknowns and zero', async t => {
+  const { cwd, catalog, input } = await setup(t);
+  const csv = 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes\n' +
+    'video-1,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,,,,100,10\n' +
+    'video-2,instagram-B,https://instagram.com/reel/B,B,editor,TRUE,,,,,\n';
+  await fs.writeFile(catalog, csv);
+  const cache = path.join(cwd, 'data/refresh.json');
+  function run(script, ...args) {
+    const result = spawnSync(process.execPath, ['scripts/' + script + '.mjs', ...args], { cwd, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+  }
+  async function counts() {
+    run('import-posts');
+    const gallery = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
+    return gallery.videos.map(video => [video.views, video.likes]);
+  }
+  await fs.writeFile(cache, JSON.stringify({
+    'instagram-A': { views: null, likes: 4 },
+    'instagram-B': { views: 0, likes: null },
+  }));
+  assert.deepEqual(await counts(), [[100, 10], [0, null]]);
+  assert.equal(await fs.readFile(catalog, 'utf8'), csv);
+  await fs.writeFile(cache, JSON.stringify({ 'instagram-A': { views: 120, likes: 0 } }));
+  assert.deepEqual(await counts(), [[120, 10], [null, null]]);
+  await fs.writeFile(input, JSON.stringify([{ shortCode: 'A', videoPlayCount: 50, likesCount: 20 }]));
+  run('import-instagram-metrics', '--input', input);
+  assert.equal(await fs.readFile(catalog, 'utf8'), csv.replace('100,10', '100,20'));
 });

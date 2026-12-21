@@ -28,7 +28,7 @@ For local builds, use `npm run build`. Deployment runs `npm test` followed by `n
 
 - **Frontend** — React and TypeScript, bundled by Vite. Tailwind CSS and [custom styles](src/styles.css) handle layout. Font Awesome supplies icons. See [Editing the public site](#editing-the-public-site) for the component map.
 - **Data** — The local editor writes to Google Sheets. A separate sync updates [the catalog](data/posts.csv) and featured creator profiles. The [importer](scripts/import-posts.mjs) groups uploads by `video_id` and generates the gallery JSON used by React. Visitors never connect to Sheets.
-- **Media** — Thumbnails, creator portraits and brand logos live in [public/](public/). Videos play through platform embeds. Optional thumbnail tools use Playwright and require `npx playwright install chromium`.
+- **Media** — Thumbnails, creator portraits and brand logos live in [public/](public/). Videos play through platform embeds. Store experimental videos in the ignored `local-videos/` folder at the repository root. Vite copies everything in `public/` into the build, including Git-ignored files. Optional thumbnail tools use Playwright and require `npx playwright install chromium`.
 - **Hosting** — Pushing to `main` triggers [GitHub Actions](.github/workflows/) to install dependencies, run lint, type checks and tests, then build from committed files and deploy `dist/` to GitHub Pages. For a new repository, select **Settings → Pages → Source → GitHub Actions**.
 
 ## Editing the public site
