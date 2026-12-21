@@ -1,19 +1,22 @@
-import { peopleDirectory } from '../sheets/sheets-people.mjs';
+import { profileValues } from './editor-profiles.mjs';
+import { peopleDirectory } from '../people.mjs';
 import { bookingResolver } from './booking.mjs';
 import { day } from '../dates.mjs';
 import { csvRecords, csvTable } from '../csv.mjs';
 import { parsePostUrl, validShootId } from './editor-url.mjs';
 
-// Only return the contact fields used by the local picker.
-export function editorPeople(people) {
-  const platforms = ['Instagram', 'TikTok', 'Twitter', 'YouTube', 'LinkedIn', 'Display Handle'];
+// Include editable fields only for workbooks with stable People IDs.
+export function editorPeople(people, shoots = []) {
+  const platforms = ['Instagram', 'TikTok', 'Twitter', 'YouTube', 'LinkedIn', 'Facebook', 'Display Handle'];
   const ids = new Set();
-  return peopleDirectory(people).entries.map(({ get, name, details }) => {
+  const { entries, typeFor } = peopleDirectory(people);
+  for (const shoot of shoots) shoot.whoType = typeFor(shoot.who);
+  return entries.map(({ get, name, details }) => {
     const profileId = get('profile_id');
     if (profileId && ids.has(profileId)) throw new Error('Duplicate profile_id in People.');
     if (profileId) ids.add(profileId);
     const handles = platforms.map(field => get(field).replace(/^@/, '')).filter(Boolean);
-    return { ...details, ...(profileId && { profileId }), name, handles: [...new Set(handles)] };
+    return { ...details, ...(profileId && { profileId, values: profileValues(get) }), name, handles: [...new Set(handles)] };
   });
 }
 

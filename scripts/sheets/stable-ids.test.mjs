@@ -200,3 +200,22 @@ test('onEdit checks unedited shoot rows before appending a new URL', () => {
   assert.equal(posts.length, 2);
   assert.match(alerts[0], /youtube-new/);
 });
+
+test('a show stays out of default appearances via name, handle or JSON alias', () => {
+  for (const label of ['A', '@series', 'Old Show']) {
+    const { ctx, shoots, people, posts, getSheetByName } = workbook();
+    people[0].push('Type', 'Instagram', 'Aliases');
+    people[1].push('Show', 'series', '["Old Show"]');
+    shoots[1][0] = label;
+    shoots[0].push('Other Actors');
+    shoots[1].push('Guest');
+    shoots[1][2] = 'https://youtu.be/series';
+    posts[0].push('posting_creators', 'appearances');
+    ctx.onEdit({
+      source: { getSheetByName, toast() {} },
+      range: { getSheet: () => getSheetByName('Content Creation - Shoots'),
+        getRow: () => 2, getLastRow: () => 2, getColumn: () => 3, getLastColumn: () => 3 },
+    });
+    assert.deepEqual(posts[2].slice(-2), [label, 'Guest']);
+  }
+});

@@ -60,3 +60,17 @@ test('conflicts and uncertain writes stop retries, retain details and allow disc
   await queue.discard(post.id);
   assert.deepEqual(queue.list(), [video]);
 });
+
+test('profile saves require a live connection and never retry an uncertain append', async t => {
+  let attempts = 0;
+  const queue = await editorQueue(await directory(t), 'test', async () => {
+    attempts++;
+    throw new Error('Lost response');
+  });
+  const profile = { kind: 'profile', destination: 'test' };
+  await assert.rejects(queue.submit({ ...profile, offline: true }), /connect/);
+  await assert.rejects(queue.submit(profile), /unconfirmed/);
+  await queue.retry();
+  assert.equal(attempts, 1);
+  assert.deepEqual(queue.list(), []);
+});

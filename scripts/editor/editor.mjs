@@ -1,3 +1,4 @@
+import { saveProfile } from './editor-profiles.mjs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createServer } from 'vite';
@@ -23,7 +24,7 @@ async function catalog(client) {
     client ? thumbnailIndex('public/thumbnails') : undefined,
   ]);
   const data = editorCatalog(JSON.parse(gallery), JSON.parse(profiles), csv, sheet?.incoming, sheet?.shoots, covers);
-  data.people = editorPeople(sheet?.people);
+  data.people = editorPeople(sheet?.people, data.shoots);
   if (client?.enabled) {
     data.destination = client.spreadsheetId;
     data.editRows = editRows(sheet.posts);
@@ -36,6 +37,7 @@ async function save(draft) {
   const client = await sheetsClient({ editor: true, write: true });
   const timings = { auth: Math.round(performance.now() - start) };
   try {
+    if (draft.kind === 'profile') return await saveProfile(draft, client);
     await savePost(draft, client, catalog, timings);
     if (!draft.original && draft.url) {
       downloadThumbnailForPost(draft.url)
@@ -83,7 +85,7 @@ const server = await createServer({
   server: {
     host, port, strictPort: true, cors: false,
     fs: {
-      allow: [root, resolve('node_modules'), resolve('scripts/editor/editor-url.mjs'), resolve('src/FaIcon.tsx')],
+      allow: [root, resolve('node_modules'), resolve('scripts/editor/editor-url.mjs'), resolve('scripts/editor/post-url.mjs'), resolve('src/FaIcon.tsx')],
       deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',
         '**/.git/**', '**/.auth/**', 'google-sheets.json'],
     },

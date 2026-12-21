@@ -12,7 +12,7 @@ async function setup(t) {
   await fs.mkdir(path.join(cwd, 'data'));
   for (const script of [
     'sheets/sync-sheets-posts', 'sheets/read-sheets', 'merge-posts', 'editor/editor-url', 'editor/post-url',
-    'dates', 'counts', 'csv', 'metrics/import-instagram-metrics', 'import-posts',
+    'people', 'dates', 'counts', 'csv', 'metrics/import-instagram-metrics', 'import-posts',
     'thumbnails/thumbnail-file', 'posts-status',
   ]) {
     const dest = path.join(cwd, 'scripts', `${script}.mjs`);
@@ -192,4 +192,17 @@ test('gallery timestamp follows per-upload counts across imports, including zero
   await fs.writeFile(file, JSON.stringify({ ...changed, refreshedAt: old }));
   assert.notEqual((await generate(swapped.replace('10,', '10,0'))).refreshedAt, old);
   assert.equal((await generate(a.replace('10,', ','))).refreshedAt, null);
+});
+
+test('gallery import accepts bracketed names alongside JSON posting lists', async t => {
+  const { cwd, catalog } = await setup(t);
+  await fs.writeFile(path.join(cwd, 'src/data/creator-profiles.json'), JSON.stringify([
+    { name: 'Alice', sourceName: 'A' }, { name: '[Creator]', sourceName: 'B' },
+  ]));
+  await fs.writeFile(catalog, 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes,posting_creators,appearances\n' +
+    'video-1,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,1/2/26,1/3/26,,100,10,"[""Alice""]",[Creator]\n');
+  const result = spawnSync(process.execPath, ['scripts/import-posts.mjs'], { cwd, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const gallery = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
+  assert.deepEqual(gallery.videos[0].featuredCreators, ['A', 'B']);
 });

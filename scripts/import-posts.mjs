@@ -1,3 +1,4 @@
+import { names, personKey as lookupKey } from './people.mjs';
 import { dateOnly } from './dates.mjs';
 import { higherCount } from './counts.mjs';
 import { parsePostUrl } from './editor/editor-url.mjs';
@@ -63,7 +64,6 @@ try {
 
 const profiles = JSON.parse(await fs.readFile(argument('--profiles', path.join(root, 'src/data/creator-profiles.json')), 'utf8'));
 const creatorNames = new Map();
-const lookupKey = (name) => name.trim().replace(/^@/, '').toLowerCase();
 for (const profile of profiles) {
   for (const name of [profile.sourceName, profile.name, profile.handle, ...(profile.aliases ?? [])]) {
     if (!name) continue;
@@ -80,8 +80,7 @@ function resolveCreator(name) {
 }
 
 function creatorList(value) {
-  const names = value.startsWith('[') ? JSON.parse(value) : list(value);
-  return unique(names.map(resolveCreator).filter(Boolean));
+  return unique(names(value, label => creatorNames.has(lookupKey(label))).map(resolveCreator).filter(Boolean));
 }
 
 const publicCreators = new Set(profiles.map(profile => profile.sourceName));

@@ -75,7 +75,11 @@ export default function Preview(props: PreviewProps) {
   const [roles, setRoles] = useState('videographer');
   const [sponsors, setSponsors] = useState(shoot?.sponsors ?? '');
   const [appearances, setAppearances] = useState(
-    () => normalizeNames([shoot?.who, shoot?.actors].filter(Boolean).join(', '), catalog.people),
+    () => {
+      const type = shoot?.whoType;
+      const individual = type === 'Show' || type === 'Company' ? '' : posters;
+      return normalizeNames([individual, shoot?.actors].filter(Boolean).join(', '), catalog.people);
+    },
   );
   const [publishDate, setPublishDate] = useState('');
   const [likes, setLikes] = useState('');

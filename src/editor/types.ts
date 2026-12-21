@@ -30,6 +30,7 @@ export interface Shoot {
   id: string;
   date: string;
   who: string;
+  whoType?: CreatorProfile['type'];
   where: string;
   expected: number | null;
   ids: string[];
@@ -40,6 +41,7 @@ export interface Shoot {
 
 export interface Person extends Pick<CreatorProfile, 'type' | 'affiliation'> {
   profileId?: string;
+  values?: Record<string, string>;
   name: string;
   handles: string[];
 }

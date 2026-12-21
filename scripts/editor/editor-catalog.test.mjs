@@ -202,3 +202,9 @@ test('editor validates unfeatured types and resolves affiliation aliases', () =>
   assert.throws(() => editorPeople([headers, ['A', 'Compny']]), /Type/);
   assert.throws(() => editorPeople([headers, ['A', '', 'Old', 'Old']]), /Affiliation/);
 });
+
+test('new video appearance defaults can identify a show booked under an old name', () => {
+  const shoots = [{ who: 'Old Show' }, { who: 'Jo' }];
+  editorPeople([['Name', 'Type', 'Aliases'], ['Series', 'Show', 'Old Show'], ['Jo', 'Individual']], shoots);
+  assert.deepEqual(shoots.map(s => s.whoType), ['Show', 'Individual']);
+});

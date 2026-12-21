@@ -1,46 +1,11 @@
 import { csvLine, csvTable, parseCsv } from '../csv.mjs';
-
-const key = value => value.trim().replace(/^@/, '').toLowerCase();
-const names = value => value.startsWith('[') ? JSON.parse(value) : value.split(',').map(s => s.trim()).filter(Boolean);
-
-export function peopleDirectory([headers = [], ...rows] = []) {
-  const entries = [];
-  const lookup = new Map();
-  const peopleNames = new Set();
-  for (const row of rows) {
-    const get = field => String(row[headers.indexOf(field)] ?? '').trim();
-    const name = get('Name');
-    if (!name) continue; // Unused table rows can contain unchecked boxes.
-    if (peopleNames.has(key(name))) throw new Error(`Duplicate People name: ${name}`);
-    peopleNames.add(key(name));
-    const sourceName = get('Source Name') || name;
-    const handle = get('Instagram').replace(/^@/, '');
-    for (const label of [name, sourceName, handle, ...names(get('Aliases'))].filter(Boolean)) {
-      const previous = lookup.get(key(label));
-      if (previous && previous !== name) throw new Error(`Ambiguous People alias: ${label}`);
-      lookup.set(key(label), name);
-    }
-    entries.push({ get, name, sourceName, handle });
-  }
-  for (const entry of entries) {
-    const { get, name } = entry;
-    const type = get('Type');
-    if (type && !['Individual', 'Company', 'Show'].includes(type)) {
-      throw new Error('Invalid People Type for ' + name);
-    }
-    const label = get('Affiliation');
-    const affiliation = lookup.get(key(label));
-    if (label && (!affiliation || affiliation === name)) throw new Error('Check People Affiliation for ' + name);
-    entry.details = { ...(type && { type }), ...(affiliation && { affiliation }) };
-  }
-  return { entries, lookup };
-}
+import { names, peopleDirectory } from '../people.mjs';
 
 export function syncPeople(people, posts, catalog) {
   for (const field of ['Name', 'Featured', 'Instagram']) {
     if (!people[0]?.includes(field)) throw new Error(`Missing People column: ${field}`);
   }
-  const { entries, lookup } = peopleDirectory(people);
+  const { entries, nameFor } = peopleDirectory(people);
   const profiles = [];
   const featured = new Set();
   for (const { get, name, sourceName, handle, details } of entries) {
@@ -56,11 +21,11 @@ export function syncPeople(people, posts, catalog) {
   }
   if (!entries.length) throw new Error('People has no names.');
   const resolve = value => {
-    const name = lookup.get(key(value));
+    const name = nameFor(value);
     if (!name) throw new Error(`Add "${value}" to People or its Aliases before syncing.`);
     return name;
   };
-  const credits = value => JSON.stringify([...new Set(names(value).map(resolve))]);
+  const credits = value => JSON.stringify([...new Set(names(value, nameFor).map(resolve))]);
   const { headers: postHeaders, records: uploads } = csvTable(posts, { allowShort: true });
   for (const field of ['post_id', 'posting_creators', 'appearances']) {
     if (!postHeaders?.includes(field)) throw new Error(`Missing Posts column: ${field}`);
@@ -84,8 +49,8 @@ export function syncPeople(people, posts, catalog) {
     const posting = post.posting_creators.trim();
     row[index('posting_creators')] = posting ? credits(posting) : '';
     // Only public matches leave Sheets. Ignore private notes and unfeatured actors.
-    const publicNames = names(post.appearances.trim())
-      .map(label => lookup.get(key(label)))
+    const publicNames = names(post.appearances, nameFor)
+      .map(nameFor)
       .filter(name => featured.has(name));
     row[index('appearances')] = [...new Set(publicNames)].join(', ');
   }

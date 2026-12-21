@@ -51,6 +51,16 @@ export async function editorQueue(directory, destination, save) {
     }
     if (draft) {
       if (draft.destination !== destination) throw new SaveError('Workbook changed. Refresh first.');
+      if (draft.kind === 'profile') {
+        if (draft.offline) throw new SaveError('Refresh to connect before saving a profile.');
+        try {
+          await save(draft);
+        } catch (error) {
+          if (error instanceof SaveError) throw error;
+          throw new SaveError('Save unconfirmed. Check People and refresh before retrying.');
+        }
+        return { saved: true };
+      }
       if ((draft.url && findDuplicate(draft.url, list().filter(item => item.url))) ||
           items.some(item => JSON.stringify(item.draft) === JSON.stringify(draft))) {
         throw new SaveError('Already queued. Check pending saves.');

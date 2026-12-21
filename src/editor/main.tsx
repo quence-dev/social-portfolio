@@ -3,8 +3,9 @@ import { createRoot } from 'react-dom/client';
 import EditPost from './EditPost';
 import Gallery from './Gallery';
 import Preview from './PreviewDialog';
+import People, { ProfileDialog } from './People';
 import Shoots from './Shoots';
-import type { Catalog, EditablePost, EditorVideo, Shoot } from './types';
+import type { Catalog, EditablePost, EditorVideo, Person, Shoot } from './types';
 import './editor.css';
 
 async function loadCatalog(path: string) {
@@ -27,6 +28,7 @@ function Editor() {
       window.clearTimeout(timer);
     };
   }, [notice]);
+  const [profile, setProfile] = useState<Person | null>();
   const [editing, setEditing] = useState<EditablePost>();
   const [jump, setJump] = useState({ id: '', sequence: 0 });
   const [section, setSection] = useState('Posts');
@@ -68,7 +70,8 @@ function Editor() {
 
   // Defer refresh while a dialog is open so retries never replace an active draft.
   useEffect(() => {
-    if (!catalog?.pending?.length || loading || selectedId || shoot || editing) return;
+    if (!catalog?.pending?.length || loading || selectedId || shoot || editing
+        || profile !== undefined) return;
     const controller = new AbortController();
     const timer = window.setInterval(() => {
       void fetch('/queue', { headers: { 'X-Local-Editor': '1' }, signal: controller.signal })
@@ -87,7 +90,7 @@ function Editor() {
       controller.abort();
       window.clearInterval(timer);
     };
-  }, [catalog, loading, selectedId, shoot, editing]);
+  }, [catalog, loading, selectedId, shoot, editing, profile]);
 
   async function discard(id: string) {
     try {
@@ -104,6 +107,7 @@ function Editor() {
 
   const excluded = catalog?.editRows?.filter(row => row.values.include === 'FALSE') ?? [];
   function saved(message: string, queued = false) {
+    setProfile(undefined);
     setEditing(undefined);
     setSelectedId('');
     setShoot(undefined);
@@ -114,7 +118,7 @@ function Editor() {
   return (
     <>
       <nav className="editor-nav" aria-label="Editor pages">
-        {['Posts', 'Shoots'].map(name => (
+        {['Posts', 'Shoots', 'People'].map(name => (
           <button type="button" key={name} aria-current={section === name ? 'page' : undefined}
             onClick={() => {
               setSection(name);
@@ -125,9 +129,9 @@ function Editor() {
         <span role="status">
           {loading && 'Checking Google Sheets…'}
           {status === 'live' && (catalog?.destination
-            ? `Google Sheets · Posts …${catalog.destination.slice(-6)}` : 'Google Sheets · Read-only snapshot')}
+            ? `Google Sheets · …${catalog.destination.slice(-6)}` : 'Google Sheets · Read-only snapshot')}
           {status === 'local' && (catalog?.destination
-            ? 'Offline · Using last Sheets snapshot · Saves will queue locally'
+            ? 'Offline · Profile changes unavailable · Post saves will queue locally'
             : 'Sheets unavailable · Checking local uploads only')}
           {status === 'error' && 'Local catalog unavailable. Run npm run import and retry.'}
         </span>
@@ -172,6 +176,13 @@ function Editor() {
               {loading ? 'Loading shoots…' : 'Refresh to load shoots from Sheets.'}
             </p>}
       </div>
+      <div hidden={section !== 'People'} inert={loading}>
+        {catalog && <People catalog={catalog} onEdit={setProfile} />}
+      </div>
+      {catalog && profile !== undefined && <ProfileDialog person={profile} catalog={catalog}
+        onClose={() => {
+          setProfile(undefined);
+        }} onSaved={saved} />}
       {catalog && editing && <EditPost original={editing} catalog={catalog} onSaved={saved}
         onClose={() => {
           setEditing(undefined);

@@ -49,3 +49,7 @@ Live backfill verified. All 49 profiles and 120 bookings have unique IDs. 617 of
 ## Step 10B
 
 People has Type and Affiliation dropdowns. The initial fill covered 39 individuals, six companies and four shows. The editor picker reads both. See [catalog guide](docs/catalog.md) for sync rules. The one-time table setup is complete.
+
+## Step 10C
+
+The local People tab supports new and existing profiles. See `src/editor/People.tsx` and `scripts/editor/editor-profiles.mjs`. Profile saves require a connection. A live test appended and renamed one unfeatured profile, preserving its ID. The editor retains historical Instagram handles and protects referenced aliases. The generated Tracker.gs needs reinstalling for the matching spreadsheet appearance defaults.

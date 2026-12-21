@@ -90,3 +90,13 @@ test('affiliations resolve old names before checking visibility and validate unf
   rows[2][5] = 'Compny';
   assert.throws(() => syncPeople(rows, posts, catalog), /Type/);
 });
+
+test('bracketed display names survive posting and appearance credits', () => {
+  for (const label of ['[Creator]', 'Jo [Live]', '[123]', '[Creator] Live']) {
+    const rows = [...people, [label, 'TRUE', '']];
+    const { output } = syncPeople(rows, 'post_id,posting_creators,appearances\na,' + label + ',' + label, catalog);
+    const [row] = csvRecords(output);
+    assert.deepEqual(JSON.parse(row.posting_creators), [label]);
+    assert.equal(row.appearances, label);
+  }
+});

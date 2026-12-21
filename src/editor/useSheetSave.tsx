@@ -34,7 +34,7 @@ export function useSheetSave(
         onSaved('Queued on this computer. The editor will retry automatically.', true);
       } else setError(result.error ?? 'Check Posts before retrying.');
     } catch {
-      setError('Connection lost. Check Posts and refresh before retrying.');
+      setError('Connection lost. Check Sheets and refresh before retrying.');
     } finally {
       setSaving(false);
     }
