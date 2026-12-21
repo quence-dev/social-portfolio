@@ -3,14 +3,14 @@ import {
 } from 'react';
 import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
+import { About } from './About';
+import { Creators } from './Creators';
 import FaIcon from './FaIcon';
 import { CreatorHeader, SiteHeader } from './SiteHeader';
 import { GalleryFilters, VideoGrid } from './VideoGrid';
 import { data, postingCreators, videoCreators } from './catalog';
 import type { Video } from './types';
 
-const About = lazy(() => import('./About').then((m) => ({ default: m.About })));
-const Creators = lazy(() => import('./Creators').then((m) => ({ default: m.Creators })));
 const VideoModal = lazy(() => import('./VideoModal').then((m) => ({ default: m.VideoModal })));
 
 const socialLinks = [
@@ -136,9 +136,9 @@ export default function App() {
         </>
       )}
       {route.page === 'about' ? (
-        <Suspense fallback={null}><About /></Suspense>
+        <About />
       ) : route.page === 'creators' ? (
-        <Suspense fallback={null}><Creators /></Suspense>
+        <Creators />
       ) : (
         <>
           <GalleryFilters filters={filters} onChange={setFilters}
