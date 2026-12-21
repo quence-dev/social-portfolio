@@ -33,7 +33,7 @@ function currentRoute(): Route {
 
 function ViewNav({ page }: { page: 'gallery' | 'creators' | 'about' }) {
   const navRef = useRef<HTMLElement>(null);
-  const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, page, animate: false });
   useLayoutEffect(() => {
     const updateIndicator = () => {
       const nav = navRef.current;
@@ -41,7 +41,12 @@ function ViewNav({ page }: { page: 'gallery' | 'creators' | 'about' }) {
       if (!nav || !active) return;
       const navRect = nav.getBoundingClientRect();
       const activeRect = active.getBoundingClientRect();
-      setIndicator({ left: activeRect.left - navRect.left, width: activeRect.width });
+      setIndicator((prev) => ({
+        left: activeRect.left - navRect.left,
+        width: activeRect.width,
+        page,
+        animate: prev.page !== page,
+      }));
     };
     updateIndicator();
     window.addEventListener('resize', updateIndicator);
@@ -52,7 +57,15 @@ function ViewNav({ page }: { page: 'gallery' | 'creators' | 'about' }) {
 
   return (
     <nav ref={navRef} className="view-nav" aria-label="Portfolio sections">
-      <span className="view-nav-indicator" aria-hidden="true" style={{ transform: `translateX(${String(indicator.left)}px)`, width: indicator.width }} />
+      <span
+        className="view-nav-indicator"
+        aria-hidden="true"
+        style={{
+          transform: `translateX(${String(indicator.left)}px)`,
+          width: indicator.width,
+          transition: indicator.animate ? undefined : 'none',
+        }}
+      />
       <a href="#/" className={page === 'gallery' ? 'active' : ''} aria-current={page === 'gallery' ? 'page' : undefined}>Gallery</a>
       <a href="#/creators" className={page === 'creators' ? 'active' : ''} aria-current={page === 'creators' ? 'page' : undefined}>Creators</a>
       <a href="#/about" className={page === 'about' ? 'active' : ''} aria-current={page === 'about' ? 'page' : undefined}>About</a>
