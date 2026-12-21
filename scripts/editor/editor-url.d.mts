@@ -7,6 +7,6 @@ export function matchPostUrl(url: string): {
 export function cleanPostUrl(url: string): string;
 export function parsePostUrl(url: string): { postId: string; platform: string } | null;
 export function findDuplicate(url: string, uploads: Upload[]): Upload | undefined;
-export function prepareValues(video: Pick<EditorVideo, 'videoId' | 'shared'>, url: string, posters: string, catalog: Catalog, options?: { likes?: string; views?: string; publishDate?: string }): Record<string, string> | null;
+export function prepareValues(video: Pick<EditorVideo, 'videoId' | 'shared'>, url: string, posters: string, catalog: Catalog, options?: { likes?: string; views?: string; publishDate?: string; skipDuplicateCheck?: boolean }): Record<string, string> | null;
 export function nextVideoId(uploads: Upload[]): string;
 export function metric(value: string): string | null;

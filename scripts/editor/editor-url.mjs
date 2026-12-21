@@ -77,7 +77,7 @@ export function metric(value) {
 // Use the current Posts column order and only carry over shared video details.
 export function prepareValues(video, url, posters, { headers, uploads }, options = {}) {
   const parsed = matchPostUrl(url);
-  if (!video.shared || !parsed || findDuplicate(url, uploads)) return null;
+  if (!video.shared || !parsed || (!options.skipDuplicateCheck && findDuplicate(url, uploads))) return null;
   const values = {
     video_id: video.videoId, post_id: parsed.postId, url: parsed.cleanUrl, include: 'TRUE',
     ...video.shared, posting_creators: posters.trim(),

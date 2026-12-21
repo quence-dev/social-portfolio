@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import FaIcon from '../FaIcon';
 import {
@@ -87,16 +87,24 @@ export default function Preview(props: PreviewProps) {
     .filter(([field, value]) => !offline && value.trim() && !catalog.headers.includes(field))
     .map(([field]) => field);
   const [editingVideo, setEditingVideo] = useState(false);
+  const nextId = useMemo(() => (shoot ? nextVideoId(catalog.uploads) : ''), [shoot, catalog.uploads]);
   const target = shoot ? {
-    videoId: nextVideoId(catalog.uploads),
+    videoId: nextId,
     shared: {
       creator: shoot.who, shoot_date: shoot.date, roles: roles.trim(), sponsors, appearances,
     },
   } : video;
   const caption = video?.posts.find(post => post.caption)?.caption;
-  const parsed = parsePostUrl(url);
-  const match = findDuplicate(url, catalog.uploads);
-  const row = target && prepareValues(target, url, posters, catalog, { likes, views, publishDate });
+  const parsed = useMemo(() => parsePostUrl(url), [url]);
+  const match = useMemo(
+    () => (parsed ? findDuplicate(url, catalog.uploads) : undefined),
+    [parsed, url, catalog.uploads],
+  );
+  const row = target && parsed && !match
+    ? prepareValues(target, url, posters, catalog, {
+      likes, views, publishDate, skipDuplicateCheck: true,
+    })
+    : null;
 
   const sheetSave = useSheetSave(catalog, onSaved);
   const { saving, error, submit } = sheetSave;
