@@ -11,7 +11,7 @@ async function setup(t) {
   await fs.mkdir(path.join(cwd, 'scripts'));
   await fs.mkdir(path.join(cwd, 'data'));
   for (const script of [
-    'sheets/sync-sheets-posts', 'sheets/read-sheets', 'merge-posts', 'editor/editor-url',
+    'sheets/sync-sheets-posts', 'sheets/read-sheets', 'merge-posts', 'editor/editor-url', 'editor/post-url',
     'dates', 'counts', 'csv', 'metrics/import-instagram-metrics', 'import-posts',
     'thumbnails/thumbnail-file', 'posts-status',
   ]) {

@@ -76,3 +76,5 @@ The [catalog guide](docs/catalog.md) also covers [offline saves](docs/catalog.md
 - Improve the hierarchy of video details and upload statistics in the public modal.
 - Explore Astro for the wider photography and design portfolio. Test clean URLs on GitHub Pages while preserving existing hash links. Revisit whether files alone, local Decap CMS or Sanity best fit that workflow.
 - Try transcript-based topic exploration using the prototype on `experiment/creator-word-cloud`.
+
+See [Stable IDs in Content Tracker](docs/stable-ids.md) for Apps Script setup and backfill.

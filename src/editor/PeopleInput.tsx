@@ -107,10 +107,10 @@ export default function PeopleInput({ label, people, value, onChange, posting }:
           }} />
       </div>
       <div id={id + '-list'} role="listbox" aria-label={label} hidden={!expanded}>
-        {matches.map(({ name, handles }, index) => {
+        {matches.map(({ name, handles, profileId }, index) => {
           const handle = handles.find(item => key(item).includes(needle)) ?? handles[0];
           return (
-            <button type="button" key={name} role="option" tabIndex={-1} id={id + '-' + String(index)}
+            <button type="button" key={profileId ?? name} role="option" tabIndex={-1} id={id + '-' + String(index)}
               aria-selected={index === active} onMouseDown={event => {
                 event.preventDefault();
               }} onClick={() => {

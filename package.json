@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "import": "node scripts/import-posts.mjs",
     "sheets:sync": "node scripts/sheets/sync-sheets-posts.mjs",
+    "sheets:script": "node scripts/sheets/build-apps-script.mjs",
     "posts:merge": "node scripts/merge-posts.mjs",
     "posts:status": "npm run import && node scripts/posts-status.mjs",
     "validate": "node scripts/import-posts.mjs --check",

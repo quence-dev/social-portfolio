@@ -10,3 +10,4 @@ export function findDuplicate(url: string, uploads: Upload[]): Upload | undefine
 export function prepareValues(video: Pick<EditorVideo, 'videoId' | 'shared'>, url: string, posters: string, catalog: Catalog, options?: { likes?: string; views?: string; publishDate?: string; skipDuplicateCheck?: boolean }): Record<string, string> | null;
 export function nextVideoId(uploads: Upload[]): string;
 export function metric(value: string): string | null;
+export function validShootId(id: string): boolean;

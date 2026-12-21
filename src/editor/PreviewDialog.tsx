@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import FaIcon from '../FaIcon';
 import {
-  cleanPostUrl, findDuplicate, metric, nextVideoId, parsePostUrl, prepareValues,
+  cleanPostUrl, findDuplicate, metric, nextVideoId, parsePostUrl, prepareValues, validShootId,
 } from '../../scripts/editor/editor-url.mjs';
 import PlatformIcon from './PlatformIcon';
 import useEditorDialog from './useEditorDialog';
@@ -100,7 +100,8 @@ export default function Preview(props: PreviewProps) {
     () => (parsed ? findDuplicate(url, catalog.uploads) : undefined),
     [parsed, url, catalog.uploads],
   );
-  const row = target && parsed && !match
+  const missingId = shoot && catalog.headers.includes('shoot_id') && !validShootId(shoot.id);
+  const row = !missingId && target && parsed && !match
     ? prepareValues(target, url, posters, catalog, {
       likes, views, publishDate, skipDuplicateCheck: true,
     })
@@ -178,6 +179,9 @@ export default function Preview(props: PreviewProps) {
         </>}
       </>}
       <fieldset id="upload-form" disabled={saving} hidden={!showForm}>
+        {missingId && <small role="alert" className="warning">
+          Assign a shoot ID in Sheets and refresh before adding a video.
+        </small>}
         <label>
           New post URL
           <input ref={input} type="url" placeholder="Paste a link to the new upload"

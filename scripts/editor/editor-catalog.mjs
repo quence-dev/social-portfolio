@@ -1,16 +1,21 @@
+import { bookingResolver } from './booking.mjs';
 import { day } from '../dates.mjs';
 import { csvRecords, csvTable } from '../csv.mjs';
-import { parsePostUrl } from './editor-url.mjs';
+import { parsePostUrl, validShootId } from './editor-url.mjs';
 
 // Only return the contact fields used by the local picker.
 export function editorPeople([headers = [], ...rows] = []) {
   const platforms = ['Instagram', 'TikTok', 'Twitter', 'YouTube', 'LinkedIn', 'Display Handle'];
+  const ids = new Set();
   return rows.flatMap(row => {
     const get = field => row[headers.indexOf(field)]?.trim() || '';
     const name = get('Name');
     if (!name) return [];
+    const profileId = get('profile_id');
+    if (profileId && ids.has(profileId)) throw new Error('Duplicate profile_id in People.');
+    if (profileId) ids.add(profileId);
     const handles = platforms.map(field => get(field).replace(/^@/, '')).filter(Boolean);
-    return [{ name, handles: [...new Set(handles)] }];
+    return [{ ...(profileId && { profileId }), name, handles: [...new Set(handles)] }];
   });
 }
 
@@ -24,13 +29,16 @@ export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = [], c
     && row.video_id && row.post_id && /^https?:\/\//i.test(row.url));
   const byId = new Map(included.map(row => [row.post_id, row]));
   const localIds = new Map(local.map(row => [row.post_id, row.video_id]));
+  const { bookings, owners } = shootCatalog(shoots, live, included);
   function sharedFields(video) {
+    const shoot_id = owners.get(video.videoId);
+    if (shoot_id === null) return null;
     const source = video.posts.map(post => byId.get(post.postId))
       .find(row => row?.video_id === video.videoId);
     if (!source || video.posts.some(post =>
       localIds.has(post.postId) && localIds.get(post.postId) !== video.videoId)) return null;
     const { creator, shoot_date, roles, sponsors } = source;
-    return { creator, shoot_date, roles, sponsors,
+    return { creator, shoot_date, roles, sponsors, ...(shoot_id && { shoot_id }),
       ...(headers.includes('appearances') ? { appearances: source.appearances || '' } : {}) };
   }
   // Exclusions and unsynced uploads must still block duplicates.
@@ -59,7 +67,7 @@ export function editorCatalog(gallery, profiles, csv, sheet = '', shoots = [], c
       postingCreators: (post.postingCreators?.length ? post.postingCreators : [post.creator]).map(name),
     })),
   }));
-  return { videos, uploads: [...uploads.values()], headers, shoots: shootCatalog(shoots, included) };
+  return { videos, uploads: [...uploads.values()], headers, shoots: bookings };
 }
 
 // The sheet controls membership. Local data supplies cached dates and covers only.
@@ -93,42 +101,44 @@ function liveVideos(rows, gallery, covers) {
   });
 }
 
-function shootCatalog([headers = [], ...rows], posts) {
-  const shoots = [];
-  const explicit = new Map();
-  const byBooking = new Map();
-  const booking = (date, who) => date + ':' + who.trim().toLowerCase();
+function shootCatalog([headers = [], ...rows], posts, included) {
+  const byId = new Map();
+  const sources = [];
   for (const [index, row] of rows.entries()) {
     const get = key => row[headers.indexOf(key)]?.trim() || '';
     const who = get('Who');
     const date = day(get('When'));
     if (!who || !date) continue; // Ignore blank rows and spreadsheet totals.
-    const key = booking(date, who);
+    const id = get('shoot_id') || String(index + 2);
+    if (byId.has(id)) throw new Error('Duplicate shoot_id in Shoots.');
     const shoot = {
-      id: String(index + 2), date, who, where: get('Where'), note: get('Description'),
+      id, date, who, where: get('Where'), note: get('Description'),
       sponsors: get('Sponsors'), actors: get('Other Actors'),
       expected: /^\d+$/.test(get('# vids')) ? Number(get('# vids')) : null,
       ids: [],
     };
-    shoots.push(shoot);
-    byBooking.set(key, byBooking.has(key) ? null : shoot);
-    for (const link of get('URL(s)').match(/https?:\/\/[^\s,]+/g) || []) {
-      const id = parsePostUrl(link)?.postId;
-      if (id) explicit.set(id, shoot);
-    }
+    byId.set(id, shoot);
+    sources.push({ id, who, date, links: get('URL(s)') });
   }
 
-  // One booking per finished video. A direct URL wins over inferred credits.
+  const resolve = bookingResolver(sources);
   const owners = new Map();
-  for (const post of posts) {
-    const owner = explicit.get(post.post_id) || explicit.get(parsePostUrl(post.url)?.postId);
-    if (owner) owners.set(post.video_id, owner);
+  const visible = new Set(included.map(row => row.video_id));
+  const groups = new Map();
+  for (const row of posts) {
+    if (!visible.has(row.video_id) || !row.post_id) continue;
+    if (!groups.has(row.video_id)) groups.set(row.video_id, []);
+    groups.get(row.video_id).push(row);
   }
-  for (const post of posts) {
-    const owner = owners.get(post.video_id) || byBooking.get(booking(day(post.shoot_date), post.creator || ''));
-    if (!owner) continue;
-    owners.set(post.video_id, owner);
-    if (!owner.ids.includes(post.video_id)) owner.ids.push(post.video_id);
+  for (const [videoId, group] of groups) {
+    const id = resolve(group);
+    // Only propagate a confirmed ID. A guessed booking is for display only.
+    if (group.some(row => row.shoot_id)) {
+      const confirmed = validShootId(id) ? id : null;
+      owners.set(videoId, confirmed);
+      if (!confirmed) continue;
+    }
+    if (id) byId.get(id).ids.push(videoId);
   }
-  return shoots.sort((a, b) => b.date.localeCompare(a.date));
+  return { bookings: [...byId.values()].sort((a, b) => b.date.localeCompare(a.date)), owners };
 }

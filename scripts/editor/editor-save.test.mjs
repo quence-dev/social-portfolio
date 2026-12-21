@@ -175,3 +175,30 @@ test('transient metadata failures and rate-limited writes can retry, unknown wri
   const ambiguous = clientWith(() => new Response(null, { status: 503 }));
   await assert.rejects(savePost(draft, ambiguous, fixture), SaveError);
 });
+
+test('new videos and cross-posts carry the booking ID into Posts', () => {
+  const fields = [...headers, 'shoot_id'];
+  const table = sheets[0].tables[0];
+  const meta = [{ properties: sheets[0].properties, tables: [{
+    ...table, range: { ...table.range, endColumnIndex: fields.length },
+    columnProperties: fields.map(columnName => ({ columnName })),
+  }] }];
+  const catalog = fixture();
+  catalog.headers = fields;
+  catalog.shoots[0].id = 'shoot-0007';
+  catalog.videos[0].shared = { ...shared, shoot_id: 'shoot-0007' };
+  for (const entry of [{ ...draft, shared: catalog.videos[0].shared }, {
+    ...draft, shootId: 'shoot-0007', videoId: 'video-0002',
+    shared: { creator: 'A', shoot_date: '2026-01-01', roles: draft.roles, sponsors: '', appearances: '' },
+  }]) {
+    const result = buildAppend({ ...entry, headers: fields }, catalog, meta);
+    assert.equal(result.requests[0].appendCells.rows[0].values.at(-1).userEnteredValue.stringValue, 'shoot-0007');
+  }
+});
+
+test('rejects cross-posts carrying a deleted booking ID', () => {
+  const catalog = fixture();
+  const stale = { ...shared, shoot_id: 'shoot-9999' };
+  catalog.videos[0].shared = stale;
+  assert.throws(() => buildAppend({ ...draft, shared: stale }, catalog, sheets), /linked shoot/);
+});

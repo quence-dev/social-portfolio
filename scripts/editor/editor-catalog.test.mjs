@@ -144,3 +144,43 @@ test('cross-posts keep freeform appearances separate from posting accounts', () 
   assert.equal(row.appearances, 'Jo, Guest');
   assert.equal(row.posting_creators, 'Anne, Jo');
 });
+
+test('stored IDs survive sorting and take priority over booking guesses', () => {
+  const data = sheet.replace('transcript', 'transcript,shoot_id').replace('private', 'private,shoot-0002');
+  const rows = [['Anne', '1/2/2026', 'shoot-0001'], ['Jo', '2/2/2026', 'shoot-0002']];
+  for (const order of [rows, [...rows].reverse()]) {
+    const result = editorCatalog(gallery, profiles, csv, data, [['Who', 'When', 'shoot_id'], ...order]);
+    assert.deepEqual(result.shoots.find(s => s.id === 'shoot-0002').ids, ['video-0001']);
+    assert.equal(result.videos[0].shared.shoot_id, 'shoot-0002');
+  }
+  const people = [['Name', 'profile_id'], ['Jo', 'profile-0001']];
+  assert.equal(editorPeople(people)[0].profileId, 'profile-0001');
+  assert.throws(() => editorPeople([...people, people[1]]), /Duplicate/);
+});
+
+test('shared URLs, conflicting cross-posts and unknown IDs cannot choose a booking', () => {
+  const fields = ['Who', 'When', 'URL(s)', 'shoot_id'];
+  const a = ['A', '1/1/26', post.url, 'shoot-0001'];
+  const b = ['B', '1/2/26', post.url, 'shoot-0002'];
+  const data = sheet.replace('transcript', 'transcript,shoot_id');
+  for (const order of [[a, b], [b, a]]) {
+    const result = editorCatalog(gallery, profiles, csv, data, [fields, ...order]);
+    assert.ok(result.shoots.every(shoot => !shoot.ids.length));
+  }
+  for (const id of ['shoot-9999', 'shoot-0002']) {
+    const result = editorCatalog(gallery, profiles, csv, data.replace('private', 'private,' + id),
+      [fields, a, ['B', '1/2/26', '', 'shoot-0002']]);
+    assert.equal(result.videos[0].shared, null);
+    assert.ok(result.shoots.every(shoot => !shoot.ids.length));
+  }
+});
+
+test('an edit-only video stays available for cross-posting without a booking', () => {
+  const data = sheet.replace('transcript', 'transcript,shoot_id');
+  const catalog = editorCatalog(gallery, profiles, csv, data, [['Who', 'When', 'shoot_id'],
+    ['Anne', '12/15/26', 'shoot-0001']]);
+  assert.deepEqual(catalog.shoots[0].ids, []);
+  const values = prepareValues(catalog.videos[0], url, '', catalog);
+  assert.equal(values.roles, 'editor');
+  assert.equal(values.shoot_id, undefined);
+});

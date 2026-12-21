@@ -41,3 +41,7 @@ The initial backfill recovered 148 publish dates, including six LinkedIn dates c
 - Google Calendar import, Astro, clean URLs and CMS choices remain exploratory. Keep current hash links and the static deployment working. Video self-hosting is on hold.
 
 Update this file when the baseline, risks or next verification steps change. Keep durable priorities in the README and detailed procedures in the catalog guide.
+
+## Step 10A
+
+Live backfill verified. All 49 profiles and 120 bookings have unique IDs. 617 of 624 Posts matched independently. The seven edit-only uploads of video-0177 have no booking by design. See [Apps Script setup](docs/stable-ids.md) for the private script workflow. Profile credits still use names.

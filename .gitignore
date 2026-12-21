@@ -8,3 +8,6 @@ public/videos/
 google-sheets.json
 /local-videos/
 originals/
+
+# Local Google Apps Script sources and generated files
+*.gs

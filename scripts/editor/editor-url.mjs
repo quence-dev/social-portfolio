@@ -1,40 +1,5 @@
-// Keep the upload IDs in step with the Shoots onEdit script. Codes are case-sensitive.
-const patterns = new Map([
-  ['instagram.com', ['Instagram', /^\/(?:reel|reels|p)\/([\w-]+)\/?$/i]],
-  ['youtu.be', ['YouTube', /^\/([\w-]+)\/?$/]],
-  ['youtube.com', ['YouTube', /^\/(?:shorts|live|embed)\/([\w-]+)\/?$/i]],
-  ['tiktok.com', ['TikTok', /^\/@[^/]+\/video\/(\d+)\/?$/i]],
-  ['x.com', ['X', /^\/(?:[^/]+|i\/web)\/status\/(\d+)(?:\/(?:video|photo)\/\d+)?\/?$/i]],
-  ['linkedin.com', ['LinkedIn', /(?:^|[-/:]|%3A)(?:ugcPost|activity)(?:[-:]|%3A)(\d+)(?:[-/]|$)/i]],
-  ['lnkd.in', ['LinkedIn', /^\/p\/([\w-]+)\/?$/]],
-  ['threads.com', ['Threads', /^\/(?:@[^/]+\/post|t)\/([\w-]+)\/?$/i]],
-  ['facebook.com', ['Facebook', /^\/reel\/(\d+)\/?$/i]],
-]);
-patterns.set('twitter.com', patterns.get('x.com'));
-patterns.set('threads.net', patterns.get('threads.com'));
-
-export function matchPostUrl(value) {
-  if (typeof value !== 'string') return null;
-  const input = value.trim();
-  if (!/^https?:\/\/[^/]/i.test(input) || /[\s\\]/.test(input)) return null;
-  let url;
-  try {
-    url = new URL(input);
-  } catch {
-    return null;
-  }
-  if (url.username || url.password || url.port) return null;
-  const host = url.hostname.replace(/^(?:www|mobile|m)\./, '');
-  const pattern = patterns.get(host);
-  if (!pattern) return null;
-  const [platform, path] = pattern;
-  const watch = host === 'youtube.com' && /^\/watch\/?$/.test(url.pathname);
-  const code = watch ? url.searchParams.get('v') : path.exec(url.pathname)?.[1];
-  if (!code || !/^[\w-]+$/.test(code)) return null;
-  const prefix = platform === 'X' ? 'twitter' : platform.toLowerCase();
-  const cleanUrl = input.split(/[?#]/, 1)[0] + (watch ? `?v=${code}` : '');
-  return { code, postId: `${prefix}-${code}`, platform, cleanUrl };
-}
+import { matchPostUrl } from './post-url.mjs';
+export { matchPostUrl, validShootId } from './post-url.mjs';
 
 export function uploadCode(value, platform) {
   const match = matchPostUrl(value);

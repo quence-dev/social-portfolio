@@ -1,5 +1,5 @@
 import { day } from '../dates.mjs';
-import { cleanPostUrl, findDuplicate, metric, nextVideoId, prepareValues } from './editor-url.mjs';
+import { cleanPostUrl, findDuplicate, metric, nextVideoId, prepareValues, validShootId } from './editor-url.mjs';
 
 export class SaveError extends Error {}
 
@@ -119,8 +119,16 @@ export function buildAppend(draft, catalog, sheets) {
   if (!target?.shared || JSON.stringify(target.shared) !== JSON.stringify(draft.shared)) {
     throw new SaveError('Video details changed. Refresh before saving.');
   }
+  const linked = target.shared.shoot_id;
+  if (linked && (!validShootId(linked) || !catalog.shoots.some(item => item.id === linked))) {
+    throw new SaveError('Check the linked shoot in Sheets and refresh.');
+  }
   const values = prepareValues(target, url, posters, catalog, { likes, views, publishDate });
   if (!values) throw new SaveError('Check the URL, metrics and Posts columns.');
+  if (shootId && headers.includes('shoot_id')) {
+    if (!validShootId(shootId)) throw new SaveError('Assign a shoot ID in Sheets and refresh first.');
+    values.shoot_id = shootId;
+  }
   const cells = headers.map(key => Object.hasOwn(values, key) && values[key]
     ? { userEnteredValue: cell(key, values[key]) } : {});
   return { requests: [{ appendCells: {

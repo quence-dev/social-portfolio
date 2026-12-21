@@ -1,3 +1,4 @@
+import { uploadCode } from '../editor/editor-url.mjs';
 import { dateOnly } from '../dates.mjs';
 import { higherCount } from '../counts.mjs';
 import fs from 'node:fs/promises';
@@ -12,10 +13,6 @@ const inputPath = inputIndex === -1 ? null : process.argv[inputIndex + 1];
 
 if (!inputPath) {
   throw new Error('Usage: npm run metrics:instagram -- --input /absolute/path/to/reel-scraper.json');
-}
-
-function shortcode(url) {
-  return url.match(/instagram\.com\/(?:reel|reels|p)\/([^/?#]+)/)?.[1] || null;
 }
 
 const rows = parseCsv(await fs.readFile(sourcePath, 'utf8'));
@@ -39,7 +36,7 @@ const matchedCodes = new Set();
 let updated = 0;
 for (const post of posts) {
   if (post[columns.get('include')].toLowerCase() !== 'true') continue;
-  const code = shortcode(post[columns.get('url')]);
+  const code = uploadCode(post[columns.get('url')], 'instagram');
   if (!code) continue;
   const record = apiByCode.get(code);
   if (!record) continue;

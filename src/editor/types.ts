@@ -15,7 +15,7 @@ export interface EditorPost {
 export interface EditorVideo {
   videoId: string;
   creator: string;
-  shared: Record<'creator' | 'shoot_date' | 'roles' | 'sponsors', string> & { appearances?: string } | null;
+  shared: Record<'creator' | 'shoot_date' | 'roles' | 'sponsors', string> & { appearances?: string; shoot_id?: string } | null;
   originalUpload: string | null;
   shootDate: string | null;
   thumbnail: string | null;
@@ -37,6 +37,7 @@ export interface Shoot {
 }
 
 export interface Person {
+  profileId?: string;
   name: string;
   handles: string[];
 }
