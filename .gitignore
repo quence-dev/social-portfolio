@@ -7,3 +7,4 @@ public/videos/
 .env
 google-sheets.json
 /local-videos/
+originals/

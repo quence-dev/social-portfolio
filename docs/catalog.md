@@ -156,6 +156,10 @@ npm run build
 
 The import merges matching included Instagram posts and leaves all other catalog metrics untouched. It does not overwrite an existing metric with an unavailable API value.
 
+## Optimized covers
+
+Keep the full-resolution WebP in `public/thumbnails/<post_id>.webp` and the corresponding PNG source in `originals/thumbnails/`. Only the public copy goes into the Pages build. To restore a PNG, copy it back to `public/thumbnails/` and run `npm run import`. Check the generated paths before committing. A JPG, JPEG or PNG with the same post ID takes priority over a WebP.
+
 ## Auto-downloading thumbnails (`yt-dlp`)
 
 `npm run thumbnails:auto` downloads missing covers into `public/thumbnails/<post_id>.jpg` across YouTube, TikTok, X/Twitter, Facebook, and public Instagram posts without third-party downloader websites. YouTube uses `i.ytimg.com` / oEmbed directly; other platforms use [`yt-dlp`](https://github.com/yt-dlp/yt-dlp).
