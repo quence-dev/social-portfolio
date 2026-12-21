@@ -1,11 +1,11 @@
 import { dateOnly } from './dates.mjs';
 import { higherCount } from './counts.mjs';
-import { parsePostUrl } from './editor-url.mjs';
+import { parsePostUrl } from './editor/editor-url.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseCsv } from './csv.mjs';
-import { thumbnailIndex, validateThumbnailId } from './thumbnail-file.mjs';
+import { thumbnailIndex, validateThumbnailId } from './thumbnails/thumbnail-file.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argument = (name, fallback) => {

@@ -3,7 +3,7 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import FaIcon from '../FaIcon';
 import {
   cleanPostUrl, findDuplicate, metric, nextVideoId, parsePostUrl, prepareValues,
-} from '../../scripts/editor-url.mjs';
+} from '../../scripts/editor/editor-url.mjs';
 import PlatformIcon from './PlatformIcon';
 import useEditorDialog from './useEditorDialog';
 import { SaveProgress, useSheetSave } from './useSheetSave';

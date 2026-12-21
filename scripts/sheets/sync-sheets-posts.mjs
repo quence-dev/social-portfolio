@@ -3,9 +3,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readSheet } from './read-sheets.mjs';
-import { mergePosts } from './merge-posts.mjs';
+import { mergePosts } from '../merge-posts.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = fileURLToPath(new URL('../../', import.meta.url));
 const scripts = path.join(root, 'scripts');
 const catalog = path.join(root, 'data', 'posts.csv');
 

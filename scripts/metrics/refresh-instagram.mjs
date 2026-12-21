@@ -1,14 +1,14 @@
-import { higherCount } from './counts.mjs';
+import { higherCount } from '../counts.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { csvRecords } from './csv.mjs';
-import { thumbnailFileName } from './thumbnail-file.mjs';
+import { csvRecords } from '../csv.mjs';
+import { thumbnailFileName } from '../thumbnails/thumbnail-file.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const csvPath = path.join(root, 'data/posts.csv');
 const authDir = path.join(root, '.auth');
 const storageStatePath = path.join(authDir, 'instagram.json');

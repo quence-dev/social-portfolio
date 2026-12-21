@@ -10,9 +10,16 @@ async function setup(t) {
   t.after(() => fs.rm(cwd, { recursive: true, force: true }));
   await fs.mkdir(path.join(cwd, 'scripts'));
   await fs.mkdir(path.join(cwd, 'data'));
-  for (const script of ['sync-sheets-posts', 'read-sheets', 'merge-posts', 'editor-url', 'dates', 'counts', 'csv', 'import-instagram-metrics', 'import-posts', 'thumbnail-file', 'posts-status']) {
-    await fs.copyFile(new URL(`./${script}.mjs`, import.meta.url), path.join(cwd, 'scripts', `${script}.mjs`));
+  for (const script of [
+    'sheets/sync-sheets-posts', 'sheets/read-sheets', 'merge-posts', 'editor/editor-url',
+    'dates', 'counts', 'csv', 'metrics/import-instagram-metrics', 'import-posts',
+    'thumbnails/thumbnail-file', 'posts-status',
+  ]) {
+    const dest = path.join(cwd, 'scripts', `${script}.mjs`);
+    await fs.mkdir(path.dirname(dest), { recursive: true });
+    await fs.copyFile(new URL(`../${script}.mjs`, import.meta.url), dest);
   }
+  await fs.mkdir(path.join(cwd, 'scripts/thumbnails'), { recursive: true });
   await fs.mkdir(path.join(cwd, 'src/data'), { recursive: true });
   await fs.writeFile(path.join(cwd, 'src/data/creator-profiles.json'), JSON.stringify([
     { sourceName: 'A', name: 'Alice', handle: 'alice1', aliases: ['Al'] },
@@ -21,8 +28,8 @@ async function setup(t) {
   ]));
   const catalog = path.join(cwd, 'data/posts.csv');
   const input = path.join(cwd, 'sheet.csv');
-  const downloader = path.join(cwd, 'scripts/download-fastvideosave-thumbnails.mjs');
-  const sync = () => spawnSync(process.execPath, ['scripts/sync-sheets-posts.mjs', '--input', input], { cwd, encoding: 'utf8' });
+  const downloader = path.join(cwd, 'scripts/thumbnails/download-fastvideosave-thumbnails.mjs');
+  const sync = () => spawnSync(process.execPath, ['scripts/sheets/sync-sheets-posts.mjs', '--input', input], { cwd, encoding: 'utf8' });
   return { cwd, catalog, input, downloader, sync };
 }
 
@@ -159,6 +166,6 @@ test('cached and imported Instagram counts preserve higher values, unknowns and 
   await fs.writeFile(cache, JSON.stringify({ 'instagram-A': { views: 120, likes: 0 } }));
   assert.deepEqual(await counts(), [[120, 10], [null, null]]);
   await fs.writeFile(input, JSON.stringify([{ shortCode: 'A', videoPlayCount: 50, likesCount: 20 }]));
-  run('import-instagram-metrics', '--input', input);
+  run('metrics/import-instagram-metrics', '--input', input);
   assert.equal(await fs.readFile(catalog, 'utf8'), csv.replace('100,10', '100,20'));
 });

@@ -1,5 +1,5 @@
 import { dateOnly } from './dates.mjs';
-import { parsePostUrl } from './editor-url.mjs';
+import { parsePostUrl } from './editor/editor-url.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

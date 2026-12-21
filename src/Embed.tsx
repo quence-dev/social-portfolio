@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { watchPlayback } from './player';
 import { platformName, thumbnailUrl } from './catalog';
 import type { Post } from './types';
-import { uploadCode } from '../scripts/editor-url.mjs';
+import { uploadCode } from '../scripts/editor/editor-url.mjs';
 
 function instagramEmbed(url: string) {
   const code = uploadCode(url, 'instagram');

@@ -1,5 +1,5 @@
-import { day } from './dates.mjs';
-import { csvRecords, csvTable } from './csv.mjs';
+import { day } from '../dates.mjs';
+import { csvRecords, csvTable } from '../csv.mjs';
 import { parsePostUrl } from './editor-url.mjs';
 
 // Only return the contact fields used by the local picker.

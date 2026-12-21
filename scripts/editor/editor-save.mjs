@@ -1,4 +1,4 @@
-import { day } from './dates.mjs';
+import { day } from '../dates.mjs';
 import { cleanPostUrl, findDuplicate, metric, nextVideoId, prepareValues } from './editor-url.mjs';
 
 export class SaveError extends Error {}

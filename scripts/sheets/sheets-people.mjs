@@ -1,4 +1,4 @@
-import { csvLine, csvTable, parseCsv } from './csv.mjs';
+import { csvLine, csvTable, parseCsv } from '../csv.mjs';
 
 const key = value => value.trim().replace(/^@/, '').toLowerCase();
 const names = value => value.startsWith('[') ? JSON.parse(value) : value.split(',').map(s => s.trim()).filter(Boolean);

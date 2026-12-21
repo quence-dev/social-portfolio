@@ -1,15 +1,15 @@
-import { dateOnly } from './dates.mjs';
+import { dateOnly } from '../dates.mjs';
 import { execFile } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { parseArgs, promisify } from 'node:util';
-import { csvLine, csvTable } from './csv.mjs';
-import { cleanPostUrl, parsePostUrl } from './editor-url.mjs';
+import { csvLine, csvTable } from '../csv.mjs';
+import { cleanPostUrl, parsePostUrl } from '../editor/editor-url.mjs';
 
 const run = promisify(execFile);
-const root = path.resolve(import.meta.dirname, '..');
+const root = path.resolve(import.meta.dirname, '../..');
 const catalog = path.join(root, 'data/posts.csv');
 const platforms = ['youtube', 'tiktok', 'twitter', 'instagram', 'facebook'];
 const digest = source => createHash('sha256').update(source).digest('hex');

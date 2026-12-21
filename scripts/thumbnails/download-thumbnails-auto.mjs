@@ -3,11 +3,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { csvRecords } from './csv.mjs';
+import { csvRecords } from '../csv.mjs';
 import {
   downloaderOptions, relativePath, root, thumbnailDir, thumbnailTarget,
 } from './thumbnail-downloader.mjs';
-import { matchPostUrl, uploadCode } from './editor-url.mjs';
+import { matchPostUrl, uploadCode } from '../editor/editor-url.mjs';
 import { thumbnailIndex } from './thumbnail-file.mjs';
 import { optimizeThumbnailFile } from './optimize-thumbnails.mjs';
 

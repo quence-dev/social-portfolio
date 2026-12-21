@@ -1,10 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { csvRecords } from './csv.mjs';
+import { csvRecords } from '../csv.mjs';
 import { existingThumbnail, thumbnailFileName } from './thumbnail-file.mjs';
 
-export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const thumbnailDir = path.join(root, 'public/thumbnails');
 
 export function downloaderOptions(argv = process.argv) {

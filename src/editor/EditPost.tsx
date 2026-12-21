@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import FaIcon from '../FaIcon';
-import { metric } from '../../scripts/editor-url.mjs';
+import { metric } from '../../scripts/editor/editor-url.mjs';
 import useEditorDialog from './useEditorDialog';
 import { SaveProgress, useSheetSave } from './useSheetSave';
 import PeopleInput from './PeopleInput';

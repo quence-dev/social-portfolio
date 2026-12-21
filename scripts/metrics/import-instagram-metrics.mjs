@@ -1,11 +1,11 @@
-import { dateOnly } from './dates.mjs';
-import { higherCount } from './counts.mjs';
+import { dateOnly } from '../dates.mjs';
+import { higherCount } from '../counts.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { csvLine, parseCsv } from './csv.mjs';
+import { csvLine, parseCsv } from '../csv.mjs';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const sourcePath = path.join(root, 'data/posts.csv');
 const inputIndex = process.argv.indexOf('--input');
 const inputPath = inputIndex === -1 ? null : process.argv[inputIndex + 1];

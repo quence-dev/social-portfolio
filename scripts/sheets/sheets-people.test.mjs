@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { csvRecords } from './csv.mjs';
+import { csvRecords } from '../csv.mjs';
 import { syncPeople } from './sheets-people.mjs';
 
 const people = [

@@ -1,4 +1,4 @@
-import type { Upload, Catalog, EditorVideo } from '../src/editor/types';
+import type { Upload, Catalog, EditorVideo } from '../../src/editor/types';
 
 export function uploadCode(url: string, platform: 'instagram' | 'youtube' | 'tiktok' | 'facebook'): string | null;
 export function matchPostUrl(url: string): {

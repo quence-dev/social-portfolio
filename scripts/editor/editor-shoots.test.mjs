@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 import test from 'node:test';
 
-const source = await readFile(new URL('../src/editor/matchesShoot.ts', import.meta.url), 'utf8');
+const source = await readFile(new URL('../../src/editor/matchesShoot.ts', import.meta.url), 'utf8');
 const { matchesShoot } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(source)));
 
 test('booking creator filter combines with location, cast and linked appearance search', () => {

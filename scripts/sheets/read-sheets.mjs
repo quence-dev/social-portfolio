@@ -3,9 +3,9 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseEnv } from 'node:util';
-import { csvLine } from './csv.mjs';
+import { csvLine } from '../csv.mjs';
 
-const root = fileURLToPath(new URL('../', import.meta.url));
+const root = fileURLToPath(new URL('../../', import.meta.url));
 
 // Reuse Google's token refresh logic independently for read and write scopes.
 const authClients = new Map();

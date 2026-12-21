@@ -3,10 +3,10 @@ import { resolve } from 'node:path';
 import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { editRows, SaveError, savePost } from './editor-save.mjs';
-import { thumbnailIndex } from './thumbnail-file.mjs';
-import { downloadThumbnailForPost } from './download-thumbnails-auto.mjs';
+import { thumbnailIndex } from '../thumbnails/thumbnail-file.mjs';
+import { downloadThumbnailForPost } from '../thumbnails/download-thumbnails-auto.mjs';
 import { editorQueue } from './editor-queue.mjs';
-import { readSheet, sheetsClient, sheetsSettings } from './read-sheets.mjs';
+import { readSheet, sheetsClient, sheetsSettings } from '../sheets/read-sheets.mjs';
 import { editorCatalog, editorPeople } from './editor-catalog.mjs';
 
 const root = resolve('src/editor');
@@ -83,7 +83,7 @@ const server = await createServer({
   server: {
     host, port, strictPort: true, cors: false,
     fs: {
-      allow: [root, resolve('node_modules'), resolve('scripts/editor-url.mjs'), resolve('src/FaIcon.tsx')],
+      allow: [root, resolve('node_modules'), resolve('scripts/editor/editor-url.mjs'), resolve('src/FaIcon.tsx')],
       deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',
         '**/.git/**', '**/.auth/**', 'google-sheets.json'],
     },
