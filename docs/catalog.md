@@ -195,16 +195,6 @@ npm run thumbnails
 
 Pass `-- --headless` to keep the browser hidden, `-- --limit 1` to test one post, or `-- --overwrite` to replace existing image files.
 
-## Downloading thumbnails with Toolzin
-
-Toolzin is available as a separate explicit option. It opens the **Reels** tab, uses the returned **Save Thumbnail** link, and saves the image itself rather than using the browser Downloads folder—so it is named correctly from the start.
-
-```sh
-npm run thumbnails:toolzin
-```
-
-It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` options. Here, `--limit` is the number of new thumbnails to save—existing files are skipped without consuming it. It processes one public post at a time and retries the same post after 120 seconds only when Toolzin displays its request-limit message.
-
 ## Downloading thumbnails with FastVideoSave
 
 This alternative submits an Instagram URL to FastVideoSave and saves its returned CDN image directly as `public/thumbnails/<post_id>.jpg`, without using the browser Downloads folder.
@@ -214,16 +204,6 @@ npm run thumbnails:fastvideosave
 ```
 
 It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` options. It waits briefly for FastVideoSave to submit the URL automatically, then uses **Paste** only if the button is visible and the field is empty.
-
-## Downloading thumbnails with Snaplytics
-
-Snaplytics is another alternative. It waits for its automatic verification and tries the returned **Download thumbnail faster** CDN link first, then its direct Instagram-data link if necessary. Images save directly under the matching post ID.
-
-```sh
-npm run thumbnails:snaplytics
-```
-
-It accepts the same `-- --headless`, `-- --limit 1`, and `-- --overwrite` options.
 
 ## Append-only CSV import
 

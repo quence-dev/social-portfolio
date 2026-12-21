@@ -23,9 +23,7 @@
     "thumbnails:optimize": "node scripts/optimize-thumbnails.mjs",
     "thumbnails:auto": "node scripts/download-thumbnails-auto.mjs",
     "thumbnails": "node scripts/download-trendsee-thumbnails.mjs",
-    "thumbnails:toolzin": "node scripts/download-toolzin-thumbnails.mjs",
-    "thumbnails:fastvideosave": "node scripts/download-fastvideosave-thumbnails.mjs",
-    "thumbnails:snaplytics": "node scripts/download-snaplytics-thumbnails.mjs"
+    "thumbnails:fastvideosave": "node scripts/download-fastvideosave-thumbnails.mjs"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
