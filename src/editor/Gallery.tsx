@@ -46,7 +46,9 @@ export default function Gallery({ videos, shoots, onSelect }: GalleryProps) {
   const [dateKey, setDateKey] = useState<'shootDate' | 'originalUpload'>('shootDate');
   const dateName = dateKey === 'shootDate' ? 'shoot' : 'upload';
   function dateLabel(day: string) {
-    return day ? formatDate.format(new Date(day)) : `No ${dateName} date`;
+    if (!day) return `No ${dateName} date`;
+    const parsed = new Date(day);
+    return Number.isNaN(parsed.getTime()) ? day : formatDate.format(parsed);
   }
 
   const query = search.trim().toLowerCase();
