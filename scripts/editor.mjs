@@ -83,7 +83,7 @@ const server = await createServer({
   server: {
     host, port, strictPort: true, cors: false,
     fs: {
-      allow: [root, resolve('node_modules'), resolve('scripts/editor-url.mjs')],
+      allow: [root, resolve('node_modules'), resolve('scripts/editor-url.mjs'), resolve('src/FaIcon.tsx')],
       deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',
         '**/.git/**', '**/.auth/**', 'google-sheets.json'],
     },

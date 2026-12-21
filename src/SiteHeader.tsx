@@ -1,4 +1,5 @@
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
+import FaIcon from './FaIcon';
 import {
   creatorHandle, creatorName, creatorProfile, data, platformName, platformStats,
   totalLikes, totalViews,
@@ -26,9 +27,7 @@ export function CreatorHeader({ creator, videos }: { creator: string; videos: Vi
   return (
     <header className="creator-hero">
       <a className="back-link" href="#/creators">
-        <svg viewBox={[0, 0, faArrowLeft.icon[0], faArrowLeft.icon[1]].join(' ')} aria-hidden="true">
-          <path d={typeof faArrowLeft.icon[4] === 'string' ? faArrowLeft.icon[4] : faArrowLeft.icon[4].join(' ')} />
-        </svg>
+        <FaIcon icon={faArrowLeft} />
         All creators
       </a>
       <div>

@@ -4,6 +4,7 @@ import {
 import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
 import { About } from './About';
+import FaIcon from './FaIcon';
 import { Creators } from './Creators';
 import { CreatorHeader, SiteHeader } from './SiteHeader';
 import { GalleryFilters, VideoGrid } from './VideoGrid';
@@ -77,16 +78,11 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer-socials">
-        {socialLinks.map(({ name, url, icon }) => {
-          const [width, height, , , path] = icon.icon;
-          return (
-            <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name}>
-              <svg viewBox={[0, 0, width, height].join(' ')} aria-hidden="true">
-                <path d={typeof path === 'string' ? path : path.join(' ')} />
-              </svg>
-            </a>
-          );
-        })}
+        {socialLinks.map(({ name, url, icon }) => (
+          <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name}>
+            <FaIcon icon={icon} />
+          </a>
+        ))}
       </div>
       <span className="site-footer-copyright">© 2026 by Spencer Vilicic</span>
     </footer>

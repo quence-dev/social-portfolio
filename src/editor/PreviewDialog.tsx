@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
+import FaIcon from '../FaIcon';
 import {
   cleanPostUrl, findDuplicate, metric, nextVideoId, parsePostUrl, prepareValues,
 } from '../../scripts/editor-url.mjs';
@@ -123,9 +124,7 @@ export default function Preview(props: PreviewProps) {
           onClick={() => {
             dialog.current?.close();
           }}>
-          <svg viewBox={[0, 0, faXmark.icon[0], faXmark.icon[1]].join(' ')} aria-hidden="true">
-            <path d={typeof faXmark.icon[4] === 'string' ? faXmark.icon[4] : faXmark.icon[4].join(' ')} />
-          </svg>
+          <FaIcon icon={faXmark} />
         </button>
       </header>
       {shoot && <div className="target">

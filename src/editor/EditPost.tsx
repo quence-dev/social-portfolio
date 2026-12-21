@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
+import FaIcon from '../FaIcon';
 import { metric } from '../../scripts/editor-url.mjs';
 import useEditorDialog from './useEditorDialog';
 import { SaveProgress, useSheetSave } from './useSheetSave';
@@ -39,9 +40,7 @@ export default function EditPost({ catalog, original, onClose, onSaved }: Props)
         <h2 id="edit-title">Edit upload</h2>
         <button type="button" className="close" aria-label="Close dialog" disabled={saving}
           onClick={onClose}>
-          <svg viewBox="0 0 384 512" aria-hidden="true">
-            <path d={String(faXmark.icon[4])} />
-          </svg>
+          <FaIcon icon={faXmark} />
         </button>
       </header>
       <p>{original.creator} · {original.videoId}</p>

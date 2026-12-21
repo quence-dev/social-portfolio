@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
+import FaIcon from './FaIcon';
 import { Embed } from './Embed';
 import { creatorName, platformName } from './catalog';
 import { metricLabel } from './gallery';
@@ -114,9 +115,7 @@ export function VideoModal({ video, close, pageCreator }: {
         event.stopPropagation();
       }}>
         <button ref={closeButtonRef} type="button" className="close" onClick={close} aria-label="Close post">
-          <svg viewBox={[0, 0, faXmark.icon[0], faXmark.icon[1]].join(' ')} aria-hidden="true">
-            <path d={typeof faXmark.icon[4] === 'string' ? faXmark.icon[4] : faXmark.icon[4].join(' ')} />
-          </svg>
+          <FaIcon icon={faXmark} />
         </button>
         <div className="modal-video">
           {video.posts.map(post => mounted.includes(post.postId) && (
