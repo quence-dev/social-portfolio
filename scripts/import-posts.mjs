@@ -90,6 +90,20 @@ const seenPosts = new Set();
 const seenUrls = new Set();
 const posts = [];
 const covers = await thumbnailIndex(path.join(root, 'public/thumbnails'));
+const responsiveVariants = new Map();
+try {
+  for (const file of await fs.readdir(path.join(root, 'public/thumbnails/responsive'))) {
+    const match = /^([\w-]+)-(\d+)\.webp$/i.exec(file);
+    if (!match) continue;
+    const [, postId, widthText] = match;
+    const list = responsiveVariants.get(postId) ?? [];
+    list.push({ url: `/thumbnails/responsive/${file}`, width: Number(widthText) });
+    responsiveVariants.set(postId, list);
+  }
+  for (const list of responsiveVariants.values()) list.sort((a, b) => a.width - b.width);
+} catch {
+  // Responsive directory is optional.
+}
 
 for (const [index, values] of csvRows.slice(1).entries()) {
   const raw = Object.fromEntries(headers.map((header, column) => [header, (values[column] || '').trim()]));
@@ -154,6 +168,9 @@ const videos = [...videosById.entries()].map(([videoId, group]) => {
     const metricValues = values(field);
     return metricValues.length ? metricValues.reduce((total, value) => total + value, 0) : null;
   };
+  const coverPost = ordered.find((post) => post.platform === 'instagram' && post.thumbnail)
+    || ordered.find((post) => post.thumbnail) || null;
+  const variants = coverPost ? responsiveVariants.get(coverPost.postId) : undefined;
   return {
     videoId,
     posts: ordered,
@@ -161,8 +178,8 @@ const videos = [...videosById.entries()].map(([videoId, group]) => {
     ...(featuredCreators.length === 1 && featuredCreators[0] === primary.creator ? {} : { featuredCreators }),
     roles: unique(group.flatMap((post) => post.roles)),
     sponsors: unique(group.flatMap((post) => post.sponsors)),
-    thumbnail: ordered.find((post) => post.platform === 'instagram' && post.thumbnail)?.thumbnail
-      || ordered.find((post) => post.thumbnail)?.thumbnail || null,
+    thumbnail: coverPost?.thumbnail || null,
+    ...(variants?.length ? { thumbnailVariants: variants } : {}),
     publishDate: ordered.map(dateValue).find(Boolean) || null,
     shootDate: primary.shootDate,
     views: sum('views'),

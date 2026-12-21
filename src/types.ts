@@ -15,6 +15,11 @@ export interface Post {
   likes: number | null;
 }
 
+export interface ThumbnailVariant {
+  url: string;
+  width: number;
+}
+
 export interface Video {
   videoId: string;
   posts: Post[];
@@ -23,6 +28,7 @@ export interface Video {
   roles: string[];
   sponsors: string[];
   thumbnail: string | null;
+  thumbnailVariants?: ThumbnailVariant[];
   publishDate: string | null;
   shootDate: string;
   views: number | null;
