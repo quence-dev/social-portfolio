@@ -23,7 +23,7 @@ The initial backfill recovered 148 publish dates, including six LinkedIn dates c
 
 ## Verification still needed
 
-- **Offline recovery** has automated and simulated coverage. Use a [separate workbook copy](docs/catalog.md#testing-direct-google-sheets-saves-on-a-separate-copy) for an end-to-end test. Change only `GOOGLE_SHEETS_EDITOR_SPREADSHEET_ID`, restart the editor and verify the suffix. Load online once, queue a save while disconnected, restart, reconnect and confirm exactly one write. Check a stale row stops for review. Resolve pending drafts before restoring the original setting and restarting.
+- **Offline recovery** — Verified end-to-end on a separate workbook copy (queued offline save survived restart, wrote once on reconnect, and stopped for review on a stale-row conflict). Use the [separate workbook copy steps](docs/catalog.md#testing-direct-google-sheets-saves-on-a-separate-copy) again after any future queue or save changes.
 - **Next real upload** — Check the editor save, sync summary, cover selection, generated diff and local preview together. Never add fake uploads to production. Run sync only when a catalog update is intended.
 - **Editor changes** — The public build does not bundle the editor. Check `npm run editor` separately, including a linked video, an empty shoot and a populated shoot. Stop the other server first. Both use port 5173.
 

@@ -140,6 +140,9 @@ function Editor() {
       {catalog?.pending?.map(item => <div className="connection" key={item.id}>
         <details style={{ overflowWrap: 'anywhere' }}>
           <summary>{item.label} · {item.error ?? 'Queued locally · Retrying automatically'}</summary>
+          {item.error && (
+            <div>Refresh to check Sheets, then Discard this draft and re-apply if needed.</div>
+          )}
           {Object.entries(item.details).map(([field, value]) =>
             <div key={field}>{field} · {value || '—'}</div>)}
         </details>
