@@ -1,9 +1,9 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { editRows, SaveError, savePost } from './editor-save.mjs';
-import { parsePostUrl } from './editor-url.mjs';
+import { thumbnailIndex } from './thumbnail-file.mjs';
 import { downloadThumbnailForPost } from './download-thumbnails-auto.mjs';
 import { editorQueue } from './editor-queue.mjs';
 import { readSheet, sheetsClient, sheetsSettings } from './read-sheets.mjs';
@@ -15,18 +15,13 @@ const port = 5173;
 const address = `${host}:${port}`;
 
 async function catalog(client) {
-  const [gallery, profiles, csv, sheet, files] = await Promise.all([
+  const [gallery, profiles, csv, sheet, covers] = await Promise.all([
     readFile('src/data/gallery.generated.json', 'utf8'),
     readFile('src/data/creator-profiles.json', 'utf8'),
     readFile('data/posts.csv', 'utf8'),
     client ? readSheet({ includeShoots: true, client }) : null,
-    client ? readdir('public/thumbnails') : [],
+    client ? thumbnailIndex('public/thumbnails') : undefined,
   ]);
-  const covers = new Map();
-  for (const file of files) {
-    const match = /^([\w-]+)\.(?:jpg|jpeg|png|webp)$/i.exec(file);
-    if (match) covers.set(match[1], '/thumbnails/' + file);
-  }
   const data = editorCatalog(JSON.parse(gallery), JSON.parse(profiles), csv, sheet?.incoming, sheet?.shoots, covers);
   data.people = editorPeople(sheet?.people);
   if (client?.enabled) {
@@ -43,16 +38,9 @@ async function save(draft) {
   try {
     await savePost(draft, client, catalog, timings);
     if (!draft.original && draft.url) {
-      const parsed = parsePostUrl(draft.url);
-      if (parsed?.postId) {
-        downloadThumbnailForPost(parsed.postId, parsed.url)
-          .then((result) => {
-            console.log('Auto-thumbnail', result);
-          })
-          .catch((error) => {
-            console.log('Auto-thumbnail failed', parsed.postId, error instanceof Error ? error.message : String(error));
-          });
-      }
+      downloadThumbnailForPost(draft.url)
+        .then(result => console.log('Auto-thumbnail', result))
+        .catch(error => console.log('Auto-thumbnail failed', error instanceof Error ? error.message : String(error)));
     }
   } finally {
     console.log('Sheets save timing (ms)', { ...timings, total: Math.round(performance.now() - start) });

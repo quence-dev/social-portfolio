@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "editor": "node scripts/editor.mjs",
-    "build": "npm run import && vite build",
+    "build": "npm run import && npm run bundle",
+    "bundle": "vite build",
     "lint": "eslint src scripts",
     "test": "npm run import && node --test scripts/*.test.mjs",
     "preview": "vite preview",
@@ -18,14 +19,12 @@
     "refresh": "node scripts/refresh-instagram.mjs",
     "metrics:refresh": "node scripts/refresh-metrics.mjs",
     "metrics:instagram": "node scripts/import-instagram-metrics.mjs",
-    "refresh:all": "npm run sheets:sync && npm run thumbnails:auto && npm run import && npm run posts:status -- --gallery",
+    "refresh:all": "npm run sheets:sync && npm run thumbnails:auto && npm run posts:status -- --gallery",
     "thumbnails:auto": "node scripts/download-thumbnails-auto.mjs",
     "thumbnails": "node scripts/download-trendsee-thumbnails.mjs",
     "thumbnails:toolzin": "node scripts/download-toolzin-thumbnails.mjs",
     "thumbnails:fastvideosave": "node scripts/download-fastvideosave-thumbnails.mjs",
-    "thumbnails:snaplytics": "node scripts/download-snaplytics-thumbnails.mjs",
-    "build:csv": "npm run build --",
-    "dev:csv": "npm run dev --"
+    "thumbnails:snaplytics": "node scripts/download-snaplytics-thumbnails.mjs"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",

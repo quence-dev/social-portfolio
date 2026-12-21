@@ -154,6 +154,10 @@ The import merges matching included Instagram posts and leaves all other catalog
 
 `npm run thumbnails:auto` downloads missing covers into `public/thumbnails/<post_id>.jpg` across YouTube, TikTok, X/Twitter, Facebook, and public Instagram posts without third-party downloader websites. YouTube uses `i.ytimg.com` / oEmbed directly; other platforms use [`yt-dlp`](https://github.com/yt-dlp/yt-dlp).
 
+By default, the downloader skips a video if any included upload already has a cover. Use `--all-posts` to fill missing covers per upload. Keep the exact case and underscores of each post ID. For multiple formats of the same upload, the gallery and editor prefer JPG, then JPEG, PNG and WebP.
+
+Run `npm run refresh:all` to sync Sheets, download missing covers and report gallery cards still missing a cover. The final status check rebuilds the gallery. Public metrics refreshes run separately.
+
 Install the standalone macOS binary once:
 
 ```sh

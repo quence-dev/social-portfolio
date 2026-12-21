@@ -27,7 +27,8 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm test
-      - run: npm run build
+      # npm test already imported the catalog. Bundle the data that passed the tests.
+      - run: npm run bundle
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -7,7 +7,8 @@ import { csvRecords } from './csv.mjs';
 import {
   downloaderOptions, relativePath, root, thumbnailDir, thumbnailTarget,
 } from './thumbnail-downloader.mjs';
-import { existingThumbnail } from './thumbnail-file.mjs';
+import { matchPostUrl, uploadCode } from './editor-url.mjs';
+import { thumbnailIndex } from './thumbnail-file.mjs';
 
 const execFileAsync = promisify(execFile);
 const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -19,19 +20,6 @@ export function detectPlatform(url) {
   if (/twitter\.com|x\.com/i.test(url)) return 'twitter';
   if (/facebook\.com|fb\.watch/i.test(url)) return 'facebook';
   return 'other';
-}
-
-export function youtubeVideoId(url) {
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname.includes('youtu.be')) return parsed.pathname.split('/').filter(Boolean)[0] ?? null;
-    if (parsed.searchParams.get('v')) return parsed.searchParams.get('v');
-    const parts = parsed.pathname.split('/').filter(Boolean);
-    const idx = parts.findIndex((part) => part === 'shorts' || part === 'embed' || part === 'live');
-    return idx >= 0 ? (parts[idx + 1] ?? null) : null;
-  } catch {
-    return null;
-  }
 }
 
 export async function resolveWithYtDlp(url, execImpl = execFileAsync) {
@@ -49,7 +37,7 @@ export async function resolveWithYtDlp(url, execImpl = execFileAsync) {
 export async function resolveThumbnailUrl(url, fetchImpl = fetch, execImpl = execFileAsync) {
   const platform = detectPlatform(url);
   if (platform === 'youtube') {
-    const id = youtubeVideoId(url);
+    const id = uploadCode(url, 'youtube');
     if (id) {
       for (const quality of ['maxresdefault', 'hqdefault']) {
         const candidate = `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
@@ -77,11 +65,14 @@ export async function downloadImage(imageUrl, targetPath, fetchImpl = fetch) {
   return buffer.length;
 }
 
-export async function downloadThumbnailForPost(postId, url, { overwrite = false, directory = thumbnailDir } = {}) {
+export async function downloadThumbnailForPost(url, { overwrite = false, directory = thumbnailDir } = {}) {
+  const parsed = matchPostUrl(url);
+  if (!parsed) throw new Error('Invalid upload URL');
+  const { postId, cleanUrl } = parsed;
   await fs.mkdir(directory, { recursive: true });
   const target = await thumbnailTarget(postId, overwrite, directory);
   if (!target) return { status: 'exists', postId };
-  const result = await resolveThumbnailUrl(url);
+  const result = await resolveThumbnailUrl(cleanUrl);
   if (!result.imageUrl) return { status: 'miss', postId, method: result.method };
   const bytes = await downloadImage(result.imageUrl, target);
   return { status: 'saved', postId, path: relativePath(target), method: result.method, bytes };
@@ -103,8 +94,9 @@ async function main(argv = process.argv) {
 
   const videosWithCover = new Set();
   if (!allPosts && !options.overwrite) {
+    const covers = await thumbnailIndex(thumbnailDir);
     for (const row of included) {
-      if (row.video_id && !videosWithCover.has(row.video_id) && await existingThumbnail(thumbnailDir, row.post_id)) {
+      if (row.video_id && covers.has(row.post_id)) {
         videosWithCover.add(row.video_id);
       }
     }

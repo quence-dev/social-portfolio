@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import {
-  detectPlatform, resolveThumbnailUrl, youtubeVideoId,
+  detectPlatform, downloadThumbnailForPost, resolveThumbnailUrl,
 } from './download-thumbnails-auto.mjs';
 
-test('detects platforms and extracts YouTube video IDs', () => {
+test('detects platforms', () => {
   assert.equal(detectPlatform('https://www.youtube.com/shorts/abc123XYZ'), 'youtube');
-  assert.equal(youtubeVideoId('https://www.youtube.com/shorts/abc123XYZ?feature=share'), 'abc123XYZ');
-  assert.equal(youtubeVideoId('https://youtu.be/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
   assert.equal(detectPlatform('https://www.tiktok.com/@user/video/123'), 'tiktok');
   assert.equal(detectPlatform('https://x.com/user/status/123'), 'twitter');
   assert.equal(detectPlatform('https://www.facebook.com/reel/123'), 'facebook');
@@ -40,4 +41,27 @@ test('returns none cleanly when yt-dlp fails or is unavailable', async () => {
     imageUrl: null,
     method: 'twitter:none',
   });
+});
+
+test('YouTube cover URLs preserve the upload code across link formats', async () => {
+  for (const url of ['https://youtu.be/Ab_c-D', 'https://youtube.com/shorts/Ab_c-D?feature=share', 'https://youtube.com/live/Ab_c-D']) {
+    const result = await resolveThumbnailUrl(url, async () => ({ ok: true }));
+    assert.equal(result.imageUrl, 'https://i.ytimg.com/vi/Ab_c-D/maxresdefault.jpg');
+  }
+});
+
+test('editor download derives the target and image from the saved URL and skips existing files', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'editor-cover-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const requests = t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(url, 'https://i.ytimg.com/vi/Ab_C/maxresdefault.jpg');
+    return new Response('fixture');
+  });
+  const url = 'https://youtube.com/watch?list=example&v=Ab_C';
+  const result = await downloadThumbnailForPost(url, { directory });
+  assert.equal(result.status, 'saved');
+  assert.equal(await fs.readFile(path.join(directory, 'youtube-Ab_C.jpg'), 'utf8'), 'fixture');
+  assert.equal((await downloadThumbnailForPost(url, { directory })).status, 'exists');
+  await assert.rejects(downloadThumbnailForPost(undefined, { directory }), /Invalid upload URL/);
+  assert.equal(requests.mock.callCount(), 2);
 });

@@ -22,6 +22,8 @@ Open [localhost:5173](http://localhost:5173/) or the address Vite prints. The co
 | `npm run build` | Regenerate the gallery and build the static site in `dist/` |
 | `npm run preview` | Serve the production build locally |
 
+For local builds, use `npm run build`. Deployment runs `npm test` followed by `npm run bundle` so Vite uses the same generated gallery that passed the tests.
+
 ## How it works
 
 - **Frontend** — React and TypeScript, bundled by Vite. Tailwind CSS and [custom styles](src/styles.css) handle layout. Font Awesome supplies icons. See [Editing the public site](#editing-the-public-site) for the component map.

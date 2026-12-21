@@ -48,8 +48,6 @@ if (profiles || additions.length || updatedMetrics || edits.length) {
   } finally {
     await fs.rm(temp, { recursive: true });
   }
-} else {
-  run('import-posts.mjs', '--check');
 }
 
 if (edits.length) console.log(`Updated ${edits.length} metadata field(s) on existing uploads.`);

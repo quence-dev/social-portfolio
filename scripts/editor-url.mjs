@@ -13,7 +13,7 @@ const patterns = new Map([
 patterns.set('twitter.com', patterns.get('x.com'));
 patterns.set('threads.net', patterns.get('threads.com'));
 
-function matchPostUrl(value) {
+export function matchPostUrl(value) {
   if (typeof value !== 'string') return null;
   const input = value.trim();
   if (!/^https?:\/\/[^/]/i.test(input) || /[\s\\]/.test(input)) return null;
