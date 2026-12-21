@@ -8,7 +8,7 @@ The Content Tracker cutover is complete on `main`. The local editor and the publ
 
 | Area | Where to start | Behavior to preserve |
 | --- | --- | --- |
-| Gallery | `src/App.tsx`, `src/player.ts`, `src/styles.css` | One card per work. Platform buttons select uploads. Loaded YouTube and TikTok players pause and stay mounted until modal close. Other embeds reload on switch. |
+| Gallery | [Component map](README.md#editing-the-public-site), `src/VideoModal.tsx`, `src/player.ts` | One card per work. Platform buttons select uploads. Loaded YouTube and TikTok players pause and stay mounted until modal close. Other embeds reload on switch. |
 | Editor | `src/editor/main.tsx`, `Shoots.tsx`, `VideoDetails.tsx`, `EditPost.tsx` | Posts supports grid and calendar. View shoot expands the linked booking. Shoots filters by booking creator, status and search. The plus tile adds another video. |
 | Matching | `scripts/editor-catalog.mjs`, `scripts/editor-url.mjs` | Explicit shoot URLs outrank a unique creator/date match. Avoid guessing when bookings collide. Preserve platform ID case, underscores and meaningful query parameters. |
 | Writes | `scripts/editor.mjs`, `scripts/editor-save.mjs`, `scripts/editor-queue.mjs` | Recheck live headers, destination, duplicates and original rows. Edits to appearances, roles and sponsors apply across all uploads, including excluded ones. Dates, posting credits, counts and inclusion belong to each upload. |

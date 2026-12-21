@@ -24,10 +24,28 @@ Open [localhost:5173](http://localhost:5173/) or the address Vite prints. The co
 
 ## How it works
 
-- **Frontend** — React and TypeScript, bundled by Vite. Tailwind CSS and [custom styles](src/styles.css) handle layout. Font Awesome supplies icons. [App.tsx](src/App.tsx) contains the gallery, creator pages, hash routes and video modal.
+- **Frontend** — React and TypeScript, bundled by Vite. Tailwind CSS and [custom styles](src/styles.css) handle layout. Font Awesome supplies icons. See [Editing the public site](#editing-the-public-site) for the component map.
 - **Data** — The local editor writes to Google Sheets. A separate sync updates [the catalog](data/posts.csv) and featured creator profiles. The [importer](scripts/import-posts.mjs) groups uploads by `video_id` and generates the gallery JSON used by React. Visitors never connect to Sheets.
 - **Media** — Thumbnails, creator portraits and brand logos live in [public/](public/). Videos play through platform embeds. Optional thumbnail tools use Playwright and require `npx playwright install chromium`.
 - **Hosting** — Pushing to `main` triggers [GitHub Actions](.github/workflows/) to install dependencies, run lint, type checks and tests, then build from committed files and deploy `dist/` to GitHub Pages. For a new repository, select **Settings → Pages → Source → GitHub Actions**.
+
+## Editing the public site
+
+Run `npm run dev` and save a file to preview changes. You can edit the public site without opening the Sheets editor.
+
+| What you want to change | Where to edit |
+| --- | --- |
+| Routing, navigation, filter state and footer links | [App.tsx](src/App.tsx) |
+| Title, portfolio URL and metrics date | [config.ts](src/config.ts) |
+| Page headers and totals | [SiteHeader.tsx](src/SiteHeader.tsx) |
+| Filters, cards and thumbnails | [VideoGrid.tsx](src/VideoGrid.tsx) |
+| Creator directory and portraits | [Creators.tsx](src/Creators.tsx) |
+| Bio, contact link and brand list | [About.tsx](src/About.tsx) |
+| Video details, credits and upload tabs | [VideoModal.tsx](src/VideoModal.tsx) |
+| Platform embeds and playback | [Embed.tsx](src/Embed.tsx) and [player.ts](src/player.ts) |
+| Creator lookups and site statistics | [catalog.ts](src/catalog.ts) |
+| Date and count formatting, missing metrics | [gallery.ts](src/gallery.ts) |
+| Colors, layout and mobile styles | [styles.css](src/styles.css), organized by section |
 
 ## Update the portfolio
 

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* Theme and base layout */
 :root {
   --bg: #11110f;
   --surface: #1b1a17;
@@ -39,6 +40,7 @@ main {
   padding: 32px;
 }
 
+/* Footer */
 .site-footer {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -83,7 +85,9 @@ main {
   fill: currentColor;
 }
 
-.hero {
+/* Site and creator headers */
+.hero,
+.creator-hero {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 24px;
@@ -93,12 +97,7 @@ main {
 }
 
 .creator-hero {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
   align-items: end;
-  border-bottom: 1px solid var(--border);
-  padding: 30px 0 32px;
 }
 
 .creator-hero h1 {
@@ -136,6 +135,7 @@ main {
   color: var(--text);
 }
 
+/* Section navigation */
 .view-nav {
   position: relative;
   display: flex;
@@ -170,6 +170,7 @@ main {
   transition: transform .22s ease, width .22s ease;
 }
 
+/* About and brand logos */
 .about {
   max-width: 640px;
   margin: 0 auto;
@@ -252,6 +253,7 @@ main {
   to { transform: translateX(-50%); }
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .brand-marquee { overflow-x: auto; }
   .brand-track { animation: none; }
@@ -262,6 +264,7 @@ main {
   .embed { transition: none; }
 }
 
+/* Shared typography and links */
 a:not([class]) {
   text-decoration: none;
   text-decoration-thickness: 1px;
@@ -294,6 +297,7 @@ h1 {
   color: #c3bcb0;
 }
 
+/* Totals and platform breakdown */
 .totals {
   display: flex;
   gap: 32px;
@@ -354,6 +358,7 @@ h1 {
   font-weight: 700;
 }
 
+/* Gallery filters */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -399,6 +404,7 @@ select:focus-visible {
   padding-bottom: 9px;
 }
 
+/* Video grid and focus indicators */
 .grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -476,6 +482,7 @@ select:focus-visible {
   color: var(--muted);
 }
 
+/* Creator directory */
 .creator-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -553,6 +560,7 @@ select:focus-visible {
   margin: 0;
 }
 
+/* Video dialog */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -601,6 +609,7 @@ select:focus-visible {
   opacity: 1;
 }
 
+/* Embedded players */
 .modal-video {
   min-width: 0;
   min-height: 0;
@@ -674,6 +683,7 @@ select:focus-visible {
   color: var(--text);
 }
 
+/* Dialog credits and statistics */
 .modal-info {
   padding: 44px 34px 30px;
   overflow-y: auto;
@@ -754,6 +764,7 @@ select:focus-visible {
   color: var(--text);
 }
 
+/* Platform tabs and upload history */
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -890,6 +901,7 @@ select:focus-visible {
   text-decoration: none;
 }
 
+/* Responsive layouts */
 @media (max-width: 900px) {
   .modal {
     width: min(640px, 100%);
@@ -910,11 +922,7 @@ select:focus-visible {
     padding-top: 18px;
   }
 
-  .hero {
-    display: block;
-    padding-top: 20px;
-  }
-
+  .hero,
   .creator-hero {
     display: block;
     padding-top: 20px;
@@ -924,10 +932,7 @@ select:focus-visible {
     padding: 48px 0 72px;
   }
 
-  .creator-hero .totals {
-    margin-top: 28px;
-  }
-
+  .creator-hero .totals,
   .summary {
     margin-top: 28px;
   }

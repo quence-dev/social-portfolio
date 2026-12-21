@@ -17,3 +17,20 @@ export function sumMetric(
   }
   return total;
 }
+
+const number = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+
+export function compact(value: number | null) {
+  return value === null ? '—' : number.format(value);
+}
+
+export function pluralize(value: number | null, singular: string) {
+  return value === 1 ? singular : `${singular}s`;
+}
+
+export function metricLabel({ views, likes }: { views: number | null; likes: number | null }) {
+  return [
+    views === null ? null : `${compact(views)} ${pluralize(views, 'view')}`,
+    likes === null ? null : `${compact(likes)} ${pluralize(likes, 'like')}`,
+  ].filter(Boolean).join(' · ');
+}
