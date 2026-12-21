@@ -19,7 +19,7 @@ The Content Tracker cutover is complete on `main`. The local editor and the publ
 
 Run the [preview and apply workflow](docs/catalog.md#previewing-public-metrics) after Sheets sync. The local command uses public metadata from `yt-dlp`. It never writes to Sheets or runs during deployment. Keep requests keyed by upload. For X, match `display_id` to the status because `id` can identify the attached video. Post views may differ from video plays.
 
-The initial backfill recovered 148 publish dates, including six LinkedIn dates checked separately. The missing-count run updated 39 of 40 uploads using the CLI and a separate local batch lookup. YouTube upload `youtube-UXvONj9HKYI` returned no like count. Leave unavailable values blank. Use `--missing --plan` for current gaps on supported platforms and `npm run posts:status` for wider catalog coverage.
+The initial backfill recovered 148 publish dates, including six LinkedIn dates checked separately. The missing-count run updated 39 of 40 uploads using the CLI and a separate local batch lookup. YouTube upload `youtube-UXvONj9HKYI` returned no like count. Leave unavailable values blank. Use `--all --missing --plan` for current gaps on supported platforms and `npm run posts:status` for wider catalog coverage.
 
 ## Verification still needed
 
@@ -30,7 +30,7 @@ The initial backfill recovered 148 publish dates, including six LinkedIn dates c
 ## Remaining metrics work
 
 - Verify a full run of the standard CLI and a repeat run against the same local history. Check partial failures and rate limits. Consider batching to reduce process startup time while retaining per-upload identity checks and request pacing.
-- Add a retry delay for repeatedly unavailable counts. Today the same missing value can take the first slot on every limited run.
+- Successful checks that leave gaps now use a 24-hour cooldown. Check repeated limited runs against local history. Use `--all --missing --plan` to see gaps regardless of cooldown.
 - Keep Instagram and Facebook date-only until counts are reliable. Instagram views were unavailable. Facebook views were consistently lower than saved values and likes were unavailable. Verify the meaning of each count against a small sample before enabling it.
 - Keep LinkedIn manual. If evaluating Apify for remaining gaps, check pricing and available credits, preview the estimated cost and enforce a spending cap before requests. No paid provider is configured. Review aggregation terms before considering the official YouTube API.
 

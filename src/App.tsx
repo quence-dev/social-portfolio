@@ -8,6 +8,8 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons/faXmark';
 import creatorProfiles from './data/creator-profiles.json';
 import gallery from './data/gallery.generated.json';
 import { pausePlayer, watchPlayback } from './player';
+import { dateLabel, sumMetric } from './gallery';
+import { uploadCode } from '../scripts/editor-url.mjs';
 import siteConfig from './config';
 import type {
   CreatorProfile, GalleryData, Platform, Post, Video,
@@ -45,13 +47,8 @@ function compact(value: number | null) {
   return value === null ? '—' : new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(value);
 }
 
-function pluralize(value: number, singular: string) {
+function pluralize(value: number | null, singular: string) {
   return value === 1 ? singular : `${singular}s`;
-}
-
-function dateLabel(value: string | null) {
-  if (!value) return 'Date pending';
-  return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(new Date(`${value}T00:00:00Z`));
 }
 
 function platformName(platform: Platform) {
@@ -59,31 +56,31 @@ function platformName(platform: Platform) {
 }
 
 function instagramEmbed(url: string) {
-  const match = /instagram\.com\/(?:reel|reels|p)\/([^/?#]+)/.exec(url);
-  return match ? `https://www.instagram.com/reel/${match[1]}/embed/` : null;
+  const code = uploadCode(url, 'instagram');
+  return code ? `https://www.instagram.com/reel/${code}/embed/` : null;
 }
 
 function youtubeEmbed(url: string) {
-  const match = /(?:youtu\.be\/|shorts\/|[?&]v=)([^?&#/]+)/.exec(url);
-  return match ? `https://www.youtube.com/embed/${match[1]}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}` : null;
+  const code = uploadCode(url, 'youtube');
+  return code ? `https://www.youtube.com/embed/${code}?enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}` : null;
 }
 
 function tiktokEmbed(url: string) {
-  const match = /tiktok\.com\/@[^/]+\/video\/(\d+)/i.exec(url);
-  return match ? `https://www.tiktok.com/player/v1/${match[1]}?embed_from=webapp_share&music_info=1&description=1` : null;
+  const code = uploadCode(url, 'tiktok');
+  return code ? `https://www.tiktok.com/player/v1/${code}?embed_from=webapp_share&music_info=1&description=1` : null;
 }
 
 function linkedinEmbed(url: string) {
-  const match = /(?:ugcPost|activity)[-:](\d+)/i.exec(url);
+  const match = /(?:ugcPost|activity)(?:[-:]|%3A)(\d+)/i.exec(url);
   if (!match) return null;
   const type = match[0].toLowerCase().startsWith('ugcpost') ? 'ugcPost' : 'activity';
   return `https://www.linkedin.com/embed/feed/update/urn:li:${type}:${match[1]}?compact=1`;
 }
 
 function facebookEmbed(url: string) {
-  const match = /facebook\.com\/reel\/(\d+)/i.exec(url);
-  if (!match) return null;
-  const href = `https://www.facebook.com/reel/${match[1]}/`;
+  const code = uploadCode(url, 'facebook');
+  if (!code) return null;
+  const href = `https://www.facebook.com/reel/${code}/`;
   return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(href)}&show_text=false&t=0`;
 }
 
@@ -518,10 +515,10 @@ export default function App() {
       creator: item,
       videos,
       roles: [...new Set(videos.flatMap((video) => video.roles))],
-      views: videos.reduce((total, video) => total + (video.views ?? 0), 0),
-      likes: videos.reduce((total, video) => total + (video.likes ?? 0), 0),
+      views: sumMetric(videos, 'views'),
     };
-  }).sort((a, b) => b.views - a.views || b.videos.length - a.videos.length), [creators]);
+  }).sort((a, b) => (b.views ?? -1) - (a.views ?? -1)
+    || b.videos.length - a.videos.length), [creators]);
   useEffect(() => {
     const updateRoute = () => {
       setRoute(currentRoute());
@@ -545,17 +542,17 @@ export default function App() {
       .sort((a, b) => (sort === 'views' ? (b.views ?? 0) - (a.views ?? 0) : (b.publishDate ?? '').localeCompare(a.publishDate ?? ''))),
     [creator, role, route, sort],
   );
-  const totalViews = data.videos.reduce((total, video) => total + (video.views ?? 0), 0);
-  const totalLikes = data.videos.reduce((total, video) => total + (video.likes ?? 0), 0);
+  const totals = route.page === 'creator' ? videos : data.videos;
+  const totalViews = sumMetric(totals, 'views');
+  const totalLikes = sumMetric(totals, 'likes');
   const platformStats = Object.keys(platformNames).map((platform) => {
     const posts = data.videos.flatMap((video) => video.posts)
       .filter((post) => post.platform === platform);
-    const sum = (field: 'views' | 'likes') => {
-      const values = posts.map((post) => post[field])
-        .filter((value): value is number => value !== null);
-      return values.length ? values.reduce((total, value) => total + value, 0) : null;
+    return {
+      platform: platform as Platform,
+      views: sumMetric(posts, 'views'),
+      likes: sumMetric(posts, 'likes'),
     };
-    return { platform: platform as Platform, views: sum('views'), likes: sum('likes') };
   }).filter((item) => item.views !== null || item.likes !== null);
 
   return (
@@ -578,16 +575,12 @@ export default function App() {
             <span>{pluralize(videos.length, 'video')}</span>
           </div>
           <div>
-            <strong>{compact(
-              videos.reduce((total, video) => total + (video.views ?? 0), 0),
-            )}</strong>
-            <span>{pluralize(videos.reduce((total, video) => total + (video.views ?? 0), 0), 'view')}</span>
+            <strong>{compact(totalViews)}</strong>
+            <span>{pluralize(totalViews, 'view')}</span>
           </div>
           <div>
-            <strong>{compact(
-              videos.reduce((total, video) => total + (video.likes ?? 0), 0),
-            )}</strong>
-            <span>{pluralize(videos.reduce((total, video) => total + (video.likes ?? 0), 0), 'like')}</span>
+            <strong>{compact(totalLikes)}</strong>
+            <span>{pluralize(totalLikes, 'like')}</span>
           </div>
         </div>
       </header>

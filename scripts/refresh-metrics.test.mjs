@@ -102,10 +102,10 @@ test('refresh intervals include exact due times and use the current publication 
   }
 });
 
-test('gaps bypass history, dates respect overrides, and limits follow priority', () => {
+test('due gaps take priority, dates respect overrides, and limits follow priority', () => {
   const source = catalog(['old', 100], ['new', 1], ['blank', null], ['gap', 60, '', '0'],
     ['manual', 200, '10', '', '12/18/2026']);
-  const history = { 'youtube-gap': ago(0), 'youtube-blank': ago(0) };
+  const history = { 'youtube-gap': ago(1), 'youtube-blank': ago(1) };
   const ids = options => schedule(source, options, history, now).map(item => item.row.post_id.slice(8));
   assert.deepEqual(ids({}), ['manual', 'gap', 'blank', 'new', 'old']);
   assert.deepEqual(ids({ missing: true, limit: 2 }), ['manual', 'gap']);
@@ -124,4 +124,16 @@ test('unchanged checks count immediately, preview changes wait for apply, failur
   assert.deepEqual(Object.keys(preview.checked), ['youtube-b']);
   assert.deepEqual(schedule(applyPreview(source, preview), {}, { ...unchanged, ...preview.checked })
     .map(item => item.row.post_id), ['youtube-c']);
+});
+
+test('unavailable counts give the next gap a turn until the 24-hour boundary', async () => {
+  const source = catalog(['a', 40, '', ''], ['b', 50, '', '']);
+  const options = { missing: true, limit: 1 };
+  const { unchanged } = await refresh(source, options, async () => ({ extractor: 'youtube', id: 'a' }));
+  const checked = Date.parse(unchanged['youtube-a']);
+  const next = (extra, elapsed) => schedule(source, { ...options, ...extra }, unchanged, checked + elapsed)[0].row.post_id;
+  assert.equal(next({}, 86399999), 'youtube-b');
+  assert.equal(next({}, 86400000), 'youtube-a');
+  assert.equal(next({ all: true }, 0), 'youtube-a');
+  assert.equal(next({ post: 'youtube-a' }, 0), 'youtube-a');
 });

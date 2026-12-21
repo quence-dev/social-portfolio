@@ -1,3 +1,4 @@
+import { parsePostUrl } from './editor-url.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -13,20 +14,9 @@ function urlKey(value) {
   try {
     const url = new URL(value);
     const host = url.hostname.toLowerCase().replace(/^www\./, '');
-    const instagram = host === 'instagram.com' && url.pathname.match(/^\/(?:reel|reels|p)\/([^/]+)/);
-    if (instagram) return `instagram:${instagram[1]}`;
-    const youtube = host === 'youtu.be' ? url.pathname.match(/^\/([^/]+)/)?.[1]
-      : host === 'youtube.com' ? url.pathname.match(/^\/shorts\/([^/]+)/)?.[1] || (url.pathname === '/watch' ? url.searchParams.get('v') : null) : null;
-    if (youtube) return `youtube:${youtube}`;
-    const tiktok = host === 'tiktok.com' && url.pathname.match(/^\/@[^/]+\/video\/(\d+)(?:\/|$)/);
-    if (tiktok) return `tiktok:${tiktok[1]}`;
-    const twitter = ['twitter.com', 'x.com', 'mobile.twitter.com', 'mobile.x.com'].includes(host)
-      && url.pathname.match(/^\/(?:[^/]+|i\/web)\/status\/(\d+)(?:\/|$)/);
-    if (twitter) return `twitter:${twitter[1]}`;
-    const threads = ['threads.net', 'threads.com'].includes(host) && url.pathname.match(/^\/(?:@[^/]+\/post|t)\/([^/]+)/);
-    if (threads) return `threads:${threads[1]}`;
-    const facebook = ['facebook.com', 'm.facebook.com'].includes(host) && url.pathname.match(/^\/reel\/(\d+)(?:\/|$)/);
-    if (facebook) return `facebook:${facebook[1]}`;
+    const parsed = parsePostUrl(value);
+    // LinkedIn activity and ugcPost IDs have separate namespaces.
+    if (parsed && parsed.platform !== 'LinkedIn') return parsed.postId;
     const linkedin = host === 'linkedin.com'
       && decodeURIComponent(url.pathname).match(/(?:^|[-/:])(ugcPost|activity)[-:](\d+)(?:[-/]|$)/i);
     if (linkedin) return `linkedin:${linkedin[1].toLowerCase()}:${linkedin[2]}`;

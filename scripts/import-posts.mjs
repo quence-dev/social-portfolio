@@ -1,3 +1,4 @@
+import { parsePostUrl } from './editor-url.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,9 +30,12 @@ function asDate(value) {
 }
 
 function platformFor(url) {
+  const parsed = parsePostUrl(url);
+  if (parsed) return parsed.postId.split('-')[0];
+  // Historical links can identify a platform without a recognized upload ID.
   const host = new URL(url).hostname.toLowerCase();
-  if (host.includes('instagram.com')) return 'instagram';
-  if (host.includes('youtu')) return 'youtube';
+  if (host === 'instagram.com' || host.endsWith('.instagram.com')) return 'instagram';
+  if (host === 'youtu.be' || host === 'youtube.com' || host.endsWith('.youtube.com')) return 'youtube';
   if (host === 'linkedin.com' || host.endsWith('.linkedin.com') || host === 'lnkd.in') return 'linkedin';
   if (host === 'tiktok.com' || host.endsWith('.tiktok.com')) return 'tiktok';
   if (host === 'facebook.com' || host.endsWith('.facebook.com')) return 'facebook';

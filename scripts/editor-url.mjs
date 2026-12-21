@@ -33,7 +33,12 @@ function matchPostUrl(value) {
   if (!code || !/^[\w-]+$/.test(code)) return null;
   const prefix = platform === 'X' ? 'twitter' : platform.toLowerCase();
   const cleanUrl = input.split(/[?#]/, 1)[0] + (watch ? `?v=${code}` : '');
-  return { postId: `${prefix}-${code}`, platform, cleanUrl };
+  return { code, postId: `${prefix}-${code}`, platform, cleanUrl };
+}
+
+export function uploadCode(value, platform) {
+  const match = matchPostUrl(value);
+  return match?.platform.toLowerCase() === platform ? match.code : null;
 }
 
 export function parsePostUrl(value) {

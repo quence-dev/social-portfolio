@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cleanPostUrl, findDuplicate, parsePostUrl } from './editor-url.mjs';
+import { cleanPostUrl, findDuplicate, parsePostUrl, uploadCode } from './editor-url.mjs';
 
 test('matches the Sheets upload ID format and preserves case and large numeric IDs', () => {
   const cases = [
@@ -60,4 +60,12 @@ test('only cleans supported upload links and keeps YouTube watch IDs intact', ()
     'https://instagram.com/username?igsh=test', 'https://youtu.be.evil.test/id?x=1']) {
     assert.equal(cleanPostUrl(url), url);
   }
+});
+
+test('player codes preserve YouTube identity across editor links', () => {
+  for (const path of ['live/Ab_C-d', 'embed/Ab_C-d', 'watch?v=Ab_C-d', 'shorts/Ab_C-d']) {
+    assert.equal(uploadCode('https://www.youtube.com/' + path, 'youtube'), 'Ab_C-d');
+  }
+  assert.equal(uploadCode('https://example.com/watch?v=Ab_C-d', 'youtube'), null);
+  assert.equal(uploadCode('https://instagram.com/p/Ab_C-d', 'youtube'), null);
 });

@@ -10,7 +10,7 @@ async function setup(t) {
   t.after(() => fs.rm(cwd, { recursive: true, force: true }));
   await fs.mkdir(path.join(cwd, 'scripts'));
   await fs.mkdir(path.join(cwd, 'data'));
-  for (const script of ['sync-sheets-posts', 'read-sheets', 'merge-posts', 'csv', 'import-posts', 'thumbnail-file', 'posts-status']) {
+  for (const script of ['sync-sheets-posts', 'read-sheets', 'merge-posts', 'editor-url', 'csv', 'import-posts', 'thumbnail-file', 'posts-status']) {
     await fs.copyFile(new URL(`./${script}.mjs`, import.meta.url), path.join(cwd, 'scripts', `${script}.mjs`));
   }
   await fs.mkdir(path.join(cwd, 'src/data'), { recursive: true });

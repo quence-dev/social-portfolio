@@ -103,13 +103,14 @@ Each invocation selects due uploads. It installs no background job. Included You
 
 | Upload age | Time between successful checks |
 | --- | --- |
-| Missing supported data or never checked | Due immediately |
+| Never checked | Due immediately |
+| Still missing supported data | 1 day |
 | Under 7 days | 1 day |
 | 7 to under 30 days | 7 days |
 | 30 through 90 days | 30 days |
 | Over 90 days | 90 days |
 
-Age uses the manual publish override first, then the stored timestamp or date at midnight UTC. Missing data comes first, newest first within each group, with undated rows last in their group. A real zero counts as known. A persistently unavailable count stays eligible every run.
+Age uses the manual publish override first, then the stored timestamp or date at midnight UTC. Missing data comes first, newest first within each group, with undated rows last in their group. A real zero counts as known. After a successful lookup leaves a gap, even if no counts were returned, the upload waits 24 hours before retrying. This also applies to `--missing`.
 
 Local history lives in ignored `.auth/metrics-history.json`, keyed by upload ID. Successful checks with unchanged counts are recorded after the run. Changed uploads count only once applied, using the lookup time. Failed requests stay due. The first run can be large because uploads without history are due immediately.
 

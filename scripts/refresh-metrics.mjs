@@ -107,9 +107,9 @@ export function schedule(source, options, history = {}, now = Date.now()) {
     const published = publishedAt(row);
     const age = (now - published) / day;
     if (options.days && !(age >= 0 && age <= Number(options.days))) continue;
-    const interval = age < 7 ? 1 : age < 30 ? 7 : age <= 90 ? 30 : 90;
+    const interval = missing || age < 7 ? 1 : age < 30 ? 7 : age <= 90 ? 30 : 90;
     const last = Date.parse(history[row.post_id]);
-    if (!missing && !options.all && !options.post && now >= last && now - last < interval * day) continue;
+    if (!options.all && !options.post && now >= last && now - last < interval * day) continue;
     queue.push({ row, platform, missing, published: published || 0 });
   }
   queue.sort((a, b) => Number(b.missing) - Number(a.missing) || b.published - a.published);
@@ -119,14 +119,14 @@ export function schedule(source, options, history = {}, now = Date.now()) {
 export async function refresh(source, options, fetch = fetchInfo, pause = wait, history = {}) {
   const results = {}, checked = {}, unchanged = {};
   let attempted = 0, failed = 0;
-  for (const { row, platform } of schedule(source, options, history)) {
+  for (const { row, platform, missing } of schedule(source, options, history)) {
     if (attempted++) await pause(1500);
     try {
       const info = await fetch(row, platform);
       const changes = changesFor(row, info);
       const time = new Date().toISOString();
       if (!Object.keys(changes).length) {
-        if (!datesOnly(platform) && [info.view_count, info.like_count].some(n => Number.isSafeInteger(n) && n >= 0)) {
+        if (missing || [info.view_count, info.like_count].some(n => Number.isSafeInteger(n) && n >= 0)) {
           unchanged[row.post_id] = time;
         }
         continue;

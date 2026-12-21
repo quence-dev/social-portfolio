@@ -37,6 +37,7 @@ test('recognizes equivalent Instagram and YouTube URL forms', () => {
 
 test('recognizes equivalent TikTok, X, and LinkedIn post links', () => {
   const cases = [
+    ['youtube-Ab_C', 'https://youtube.com/live/Ab_C', 'https://m.youtube.com/embed/Ab_C?start=5'],
     ['tiktok-123', 'https://www.tiktok.com/@old/video/123', 'https://tiktok.com/@new/video/123/?share=1'],
     ['twitter-456', 'https://twitter.com/person/status/456', 'https://x.com/i/web/status/456?s=20'],
     ['linkedin-789', 'https://www.linkedin.com/posts/person_topic-ugcPost-789-abc', 'https://linkedin.com/feed/update/urn:li:ugcPost:789/?tracking=1'],
@@ -45,7 +46,7 @@ test('recognizes equivalent TikTok, X, and LinkedIn post links', () => {
     const source = `${header}\nvideo-1,${id},${original},A,1/1/2026,editor,,TRUE,,,\n`;
     const incoming = `${header}\nvideo-1,${id},${alternate},A,1/1/2026,editor,,TRUE,,,\n`;
     assert.equal(mergePosts(source, incoming).additions.length, 0);
-    const different = incoming.replace(alternate, alternate.replace(/123|456|789/, '999'));
+    const different = incoming.replace(alternate, alternate.replace(/123|456|789|Ab_C/, '999'));
     assert.throws(() => mergePosts(source, different), /Conflicting existing post/);
   }
 });
