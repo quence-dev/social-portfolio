@@ -15,7 +15,7 @@ export function Thumbnail({ video }: { video: Video }) {
         <img
           src={source}
           srcSet={srcSet}
-          sizes={srcSet ? '(max-width: 720px) 46vw, (max-width: 1120px) 30vw, 20vw' : undefined}
+          sizes={srcSet ? '(max-width: 1120px) 33vw, 20vw' : undefined}
           alt=""
           loading="lazy"
           decoding="async"
