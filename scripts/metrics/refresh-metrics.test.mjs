@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { applyPreview, changesFor, refresh, schedule } from './refresh-metrics.mjs';
+import { applyPreview, changesFor, fetchBatch, refresh, schedule } from './refresh-metrics.mjs';
 
 const row = {
   post_id: 'youtube-Ab_CdEfGh12', url: 'https://youtu.be/Ab_CdEfGh12',
@@ -142,4 +142,22 @@ test('scheduler normalizes two-digit dates and retains precise timestamps for ag
   const source = catalog(['a', 1, '10', '0', '12/19/26'], ['b', 1.001]);
   assert.deepEqual(schedule(source, { days: 1 }, {}, now).map(item => item.row.post_id), ['youtube-a']);
   assert.throws(() => schedule(source.replace('12/19/26', '2/30/26'), {}, {}, now), /Invalid date/);
+});
+
+test('fetchBatch maps JSON lines by upload ID including Twitter display_id and ignores partial errors', async () => {
+  const items = [
+    { row: { url: 'https://www.youtube.com/watch?v=abc' } },
+    { row: { url: 'https://x.com/u/status/999' } },
+  ];
+  const { byId, rateLimited } = await fetchBatch(items, async () => ({
+    stdout: [
+      'WARNING: something',
+      JSON.stringify({ extractor: 'twitter', id: 'video-1', display_id: '999', view_count: 50 }),
+      JSON.stringify({ extractor: 'youtube', id: 'abc', view_count: 100 }),
+    ].join('\n'),
+    stderr: '',
+  }));
+  assert.equal(rateLimited, false);
+  assert.equal(byId.get('youtube-abc')?.view_count, 100);
+  assert.equal(byId.get('twitter-999')?.view_count, 50);
 });

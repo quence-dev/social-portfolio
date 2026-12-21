@@ -46,16 +46,44 @@ export function changesFor(row, info) {
   return changes;
 }
 
-async function fetchInfo(row, platform) {
-  const fields = ['extractor', 'id', 'display_id', 'timestamp'];
-  if (!datesOnly(platform)) fields.push('view_count', 'like_count');
-  const { stdout } = await run('yt-dlp', [
-    '--ignore-config', '--no-cache-dir', '--simulate', '--no-playlist',
-    '--socket-timeout', '10', '--retries', '1', '--extractor-retries', '1',
-    '--retry-sleep', '3', '--print', '%(.{' + fields.join(',') + '})j',
-    '--', cleanPostUrl(row.url),
-  ], { timeout: 45000 });
-  return JSON.parse(stdout);
+const BATCH_SIZE = 10;
+
+function infoPostId(info) {
+  const platform = info?.extractor?.toLowerCase();
+  const id = platform === 'twitter' ? info.display_id : info.id;
+  return platform && typeof id === 'string' ? `${platform}-${id}` : null;
+}
+
+export async function fetchBatch(items, exec = run) {
+  const fields = ['extractor', 'id', 'display_id', 'timestamp', 'view_count', 'like_count'];
+  const urls = items.map(({ row }) => cleanPostUrl(row.url));
+  let stdout = '';
+  let stderr = '';
+  try {
+    ({ stdout, stderr } = await exec('yt-dlp', [
+      '--ignore-config', '--no-cache-dir', '--simulate', '--no-playlist', '--ignore-errors',
+      '--sleep-requests', '1.5', '--socket-timeout', '10', '--retries', '1',
+      '--extractor-retries', '1', '--retry-sleep', '3',
+      '--print', '%(.{' + fields.join(',') + '})j',
+      '--', ...urls,
+    ], { timeout: Math.max(45000, items.length * 20000) }));
+  } catch (error) {
+    if (error.code === 'ENOENT') throw error;
+    stdout = error.stdout ?? '';
+    stderr = error.stderr ?? error.message;
+  }
+  const byId = new Map();
+  for (const line of stdout.trim().split(/\r?\n/)) {
+    if (!line.startsWith('{')) continue;
+    try {
+      const info = JSON.parse(line);
+      const postId = infoPostId(info);
+      if (postId) byId.set(postId, info);
+    } catch {
+      // Ignore non-JSON output lines.
+    }
+  }
+  return { byId, rateLimited: /429|too many requests|rate.limit/i.test(stderr), stderr };
 }
 
 const day = 86400000;
@@ -108,30 +136,74 @@ export function schedule(source, options, history = {}, now = Date.now()) {
   return queue.slice(0, options.limit === undefined ? queue.length : Number(options.limit));
 }
 
-export async function refresh(source, options, fetch = fetchInfo, pause = wait, history = {}) {
+export async function refresh(source, options, fetch = null, pause = wait, history = {}) {
   const results = {}, checked = {}, unchanged = {};
   let attempted = 0, failed = 0;
-  for (const { row, platform, missing } of schedule(source, options, history)) {
-    if (attempted++) await pause(1500);
-    try {
-      const info = await fetch(row, platform);
-      const changes = changesFor(row, info);
-      const time = new Date().toISOString();
-      if (!Object.keys(changes).length) {
-        if (missing || [info.view_count, info.like_count].some(n => Number.isSafeInteger(n) && n >= 0)) {
-          unchanged[row.post_id] = time;
-        }
-        continue;
+  const items = schedule(source, options, history);
+
+  const recordInfo = (row, missing, info) => {
+    const changes = changesFor(row, info);
+    const time = new Date().toISOString();
+    if (!Object.keys(changes).length) {
+      if (missing || [info.view_count, info.like_count].some(n => Number.isSafeInteger(n) && n >= 0)) {
+        unchanged[row.post_id] = time;
       }
-      checked[row.post_id] = time;
-      results[row.post_id] = { ...info, timestamp: changes.publish_date ? info.timestamp : null };
-      const diff = Object.entries(changes).map(([key, value]) => key + ' ' + (row[key] || '?') + ' → ' + value);
-      console.log(row.post_id, diff.join(', '));
-    } catch (error) {
-      if (error.code === 'ENOENT') throw new Error('Install yt-dlp before previewing.');
-      failed++;
-      console.warn(row.post_id, error.stderr?.match(/^ERROR:.*/m)?.[0]?.slice(0, 160) ?? error.message.split('\n')[0]);
-      if (/429|too many requests|rate.limit/i.test(error.stderr ?? '')) break;
+      return;
+    }
+    checked[row.post_id] = time;
+    results[row.post_id] = { ...info, timestamp: changes.publish_date ? info.timestamp : null };
+    const diff = Object.entries(changes).map(([key, value]) => key + ' ' + (row[key] || '?') + ' → ' + value);
+    console.log(row.post_id, diff.join(', '));
+  };
+
+  if (fetch) {
+    for (const { row, platform, missing } of items) {
+      if (attempted++) await pause(1500);
+      try {
+        recordInfo(row, missing, await fetch(row, platform));
+      } catch (error) {
+        if (error.code === 'ENOENT') throw new Error('Install yt-dlp before previewing.');
+        failed++;
+        console.warn(row.post_id, error.stderr?.match(/^ERROR:.*/m)?.[0]?.slice(0, 160) ?? error.message.split('\n')[0]);
+        if (/429|too many requests|rate.limit/i.test(error.stderr ?? '')) break;
+      }
+    }
+  } else {
+    for (let index = 0; index < items.length; index += BATCH_SIZE) {
+      if (index > 0) await pause(1500);
+      const chunk = items.slice(index, index + BATCH_SIZE);
+      attempted += chunk.length;
+      let batch;
+      try {
+        batch = await fetchBatch(chunk);
+      } catch (error) {
+        if (error.code === 'ENOENT') throw new Error('Install yt-dlp before previewing.');
+        throw error;
+      }
+      let chunkFailed = 0;
+      for (const { row, missing } of chunk) {
+        const info = batch.byId.get(row.post_id);
+        if (!info) {
+          failed++;
+          chunkFailed++;
+          console.warn(row.post_id, 'No metadata returned in batch');
+          continue;
+        }
+        try {
+          recordInfo(row, missing, info);
+        } catch (error) {
+          failed++;
+          chunkFailed++;
+          console.warn(row.post_id, error.message);
+        }
+      }
+      if (chunkFailed && batch.stderr) {
+        for (const line of batch.stderr.match(/^ERROR:.*/gm) ?? []) console.warn(line.slice(0, 160));
+      }
+      if (batch.rateLimited) {
+        console.warn('Rate limit detected; stopping remaining batches.');
+        break;
+      }
     }
   }
   console.log('Checked %d, changed %d, failed %d.', attempted, Object.keys(results).length, failed);
@@ -187,7 +259,7 @@ async function main() {
     console.log('Selected %d uploads. No requests made.', queue.length);
     return;
   }
-  const { preview, failed, unchanged } = await refresh(source, values, fetchInfo, wait, history);
+  const { preview, failed, unchanged } = await refresh(source, values, null, wait, history);
   await recordChecks(unchanged);
   if (Object.keys(preview.results).length) {
     const file = '.auth/metrics-' + randomUUID() + '.json';
