@@ -1,0 +1,138 @@
+/* Theme and base layout */
+:root {
+  --bg: #11110f;
+  --surface: #1b1a17;
+  --text: #f3eee5;
+  --muted: #a6a096;
+  --border: #3d3a34;
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+}
+
+button,
+select {
+  font: inherit;
+}
+
+a,
+button {
+  color: inherit;
+}
+
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* Footer */
+.site-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-top: 32px;
+  color: var(--muted);
+  font: 500 0.75rem/1.4 var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.site-footer-socials {
+  grid-area: 1 / 2;
+  display: flex;
+  gap: 4px;
+}
+
+.site-footer-copyright {
+  grid-area: 1 / 1;
+}
+
+.site-footer-socials a {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 4px;
+}
+
+.site-footer-socials a:hover,
+.site-footer-socials a:focus-visible {
+  color: var(--text);
+}
+
+.site-footer-socials a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.site-footer-socials svg {
+  width: 23px;
+  height: 23px;
+  fill: currentColor;
+}
+
+/* Site and creator headers */
+.hero,
+.creator-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+  padding: 30px 0 32px;
+}
+
+.creator-hero {
+  align-items: end;
+}
+
+.creator-hero h1 {
+  margin: 0;
+}
+
+.creator-handle {
+  color: var(--muted);
+  margin: 10px 0 0;
+  font: 500 0.75rem var(--font-mono);
+  letter-spacing: .04em;
+}
+
+.back-link {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 44px;
+  padding: 10px 12px 10px 0;
+  margin: -10px 0;
+  color: var(--muted);
+  font: 500 0.6875rem var(--font-mono);
+  letter-spacing: .04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.back-link svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.back-link:hover {
+  color: var(--text);
+}

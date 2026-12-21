@@ -1,0 +1,228 @@
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee { overflow-x: auto; }
+  .brand-track { animation: none; }
+  .brand-group[aria-hidden="true"] { display: none; }
+  .view-nav-indicator,
+  .card img,
+  .creator-card,
+  .embed { transition: none; }
+}
+
+/* Shared typography and links */
+a:not([class]) {
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:not([class]):hover,
+a:not([class]):focus-visible {
+  text-decoration-line: underline;
+}
+
+.result-count,
+.details dt {
+  color: var(--muted);
+  font: 500 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font: 700 clamp(3.625rem, 9vw, 8.125rem)/.82 var(--font-sans);
+  letter-spacing: -.06em;
+  margin: 12px 0 18px;
+}
+
+.intro {
+  max-width: 460px;
+  font-size: 0.9375rem;
+  margin: 0;
+  color: #c3bcb0;
+}
+
+/* Totals and platform breakdown */
+.totals {
+  display: flex;
+  gap: 32px;
+  justify-content: end;
+}
+
+.updated-at {
+  color: var(--muted);
+  margin: 8px 0 0;
+  text-align: right;
+  font: 500 0.6875rem/1.4 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.platform-stats {
+  margin-top: 10px;
+  color: #c3bcb0;
+  text-align: right;
+  font: 400 0.6875rem/1.6 var(--font-mono);
+}
+
+.platform-stats summary {
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.platform-stats summary::-webkit-details-marker { display: none; }
+.platform-stats summary:hover { text-decoration: underline; }
+.platform-stats .stats-hide, .platform-stats[open] .stats-show { display: none; }
+.platform-stats[open] .stats-hide { display: inline; }
+
+.platform-stats-list { margin-top: 12px; }
+.platform-stats-list > div { display: flex; justify-content: space-between; gap: 24px; }
+.platform-stats-list p { margin: 8px 0 0; color: var(--muted); }
+
+.totals div {
+  display: grid;
+  gap: 4px;
+}
+
+.totals strong {
+  font: 500 1.625rem/1 var(--font-mono);
+}
+
+.totals span {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.portfolio-link,
+.source-link {
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* Gallery filters */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  padding: 24px 0 12px;
+}
+
+.toolbar label {
+  color: #777067;
+  display: grid;
+  gap: 5px;
+  font: 500 0.6875rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+select {
+  appearance: none;
+  color: var(--text);
+  background: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='m1 1 4 4 4-4' stroke='%23f3eee5' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  border: 1px solid #504b43;
+  border-radius: 0;
+  padding: 8px 34px 8px 9px;
+  font: 500 0.75rem var(--font-mono);
+}
+
+select:hover {
+  border-color: #777067;
+}
+
+select:focus-visible {
+  border-color: var(--text);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.result-count {
+  margin-left: auto;
+  padding-bottom: 9px;
+}
+
+/* Video grid and focus indicators */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.card:focus-visible,
+.creator-card:focus-visible,
+.view-nav a:focus-visible,
+.back-link:focus-visible,
+.portfolio-link:focus-visible,
+.platform-stats summary:focus-visible,
+.tabs button:focus-visible,
+.upload-list button:focus-visible,
+.source-link:focus-visible,
+.embed-fallback:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.thumbnail {
+  aspect-ratio: 9 / 12;
+  position: relative;
+  overflow: hidden;
+  background: #23211e;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+
+.card:hover img {
+  transform: scale(1.03);
+}
+
+.placeholder {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #2c4b48, #704c35);
+}
+
+.placeholder span {
+  color: rgba(255, 255, 255, .85);
+  font: 400 7.5rem var(--font-sans);
+}
+
+.metric {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  background: rgba(12, 12, 10, .82);
+  color: #fff;
+  padding: 5px 7px;
+  font: 500 0.6875rem var(--font-mono);
+}
+
+.empty {
+  min-height: 200px;
+  padding-top: 50px;
+  color: var(--muted);
+}

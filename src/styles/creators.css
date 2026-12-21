@@ -1,0 +1,77 @@
+/* Creator directory */
+.creator-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.creator-card {
+  color: var(--text);
+  background: #000;
+  text-decoration: none;
+  transition: transform .2s ease;
+}
+
+.creator-card:hover {
+  transform: translateY(-2px);
+}
+
+.creator-card-thumbnail {
+  position: relative;
+  overflow: hidden;
+}
+
+.creator-card .thumbnail {
+  aspect-ratio: 1;
+}
+
+.creator-profile-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.creator-card-thumbnail::after {
+  position: absolute;
+  inset: 40% 0 0;
+  content: '';
+  background: linear-gradient(transparent, #000);
+}
+
+.creator-card-info {
+  display: grid;
+  gap: 3px;
+  padding: 8px 12px 10px;
+}
+
+.creator-card-info p {
+  margin: 0;
+}
+
+.creator-card-name {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 11px;
+  left: 12px;
+  margin: 0;
+  color: #fff;
+  font: 700 1.625rem/.95 var(--font-sans);
+}
+
+.creator-card-name.long {
+  font-size: clamp(1.0625rem, 2.1vw, 1.375rem);
+}
+
+.creator-card-info p,
+.creator-card-info span {
+  color: var(--muted);
+  font: 500 0.6875rem/1.2 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.creator-card-info p {
+  margin: 0;
+}

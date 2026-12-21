@@ -1,0 +1,34 @@
+/* Section navigation */
+.view-nav {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  padding-bottom: 18px;
+}
+
+.view-nav a {
+  display: block;
+  padding-top: 18px;
+  color: var(--muted);
+  font: 500 0.6875rem var(--font-mono);
+  letter-spacing: .04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.view-nav a.active {
+  color: var(--text);
+}
+
+.view-nav a:hover {
+  color: var(--text);
+}
+
+.view-nav-indicator {
+  position: absolute;
+  top: 0;
+  height: 1px;
+  background: var(--text);
+  pointer-events: none;
+  transition: transform .22s ease, width .22s ease;
+}

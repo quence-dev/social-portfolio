@@ -1,0 +1,65 @@
+/* Responsive layouts */
+@media (max-width: 900px) {
+  .modal {
+    width: min(640px, 100%);
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(260px, 1fr) minmax(0, .82fr);
+  }
+}
+
+@media (max-width: 720px) {
+  main {
+    padding: 18px;
+  }
+
+  .site-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 18px;
+  }
+
+  .hero,
+  .creator-hero {
+    display: block;
+    padding-top: 20px;
+  }
+
+  .about {
+    padding: 48px 0 72px;
+  }
+
+  .creator-hero .totals,
+  .summary {
+    margin-top: 28px;
+  }
+
+  .totals,
+  .updated-at,
+  .platform-stats {
+    text-align: left;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .creator-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .modal-info {
+    padding: 30px 24px;
+  }
+
+  .result-count {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .toolbar {
+    gap: 8px;
+  }
+}
