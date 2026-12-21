@@ -158,7 +158,9 @@ The import merges matching included Instagram posts and leaves all other catalog
 
 ## Optimized covers
 
-Keep the full-resolution WebP in `public/thumbnails/<post_id>.webp` and the corresponding PNG source in `originals/thumbnails/`. Only the public copy goes into the Pages build. To restore a PNG, copy it back to `public/thumbnails/` and run `npm run import`. Check the generated paths before committing. A JPG, JPEG or PNG with the same post ID takes priority over a WebP.
+Keep the full-resolution WebP in `public/thumbnails/<post_id>.webp` and the corresponding PNG source in gitignored `originals/thumbnails/`. Only files under `public/` go into the Pages build. To restore a PNG, copy it back to `public/thumbnails/` and run `npm run import`. Check the generated paths before committing. A JPG, JPEG or PNG with the same post ID takes priority over a WebP.
+
+Run `npm run thumbnails:optimize` to generate responsive WebP variants (`384w`/`768w` for portrait/square, `512w`/`1024w` for landscape) into `public/thumbnails/responsive/`. New covers downloaded via `npm run editor` or `npm run thumbnails:auto` generate these variants automatically, and `npm run import` attaches them as `srcset` for the gallery grid while keeping the full-resolution file in `public/thumbnails/` for the video modal.
 
 ## Auto-downloading thumbnails (`yt-dlp`)
 
@@ -166,7 +168,7 @@ Keep the full-resolution WebP in `public/thumbnails/<post_id>.webp` and the corr
 
 By default, the downloader skips a video if any included upload already has a cover. Use `--all-posts` to fill missing covers per upload. Keep the exact case and underscores of each post ID. For multiple formats of the same upload, the gallery and editor prefer JPG, then JPEG, PNG and WebP.
 
-Run `npm run refresh:all` to sync Sheets, download missing covers and report gallery cards still missing a cover. The final status check rebuilds the gallery. Public metrics refreshes run separately.
+Run `npm run refresh:all` to sync Sheets, download missing covers, generate responsive WebP variants, and report gallery cards still missing a cover. The final status check rebuilds the gallery. Public metrics refreshes run separately.
 
 Install the standalone macOS binary once:
 
