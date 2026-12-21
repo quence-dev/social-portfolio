@@ -190,8 +190,30 @@ const videos = [...videosById.entries()].map(([videoId, group]) => {
 videos.sort((a, b) => (b.publishDate || '').localeCompare(a.publishDate || ''));
 const viewPosts = posts.filter((post) => post.views !== null).length;
 const likePosts = posts.filter((post) => post.likes !== null).length;
+// Compare by upload ID so sorting, metadata edits and CI builds keep the same date.
+async function metricsUpdatedAt() {
+  let previous;
+  try {
+    previous = JSON.parse(await fs.readFile(outputPath, 'utf8'));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+
+  const hasCounts = post => post.views !== null || post.likes !== null;
+  const before = new Map((previous?.videos ?? []).flatMap(video => video.posts)
+    .filter(hasCounts).map(post => [post.postId, post]));
+  const current = posts.filter(hasCounts);
+  if (!current.length) return null;
+  if (!previous && refresh.refreshedAt) return refresh.refreshedAt;
+  const changed = current.length !== before.size || current.some(post => {
+    const old = before.get(post.postId);
+    return old?.views !== post.views || old?.likes !== post.likes;
+  });
+  return changed ? new Date().toISOString() : previous.refreshedAt ?? refresh.refreshedAt ?? null;
+}
+
 const gallery = {
-  refreshedAt: refresh.refreshedAt || null,
+  refreshedAt: checkOnly ? null : await metricsUpdatedAt(),
   postCount: posts.length,
   metricCoverage: { views: viewPosts, likes: likePosts },
   videos,

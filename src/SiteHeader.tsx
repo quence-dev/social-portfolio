@@ -4,7 +4,7 @@ import {
   creatorHandle, creatorName, creatorProfile, data, platformName, platformStats,
   totalLikes, totalViews,
 } from './catalog';
-import { compact, metricLabel, pluralize, sumMetric } from './gallery';
+import { compact, metricLabel, metricsUpdatedLabel, pluralize, sumMetric } from './gallery';
 import siteConfig from './config';
 import type { Video } from './types';
 
@@ -59,7 +59,9 @@ export function SiteHeader() {
             <span>{pluralize(data.videos.length, 'video')}</span>
           </div>
         </div>
-        <p className="updated-at">Updated {siteConfig.metricsUpdatedLabel}</p>
+        {data.refreshedAt && (
+          <p className="updated-at">Updated {metricsUpdatedLabel(data.refreshedAt)}</p>
+        )}
         <details className="platform-stats">
           <summary><span className="stats-show">View all stats ↓</span><span className="stats-hide">Hide stats ↑</span></summary>
           <div className="platform-stats-list">

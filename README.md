@@ -38,7 +38,7 @@ Run `npm run dev` and save a file to preview changes. You can edit the public si
 | What you want to change | Where to edit |
 | --- | --- |
 | Routing, navigation, filter state and footer links | [App.tsx](src/App.tsx) |
-| Title, portfolio URL and metrics date | [config.ts](src/config.ts) |
+| Title and optional portfolio link | [config.ts](src/config.ts) |
 | Page headers and totals | [SiteHeader.tsx](src/SiteHeader.tsx) |
 | Filters, cards and thumbnails | [VideoGrid.tsx](src/VideoGrid.tsx) |
 | Creator directory and portraits | [Creators.tsx](src/Creators.tsx) |
@@ -48,6 +48,8 @@ Run `npm run dev` and save a file to preview changes. You can edit the public si
 | Creator lookups and site statistics | [catalog.ts](src/catalog.ts) |
 | Date and count formatting, missing metrics | [gallery.ts](src/gallery.ts) |
 | Colors, layout and mobile styles | [styles.css](src/styles.css), organized by section |
+
+The header’s “Updated” date follows changes to included uploads’ views and likes. The importer compares each upload with the previous generated gallery and records the change time in `refreshedAt`. The site displays it in New York time. Commit the generated gallery with your catalog changes so rebuilds keep that date.
 
 ## Update the portfolio
 

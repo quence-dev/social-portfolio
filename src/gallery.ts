@@ -2,6 +2,14 @@ const month = new Intl.DateTimeFormat('en-US', {
   month: 'short', year: 'numeric', timeZone: 'UTC',
 });
 
+const updatedDate = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York',
+});
+
+export function metricsUpdatedLabel(timestamp: string) {
+  return updatedDate.format(new Date(timestamp));
+}
+
 export function dateLabel(value: string | null) {
   return value ? month.format(new Date(value)) : 'Date pending';
 }

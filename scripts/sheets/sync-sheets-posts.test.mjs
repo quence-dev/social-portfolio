@@ -169,3 +169,27 @@ test('cached and imported Instagram counts preserve higher values, unknowns and 
   run('metrics/import-instagram-metrics', '--input', input);
   assert.equal(await fs.readFile(catalog, 'utf8'), csv.replace('100,10', '100,20'));
 });
+
+test('gallery timestamp follows per-upload counts across imports, including zero', async t => {
+  const { cwd, catalog } = await setup(t);
+  const file = path.join(cwd, 'src/data/gallery.generated.json');
+  async function generate(rows) {
+    await fs.writeFile(catalog, 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes\n' + rows);
+    const result = spawnSync(process.execPath, ['scripts/import-posts.mjs'], { cwd, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    return JSON.parse(await fs.readFile(file, 'utf8'));
+  }
+  const a = 'video-1,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,,,,10,\n';
+  const b = 'video-2,instagram-B,https://instagram.com/reel/B,B,editor,TRUE,,,,20,\n';
+  const first = await generate(a + b);
+  const old = '2025-01-01T12:00:00.000Z';
+  await fs.writeFile(file, JSON.stringify({ ...first, refreshedAt: old }));
+  assert.equal((await generate(b + a.replace('editor', 'videographer'))).refreshedAt, old);
+  const swapped = a.replace('10,', '20,') + b.replace('20,', '10,');
+  const changed = await generate(swapped);
+  assert.ok(Date.parse(changed.refreshedAt) > Date.parse(old));
+  assert.equal((await generate(swapped)).refreshedAt, changed.refreshedAt);
+  await fs.writeFile(file, JSON.stringify({ ...changed, refreshedAt: old }));
+  assert.notEqual((await generate(swapped.replace('10,', '10,0'))).refreshedAt, old);
+  assert.equal((await generate(a.replace('10,', ','))).refreshedAt, null);
+});

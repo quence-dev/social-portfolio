@@ -5,7 +5,7 @@ import test from 'node:test';
 
 process.env.TZ = 'America/New_York';
 const source = await readFile(new URL('../src/gallery.ts', import.meta.url), 'utf8');
-const { dateLabel, sumMetric, metricLabel } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(source)));
+const { dateLabel, sumMetric, metricLabel, metricsUpdatedLabel } = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(source)));
 
 test('gallery months stay on the UTC date west of Greenwich', () => {
   assert.equal(dateLabel('2026-03-01'), 'Mar 2026');
@@ -26,4 +26,8 @@ test('metric labels omit unavailable counts and preserve zero and singular label
   assert.equal(metricLabel({ views: null, likes: 0 }), '0 likes');
   assert.equal(metricLabel({ views: 1, likes: null }), '1 view');
   assert.equal(metricLabel({ views: 1200, likes: 1 }), '1.2K views · 1 like');
+});
+
+test('the metrics date uses New York time even after midnight UTC', () => {
+  assert.equal(metricsUpdatedLabel('2026-12-21T03:00:00Z'), 'Dec 20, 2026');
 });
