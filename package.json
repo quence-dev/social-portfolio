@@ -19,7 +19,7 @@
     "refresh": "node scripts/refresh-instagram.mjs",
     "metrics:refresh": "node scripts/refresh-metrics.mjs",
     "metrics:instagram": "node scripts/import-instagram-metrics.mjs",
-    "refresh:all": "npm run sheets:sync && npm run thumbnails:auto && npm run posts:status -- --gallery",
+    "refresh:all": "npm run sheets:sync && npm run thumbnails:auto && npm run thumbnails:optimize && npm run posts:status -- --gallery",
     "thumbnails:optimize": "node scripts/optimize-thumbnails.mjs",
     "thumbnails:auto": "node scripts/download-thumbnails-auto.mjs",
     "thumbnails": "node scripts/download-trendsee-thumbnails.mjs",

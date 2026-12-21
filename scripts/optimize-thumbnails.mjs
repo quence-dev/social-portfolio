@@ -14,7 +14,11 @@ export function targetWidths(width, height) {
   return candidates.filter((target) => width > target);
 }
 
-export async function optimizeThumbnailFile(filePath, { overwrite = false, dryRun = false } = {}) {
+export async function optimizeThumbnailFile(filePath, {
+  overwrite = false,
+  dryRun = false,
+  outputDir = path.join(path.dirname(filePath), 'responsive'),
+} = {}) {
   const base = path.basename(filePath);
   const match = IMAGE_RE.exec(base);
   if (!match) return { skipped: true, generated: 0, sourceBytes: 0, outputBytes: 0 };
@@ -25,12 +29,12 @@ export async function optimizeThumbnailFile(filePath, { overwrite = false, dryRu
   const widths = targetWidths(meta.width, meta.height);
   if (!widths.length) return { skipped: true, generated: 0, sourceBytes: stat.size, outputBytes: 0 };
 
-  if (!dryRun) await fs.mkdir(responsiveDir, { recursive: true });
+  if (!dryRun) await fs.mkdir(outputDir, { recursive: true });
   let generated = 0;
   let outputBytes = 0;
 
   for (const width of widths) {
-    const outPath = path.join(responsiveDir, `${postId}-${width}.webp`);
+    const outPath = path.join(outputDir, `${postId}-${width}.webp`);
     if (!overwrite && !dryRun) {
       try {
         const outStat = await fs.stat(outPath);

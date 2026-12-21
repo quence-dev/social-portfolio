@@ -9,6 +9,7 @@ import {
 } from './thumbnail-downloader.mjs';
 import { matchPostUrl, uploadCode } from './editor-url.mjs';
 import { thumbnailIndex } from './thumbnail-file.mjs';
+import { optimizeThumbnailFile } from './optimize-thumbnails.mjs';
 
 const execFileAsync = promisify(execFile);
 const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -75,6 +76,7 @@ export async function downloadThumbnailForPost(url, { overwrite = false, directo
   const result = await resolveThumbnailUrl(cleanUrl);
   if (!result.imageUrl) return { status: 'miss', postId, method: result.method };
   const bytes = await downloadImage(result.imageUrl, target);
+  await optimizeThumbnailFile(target, { overwrite }).catch(() => {});
   return { status: 'saved', postId, path: relativePath(target), method: result.method, bytes };
 }
 
@@ -130,6 +132,7 @@ async function main(argv = process.argv) {
         console.log(`[dry-run] ${row.post_id} (${result.method}) -> ${result.imageUrl.slice(0, 80)}`);
       } else {
         const bytes = await downloadImage(result.imageUrl, target);
+        await optimizeThumbnailFile(target, { overwrite: options.overwrite }).catch(() => {});
         saved += 1;
         if (row.video_id) videosWithCover.add(row.video_id);
         console.log(`[saved] ${relativePath(target)} (${result.method}, ${bytes} bytes)`);
