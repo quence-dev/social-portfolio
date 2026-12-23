@@ -1,11 +1,88 @@
 {
-  "refreshedAt": "2026-12-23T00:48:00.695Z",
+  "refreshedAt": "2026-12-23T01:48:29.185Z",
   "postCount": 625,
   "metricCoverage": {
-    "views": 566,
-    "likes": 582
+    "views": 596,
+    "likes": 612
   },
   "videos": [
+    {
+      "videoId": "video-0237",
+      "posts": [
+        {
+          "videoId": "video-0237",
+          "postId": "instagram-DhO3XK3TFeD",
+          "url": "https://www.instagram.com/reel/DhO3XK3TFeD/",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-04",
+          "publishDate": "2026-12-22",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": "/thumbnails/instagram-DhO3XK3TFeD.jpg",
+          "views": 41373,
+          "likes": 919
+        },
+        {
+          "videoId": "video-0237",
+          "postId": "tiktok-7721932946663345421",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7721932946663345421",
+          "platform": "tiktok",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-04",
+          "publishDate": "2026-12-21",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": "/thumbnails/tiktok-7721932946663345421.jpg",
+          "views": 6687,
+          "likes": 367
+        },
+        {
+          "videoId": "video-0237",
+          "postId": "linkedin-7540950281455599617",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540950281455599617/",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-04",
+          "publishDate": "2026-12-21",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": "/thumbnails/linkedin-7540950281455599617.jpg",
+          "views": null,
+          "likes": 22
+        }
+      ],
+      "creator": "Varun Rana",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Rippling"
+      ],
+      "thumbnail": "/thumbnails/instagram-DhO3XK3TFeD.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DhO3XK3TFeD-384.webp",
+          "width": 384
+        }
+      ],
+      "publishDate": "2026-12-22",
+      "shootDate": "2026-12-04",
+      "views": 48060,
+      "likes": 1308
+    },
     {
       "videoId": "video-0238",
       "posts": [
@@ -26,8 +103,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DhRM7VYgIT7.jpg",
-          "views": 4811,
-          "likes": 177
+          "views": 30605,
+          "likes": 1133
         },
         {
           "videoId": "video-0238",
@@ -113,8 +190,100 @@
       ],
       "publishDate": "2026-12-22",
       "shootDate": "2026-12-18",
-      "views": 7733,
-      "likes": 415
+      "views": 33527,
+      "likes": 1371
+    },
+    {
+      "videoId": "video-0239",
+      "posts": [
+        {
+          "videoId": "video-0239",
+          "postId": "instagram-DhO3DI7KMq8",
+          "url": "https://www.instagram.com/reel/DhO3DI7KMq8/",
+          "platform": "instagram",
+          "creator": "Ryan Lynch",
+          "postingCreators": [
+            "Ryan Lynch",
+            "Elizabeth Dickson",
+            "Amelia Evans",
+            "Gabriel Simpatico"
+          ],
+          "shootDate": "2026-11-21",
+          "publishDate": "2026-12-22",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DhO3DI7KMq8.jpg",
+          "views": 19300,
+          "likes": 423
+        }
+      ],
+      "creator": "Ryan Lynch",
+      "featuredCreators": [],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DhO3DI7KMq8.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DhO3DI7KMq8-384.webp",
+          "width": 384
+        },
+        {
+          "url": "/thumbnails/responsive/instagram-DhO3DI7KMq8-768.webp",
+          "width": 768
+        }
+      ],
+      "publishDate": "2026-12-22",
+      "shootDate": "2026-11-21",
+      "views": 19300,
+      "likes": 423
+    },
+    {
+      "videoId": "video-0240",
+      "posts": [
+        {
+          "videoId": "video-0240",
+          "postId": "instagram-DhPF3VzBfPb",
+          "url": "https://www.instagram.com/reel/DhPF3VzBfPb/",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "postingCreators": [
+            "Hot Guys In Love"
+          ],
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-22",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DhPF3VzBfPb.jpg",
+          "views": 11882,
+          "likes": 83
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DhPF3VzBfPb.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DhPF3VzBfPb-384.webp",
+          "width": 384
+        },
+        {
+          "url": "/thumbnails/responsive/instagram-DhPF3VzBfPb-768.webp",
+          "width": 768
+        }
+      ],
+      "publishDate": "2026-12-22",
+      "shootDate": "2026-11-19",
+      "views": 11882,
+      "likes": 83
     },
     {
       "videoId": "video-0241",
@@ -135,7 +304,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DhQb6bChoH3.jpg",
-          "views": 588,
+          "views": 610,
           "likes": 5
         }
       ],
@@ -157,7 +326,7 @@
       ],
       "publishDate": "2026-12-22",
       "shootDate": "2026-11-19",
-      "views": 588,
+      "views": 610,
       "likes": 5
     },
     {
@@ -178,8 +347,8 @@
             "ChatGPT"
           ],
           "thumbnail": "/thumbnails/instagram-DhOejUog1Bl.jpg",
-          "views": 457000,
-          "likes": 8737
+          "views": 466808,
+          "likes": 8903
         },
         {
           "videoId": "video-0236",
@@ -270,177 +439,8 @@
       ],
       "publishDate": "2026-12-21",
       "shootDate": "2026-12-18",
-      "views": 563200,
-      "likes": 14592
-    },
-    {
-      "videoId": "video-0237",
-      "posts": [
-        {
-          "videoId": "video-0237",
-          "postId": "instagram-DhO3XK3TFeD",
-          "url": "https://www.instagram.com/reel/DhO3XK3TFeD/",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-04",
-          "publishDate": "2026-12-21",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Rippling"
-          ],
-          "thumbnail": "/thumbnails/instagram-DhO3XK3TFeD.jpg",
-          "views": 40200,
-          "likes": 899
-        },
-        {
-          "videoId": "video-0237",
-          "postId": "tiktok-7721932946663345421",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7721932946663345421",
-          "platform": "tiktok",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-04",
-          "publishDate": "2026-12-21",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Rippling"
-          ],
-          "thumbnail": "/thumbnails/tiktok-7721932946663345421.jpg",
-          "views": 6687,
-          "likes": 367
-        },
-        {
-          "videoId": "video-0237",
-          "postId": "linkedin-7540950281455599617",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540950281455599617/",
-          "platform": "linkedin",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-04",
-          "publishDate": "2026-12-21",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Rippling"
-          ],
-          "thumbnail": "/thumbnails/linkedin-7540950281455599617.jpg",
-          "views": null,
-          "likes": 22
-        }
-      ],
-      "creator": "Varun Rana",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [
-        "Rippling"
-      ],
-      "thumbnail": "/thumbnails/instagram-DhO3XK3TFeD.jpg",
-      "thumbnailVariants": [
-        {
-          "url": "/thumbnails/responsive/instagram-DhO3XK3TFeD-384.webp",
-          "width": 384
-        }
-      ],
-      "publishDate": "2026-12-21",
-      "shootDate": "2026-12-04",
-      "views": 46887,
-      "likes": 1288
-    },
-    {
-      "videoId": "video-0239",
-      "posts": [
-        {
-          "videoId": "video-0239",
-          "postId": "instagram-DhO3DI7KMq8",
-          "url": "https://www.instagram.com/reel/DhO3DI7KMq8/",
-          "platform": "instagram",
-          "creator": "Ryan Lynch",
-          "postingCreators": [
-            "Ryan Lynch",
-            "Elizabeth Dickson",
-            "Amelia Evans",
-            "Gabriel Simpatico"
-          ],
-          "shootDate": "2026-11-21",
-          "publishDate": "2026-12-21",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DhO3DI7KMq8.jpg",
-          "views": 19300,
-          "likes": 418
-        }
-      ],
-      "creator": "Ryan Lynch",
-      "featuredCreators": [],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DhO3DI7KMq8.jpg",
-      "thumbnailVariants": [
-        {
-          "url": "/thumbnails/responsive/instagram-DhO3DI7KMq8-384.webp",
-          "width": 384
-        },
-        {
-          "url": "/thumbnails/responsive/instagram-DhO3DI7KMq8-768.webp",
-          "width": 768
-        }
-      ],
-      "publishDate": "2026-12-21",
-      "shootDate": "2026-11-21",
-      "views": 19300,
-      "likes": 418
-    },
-    {
-      "videoId": "video-0240",
-      "posts": [
-        {
-          "videoId": "video-0240",
-          "postId": "instagram-DhPF3VzBfPb",
-          "url": "https://www.instagram.com/reel/DhPF3VzBfPb/",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "postingCreators": [
-            "Hot Guys In Love"
-          ],
-          "shootDate": "2026-11-19",
-          "publishDate": "2026-12-21",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DhPF3VzBfPb.jpg",
-          "views": 11700,
-          "likes": 81
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DhPF3VzBfPb.jpg",
-      "thumbnailVariants": [
-        {
-          "url": "/thumbnails/responsive/instagram-DhPF3VzBfPb-384.webp",
-          "width": 384
-        },
-        {
-          "url": "/thumbnails/responsive/instagram-DhPF3VzBfPb-768.webp",
-          "width": 768
-        }
-      ],
-      "publishDate": "2026-12-21",
-      "shootDate": "2026-11-19",
-      "views": 11700,
-      "likes": 81
+      "views": 573008,
+      "likes": 14758
     },
     {
       "videoId": "video-0226",
@@ -461,8 +461,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DhGB4CgpYR7.jpg",
-          "views": 258744,
-          "likes": 6067
+          "views": 258986,
+          "likes": 6070
         },
         {
           "videoId": "video-0226",
@@ -543,8 +543,8 @@
       ],
       "publishDate": "2026-12-18",
       "shootDate": "2026-12-15",
-      "views": 360944,
-      "likes": 9141
+      "views": 361186,
+      "likes": 9144
     },
     {
       "videoId": "video-0222",
@@ -690,8 +690,8 @@
             "ChatGPT"
           ],
           "thumbnail": "/thumbnails/instagram-DhBk4UIOq8M.jpg",
-          "views": 147333,
-          "likes": 5712
+          "views": 147456,
+          "likes": 5716
         },
         {
           "videoId": "video-0224",
@@ -746,8 +746,8 @@
       ],
       "publishDate": "2026-12-16",
       "shootDate": "2026-12-11",
-      "views": 184933,
-      "likes": 8692
+      "views": 185056,
+      "likes": 8696
     },
     {
       "videoId": "video-0221",
@@ -765,8 +765,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dg-4jQxJJ8s.jpg",
-          "views": null,
-          "likes": null
+          "views": 86039,
+          "likes": 887
         }
       ],
       "creator": "Hot Guys In Love",
@@ -787,8 +787,8 @@
       ],
       "publishDate": "2026-12-15",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 86039,
+      "likes": 887
     },
     {
       "videoId": "video-0220",
@@ -806,8 +806,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dg8TuAJpXGe.jpg",
-          "views": null,
-          "likes": null
+          "views": 9225,
+          "likes": 208
         }
       ],
       "creator": "Hot Guys In Love",
@@ -828,12 +828,28 @@
       ],
       "publishDate": "2026-12-14",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 9225,
+      "likes": 208
     },
     {
       "videoId": "video-0217",
       "posts": [
+        {
+          "videoId": "video-0217",
+          "postId": "instagram-Dgx_Jx9Rwvc",
+          "url": "https://www.instagram.com/reel/Dgx_Jx9Rwvc",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-12-09",
+          "publishDate": "2026-12-10",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Dgx_Jx9Rwvc.jpg",
+          "views": 212067,
+          "likes": 4455
+        },
         {
           "videoId": "video-0217",
           "postId": "twitter-2131121551105724695",
@@ -865,22 +881,6 @@
           "thumbnail": null,
           "views": 30000,
           "likes": 229
-        },
-        {
-          "videoId": "video-0217",
-          "postId": "instagram-Dgx_Jx9Rwvc",
-          "url": "https://www.instagram.com/reel/Dgx_Jx9Rwvc",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-12-09",
-          "publishDate": "2026-12-10",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Dgx_Jx9Rwvc.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -905,8 +905,8 @@
       ],
       "publishDate": "2026-12-10",
       "shootDate": "2026-12-09",
-      "views": 100000,
-      "likes": 757
+      "views": 312067,
+      "likes": 5212
     },
     {
       "videoId": "video-0225",
@@ -924,8 +924,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgyOGiLI53F.jpg",
-          "views": 2775759,
-          "likes": 122949
+          "views": 2777599,
+          "likes": 123026
         },
         {
           "videoId": "video-0225",
@@ -1006,12 +1006,30 @@
       ],
       "publishDate": "2026-12-10",
       "shootDate": "2026-11-24",
-      "views": 5021659,
-      "likes": 226651
+      "views": 5023499,
+      "likes": 226728
     },
     {
       "videoId": "video-0216",
       "posts": [
+        {
+          "videoId": "video-0216",
+          "postId": "instagram-DgvlTvRssal",
+          "url": "https://www.instagram.com/reel/DgvlTvRssal",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-06",
+          "publishDate": "2026-12-09",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": "/thumbnails/instagram-DgvlTvRssal.jpg",
+          "views": 161667,
+          "likes": 2288
+        },
         {
           "videoId": "video-0216",
           "postId": "tiktok-7717427121018129694",
@@ -1029,24 +1047,6 @@
           "thumbnail": null,
           "views": 37400,
           "likes": 1403
-        },
-        {
-          "videoId": "video-0216",
-          "postId": "instagram-DgvlTvRssal",
-          "url": "https://www.instagram.com/reel/DgvlTvRssal",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-06",
-          "publishDate": "2026-12-09",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Rippling"
-          ],
-          "thumbnail": "/thumbnails/instagram-DgvlTvRssal.jpg",
-          "views": null,
-          "likes": null
         },
         {
           "videoId": "video-0216",
@@ -1087,8 +1087,8 @@
       ],
       "publishDate": "2026-12-09",
       "shootDate": "2026-11-06",
-      "views": 37400,
-      "likes": 1483
+      "views": 199067,
+      "likes": 3771
     },
     {
       "videoId": "video-0219",
@@ -1106,8 +1106,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgvdNaqJeDM.jpg",
-          "views": null,
-          "likes": null
+          "views": 2972,
+          "likes": 53
         }
       ],
       "creator": "Hot Guys In Love",
@@ -1128,8 +1128,8 @@
       ],
       "publishDate": "2026-12-09",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 2972,
+      "likes": 53
     },
     {
       "videoId": "video-0215",
@@ -1147,8 +1147,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dgq6lOctRUQ.jpg",
-          "views": 254971,
-          "likes": 5964
+          "views": 255057,
+          "likes": 5965
         },
         {
           "videoId": "video-0215",
@@ -1217,8 +1217,8 @@
       ],
       "publishDate": "2026-12-08",
       "shootDate": "2026-12-04",
-      "views": 380271,
-      "likes": 13487
+      "views": 380357,
+      "likes": 13488
     },
     {
       "videoId": "video-0218",
@@ -1236,8 +1236,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dgsl8MLpyVi.jpg",
-          "views": null,
-          "likes": null
+          "views": 4941,
+          "likes": 67
         }
       ],
       "creator": "Hot Guys In Love",
@@ -1258,8 +1258,8 @@
       ],
       "publishDate": "2026-12-08",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 4941,
+      "likes": 67
     },
     {
       "videoId": "video-0214",
@@ -1277,8 +1277,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dgp9VVPJh0o.jpg",
-          "views": null,
-          "likes": null
+          "views": 18044,
+          "likes": 408
         }
       ],
       "creator": "Hot Guys In Love",
@@ -1299,12 +1299,30 @@
       ],
       "publishDate": "2026-12-07",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 18044,
+      "likes": 408
     },
     {
       "videoId": "video-0212",
       "posts": [
+        {
+          "videoId": "video-0212",
+          "postId": "instagram-DgiS3v_os6f",
+          "url": "https://www.instagram.com/reel/DgiS3v_os6f",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-20",
+          "publishDate": "2026-12-04",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Span"
+          ],
+          "thumbnail": "/thumbnails/instagram-DgiS3v_os6f.jpg",
+          "views": 99209,
+          "likes": 1969
+        },
         {
           "videoId": "video-0212",
           "postId": "tiktok-7715509663780834573",
@@ -1322,24 +1340,6 @@
           "thumbnail": null,
           "views": 20400,
           "likes": 991
-        },
-        {
-          "videoId": "video-0212",
-          "postId": "instagram-DgiS3v_os6f",
-          "url": "https://www.instagram.com/reel/DgiS3v_os6f",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-20",
-          "publishDate": "2026-12-04",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Span"
-          ],
-          "thumbnail": "/thumbnails/instagram-DgiS3v_os6f.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -1358,8 +1358,8 @@
       ],
       "publishDate": "2026-12-04",
       "shootDate": "2026-11-20",
-      "views": 20400,
-      "likes": 991
+      "views": 119609,
+      "likes": 2960
     },
     {
       "videoId": "video-0211",
@@ -1379,8 +1379,8 @@
             "Grok Bot"
           ],
           "thumbnail": "/thumbnails/instagram-DgfjwzDC3aV.jpg",
-          "views": null,
-          "likes": null
+          "views": 19263,
+          "likes": 177
         }
       ],
       "creator": "Evie",
@@ -1399,8 +1399,8 @@
       ],
       "publishDate": "2026-12-03",
       "shootDate": "2026-11-20",
-      "views": null,
-      "likes": null
+      "views": 19263,
+      "likes": 177
     },
     {
       "videoId": "video-0213",
@@ -1418,8 +1418,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DggQuLqqNwM.jpg",
-          "views": 398000,
-          "likes": 10800
+          "views": 409846,
+          "likes": 11203
         },
         {
           "videoId": "video-0213",
@@ -1484,8 +1484,8 @@
       ],
       "publishDate": "2026-12-03",
       "shootDate": "2026-11-24",
-      "views": 500760,
-      "likes": 21202
+      "views": 512606,
+      "likes": 21605
     },
     {
       "videoId": "video-0210",
@@ -1503,8 +1503,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgdScfrSd6C.jpg",
-          "views": null,
-          "likes": null
+          "views": 3564,
+          "likes": 47
         }
       ],
       "creator": "Hot Guys In Love",
@@ -1521,8 +1521,8 @@
       ],
       "publishDate": "2026-12-02",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 3564,
+      "likes": 47
     },
     {
       "videoId": "video-0207",
@@ -1540,8 +1540,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgYphwuCb4Z.jpg",
-          "views": 134208,
-          "likes": 3212
+          "views": 134266,
+          "likes": 3214
         },
         {
           "videoId": "video-0207",
@@ -1606,8 +1606,8 @@
       ],
       "publishDate": "2026-12-01",
       "shootDate": "2026-11-30",
-      "views": 184248,
-      "likes": 5786
+      "views": 184306,
+      "likes": 5788
     },
     {
       "videoId": "video-0209",
@@ -1625,8 +1625,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgatKWeOndo.jpg",
-          "views": null,
-          "likes": null
+          "views": 3734,
+          "likes": 59
         }
       ],
       "creator": "Hot Guys In Love",
@@ -1647,8 +1647,8 @@
       ],
       "publishDate": "2026-12-01",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 3734,
+      "likes": 59
     },
     {
       "videoId": "video-0206",
@@ -1666,8 +1666,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgYEVnTpk10.jpg",
-          "views": null,
-          "likes": null
+          "views": 18173,
+          "likes": 428
         }
       ],
       "creator": "Hot Guys In Love",
@@ -1688,12 +1688,28 @@
       ],
       "publishDate": "2026-11-30",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 18173,
+      "likes": 428
     },
     {
       "videoId": "video-0204",
       "posts": [
+        {
+          "videoId": "video-0204",
+          "postId": "instagram-DgK8rgPFSCS",
+          "url": "https://www.instagram.com/reel/DgK8rgPFSCS",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-20",
+          "publishDate": "2026-11-25",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgK8rgPFSCS.jpg",
+          "views": 195604,
+          "likes": 5500
+        },
         {
           "videoId": "video-0204",
           "postId": "tiktok-7712145100108795149",
@@ -1741,22 +1757,6 @@
           "thumbnail": "/thumbnails/youtube-wqywbmhzsk0.jpg",
           "views": 2786,
           "likes": 70
-        },
-        {
-          "videoId": "video-0204",
-          "postId": "instagram-DgK8rgPFSCS",
-          "url": "https://www.instagram.com/reel/DgK8rgPFSCS",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-20",
-          "publishDate": "2026-11-25",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgK8rgPFSCS.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -1773,89 +1773,28 @@
       ],
       "publishDate": "2026-11-25",
       "shootDate": "2026-11-20",
-      "views": 103091,
-      "likes": 6209
-    },
-    {
-      "videoId": "video-0203",
-      "posts": [
-        {
-          "videoId": "video-0203",
-          "postId": "tiktok-7711872630265072910",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7711872630265072910",
-          "platform": "tiktok",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-20",
-          "publishDate": "2026-11-24",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Hark"
-          ],
-          "thumbnail": "/thumbnails/tiktok-7711872630265072910.jpg",
-          "views": 11000,
-          "likes": 530
-        },
-        {
-          "videoId": "video-0203",
-          "postId": "youtube-eH3ptD-mP-c",
-          "url": "https://www.youtube.com/shorts/eH3ptD-mP-c",
-          "platform": "youtube",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-20",
-          "publishDate": "2026-11-24",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Hark"
-          ],
-          "thumbnail": "/thumbnails/youtube-eH3ptD-mP-c.jpg",
-          "views": 2151,
-          "likes": 51
-        },
-        {
-          "videoId": "video-0203",
-          "postId": "instagram-DgJDrU3B_NI",
-          "url": "https://www.instagram.com/reel/DgJDrU3B_NI",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-20",
-          "publishDate": "2026-11-24",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Hark"
-          ],
-          "thumbnail": "/thumbnails/instagram-DgJDrU3B_NI.jpg",
-          "views": null,
-          "likes": null
-        }
-      ],
-      "creator": "Varun Rana",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [
-        "Hark"
-      ],
-      "thumbnail": "/thumbnails/instagram-DgJDrU3B_NI.jpg",
-      "thumbnailVariants": [
-        {
-          "url": "/thumbnails/responsive/instagram-DgJDrU3B_NI-384.webp",
-          "width": 384
-        }
-      ],
-      "publishDate": "2026-11-24",
-      "shootDate": "2026-11-20",
-      "views": 13151,
-      "likes": 581
+      "views": 298695,
+      "likes": 11709
     },
     {
       "videoId": "video-0196",
       "posts": [
+        {
+          "videoId": "video-0196",
+          "postId": "instagram-DgGvAYeKajW",
+          "url": "https://www.instagram.com/reel/DgGvAYeKajW",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-07",
+          "publishDate": "2026-11-24",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgGvAYeKajW.jpg",
+          "views": 81741,
+          "likes": 2027
+        },
         {
           "videoId": "video-0196",
           "postId": "tiktok-7711537774129696013",
@@ -1903,22 +1842,6 @@
           "thumbnail": "/thumbnails/youtube-vhT8LHZtHbs.jpg",
           "views": 3083,
           "likes": 96
-        },
-        {
-          "videoId": "video-0196",
-          "postId": "instagram-DgGvAYeKajW",
-          "url": "https://www.instagram.com/reel/DgGvAYeKajW",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-10-07",
-          "publishDate": "2026-11-24",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgGvAYeKajW.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -1933,10 +1856,87 @@
           "width": 384
         }
       ],
-      "publishDate": "2026-11-23",
+      "publishDate": "2026-11-24",
       "shootDate": "2026-10-07",
-      "views": 36111,
-      "likes": 2533
+      "views": 117852,
+      "likes": 4560
+    },
+    {
+      "videoId": "video-0203",
+      "posts": [
+        {
+          "videoId": "video-0203",
+          "postId": "instagram-DgJDrU3B_NI",
+          "url": "https://www.instagram.com/reel/DgJDrU3B_NI",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-20",
+          "publishDate": "2026-11-24",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Hark"
+          ],
+          "thumbnail": "/thumbnails/instagram-DgJDrU3B_NI.jpg",
+          "views": 117984,
+          "likes": 2032
+        },
+        {
+          "videoId": "video-0203",
+          "postId": "tiktok-7711872630265072910",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7711872630265072910",
+          "platform": "tiktok",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-20",
+          "publishDate": "2026-11-24",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Hark"
+          ],
+          "thumbnail": "/thumbnails/tiktok-7711872630265072910.jpg",
+          "views": 11000,
+          "likes": 530
+        },
+        {
+          "videoId": "video-0203",
+          "postId": "youtube-eH3ptD-mP-c",
+          "url": "https://www.youtube.com/shorts/eH3ptD-mP-c",
+          "platform": "youtube",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-20",
+          "publishDate": "2026-11-24",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Hark"
+          ],
+          "thumbnail": "/thumbnails/youtube-eH3ptD-mP-c.jpg",
+          "views": 2151,
+          "likes": 51
+        }
+      ],
+      "creator": "Varun Rana",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Hark"
+      ],
+      "thumbnail": "/thumbnails/instagram-DgJDrU3B_NI.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DgJDrU3B_NI-384.webp",
+          "width": 384
+        }
+      ],
+      "publishDate": "2026-11-24",
+      "shootDate": "2026-11-20",
+      "views": 131135,
+      "likes": 2613
     },
     {
       "videoId": "video-0202",
@@ -1954,8 +1954,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgGTH9aJxPZ.jpg",
-          "views": null,
-          "likes": null
+          "views": 6310,
+          "likes": 112
         }
       ],
       "creator": "Hot Guys In Love",
@@ -1976,8 +1976,8 @@
       ],
       "publishDate": "2026-11-23",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 6310,
+      "likes": 112
     },
     {
       "videoId": "video-0230",
@@ -2001,7 +2001,7 @@
             "Megaport"
           ],
           "thumbnail": "/thumbnails/instagram-DgFjb7QBc3o.jpg",
-          "views": 8555,
+          "views": 8616,
           "likes": 134
         },
         {
@@ -2102,7 +2102,7 @@
       ],
       "publishDate": "2026-11-23",
       "shootDate": "2026-09-07",
-      "views": 9027,
+      "views": 9088,
       "likes": 223
     },
     {
@@ -2121,8 +2121,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DgB6Gqcxewl.jpg",
-          "views": null,
-          "likes": null
+          "views": 42366,
+          "likes": 691
         }
       ],
       "creator": "Alberta.Tech",
@@ -2139,12 +2139,28 @@
       ],
       "publishDate": "2026-11-22",
       "shootDate": "2026-11-18",
-      "views": null,
-      "likes": null
+      "views": 42366,
+      "likes": 691
     },
     {
       "videoId": "video-0200",
       "posts": [
+        {
+          "videoId": "video-0200",
+          "postId": "instagram-Df7_MsJPR-V",
+          "url": "https://www.instagram.com/reel/Df7_MsJPR-V",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-18",
+          "publishDate": "2026-11-19",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Df7_MsJPR-V.jpg",
+          "views": 404906,
+          "likes": 12512
+        },
         {
           "videoId": "video-0200",
           "postId": "facebook-1811173100159291",
@@ -2192,22 +2208,6 @@
           "thumbnail": "/thumbnails/tiktok-7709990505802681614.jpg",
           "views": 40000,
           "likes": 4096
-        },
-        {
-          "videoId": "video-0200",
-          "postId": "instagram-Df7_MsJPR-V",
-          "url": "https://www.instagram.com/reel/Df7_MsJPR-V",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-18",
-          "publishDate": "2026-11-19",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Df7_MsJPR-V.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -2224,8 +2224,8 @@
       ],
       "publishDate": "2026-11-19",
       "shootDate": "2026-11-18",
-      "views": 200900,
-      "likes": 5578
+      "views": 605806,
+      "likes": 18090
     },
     {
       "videoId": "video-0201",
@@ -2243,8 +2243,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Df6NSbDR8wY.jpg",
-          "views": null,
-          "likes": null
+          "views": 100495,
+          "likes": 2046
         }
       ],
       "creator": "Alberta.Tech",
@@ -2265,12 +2265,28 @@
       ],
       "publishDate": "2026-11-19",
       "shootDate": "2026-11-18",
-      "views": null,
-      "likes": null
+      "views": 100495,
+      "likes": 2046
     },
     {
       "videoId": "video-0197",
       "posts": [
+        {
+          "videoId": "video-0197",
+          "postId": "instagram-Df5h9PahAXI",
+          "url": "https://www.instagram.com/reel/Df5h9PahAXI",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": "2026-11-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Df5h9PahAXI.jpg",
+          "views": 138223,
+          "likes": 1214
+        },
         {
           "videoId": "video-0197",
           "postId": "tiktok-7709634759692995854",
@@ -2318,22 +2334,6 @@
           "thumbnail": "/thumbnails/youtube-4F6c_AtzKdg.jpg",
           "views": 3107,
           "likes": 31
-        },
-        {
-          "videoId": "video-0197",
-          "postId": "instagram-Df5h9PahAXI",
-          "url": "https://www.instagram.com/reel/Df5h9PahAXI",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-10-22",
-          "publishDate": "2026-11-18",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Df5h9PahAXI.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -2350,8 +2350,8 @@
       ],
       "publishDate": "2026-11-18",
       "shootDate": "2026-10-22",
-      "views": 59881,
-      "likes": 1918
+      "views": 198104,
+      "likes": 3132
     },
     {
       "videoId": "video-0198",
@@ -2369,8 +2369,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Df5hxV1JwuZ.jpg",
-          "views": null,
-          "likes": null
+          "views": 27579,
+          "likes": 494
         }
       ],
       "creator": "Evie",
@@ -2387,8 +2387,8 @@
       ],
       "publishDate": "2026-11-18",
       "shootDate": "2026-11-17",
-      "views": null,
-      "likes": null
+      "views": 27579,
+      "likes": 494
     },
     {
       "videoId": "video-0199",
@@ -2406,8 +2406,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Df5QHhRp2l_.jpg",
-          "views": null,
-          "likes": null
+          "views": 15956,
+          "likes": 210
         }
       ],
       "creator": "Evie",
@@ -2428,12 +2428,30 @@
       ],
       "publishDate": "2026-11-18",
       "shootDate": "2026-11-17",
-      "views": null,
-      "likes": null
+      "views": 15956,
+      "likes": 210
     },
     {
       "videoId": "video-0192",
       "posts": [
+        {
+          "videoId": "video-0192",
+          "postId": "instagram-Df2XWR7hFBU",
+          "url": "https://www.instagram.com/reel/Df2XWR7hFBU",
+          "platform": "instagram",
+          "creator": "Alexis",
+          "shootDate": "2026-10-19",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "NinjaOne"
+          ],
+          "thumbnail": "/thumbnails/instagram-Df2XWR7hFBU.jpg",
+          "views": 14807,
+          "likes": 257
+        },
         {
           "videoId": "video-0192",
           "postId": "tiktok-7709179732411141390",
@@ -2451,24 +2469,6 @@
           "thumbnail": null,
           "views": 1144,
           "likes": 71
-        },
-        {
-          "videoId": "video-0192",
-          "postId": "instagram-Df2XWR7hFBU",
-          "url": "https://www.instagram.com/reel/Df2XWR7hFBU",
-          "platform": "instagram",
-          "creator": "Alexis",
-          "shootDate": "2026-10-19",
-          "publishDate": "2026-11-17",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "NinjaOne"
-          ],
-          "thumbnail": "/thumbnails/instagram-Df2XWR7hFBU.jpg",
-          "views": null,
-          "likes": null
         },
         {
           "videoId": "video-0192",
@@ -2509,12 +2509,28 @@
       ],
       "publishDate": "2026-11-17",
       "shootDate": "2026-10-19",
-      "views": 1144,
-      "likes": 162
+      "views": 15951,
+      "likes": 419
     },
     {
       "videoId": "video-0193",
       "posts": [
+        {
+          "videoId": "video-0193",
+          "postId": "instagram-Df29ERyhfBA",
+          "url": "https://www.instagram.com/reel/Df29ERyhfBA",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-06",
+          "publishDate": "2026-11-17",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Df29ERyhfBA.jpg",
+          "views": 1570466,
+          "likes": 57235
+        },
         {
           "videoId": "video-0193",
           "postId": "twitter-2122812195759149525",
@@ -2546,22 +2562,6 @@
           "thumbnail": null,
           "views": 325500,
           "likes": 31300
-        },
-        {
-          "videoId": "video-0193",
-          "postId": "instagram-Df29ERyhfBA",
-          "url": "https://www.instagram.com/reel/Df29ERyhfBA",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-06",
-          "publishDate": "2026-11-17",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Df29ERyhfBA.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -2578,8 +2578,8 @@
       ],
       "publishDate": "2026-11-17",
       "shootDate": "2026-11-06",
-      "views": 719295,
-      "likes": 33844
+      "views": 2289761,
+      "likes": 91079
     },
     {
       "videoId": "video-0195",
@@ -2671,7 +2671,7 @@
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfxUMICpp9i.jpg",
           "views": 8000000,
-          "likes": 299000
+          "likes": 320618
         },
         {
           "videoId": "video-0194",
@@ -2725,7 +2725,7 @@
       "publishDate": "2026-11-15",
       "shootDate": "2026-11-13",
       "views": 9606000,
-      "likes": 328400
+      "likes": 350018
     },
     {
       "videoId": "video-0190",
@@ -2743,8 +2743,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfqjOAHR8UL.jpg",
-          "views": null,
-          "likes": null
+          "views": 581290,
+          "likes": 9483
         }
       ],
       "creator": "Alberta.Tech",
@@ -2761,8 +2761,8 @@
       ],
       "publishDate": "2026-11-13",
       "shootDate": "2026-11-10",
-      "views": null,
-      "likes": null
+      "views": 581290,
+      "likes": 9483
     },
     {
       "videoId": "video-0232",
@@ -2835,6 +2835,24 @@
         },
         {
           "videoId": "video-0188",
+          "postId": "instagram-DfpZAOJR504",
+          "url": "https://www.instagram.com/reel/DfpZAOJR504",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-05",
+          "publishDate": "2026-11-12",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "AWS reinvent"
+          ],
+          "thumbnail": "/thumbnails/instagram-DfpZAOJR504.jpg",
+          "views": 314514,
+          "likes": 7772
+        },
+        {
+          "videoId": "video-0188",
           "postId": "facebook-3391444441057205",
           "url": "https://www.facebook.com/reel/3391444441057205",
           "platform": "facebook",
@@ -2850,24 +2868,6 @@
           "thumbnail": null,
           "views": 127000,
           "likes": 905
-        },
-        {
-          "videoId": "video-0188",
-          "postId": "instagram-DfpZAOJR504",
-          "url": "https://www.instagram.com/reel/DfpZAOJR504",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-05",
-          "publishDate": "2026-11-12",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "AWS reinvent"
-          ],
-          "thumbnail": "/thumbnails/instagram-DfpZAOJR504.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -2886,8 +2886,8 @@
       ],
       "publishDate": "2026-11-12",
       "shootDate": "2026-11-05",
-      "views": 563952,
-      "likes": 13897
+      "views": 878466,
+      "likes": 21669
     },
     {
       "videoId": "video-0186",
@@ -2907,6 +2907,22 @@
           "thumbnail": "/thumbnails/youtube-4VzPstO8AMg.jpg",
           "views": 530744,
           "likes": 15701
+        },
+        {
+          "videoId": "video-0186",
+          "postId": "instagram-Dfnzt4aRE9a",
+          "url": "https://www.instagram.com/p/Dfnzt4aRE9a",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-11-10",
+          "publishDate": "2026-11-12",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-Dfnzt4aRE9a.jpg",
+          "views": 177964,
+          "likes": 5399
         },
         {
           "videoId": "video-0186",
@@ -2971,22 +2987,6 @@
           "thumbnail": null,
           "views": null,
           "likes": null
-        },
-        {
-          "videoId": "video-0186",
-          "postId": "instagram-Dfnzt4aRE9a",
-          "url": "https://www.instagram.com/p/Dfnzt4aRE9a",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-11-10",
-          "publishDate": "2026-11-11",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-Dfnzt4aRE9a.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -3007,8 +3007,8 @@
       ],
       "publishDate": "2026-11-11",
       "shootDate": "2026-11-10",
-      "views": 648402,
-      "likes": 18409
+      "views": 826366,
+      "likes": 23808
     },
     {
       "videoId": "video-0176",
@@ -3026,8 +3026,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DflhV5WRyr9.jpg",
-          "views": 1200000,
-          "likes": 27300
+          "views": 1250148,
+          "likes": 28989
         },
         {
           "videoId": "video-0176",
@@ -3128,8 +3128,8 @@
       ],
       "publishDate": "2026-11-10",
       "shootDate": "2026-11-10",
-      "views": 2748219,
-      "likes": 66397
+      "views": 2798367,
+      "likes": 68086
     },
     {
       "videoId": "video-0233",
@@ -3219,8 +3219,8 @@
             "Megaport"
           ],
           "thumbnail": "/thumbnails/instagram-DfhmvNoxqWe.jpg",
-          "views": 8833,
-          "likes": 215
+          "views": 16062,
+          "likes": 359
         },
         {
           "videoId": "video-0171",
@@ -3293,8 +3293,8 @@
       ],
       "publishDate": "2026-11-09",
       "shootDate": "2026-09-07",
-      "views": 34652,
-      "likes": 788
+      "views": 41881,
+      "likes": 932
     },
     {
       "videoId": "video-0172",
@@ -3312,8 +3312,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfihDVLh2HZ.jpg",
-          "views": 50632,
-          "likes": 898
+          "views": 172202,
+          "likes": 2904
         },
         {
           "videoId": "video-0172",
@@ -3378,8 +3378,8 @@
       ],
       "publishDate": "2026-11-09",
       "shootDate": "2026-09-08",
-      "views": 84907,
-      "likes": 2774
+      "views": 206477,
+      "likes": 4780
     },
     {
       "videoId": "video-0175",
@@ -3397,8 +3397,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfZ_N-tOh71.jpg",
-          "views": 214161,
-          "likes": 6919
+          "views": 377021,
+          "likes": 13286
         },
         {
           "videoId": "video-0175",
@@ -3463,8 +3463,8 @@
       ],
       "publishDate": "2026-11-06",
       "shootDate": "2026-10-30",
-      "views": 315050,
-      "likes": 16736
+      "views": 477910,
+      "likes": 23103
     },
     {
       "videoId": "video-0174",
@@ -3482,8 +3482,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfYKYz7gCV1.jpg",
-          "views": 717410,
-          "likes": 22938
+          "views": 935725,
+          "likes": 28000
         },
         {
           "videoId": "video-0174",
@@ -3548,8 +3548,8 @@
       ],
       "publishDate": "2026-11-05",
       "shootDate": "2026-10-30",
-      "views": 829670,
-      "likes": 27840
+      "views": 1047985,
+      "likes": 32902
     },
     {
       "videoId": "video-0173",
@@ -3567,8 +3567,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfVll8NB_-g.jpg",
-          "views": 444009,
-          "likes": 13370
+          "views": 618174,
+          "likes": 18673
         },
         {
           "videoId": "video-0173",
@@ -3633,12 +3633,30 @@
       ],
       "publishDate": "2026-11-04",
       "shootDate": "2026-10-30",
-      "views": 607892,
-      "likes": 27274
+      "views": 782057,
+      "likes": 32577
     },
     {
       "videoId": "video-0165",
       "posts": [
+        {
+          "videoId": "video-0165",
+          "postId": "instagram-DfSUvuHJxoI",
+          "url": "https://www.instagram.com/reel/DfSUvuHJxoI",
+          "platform": "instagram",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-10-21",
+          "publishDate": "2026-11-03",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Solana"
+          ],
+          "thumbnail": "/thumbnails/instagram-DfSUvuHJxoI.jpg",
+          "views": 105286,
+          "likes": 1859
+        },
         {
           "videoId": "video-0165",
           "postId": "twitter-2117663483785576491",
@@ -3656,24 +3674,6 @@
           "thumbnail": null,
           "views": 88600,
           "likes": 224
-        },
-        {
-          "videoId": "video-0165",
-          "postId": "instagram-DfSUvuHJxoI",
-          "url": "https://www.instagram.com/reel/DfSUvuHJxoI",
-          "platform": "instagram",
-          "creator": "MyTechCEO",
-          "shootDate": "2026-10-21",
-          "publishDate": "2026-11-03",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Solana"
-          ],
-          "thumbnail": "/thumbnails/instagram-DfSUvuHJxoI.jpg",
-          "views": 79172,
-          "likes": 1489
         },
         {
           "videoId": "video-0165",
@@ -3710,8 +3710,8 @@
       ],
       "publishDate": "2026-11-03",
       "shootDate": "2026-10-21",
-      "views": 221948,
-      "likes": 2535
+      "views": 248062,
+      "likes": 2905
     },
     {
       "videoId": "video-0170",
@@ -3729,8 +3729,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfS5dR7qakH.jpg",
-          "views": 139860,
-          "likes": 2207
+          "views": 204457,
+          "likes": 3179
         },
         {
           "videoId": "video-0170",
@@ -3763,8 +3763,8 @@
       ],
       "publishDate": "2026-11-03",
       "shootDate": "2026-10-22",
-      "views": 173160,
-      "likes": 3430
+      "views": 237757,
+      "likes": 4402
     },
     {
       "videoId": "video-0157",
@@ -3782,8 +3782,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfNVqAmpmro.jpg",
-          "views": 17770,
-          "likes": 641
+          "views": 31992,
+          "likes": 973
         }
       ],
       "creator": "Ask a Fuckboy",
@@ -3804,8 +3804,8 @@
       ],
       "publishDate": "2026-11-01",
       "shootDate": "2026-10-15",
-      "views": 17770,
-      "likes": 641
+      "views": 31992,
+      "likes": 973
     },
     {
       "videoId": "video-0161",
@@ -3823,8 +3823,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfHpcq6P_sJ.jpg",
-          "views": 103047,
-          "likes": 2376
+          "views": 148802,
+          "likes": 3379
         },
         {
           "videoId": "video-0161",
@@ -3857,8 +3857,8 @@
       ],
       "publishDate": "2026-10-30",
       "shootDate": "2026-10-16",
-      "views": 142347,
-      "likes": 5684
+      "views": 188102,
+      "likes": 6687
     },
     {
       "videoId": "video-0162",
@@ -3878,8 +3878,8 @@
             "Faddom"
           ],
           "thumbnail": "/thumbnails/instagram-DfHtl4pRJYd.jpg",
-          "views": 12997,
-          "likes": 241
+          "views": 15323,
+          "likes": 263
         },
         {
           "videoId": "video-0162",
@@ -3938,8 +3938,8 @@
       ],
       "publishDate": "2026-10-30",
       "shootDate": "2026-10-19",
-      "views": 15801,
-      "likes": 516
+      "views": 18127,
+      "likes": 538
     },
     {
       "videoId": "video-0166",
@@ -3959,8 +3959,8 @@
             "Lovable"
           ],
           "thumbnail": "/thumbnails/instagram-DfF58kNpPor.jpg",
-          "views": 33492,
-          "likes": 1494
+          "views": 49246,
+          "likes": 1832
         }
       ],
       "creator": "Ask a Fuckboy",
@@ -3979,8 +3979,8 @@
       ],
       "publishDate": "2026-10-29",
       "shootDate": "2026-10-22",
-      "views": 33492,
-      "likes": 1494
+      "views": 49246,
+      "likes": 1832
     },
     {
       "videoId": "video-0169",
@@ -3998,8 +3998,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfGER_OuGMt.jpg",
-          "views": 185506,
-          "likes": 4506
+          "views": 291705,
+          "likes": 7607
         },
         {
           "videoId": "video-0169",
@@ -4080,8 +4080,8 @@
       ],
       "publishDate": "2026-10-29",
       "shootDate": "2026-10-22",
-      "views": 376331,
-      "likes": 14503
+      "views": 482530,
+      "likes": 17604
     },
     {
       "videoId": "video-0164",
@@ -4101,8 +4101,8 @@
             "Crusoe Cloud"
           ],
           "thumbnail": "/thumbnails/instagram-DfDG_PZhX2u.jpg",
-          "views": 65121,
-          "likes": 3180
+          "views": 70291,
+          "likes": 3285
         },
         {
           "videoId": "video-0164",
@@ -4143,8 +4143,8 @@
       ],
       "publishDate": "2026-10-28",
       "shootDate": "2026-10-21",
-      "views": 66026,
-      "likes": 3219
+      "views": 71196,
+      "likes": 3324
     },
     {
       "videoId": "video-0163",
@@ -4164,8 +4164,8 @@
             "NinjaOne"
           ],
           "thumbnail": "/thumbnails/instagram-DfADon_xBxt.jpg",
-          "views": 13534,
-          "likes": 326
+          "views": 15391,
+          "likes": 346
         },
         {
           "videoId": "video-0163",
@@ -4224,8 +4224,8 @@
       ],
       "publishDate": "2026-10-27",
       "shootDate": "2026-10-19",
-      "views": 16912,
-      "likes": 687
+      "views": 18769,
+      "likes": 707
     },
     {
       "videoId": "video-0167",
@@ -4243,8 +4243,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DfAk5KBJOKM.jpg",
-          "views": 18355,
-          "likes": 237
+          "views": 30524,
+          "likes": 289
         }
       ],
       "creator": "Ask a Fuckboy",
@@ -4261,8 +4261,8 @@
       ],
       "publishDate": "2026-10-27",
       "shootDate": "2026-10-22",
-      "views": 18355,
-      "likes": 237
+      "views": 30524,
+      "likes": 289
     },
     {
       "videoId": "video-0168",
@@ -4280,8 +4280,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-De-Sut8Ofa1.jpg",
-          "views": 210777,
-          "likes": 3076
+          "views": 267944,
+          "likes": 3917
         },
         {
           "videoId": "video-0168",
@@ -4330,8 +4330,8 @@
       ],
       "publishDate": "2026-10-26",
       "shootDate": "2026-10-22",
-      "views": 324177,
-      "likes": 8239
+      "views": 381344,
+      "likes": 9080
     },
     {
       "videoId": "video-0123",
@@ -4365,8 +4365,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcTnCKVRzSU.jpg",
-          "views": 79589,
-          "likes": 1326
+          "views": 80083,
+          "likes": 1327
         },
         {
           "videoId": "video-0123",
@@ -4431,8 +4431,8 @@
       ],
       "publishDate": "2026-10-22",
       "shootDate": "2026-08-10",
-      "views": 702930,
-      "likes": 21775
+      "views": 703424,
+      "likes": 21776
     },
     {
       "videoId": "video-0160",
@@ -4450,8 +4450,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DexU84pB_OU.jpg",
-          "views": 117970,
-          "likes": 1778
+          "views": 144497,
+          "likes": 2155
         },
         {
           "videoId": "video-0160",
@@ -4484,8 +4484,8 @@
       ],
       "publishDate": "2026-10-21",
       "shootDate": "2026-10-16",
-      "views": 186170,
-      "likes": 6561
+      "views": 212697,
+      "likes": 6938
     },
     {
       "videoId": "video-0159",
@@ -4503,8 +4503,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DeuownezI7y.jpg",
-          "views": 228659,
-          "likes": 6794
+          "views": 284432,
+          "likes": 8503
         },
         {
           "videoId": "video-0159",
@@ -4553,8 +4553,8 @@
       ],
       "publishDate": "2026-10-20",
       "shootDate": "2026-10-16",
-      "views": 303692,
-      "likes": 13449
+      "views": 359465,
+      "likes": 15158
     },
     {
       "videoId": "video-0158",
@@ -4572,8 +4572,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Der8P7VCAad.jpg",
-          "views": 68461,
-          "likes": 1356
+          "views": 82808,
+          "likes": 1615
         },
         {
           "videoId": "video-0158",
@@ -4622,8 +4622,8 @@
       ],
       "publishDate": "2026-10-19",
       "shootDate": "2026-10-16",
-      "views": 125597,
-      "likes": 6344
+      "views": 139944,
+      "likes": 6603
     },
     {
       "videoId": "video-0155",
@@ -4641,8 +4641,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dej0zsilHq4.jpg",
-          "views": 1122533,
-          "likes": 30989
+          "views": 1376658,
+          "likes": 39167
         },
         {
           "videoId": "video-0155",
@@ -4691,8 +4691,8 @@
       ],
       "publishDate": "2026-10-16",
       "shootDate": "2026-10-09",
-      "views": 1522044,
-      "likes": 65935
+      "views": 1776169,
+      "likes": 74113
     },
     {
       "videoId": "video-0138",
@@ -4712,7 +4712,7 @@
             "Megaport"
           ],
           "thumbnail": "/thumbnails/instagram-DeiFK4KjFPq.jpg",
-          "views": 607,
+          "views": 647,
           "likes": 19
         },
         {
@@ -4807,7 +4807,7 @@
       ],
       "publishDate": "2026-10-15",
       "shootDate": "2026-09-07",
-      "views": 986,
+      "views": 1026,
       "likes": 94
     },
     {
@@ -4826,8 +4826,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dee4qPaDcMf.jpg",
-          "views": 429920,
-          "likes": 8198
+          "views": 522342,
+          "likes": 10176
         },
         {
           "videoId": "video-0154",
@@ -4876,8 +4876,8 @@
       ],
       "publishDate": "2026-10-14",
       "shootDate": "2026-10-09",
-      "views": 487988,
-      "likes": 11772
+      "views": 580410,
+      "likes": 13750
     },
     {
       "videoId": "video-0150",
@@ -4895,8 +4895,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DeahlsSFZUu.jpg",
-          "views": 905486,
-          "likes": 25639
+          "views": 1033536,
+          "likes": 29695
         },
         {
           "videoId": "video-0150",
@@ -4929,8 +4929,8 @@
       ],
       "publishDate": "2026-10-13",
       "shootDate": "2026-10-02",
-      "views": 1122286,
-      "likes": 42039
+      "views": 1250336,
+      "likes": 46095
     },
     {
       "videoId": "video-0151",
@@ -4950,8 +4950,8 @@
             "ChatGPT"
           ],
           "thumbnail": "/thumbnails/instagram-DecpUs5idl7.jpg",
-          "views": 39117,
-          "likes": 712
+          "views": 44816,
+          "likes": 760
         },
         {
           "videoId": "video-0151",
@@ -5006,8 +5006,8 @@
       ],
       "publishDate": "2026-10-13",
       "shootDate": "2026-10-02",
-      "views": 51386,
-      "likes": 1122
+      "views": 57085,
+      "likes": 1170
     },
     {
       "videoId": "video-0153",
@@ -5025,8 +5025,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DeSOFX9O2rM.jpg",
-          "views": 376277,
-          "likes": 9385
+          "views": 434170,
+          "likes": 10921
         },
         {
           "videoId": "video-0153",
@@ -5095,8 +5095,8 @@
       ],
       "publishDate": "2026-10-09",
       "shootDate": "2026-10-09",
-      "views": 567677,
-      "likes": 21072
+      "views": 625570,
+      "likes": 22608
     },
     {
       "videoId": "video-0139",
@@ -5114,8 +5114,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DePY777AHHr.jpg",
-          "views": 125569,
-          "likes": 2746
+          "views": 154616,
+          "likes": 3344
         },
         {
           "videoId": "video-0139",
@@ -5164,8 +5164,8 @@
       ],
       "publishDate": "2026-10-08",
       "shootDate": "2026-09-08",
-      "views": 193311,
-      "likes": 8059
+      "views": 222358,
+      "likes": 8657
     },
     {
       "videoId": "video-0149",
@@ -5203,8 +5203,8 @@
             "ChatGPT"
           ],
           "thumbnail": "/thumbnails/instagram-DePLL6ERpla.jpg",
-          "views": 171863,
-          "likes": 4663
+          "views": 182480,
+          "likes": 4926
         },
         {
           "videoId": "video-0149",
@@ -5259,8 +5259,8 @@
       ],
       "publishDate": "2026-10-08",
       "shootDate": "2026-10-01",
-      "views": 1698598,
-      "likes": 36743
+      "views": 1709215,
+      "likes": 37006
     },
     {
       "videoId": "video-0137",
@@ -5280,7 +5280,7 @@
             "Megaport"
           ],
           "thumbnail": "/thumbnails/instagram-DeNW9AgAJ07.jpg",
-          "views": 551,
+          "views": 583,
           "likes": 32
         },
         {
@@ -5375,7 +5375,7 @@
       ],
       "publishDate": "2026-10-07",
       "shootDate": "2026-09-07",
-      "views": 851,
+      "views": 883,
       "likes": 69
     },
     {
@@ -5398,8 +5398,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DeIeYX8j49V.jpg",
-          "views": 104421,
-          "likes": 1540
+          "views": 139886,
+          "likes": 2207
         },
         {
           "videoId": "video-0147",
@@ -5452,8 +5452,8 @@
       ],
       "publishDate": "2026-10-06",
       "shootDate": "2026-09-21",
-      "views": 122417,
-      "likes": 2392
+      "views": 157882,
+      "likes": 3059
     },
     {
       "videoId": "video-0185",
@@ -5472,8 +5472,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DeJ0XTwsuc9.jpg",
-          "views": 1019,
-          "likes": 22
+          "views": 1087,
+          "likes": 23
         }
       ],
       "creator": "Trace Space",
@@ -5495,8 +5495,8 @@
       ],
       "publishDate": "2026-10-06",
       "shootDate": "2026-05-08",
-      "views": 1019,
-      "likes": 22
+      "views": 1087,
+      "likes": 23
     },
     {
       "videoId": "video-0135",
@@ -5520,7 +5520,7 @@
             "Megaport"
           ],
           "thumbnail": "/thumbnails/instagram-DeCJL7WvIDL.jpg",
-          "views": 12498,
+          "views": 12811,
           "likes": 259
         },
         {
@@ -5655,7 +5655,7 @@
       ],
       "publishDate": "2026-10-03",
       "shootDate": "2026-09-07",
-      "views": 21657,
+      "views": 21970,
       "likes": 712
     },
     {
@@ -5676,8 +5676,8 @@
             "Granola"
           ],
           "thumbnail": "/thumbnails/instagram-Dd4exBDj235.jpg",
-          "views": 32657,
-          "likes": 479
+          "views": 36597,
+          "likes": 514
         },
         {
           "videoId": "video-0145",
@@ -5718,8 +5718,8 @@
       ],
       "publishDate": "2026-09-29",
       "shootDate": "2026-09-11",
-      "views": 38876,
-      "likes": 642
+      "views": 42816,
+      "likes": 677
     },
     {
       "videoId": "video-0148",
@@ -5737,7 +5737,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dd1QrwVxfn2.jpg",
-          "views": 23695,
+          "views": 23939,
           "likes": 455
         },
         {
@@ -5791,7 +5791,7 @@
       ],
       "publishDate": "2026-09-28",
       "shootDate": "2026-09-21",
-      "views": 30009,
+      "views": 30253,
       "likes": 937
     },
     {
@@ -5812,7 +5812,7 @@
             "Okta"
           ],
           "thumbnail": "/thumbnails/instagram-Ddwek0SRlWc.jpg",
-          "views": 13186,
+          "views": 13494,
           "likes": 256
         },
         {
@@ -5872,7 +5872,7 @@
       ],
       "publishDate": "2026-09-26",
       "shootDate": "2026-09-07",
-      "views": 15843,
+      "views": 16151,
       "likes": 501
     },
     {
@@ -5911,7 +5911,7 @@
             "Megaport"
           ],
           "thumbnail": "/thumbnails/instagram-DdruCGWum4Q.jpg",
-          "views": 560,
+          "views": 563,
           "likes": 18
         },
         {
@@ -5991,7 +5991,7 @@
       ],
       "publishDate": "2026-09-26",
       "shootDate": "2026-09-07",
-      "views": 2005,
+      "views": 2008,
       "likes": 130
     },
     {
@@ -6012,8 +6012,8 @@
             "Megaport"
           ],
           "thumbnail": "/thumbnails/instagram-DdodQ1gnEtv.jpg",
-          "views": 512298,
-          "likes": 23031
+          "views": 568073,
+          "likes": 26756
         },
         {
           "videoId": "video-0144",
@@ -6050,8 +6050,8 @@
       ],
       "publishDate": "2026-09-23",
       "shootDate": "2026-09-11",
-      "views": 584198,
-      "likes": 26768
+      "views": 639973,
+      "likes": 30493
     },
     {
       "videoId": "video-0133",
@@ -6071,8 +6071,8 @@
             "Twilio"
           ],
           "thumbnail": "/thumbnails/instagram-DdmNXevRaK5.jpg",
-          "views": 119984,
-          "likes": 2434
+          "views": 123625,
+          "likes": 2457
         },
         {
           "videoId": "video-0133",
@@ -6127,8 +6127,8 @@
       ],
       "publishDate": "2026-09-22",
       "shootDate": "2026-09-06",
-      "views": 143984,
-      "likes": 2666
+      "views": 147625,
+      "likes": 2689
     },
     {
       "videoId": "video-0142",
@@ -6150,8 +6150,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdmK4KhJ3qP.jpg",
-          "views": 334752,
-          "likes": 6097
+          "views": 358012,
+          "likes": 6475
         },
         {
           "videoId": "video-0142",
@@ -6204,12 +6204,30 @@
       ],
       "publishDate": "2026-09-22",
       "shootDate": "2026-09-10",
-      "views": 643467,
-      "likes": 9076
+      "views": 666727,
+      "likes": 9454
     },
     {
       "videoId": "video-0191",
       "posts": [
+        {
+          "videoId": "video-0191",
+          "postId": "instagram-DdcOgywCkDs",
+          "url": "https://www.instagram.com/reel/DdcOgywCkDs",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-08-27",
+          "publishDate": "2026-09-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Codex"
+          ],
+          "thumbnail": "/thumbnails/instagram-DdcOgywCkDs.jpg",
+          "views": 98608,
+          "likes": 1529
+        },
         {
           "videoId": "video-0191",
           "postId": "tiktok-7686965088007359758",
@@ -6245,24 +6263,6 @@
           "thumbnail": "/thumbnails/youtube-DUhcI4uKuFY.jpg",
           "views": 2864,
           "likes": 53
-        },
-        {
-          "videoId": "video-0191",
-          "postId": "instagram-DdcOgywCkDs",
-          "url": "https://www.instagram.com/reel/DdcOgywCkDs",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-08-27",
-          "publishDate": "2026-09-18",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Codex"
-          ],
-          "thumbnail": "/thumbnails/instagram-DdcOgywCkDs.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -6281,8 +6281,8 @@
       ],
       "publishDate": "2026-09-18",
       "shootDate": "2026-08-27",
-      "views": 40164,
-      "likes": 1543
+      "views": 138772,
+      "likes": 3072
     },
     {
       "videoId": "video-0132",
@@ -6300,8 +6300,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdZxByBibtH.jpg",
-          "views": 63454,
-          "likes": 774
+          "views": 66492,
+          "likes": 786
         },
         {
           "videoId": "video-0132",
@@ -6334,8 +6334,8 @@
       ],
       "publishDate": "2026-09-17",
       "shootDate": "2026-09-04",
-      "views": 79354,
-      "likes": 1402
+      "views": 82392,
+      "likes": 1414
     },
     {
       "videoId": "video-0143",
@@ -6355,8 +6355,8 @@
             "Apollo"
           ],
           "thumbnail": "/thumbnails/instagram-DdWl8ERjd7Z.jpg",
-          "views": 31038,
-          "likes": 632
+          "views": 33699,
+          "likes": 654
         },
         {
           "videoId": "video-0143",
@@ -6393,8 +6393,8 @@
       ],
       "publishDate": "2026-09-16",
       "shootDate": "2026-09-11",
-      "views": 35861,
-      "likes": 765
+      "views": 38522,
+      "likes": 787
     },
     {
       "videoId": "video-0146",
@@ -6414,8 +6414,8 @@
             "Whisperflow"
           ],
           "thumbnail": "/thumbnails/instagram-DdW_58sPwzV.jpg",
-          "views": 104569,
-          "likes": 1860
+          "views": 110063,
+          "likes": 1953
         },
         {
           "videoId": "video-0146",
@@ -6452,8 +6452,8 @@
       ],
       "publishDate": "2026-09-16",
       "shootDate": "2026-09-14",
-      "views": 115569,
-      "likes": 1944
+      "views": 121063,
+      "likes": 2037
     },
     {
       "videoId": "video-0130",
@@ -6471,8 +6471,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdUoPNPDyP4.jpg",
-          "views": 526571,
-          "likes": 12236
+          "views": 585883,
+          "likes": 13499
         },
         {
           "videoId": "video-0130",
@@ -6505,8 +6505,8 @@
       ],
       "publishDate": "2026-09-15",
       "shootDate": "2026-08-27",
-      "views": 726171,
-      "likes": 26136
+      "views": 785483,
+      "likes": 27399
     },
     {
       "videoId": "video-0131",
@@ -6524,8 +6524,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdSbtl_k6-g.jpg",
-          "views": 1991279,
-          "likes": 64039
+          "views": 2147454,
+          "likes": 69172
         },
         {
           "videoId": "video-0131",
@@ -6574,8 +6574,8 @@
       ],
       "publishDate": "2026-09-15",
       "shootDate": "2026-09-04",
-      "views": 2545321,
-      "likes": 104061
+      "views": 2701496,
+      "likes": 109194
     },
     {
       "videoId": "video-0134",
@@ -6595,7 +6595,7 @@
             "Okta"
           ],
           "thumbnail": "/thumbnails/instagram-DdTyHB0R-c8.jpg",
-          "views": 11781,
+          "views": 11911,
           "likes": 275
         },
         {
@@ -6655,7 +6655,7 @@
       ],
       "publishDate": "2026-09-15",
       "shootDate": "2026-09-07",
-      "views": 14117,
+      "views": 14247,
       "likes": 544
     },
     {
@@ -6675,7 +6675,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdUFUwQN-2Y.jpg",
-          "views": 749,
+          "views": 799,
           "likes": 9
         }
       ],
@@ -6698,7 +6698,7 @@
       ],
       "publishDate": "2026-09-15",
       "shootDate": "2026-05-08",
-      "views": 749,
+      "views": 799,
       "likes": 9
     },
     {
@@ -6717,7 +6717,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdRbBa9RRgm.jpg",
-          "views": 114990,
+          "views": 115215,
           "likes": 3119
         },
         {
@@ -6759,7 +6759,7 @@
       ],
       "publishDate": "2026-09-14",
       "shootDate": "2026-09-10",
-      "views": 144990,
+      "views": 145215,
       "likes": 3317
     },
     {
@@ -6782,8 +6782,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdJncrBijJj.jpg",
-          "views": 50601,
-          "likes": 545
+          "views": 53657,
+          "likes": 552
         }
       ],
       "creator": "Evie",
@@ -6804,8 +6804,8 @@
       ],
       "publishDate": "2026-09-11",
       "shootDate": "2026-09-10",
-      "views": 50601,
-      "likes": 545
+      "views": 53657,
+      "likes": 552
     },
     {
       "videoId": "video-0183",
@@ -6824,7 +6824,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdJg-8ntQQk.jpg",
-          "views": 584,
+          "views": 608,
           "likes": 18
         }
       ],
@@ -6847,7 +6847,7 @@
       ],
       "publishDate": "2026-09-11",
       "shootDate": "2026-05-08",
-      "views": 584,
+      "views": 608,
       "likes": 18
     },
     {
@@ -6868,8 +6868,8 @@
             "Dex"
           ],
           "thumbnail": "/thumbnails/instagram-Dc_SNriDkdY.jpg",
-          "views": 186861,
-          "likes": 706
+          "views": 295590,
+          "likes": 901
         },
         {
           "videoId": "video-0127",
@@ -6906,8 +6906,8 @@
       ],
       "publishDate": "2026-09-07",
       "shootDate": "2026-08-21",
-      "views": 193826,
-      "likes": 874
+      "views": 302555,
+      "likes": 1069
     },
     {
       "videoId": "video-0129",
@@ -6929,8 +6929,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dc1EriakROz.jpg",
-          "views": 639229,
-          "likes": 12763
+          "views": 693913,
+          "likes": 13148
         },
         {
           "videoId": "video-0129",
@@ -6983,8 +6983,8 @@
       ],
       "publishDate": "2026-09-03",
       "shootDate": "2026-08-25",
-      "views": 707494,
-      "likes": 16711
+      "views": 762178,
+      "likes": 17096
     },
     {
       "videoId": "video-0182",
@@ -7003,7 +7003,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcvmGDoNQcf.jpg",
-          "views": 523,
+          "views": 548,
           "likes": 19
         }
       ],
@@ -7026,7 +7026,7 @@
       ],
       "publishDate": "2026-09-01",
       "shootDate": "2026-05-08",
-      "views": 523,
+      "views": 548,
       "likes": 19
     },
     {
@@ -7065,8 +7065,8 @@
             "ChatGPT"
           ],
           "thumbnail": "/thumbnails/instagram-DcjBy0UxzPI.jpg",
-          "views": 155555,
-          "likes": 3943
+          "views": 158131,
+          "likes": 3967
         },
         {
           "videoId": "video-0128",
@@ -7103,8 +7103,8 @@
       ],
       "publishDate": "2026-08-27",
       "shootDate": "2026-08-24",
-      "views": 1344417,
-      "likes": 28460
+      "views": 1346993,
+      "likes": 28484
     },
     {
       "videoId": "video-0181",
@@ -7123,7 +7123,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Dci4zf2MK_k.jpg",
-          "views": 1340,
+          "views": 1365,
           "likes": 15
         }
       ],
@@ -7142,7 +7142,7 @@
       ],
       "publishDate": "2026-08-27",
       "shootDate": "2026-05-08",
-      "views": 1340,
+      "views": 1365,
       "likes": 15
     },
     {
@@ -7161,8 +7161,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DchBqRZO2B1.jpg",
-          "views": 219116,
-          "likes": 5030
+          "views": 240421,
+          "likes": 5472
         },
         {
           "videoId": "video-0126",
@@ -7195,8 +7195,8 @@
       ],
       "publishDate": "2026-08-26",
       "shootDate": "2026-08-21",
-      "views": 305016,
-      "likes": 11960
+      "views": 326321,
+      "likes": 12402
     },
     {
       "videoId": "video-0114",
@@ -7234,8 +7234,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcenPurPOip.jpg",
-          "views": 422143,
-          "likes": 5532
+          "views": 427817,
+          "likes": 5594
         },
         {
           "videoId": "video-0114",
@@ -7324,8 +7324,8 @@
       ],
       "publishDate": "2026-08-25",
       "shootDate": "2026-08-05",
-      "views": 2903930,
-      "likes": 44846
+      "views": 2909604,
+      "likes": 44908
     },
     {
       "videoId": "video-0180",
@@ -7344,7 +7344,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcTIvJQMzn0.jpg",
-          "views": 7679,
+          "views": 7696,
           "likes": 27
         }
       ],
@@ -7367,7 +7367,7 @@
       ],
       "publishDate": "2026-08-21",
       "shootDate": "2026-05-08",
-      "views": 7679,
+      "views": 7696,
       "likes": 27
     },
     {
@@ -7386,8 +7386,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcRp7PPu2Gw.jpg",
-          "views": 85029,
-          "likes": 1767
+          "views": 86799,
+          "likes": 1769
         },
         {
           "videoId": "video-0106",
@@ -7424,8 +7424,8 @@
       ],
       "publishDate": "2026-08-20",
       "shootDate": "2026-07-24",
-      "views": 103629,
-      "likes": 3160
+      "views": 105399,
+      "likes": 3162
     },
     {
       "videoId": "video-0108",
@@ -7459,7 +7459,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcRqI0POFyZ.jpg",
-          "views": 4987,
+          "views": 4999,
           "likes": 35
         }
       ],
@@ -7485,7 +7485,7 @@
       ],
       "publishDate": "2026-08-20",
       "shootDate": "2026-07-24",
-      "views": 24987,
+      "views": 24999,
       "likes": 66
     },
     {
@@ -7508,8 +7508,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcRHXRgOiJW.jpg",
-          "views": 97234,
-          "likes": 980
+          "views": 106896,
+          "likes": 1058
         }
       ],
       "creator": "Evie",
@@ -7526,8 +7526,8 @@
       ],
       "publishDate": "2026-08-20",
       "shootDate": "2026-08-06",
-      "views": 97234,
-      "likes": 980
+      "views": 106896,
+      "likes": 1058
     },
     {
       "videoId": "video-0122",
@@ -7564,7 +7564,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcRtroJut_J.jpg",
-          "views": 9955,
+          "views": 9963,
           "likes": 143
         }
       ],
@@ -7590,7 +7590,7 @@
       ],
       "publishDate": "2026-08-20",
       "shootDate": "2026-08-10",
-      "views": 23955,
+      "views": 23963,
       "likes": 172
     },
     {
@@ -7629,8 +7629,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcMBEKBOJd-.jpg",
-          "views": 362766,
-          "likes": 9458
+          "views": 373443,
+          "likes": 9681
         },
         {
           "videoId": "video-0121",
@@ -7699,8 +7699,8 @@
       ],
       "publishDate": "2026-08-19",
       "shootDate": "2026-08-10",
-      "views": 1173841,
-      "likes": 36938
+      "views": 1184518,
+      "likes": 37161
     },
     {
       "videoId": "video-0107",
@@ -7718,8 +7718,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcL2Smtij6k.jpg",
-          "views": 131683,
-          "likes": 2305
+          "views": 133917,
+          "likes": 2321
         },
         {
           "videoId": "video-0107",
@@ -7768,8 +7768,8 @@
       ],
       "publishDate": "2026-08-18",
       "shootDate": "2026-07-24",
-      "views": 201992,
-      "likes": 6560
+      "views": 204226,
+      "likes": 6576
     },
     {
       "videoId": "video-0124",
@@ -7789,7 +7789,7 @@
             "ChatGPT"
           ],
           "thumbnail": "/thumbnails/instagram-DcMyrU-E0aL.jpg",
-          "views": 22418,
+          "views": 23767,
           "likes": 214
         },
         {
@@ -7845,7 +7845,7 @@
       ],
       "publishDate": "2026-08-18",
       "shootDate": "2026-08-14",
-      "views": 29813,
+      "views": 31162,
       "likes": 339
     },
     {
@@ -7864,8 +7864,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcKLd5NgKWP.jpg",
-          "views": 255250,
-          "likes": 4783
+          "views": 284735,
+          "likes": 5358
         },
         {
           "videoId": "video-0125",
@@ -7898,8 +7898,8 @@
       ],
       "publishDate": "2026-08-17",
       "shootDate": "2026-08-14",
-      "views": 329850,
-      "likes": 9425
+      "views": 359335,
+      "likes": 10000
     },
     {
       "videoId": "video-0113",
@@ -7937,8 +7937,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcGxtdQxyS9.jpg",
-          "views": 622703,
-          "likes": 16399
+          "views": 667314,
+          "likes": 17142
         },
         {
           "videoId": "video-0113",
@@ -8007,8 +8007,8 @@
       ],
       "publishDate": "2026-08-16",
       "shootDate": "2026-08-05",
-      "views": 1938919,
-      "likes": 45641
+      "views": 1983530,
+      "likes": 46384
     },
     {
       "videoId": "video-0105",
@@ -8026,8 +8026,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DcBlvleDvTW.jpg",
-          "views": 258980,
-          "likes": 5479
+          "views": 266397,
+          "likes": 5622
         },
         {
           "videoId": "video-0105",
@@ -8076,8 +8076,8 @@
       ],
       "publishDate": "2026-08-14",
       "shootDate": "2026-07-21",
-      "views": 301514,
-      "likes": 8154
+      "views": 308931,
+      "likes": 8297
     },
     {
       "videoId": "video-0119",
@@ -8115,8 +8115,8 @@
             "Campus.edu"
           ],
           "thumbnail": "/thumbnails/instagram-Db_l8wKG-N6.jpg",
-          "views": 45428,
-          "likes": 1016
+          "views": 46720,
+          "likes": 1021
         }
       ],
       "creator": "Varun Rana",
@@ -8135,8 +8135,8 @@
       ],
       "publishDate": "2026-08-13",
       "shootDate": "2026-08-06",
-      "views": 140028,
-      "likes": 1226
+      "views": 141320,
+      "likes": 1231
     },
     {
       "videoId": "video-0179",
@@ -8155,7 +8155,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Db-xo1hxsWa.jpg",
-          "views": 541,
+          "views": 570,
           "likes": 26
         }
       ],
@@ -8174,7 +8174,7 @@
       ],
       "publishDate": "2026-08-13",
       "shootDate": "2026-05-08",
-      "views": 541,
+      "views": 570,
       "likes": 26
     },
     {
@@ -8193,7 +8193,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Db8dhwZjCoc.jpg",
-          "views": 69837,
+          "views": 70999,
           "likes": 1072
         },
         {
@@ -8243,7 +8243,7 @@
       ],
       "publishDate": "2026-08-12",
       "shootDate": "2026-07-16",
-      "views": 77308,
+      "views": 78470,
       "likes": 1327
     },
     {
@@ -8262,8 +8262,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Db6dyGvFaLz.jpg",
-          "views": 88332,
-          "likes": 1976
+          "views": 89936,
+          "likes": 1983
         },
         {
           "videoId": "video-0118",
@@ -8312,8 +8312,8 @@
       ],
       "publishDate": "2026-08-11",
       "shootDate": "2026-08-06",
-      "views": 115839,
-      "likes": 3603
+      "views": 117443,
+      "likes": 3610
     },
     {
       "videoId": "video-0120",
@@ -8351,7 +8351,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Db5-HBlxJ-c.jpg",
-          "views": 207084,
+          "views": 208714,
           "likes": 8539
         },
         {
@@ -8437,7 +8437,7 @@
       ],
       "publishDate": "2026-08-11",
       "shootDate": "2026-08-10",
-      "views": 1279239,
+      "views": 1280869,
       "likes": 44806
     },
     {
@@ -8458,8 +8458,8 @@
             "LittleBird"
           ],
           "thumbnail": "/thumbnails/instagram-Dbv6fV3CobM.jpg",
-          "views": 50815,
-          "likes": 1031
+          "views": 51672,
+          "likes": 1039
         },
         {
           "videoId": "video-0112",
@@ -8496,8 +8496,8 @@
       ],
       "publishDate": "2026-08-07",
       "shootDate": "2026-07-31",
-      "views": 56262,
-      "likes": 1247
+      "views": 57119,
+      "likes": 1255
     },
     {
       "videoId": "video-0115",
@@ -8517,7 +8517,7 @@
             "OpenArt"
           ],
           "thumbnail": "/thumbnails/instagram-Dbv2ZGtJ6Ka.jpg",
-          "views": 67622,
+          "views": 67913,
           "likes": 440
         }
       ],
@@ -8541,7 +8541,7 @@
       ],
       "publishDate": "2026-08-07",
       "shootDate": "2026-08-06",
-      "views": 67622,
+      "views": 67913,
       "likes": 440
     },
     {
@@ -8560,8 +8560,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbuEV6IEUhy.jpg",
-          "views": 375690,
-          "likes": 9171
+          "views": 392344,
+          "likes": 9561
         },
         {
           "videoId": "video-0117",
@@ -8610,8 +8610,8 @@
       ],
       "publishDate": "2026-08-07",
       "shootDate": "2026-08-06",
-      "views": 464493,
-      "likes": 14834
+      "views": 481147,
+      "likes": 15224
     },
     {
       "videoId": "video-0178",
@@ -8630,7 +8630,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbvqmNyOk3P.jpg",
-          "views": 588,
+          "views": 610,
           "likes": 17
         }
       ],
@@ -8649,7 +8649,7 @@
       ],
       "publishDate": "2026-08-07",
       "shootDate": "2026-05-08",
-      "views": 588,
+      "views": 610,
       "likes": 17
     },
     {
@@ -8668,8 +8668,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbtDnx6xGoh.jpg",
-          "views": 281353,
-          "likes": 5705
+          "views": 290525,
+          "likes": 5851
         },
         {
           "videoId": "video-0096",
@@ -8702,8 +8702,8 @@
       ],
       "publishDate": "2026-08-06",
       "shootDate": "2026-07-10",
-      "views": 356353,
-      "likes": 6440
+      "views": 365525,
+      "likes": 6586
     },
     {
       "videoId": "video-0097",
@@ -8741,7 +8741,7 @@
             "CodeRabbit"
           ],
           "thumbnail": "/thumbnails/instagram-Dbn-AvjJxRA.jpg",
-          "views": 193709,
+          "views": 195578,
           "likes": 4174
         },
         {
@@ -8797,7 +8797,7 @@
       ],
       "publishDate": "2026-08-04",
       "shootDate": "2026-07-10",
-      "views": 686213,
+      "views": 688082,
       "likes": 10201
     },
     {
@@ -8820,8 +8820,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DboKoH2x1Kv.jpg",
-          "views": 9207983,
-          "likes": 603358
+          "views": 9313198,
+          "likes": 606811
         },
         {
           "videoId": "video-0110",
@@ -8922,8 +8922,8 @@
       ],
       "publishDate": "2026-08-04",
       "shootDate": "2026-07-24",
-      "views": 15143256,
-      "likes": 918545
+      "views": 15248471,
+      "likes": 921998
     },
     {
       "videoId": "video-0208",
@@ -8986,7 +8986,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbdpzvruYUB.jpg",
-          "views": 250682,
+          "views": 251734,
           "likes": 4996
         },
         {
@@ -9020,7 +9020,7 @@
       ],
       "publishDate": "2026-07-31",
       "shootDate": "2026-07-16",
-      "views": 324082,
+      "views": 325134,
       "likes": 10349
     },
     {
@@ -9039,8 +9039,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbcI8fTNPmD.jpg",
-          "views": 41141,
-          "likes": 871
+          "views": 41876,
+          "likes": 873
         },
         {
           "videoId": "video-0104",
@@ -9089,8 +9089,8 @@
       ],
       "publishDate": "2026-07-31",
       "shootDate": "2026-07-17",
-      "views": 56468,
-      "likes": 1277
+      "views": 57203,
+      "likes": 1279
     },
     {
       "videoId": "video-0111",
@@ -9128,7 +9128,7 @@
             "Codex"
           ],
           "thumbnail": "/thumbnails/instagram-DbeTWNrv4Zq.jpg",
-          "views": 222576,
+          "views": 224582,
           "likes": 6452
         },
         {
@@ -9166,7 +9166,7 @@
       ],
       "publishDate": "2026-07-31",
       "shootDate": "2026-07-28",
-      "views": 558405,
+      "views": 560411,
       "likes": 10577
     },
     {
@@ -9201,7 +9201,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbbSIW3RoiN.jpg",
-          "views": 1281037,
+          "views": 1281643,
           "likes": 13324
         },
         {
@@ -9239,7 +9239,7 @@
       ],
       "publishDate": "2026-07-30",
       "shootDate": "2026-07-24",
-      "views": 10489876,
+      "views": 10490482,
       "likes": 43952
     },
     {
@@ -9278,8 +9278,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbPS9Mqxo_I.jpg",
-          "views": 396091,
-          "likes": 16177
+          "views": 401953,
+          "likes": 16229
         },
         {
           "videoId": "video-0094",
@@ -9348,8 +9348,8 @@
       ],
       "publishDate": "2026-07-29",
       "shootDate": "2026-07-10",
-      "views": 1847994,
-      "likes": 58125
+      "views": 1853856,
+      "likes": 58177
     },
     {
       "videoId": "video-0103",
@@ -9367,8 +9367,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbV4ot8CFeu.jpg",
-          "views": 116879,
-          "likes": 3626
+          "views": 117927,
+          "likes": 3634
         },
         {
           "videoId": "video-0103",
@@ -9417,8 +9417,8 @@
       ],
       "publishDate": "2026-07-28",
       "shootDate": "2026-07-17",
-      "views": 138040,
-      "likes": 5067
+      "views": 139088,
+      "likes": 5075
     },
     {
       "videoId": "video-0102",
@@ -9436,8 +9436,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DbDy5OeD0Za.jpg",
-          "views": 422928,
-          "likes": 9683
+          "views": 427323,
+          "likes": 9712
         },
         {
           "videoId": "video-0102",
@@ -9470,8 +9470,8 @@
       ],
       "publishDate": "2026-07-21",
       "shootDate": "2026-07-17",
-      "views": 541828,
-      "likes": 16655
+      "views": 546223,
+      "likes": 16684
     },
     {
       "videoId": "video-0033",
@@ -9489,7 +9489,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Da_LV_dP2ok.jpg",
-          "views": 15241,
+          "views": 15245,
           "likes": 229
         }
       ],
@@ -9507,7 +9507,7 @@
       ],
       "publishDate": "2026-07-19",
       "shootDate": "2026-02-01",
-      "views": 15241,
+      "views": 15245,
       "likes": 229
     },
     {
@@ -9587,7 +9587,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Da0hecNRs1i.jpg",
-          "views": 545001,
+          "views": 548783,
           "likes": 15495
         },
         {
@@ -9657,7 +9657,7 @@
       ],
       "publishDate": "2026-07-17",
       "shootDate": "2026-07-10",
-      "views": 1655408,
+      "views": 1659190,
       "likes": 46733
     },
     {
@@ -9677,7 +9677,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Da0enc6M6yz.jpg",
-          "views": 788,
+          "views": 814,
           "likes": 22
         }
       ],
@@ -9700,7 +9700,7 @@
       ],
       "publishDate": "2026-07-15",
       "shootDate": "2026-05-08",
-      "views": 788,
+      "views": 814,
       "likes": 22
     },
     {
@@ -9721,8 +9721,8 @@
             "Vanta"
           ],
           "thumbnail": "/thumbnails/instagram-Da0Jlw9JD6S.jpg",
-          "views": 560549,
-          "likes": 6143
+          "views": 561835,
+          "likes": 7789
         },
         {
           "videoId": "video-0078",
@@ -9777,8 +9777,8 @@
       ],
       "publishDate": "2026-07-15",
       "shootDate": "2026-06-05",
-      "views": 869885,
-      "likes": 10321
+      "views": 871171,
+      "likes": 11967
     },
     {
       "videoId": "video-0087",
@@ -9796,7 +9796,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Da0csayFu8e.jpg",
-          "views": 78636,
+          "views": 79261,
           "likes": 1840
         },
         {
@@ -9830,7 +9830,7 @@
       ],
       "publishDate": "2026-07-15",
       "shootDate": "2026-06-23",
-      "views": 95236,
+      "views": 95861,
       "likes": 2926
     },
     {
@@ -9849,7 +9849,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Da0xJufJ9ek.jpg",
-          "views": 568411,
+          "views": 568568,
           "likes": 18367
         },
         {
@@ -9883,7 +9883,7 @@
       ],
       "publishDate": "2026-07-15",
       "shootDate": "2026-07-13",
-      "views": 656439,
+      "views": 656596,
       "likes": 19405
     },
     {
@@ -9902,7 +9902,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-Daxs_IGgkvf.jpg",
-          "views": 106367,
+          "views": 106948,
           "likes": 2276
         },
         {
@@ -9936,7 +9936,7 @@
       ],
       "publishDate": "2026-07-14",
       "shootDate": "2026-06-23",
-      "views": 129867,
+      "views": 130448,
       "likes": 3698
     },
     {
@@ -9957,8 +9957,8 @@
             "Zocomputer"
           ],
           "thumbnail": "/thumbnails/instagram-DawLEDOjHpY.jpg",
-          "views": 46787,
-          "likes": 1206
+          "views": 47351,
+          "likes": 1210
         },
         {
           "videoId": "video-0092",
@@ -10013,8 +10013,8 @@
       ],
       "publishDate": "2026-07-14",
       "shootDate": "2026-06-26",
-      "views": 55612,
-      "likes": 1566
+      "views": 56176,
+      "likes": 1570
     },
     {
       "videoId": "video-0229",
@@ -10078,7 +10078,7 @@
             "Apollo"
           ],
           "thumbnail": "/thumbnails/instagram-Dak8qWdiZS9.jpg",
-          "views": 25582,
+          "views": 25951,
           "likes": 441
         },
         {
@@ -10116,7 +10116,7 @@
       ],
       "publishDate": "2026-07-09",
       "shootDate": "2026-06-26",
-      "views": 29472,
+      "views": 29841,
       "likes": 555
     },
     {
@@ -10135,7 +10135,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DaiiMu_Au3w.jpg",
-          "views": 51847,
+          "views": 52437,
           "likes": 1050
         },
         {
@@ -10169,7 +10169,7 @@
       ],
       "publishDate": "2026-07-08",
       "shootDate": "2026-06-26",
-      "views": 65247,
+      "views": 65837,
       "likes": 1820
     },
     {
@@ -10189,7 +10189,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DaVNCUHsfVR.jpg",
-          "views": 608,
+          "views": 641,
           "likes": 31
         }
       ],
@@ -10212,7 +10212,7 @@
       ],
       "publishDate": "2026-07-03",
       "shootDate": "2026-05-08",
-      "views": 608,
+      "views": 641,
       "likes": 31
     },
     {
@@ -10233,7 +10233,7 @@
             "Foxit Software"
           ],
           "thumbnail": "/thumbnails/instagram-DaVi6-tkfcW.jpg",
-          "views": 22612,
+          "views": 22949,
           "likes": 411
         },
         {
@@ -10271,7 +10271,7 @@
       ],
       "publishDate": "2026-07-03",
       "shootDate": "2026-06-26",
-      "views": 26266,
+      "views": 26603,
       "likes": 573
     },
     {
@@ -10291,7 +10291,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DaS_apmMYD9.jpg",
-          "views": 522,
+          "views": 549,
           "likes": 24
         }
       ],
@@ -10314,7 +10314,7 @@
       ],
       "publishDate": "2026-07-02",
       "shootDate": "2026-05-08",
-      "views": 522,
+      "views": 549,
       "likes": 24
     },
     {
@@ -10333,8 +10333,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DaSwez7lJMH.jpg",
-          "views": 37852,
-          "likes": 1027
+          "views": 38218,
+          "likes": 1030
         },
         {
           "videoId": "video-0077",
@@ -10367,8 +10367,8 @@
       ],
       "publishDate": "2026-07-02",
       "shootDate": "2026-06-05",
-      "views": 44119,
-      "likes": 1481
+      "views": 44485,
+      "likes": 1484
     },
     {
       "videoId": "video-0074",
@@ -10406,7 +10406,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DaRMEoGRuAO.jpg",
-          "views": 2197594,
+          "views": 2214893,
           "likes": 62408
         },
         {
@@ -10476,7 +10476,7 @@
       ],
       "publishDate": "2026-07-01",
       "shootDate": "2026-05-26",
-      "views": 6263753,
+      "views": 6281052,
       "likes": 147057
     },
     {
@@ -10495,8 +10495,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DaOwPYyjS1z.jpg",
-          "views": 54999,
-          "likes": 1432
+          "views": 55432,
+          "likes": 1434
         },
         {
           "videoId": "video-0085",
@@ -10529,8 +10529,8 @@
       ],
       "publishDate": "2026-07-01",
       "shootDate": "2026-06-23",
-      "views": 70999,
-      "likes": 2359
+      "views": 71432,
+      "likes": 2361
     },
     {
       "videoId": "video-0064",
@@ -10548,7 +10548,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DaMRSmXO6BW.jpg",
-          "views": 266095,
+          "views": 266848,
           "likes": 5040
         }
       ],
@@ -10570,7 +10570,7 @@
       ],
       "publishDate": "2026-06-30",
       "shootDate": "2026-05-07",
-      "views": 266095,
+      "views": 266848,
       "likes": 5040
     },
     {
@@ -10589,8 +10589,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DaMMHW-FOCF.jpg",
-          "views": 371865,
-          "likes": 16344
+          "views": 376965,
+          "likes": 16461
         },
         {
           "videoId": "video-0084",
@@ -10639,8 +10639,8 @@
       ],
       "publishDate": "2026-06-30",
       "shootDate": "2026-06-23",
-      "views": 415483,
-      "likes": 19784
+      "views": 420583,
+      "likes": 19901
     },
     {
       "videoId": "video-0234",
@@ -10710,8 +10710,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DZ-6JdkyAmQ.jpg",
-          "views": 566159,
-          "likes": 16161
+          "views": 591621,
+          "likes": 16707
         },
         {
           "videoId": "video-0063",
@@ -10760,8 +10760,8 @@
       ],
       "publishDate": "2026-06-24",
       "shootDate": "2026-05-07",
-      "views": 635524,
-      "likes": 21177
+      "views": 660986,
+      "likes": 21723
     },
     {
       "videoId": "video-0081",
@@ -10779,7 +10779,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DZ4vPpNuTJa.jpg",
-          "views": 119934,
+          "views": 120841,
           "likes": 3802
         }
       ],
@@ -10797,7 +10797,7 @@
       ],
       "publishDate": "2026-06-22",
       "shootDate": "2026-06-07",
-      "views": 119934,
+      "views": 120841,
       "likes": 3802
     },
     {
@@ -10818,8 +10818,8 @@
             "Apollo"
           ],
           "thumbnail": "/thumbnails/instagram-DZxfNk5AaNI.jpg",
-          "views": 24467,
-          "likes": 355
+          "views": 24738,
+          "likes": 356
         },
         {
           "videoId": "video-0076",
@@ -10856,8 +10856,8 @@
       ],
       "publishDate": "2026-06-19",
       "shootDate": "2026-06-05",
-      "views": 29566,
-      "likes": 597
+      "views": 29837,
+      "likes": 598
     },
     {
       "videoId": "video-0079",
@@ -10920,7 +10920,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DZq0LwnR0ZH.jpg",
-          "views": 22696,
+          "views": 22700,
           "likes": 100
         }
       ],
@@ -10938,7 +10938,7 @@
       ],
       "publishDate": "2026-06-17",
       "shootDate": "2026-06-08",
-      "views": 22696,
+      "views": 22700,
       "likes": 100
     },
     {
@@ -10959,7 +10959,7 @@
             "Fox ONE"
           ],
           "thumbnail": "/thumbnails/instagram-DZnF1_KgGnn.jpg",
-          "views": 205974,
+          "views": 206702,
           "likes": 2330
         }
       ],
@@ -10979,7 +10979,7 @@
       ],
       "publishDate": "2026-06-15",
       "shootDate": "2026-05-26",
-      "views": 205974,
+      "views": 206702,
       "likes": 2330
     },
     {
@@ -11014,8 +11014,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DZgcUBPRn6E.jpg",
-          "views": 175715,
-          "likes": 2919
+          "views": 178051,
+          "likes": 2925
         },
         {
           "videoId": "video-0082",
@@ -11084,8 +11084,8 @@
       ],
       "publishDate": "2026-06-13",
       "shootDate": "2026-06-08",
-      "views": 2313191,
-      "likes": 44242
+      "views": 2315527,
+      "likes": 44248
     },
     {
       "videoId": "video-0068",
@@ -11105,7 +11105,7 @@
             "Synthesia"
           ],
           "thumbnail": "/thumbnails/instagram-DZLJBmLCCl0.jpg",
-          "views": 190333,
+          "views": 190645,
           "likes": 5239
         },
         {
@@ -11161,7 +11161,7 @@
       ],
       "publishDate": "2026-06-04",
       "shootDate": "2026-05-19",
-      "views": 231862,
+      "views": 232174,
       "likes": 7391
     },
     {
@@ -11244,8 +11244,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DZF54g1Riz_.jpg",
-          "views": 6630865,
-          "likes": 216183
+          "views": 6712789,
+          "likes": 217352
         },
         {
           "videoId": "video-0071",
@@ -11314,8 +11314,8 @@
       ],
       "publishDate": "2026-06-02",
       "shootDate": "2026-05-26",
-      "views": 18223822,
-      "likes": 509366
+      "views": 18305746,
+      "likes": 510535
     },
     {
       "videoId": "video-0072",
@@ -11337,7 +11337,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DZDDVuEAT04.jpg",
-          "views": 489446,
+          "views": 490615,
           "likes": 10565
         },
         {
@@ -11375,7 +11375,7 @@
       ],
       "publishDate": "2026-06-01",
       "shootDate": "2026-05-26",
-      "views": 697446,
+      "views": 698615,
       "likes": 11965
     },
     {
@@ -11415,7 +11415,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DZAiHGmxtp9.jpg",
-          "views": 247198,
+          "views": 247644,
           "likes": 8050
         },
         {
@@ -11490,7 +11490,7 @@
       ],
       "publishDate": "2026-05-31",
       "shootDate": "2026-05-21",
-      "views": 965959,
+      "views": 966405,
       "likes": 29053
     },
     {
@@ -11513,7 +11513,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DY42hv5uiyI.jpg",
-          "views": 41019,
+          "views": 42388,
           "likes": 621
         }
       ],
@@ -11540,7 +11540,7 @@
       ],
       "publishDate": "2026-05-28",
       "shootDate": "2026-05-21",
-      "views": 41019,
+      "views": 42388,
       "likes": 621
     },
     {
@@ -11559,7 +11559,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DYnXGvEkj-S.jpg",
-          "views": 46670,
+          "views": 46972,
           "likes": 1013
         }
       ],
@@ -11577,7 +11577,7 @@
       ],
       "publishDate": "2026-05-21",
       "shootDate": "2026-04-03",
-      "views": 46670,
+      "views": 46972,
       "likes": 1013
     },
     {
@@ -11596,7 +11596,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DYgDWd0uPH1.jpg",
-          "views": 139072,
+          "views": 139388,
           "likes": 2630
         },
         {
@@ -11630,7 +11630,7 @@
       ],
       "publishDate": "2026-05-19",
       "shootDate": "2026-04-03",
-      "views": 164972,
+      "views": 165288,
       "likes": 3788
     },
     {
@@ -11653,7 +11653,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DYfFeyEB6GN.jpg",
-          "views": 1203679,
+          "views": 1205573,
           "likes": 43359
         },
         {
@@ -11803,7 +11803,7 @@
       ],
       "publishDate": "2026-05-18",
       "shootDate": "2026-03-03",
-      "views": 1612534,
+      "views": 1614428,
       "likes": 72433
     },
     {
@@ -11822,7 +11822,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DYF1QBpOE4N.jpg",
-          "views": 115752,
+          "views": 116078,
           "likes": 4076
         },
         {
@@ -11872,7 +11872,7 @@
       ],
       "publishDate": "2026-05-08",
       "shootDate": "2026-04-03",
-      "views": 139298,
+      "views": 139624,
       "likes": 6170
     },
     {
@@ -11893,7 +11893,7 @@
             "Rippling"
           ],
           "thumbnail": "/thumbnails/instagram-DXwxWp5OJeJ.jpg",
-          "views": 44741,
+          "views": 44994,
           "likes": 826
         },
         {
@@ -11931,7 +11931,7 @@
       ],
       "publishDate": "2026-04-30",
       "shootDate": "2026-04-24",
-      "views": 52109,
+      "views": 52362,
       "likes": 1189
     },
     {
@@ -11950,7 +11950,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DXpoBtCAB4R.jpg",
-          "views": 101381,
+          "views": 101661,
           "likes": 2113
         },
         {
@@ -11988,7 +11988,7 @@
       ],
       "publishDate": "2026-04-27",
       "shootDate": "2026-04-09",
-      "views": 107354,
+      "views": 107634,
       "likes": 2321
     },
     {
@@ -12009,8 +12009,8 @@
             "Genesys"
           ],
           "thumbnail": "/thumbnails/instagram-DXhTCioDSuh.jpg",
-          "views": 29096,
-          "likes": 519
+          "views": 29291,
+          "likes": 520
         },
         {
           "videoId": "video-0061",
@@ -12065,8 +12065,8 @@
       ],
       "publishDate": "2026-04-24",
       "shootDate": "2026-04-10",
-      "views": 34532,
-      "likes": 682
+      "views": 34727,
+      "likes": 683
     },
     {
       "videoId": "video-0055",
@@ -12086,7 +12086,7 @@
             "Lindy"
           ],
           "thumbnail": "/thumbnails/instagram-DXcOy5riYPS.jpg",
-          "views": 2812943,
+          "views": 2815048,
           "likes": 57151
         },
         {
@@ -12160,7 +12160,7 @@
       ],
       "publishDate": "2026-04-22",
       "shootDate": "2026-04-02",
-      "views": 4206887,
+      "views": 4208992,
       "likes": 70134
     },
     {
@@ -12183,7 +12183,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DXZv22BCay1.jpg",
-          "views": 9248519,
+          "views": 9269458,
           "likes": 322032
         },
         {
@@ -12237,7 +12237,7 @@
       ],
       "publishDate": "2026-04-21",
       "shootDate": "2026-03-30",
-      "views": 12614581,
+      "views": 12635520,
       "likes": 365365
     },
     {
@@ -12258,7 +12258,7 @@
             "Emergent Labs"
           ],
           "thumbnail": "/thumbnails/instagram-DXMtI6VigeQ.jpg",
-          "views": 58058,
+          "views": 58259,
           "likes": 1297
         },
         {
@@ -12296,7 +12296,7 @@
       ],
       "publishDate": "2026-04-16",
       "shootDate": "2026-04-10",
-      "views": 70058,
+      "views": 70259,
       "likes": 1858
     },
     {
@@ -12315,7 +12315,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DXJ-o4CD_YI.jpg",
-          "views": 157791,
+          "views": 158156,
           "likes": 3469
         }
       ],
@@ -12333,7 +12333,7 @@
       ],
       "publishDate": "2026-04-15",
       "shootDate": "2026-03-29",
-      "views": 157791,
+      "views": 158156,
       "likes": 3469
     },
     {
@@ -12372,7 +12372,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DXAG3DfEfAS.jpg",
-          "views": 1402287,
+          "views": 1402926,
           "likes": 42243
         },
         {
@@ -12426,7 +12426,7 @@
       ],
       "publishDate": "2026-04-15",
       "shootDate": "2026-03-30",
-      "views": 6432441,
+      "views": 6433080,
       "likes": 171771
     },
     {
@@ -12449,7 +12449,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DXHm_5MDRYI.jpg",
-          "views": 157558,
+          "views": 157828,
           "likes": 3088
         },
         {
@@ -12519,7 +12519,7 @@
       ],
       "publishDate": "2026-04-14",
       "shootDate": "2026-03-03",
-      "views": 213237,
+      "views": 213507,
       "likes": 5557
     },
     {
@@ -12590,7 +12590,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DW9QWRgjS-e.jpg",
-          "views": 337158,
+          "views": 337349,
           "likes": 9420
         },
         {
@@ -12704,7 +12704,7 @@
       ],
       "publishDate": "2026-04-10",
       "shootDate": "2026-03-03",
-      "views": 419748,
+      "views": 419939,
       "likes": 14907
     },
     {
@@ -12725,7 +12725,7 @@
             "Higgsfield"
           ],
           "thumbnail": "/thumbnails/instagram-DW1cbThDUk3.jpg",
-          "views": 207733,
+          "views": 207999,
           "likes": 5174
         }
       ],
@@ -12745,7 +12745,7 @@
       ],
       "publishDate": "2026-04-07",
       "shootDate": "2026-04-02",
-      "views": 207733,
+      "views": 207999,
       "likes": 5174
     },
     {
@@ -12768,6 +12768,24 @@
           "thumbnail": "/thumbnails/youtube-FCDAGI5hHOE.jpg",
           "views": 2145245,
           "likes": 42071
+        },
+        {
+          "videoId": "video-0049",
+          "postId": "instagram-DWnRd5_ADQz",
+          "url": "https://www.instagram.com/reel/DWnRd5_ADQz/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-03-22",
+          "publishDate": "2026-04-02",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Mobbin"
+          ],
+          "thumbnail": "/thumbnails/instagram-DWnRd5_ADQz.jpg",
+          "views": 274989,
+          "likes": 5919
         },
         {
           "videoId": "video-0049",
@@ -12822,24 +12840,6 @@
           "thumbnail": null,
           "views": 53790,
           "likes": 797
-        },
-        {
-          "videoId": "video-0049",
-          "postId": "instagram-DWnRd5_ADQz",
-          "url": "https://www.instagram.com/reel/DWnRd5_ADQz/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-03-22",
-          "publishDate": "2026-04-02",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Mobbin"
-          ],
-          "thumbnail": "/thumbnails/instagram-DWnRd5_ADQz.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -12862,8 +12862,8 @@
       ],
       "publishDate": "2026-04-03",
       "shootDate": "2026-03-22",
-      "views": 2526436,
-      "likes": 63250
+      "views": 2801425,
+      "likes": 69169
     },
     {
       "videoId": "video-0050",
@@ -12956,7 +12956,7 @@
             "Zoom"
           ],
           "thumbnail": "/thumbnails/instagram-DWWxiVhjliv.jpg",
-          "views": 41747,
+          "views": 41909,
           "likes": 782
         },
         {
@@ -13012,7 +13012,7 @@
       ],
       "publishDate": "2026-03-26",
       "shootDate": "2026-03-20",
-      "views": 51391,
+      "views": 51553,
       "likes": 1109
     },
     {
@@ -13033,7 +13033,7 @@
             "Emergent Labs"
           ],
           "thumbnail": "/thumbnails/instagram-DWHsn3ACVEE.jpg",
-          "views": 54408,
+          "views": 54552,
           "likes": 1236
         },
         {
@@ -13071,7 +13071,7 @@
       ],
       "publishDate": "2026-03-20",
       "shootDate": "2026-03-17",
-      "views": 64343,
+      "views": 64487,
       "likes": 1669
     },
     {
@@ -13090,7 +13090,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DWE7R2gDe8M.jpg",
-          "views": 37278,
+          "views": 37430,
           "likes": 669
         },
         {
@@ -13140,7 +13140,7 @@
       ],
       "publishDate": "2026-03-19",
       "shootDate": "2026-03-04",
-      "views": 45795,
+      "views": 45947,
       "likes": 1069
     },
     {
@@ -13159,7 +13159,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DV_cfVbDBKP.jpg",
-          "views": 47099,
+          "views": 47301,
           "likes": 833
         },
         {
@@ -13193,7 +13193,7 @@
       ],
       "publishDate": "2026-03-17",
       "shootDate": "2026-03-06",
-      "views": 56534,
+      "views": 56736,
       "likes": 1258
     },
     {
@@ -13214,8 +13214,8 @@
             "Dovetail"
           ],
           "thumbnail": "/thumbnails/instagram-DV9EPZxjcXh.jpg",
-          "views": 61976,
-          "likes": 1447
+          "views": 62177,
+          "likes": 1449
         },
         {
           "videoId": "video-0046",
@@ -13252,8 +13252,8 @@
       ],
       "publishDate": "2026-03-16",
       "shootDate": "2026-03-10",
-      "views": 70939,
-      "likes": 1795
+      "views": 71140,
+      "likes": 1797
     },
     {
       "videoId": "video-0038",
@@ -13271,7 +13271,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DVyk9aiFW6b.jpg",
-          "views": 60677,
+          "views": 60807,
           "likes": 1641
         },
         {
@@ -13305,7 +13305,7 @@
       ],
       "publishDate": "2026-03-12",
       "shootDate": "2026-02-20",
-      "views": 72877,
+      "views": 73007,
       "likes": 2348
     },
     {
@@ -13324,7 +13324,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DVrpo3hCfqy.jpg",
-          "views": 145756,
+          "views": 145913,
           "likes": 2787
         },
         {
@@ -13358,7 +13358,7 @@
       ],
       "publishDate": "2026-03-09",
       "shootDate": "2026-03-06",
-      "views": 189956,
+      "views": 190113,
       "likes": 5266
     },
     {
@@ -13377,7 +13377,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DVjPY4IgkCK.jpg",
-          "views": 38490,
+          "views": 38628,
           "likes": 307
         },
         {
@@ -13427,7 +13427,7 @@
       ],
       "publishDate": "2026-03-06",
       "shootDate": "2026-02-20",
-      "views": 71208,
+      "views": 71346,
       "likes": 1186
     },
     {
@@ -13446,7 +13446,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DVhMgOHgqOV.jpg",
-          "views": 373624,
+          "views": 374004,
           "likes": 15253
         },
         {
@@ -13478,8 +13478,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DdErfjKCWNZ.jpg",
-          "views": 66500,
-          "likes": 1452
+          "views": 66646,
+          "likes": 1453
         },
         {
           "videoId": "video-0037",
@@ -13544,8 +13544,8 @@
       ],
       "publishDate": "2026-03-05",
       "shootDate": "2026-02-20",
-      "views": 599996,
-      "likes": 30327
+      "views": 600522,
+      "likes": 30328
     },
     {
       "videoId": "video-0028",
@@ -13563,7 +13563,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DVO2rh-jn0F.jpg",
-          "views": 38410,
+          "views": 38548,
           "likes": 894
         },
         {
@@ -13597,7 +13597,7 @@
       ],
       "publishDate": "2026-02-26",
       "shootDate": "2026-01-23",
-      "views": 56710,
+      "views": 56848,
       "likes": 1967
     },
     {
@@ -13620,7 +13620,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DVMDzvskS2R.jpg",
-          "views": 1701743,
+          "views": 1711318,
           "likes": 34975
         },
         {
@@ -13674,7 +13674,7 @@
       ],
       "publishDate": "2026-02-25",
       "shootDate": "2026-02-12",
-      "views": 2121247,
+      "views": 2130822,
       "likes": 65398
     },
     {
@@ -13695,6 +13695,22 @@
           "thumbnail": "/thumbnails/youtube-pAWw6Ao5tr4.jpg",
           "views": 6388411,
           "likes": 114834
+        },
+        {
+          "videoId": "video-0189",
+          "postId": "instagram-DU9cO6Tke19",
+          "url": "https://www.instagram.com/reel/DU9cO6Tke19",
+          "platform": "instagram",
+          "creator": "Alberta.Tech",
+          "shootDate": "2026-01-30",
+          "publishDate": "2026-02-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DU9cO6Tke19.jpg",
+          "views": 2766744,
+          "likes": 75057
         },
         {
           "videoId": "video-0189",
@@ -13743,22 +13759,6 @@
           "thumbnail": null,
           "views": 244739,
           "likes": 2571
-        },
-        {
-          "videoId": "video-0189",
-          "postId": "instagram-DU9cO6Tke19",
-          "url": "https://www.instagram.com/reel/DU9cO6Tke19",
-          "platform": "instagram",
-          "creator": "Alberta.Tech",
-          "shootDate": "2026-01-30",
-          "publishDate": "2026-02-20",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DU9cO6Tke19.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Alberta.Tech",
@@ -13779,8 +13779,8 @@
       ],
       "publishDate": "2026-02-21",
       "shootDate": "2026-01-30",
-      "views": 8035450,
-      "likes": 167005
+      "views": 10802194,
+      "likes": 242062
     },
     {
       "videoId": "video-0027",
@@ -13798,8 +13798,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DU9eNHlANWt.jpg",
-          "views": 28968,
-          "likes": 347
+          "views": 29139,
+          "likes": 348
         },
         {
           "videoId": "video-0027",
@@ -13832,8 +13832,8 @@
       ],
       "publishDate": "2026-02-20",
       "shootDate": "2026-01-23",
-      "views": 38938,
-      "likes": 746
+      "views": 39109,
+      "likes": 747
     },
     {
       "videoId": "video-0036",
@@ -13851,7 +13851,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DUvn_bXDq2g.jpg",
-          "views": 103192,
+          "views": 103438,
           "likes": 2029
         },
         {
@@ -13889,7 +13889,7 @@
       ],
       "publishDate": "2026-02-14",
       "shootDate": "2026-02-13",
-      "views": 104431,
+      "views": 104677,
       "likes": 2049
     },
     {
@@ -13910,7 +13910,7 @@
             "Rippling"
           ],
           "thumbnail": "/thumbnails/instagram-DUlb4cUlQlC.jpg",
-          "views": 60581,
+          "views": 60701,
           "likes": 1616
         },
         {
@@ -13948,7 +13948,7 @@
       ],
       "publishDate": "2026-02-10",
       "shootDate": "2026-02-05",
-      "views": 65950,
+      "views": 66070,
       "likes": 1826
     },
     {
@@ -13987,7 +13987,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DUR6XFLACu1.jpg",
-          "views": 83058,
+          "views": 83113,
           "likes": 1837
         },
         {
@@ -14037,7 +14037,7 @@
       ],
       "publishDate": "2026-02-03",
       "shootDate": "2026-02-01",
-      "views": 791630,
+      "views": 791685,
       "likes": 22112
     },
     {
@@ -14056,8 +14056,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DUQlMxkDiZB.jpg",
-          "views": 21675,
-          "likes": 201
+          "views": 21739,
+          "likes": 202
         }
       ],
       "creator": "Alberta.Tech",
@@ -14074,8 +14074,8 @@
       ],
       "publishDate": "2026-02-02",
       "shootDate": "2026-02-01",
-      "views": 21675,
-      "likes": 201
+      "views": 21739,
+      "likes": 202
     },
     {
       "videoId": "video-0030",
@@ -14113,7 +14113,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DUO7tOtj1dj.jpg",
-          "views": 1144188,
+          "views": 1144493,
           "likes": 36189
         },
         {
@@ -14151,7 +14151,7 @@
       ],
       "publishDate": "2026-02-01",
       "shootDate": "2026-01-30",
-      "views": 2614785,
+      "views": 2615090,
       "likes": 72661
     },
     {
@@ -14194,7 +14194,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DULsaCuDwR3.jpg",
-          "views": 2807141,
+          "views": 2807951,
           "likes": 85950
         },
         {
@@ -14248,7 +14248,7 @@
       ],
       "publishDate": "2026-01-31",
       "shootDate": "2026-01-30",
-      "views": 7623712,
+      "views": 7624522,
       "likes": 175451
     },
     {
@@ -14271,7 +14271,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DT-0RGCjgfW.jpg",
-          "views": 1175148,
+          "views": 1175700,
           "likes": 29214
         },
         {
@@ -14341,7 +14341,7 @@
       ],
       "publishDate": "2026-01-26",
       "shootDate": "2026-01-21",
-      "views": 1484247,
+      "views": 1484799,
       "likes": 51494
     },
     {
@@ -14362,7 +14362,7 @@
             "Moonpay"
           ],
           "thumbnail": "/thumbnails/instagram-DT28vyWDVw-.jpg",
-          "views": 953137,
+          "views": 953851,
           "likes": 20232
         },
         {
@@ -14422,7 +14422,7 @@
       ],
       "publishDate": "2026-01-23",
       "shootDate": "2026-01-19",
-      "views": 979937,
+      "views": 980651,
       "likes": 20448
     },
     {
@@ -14443,7 +14443,7 @@
             "Polymarket"
           ],
           "thumbnail": "/thumbnails/instagram-DT3GBhJCbvM.jpg",
-          "views": 53055,
+          "views": 53118,
           "likes": 930
         }
       ],
@@ -14471,7 +14471,7 @@
       ],
       "publishDate": "2026-01-23",
       "shootDate": "2026-01-19",
-      "views": 53055,
+      "views": 53118,
       "likes": 930
     },
     {
@@ -14492,7 +14492,7 @@
             "Emergent Labs"
           ],
           "thumbnail": "/thumbnails/instagram-DT1DzdcDp5d.jpg",
-          "views": 44993,
+          "views": 45124,
           "likes": 1060
         },
         {
@@ -14530,7 +14530,7 @@
       ],
       "publishDate": "2026-01-22",
       "shootDate": "2026-01-21",
-      "views": 50256,
+      "views": 50387,
       "likes": 1278
     },
     {
@@ -14596,7 +14596,7 @@
             "Ramp"
           ],
           "thumbnail": "/thumbnails/instagram-DTIvQlrDlWA.jpg",
-          "views": 22800,
+          "views": 22873,
           "likes": 296
         },
         {
@@ -14652,7 +14652,7 @@
       ],
       "publishDate": "2026-01-05",
       "shootDate": "2025-12-11",
-      "views": 28606,
+      "views": 28679,
       "likes": 510
     },
     {
@@ -14729,7 +14729,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DSnd4pIkkur.jpg",
-          "views": 8593314,
+          "views": 8616785,
           "likes": 154665
         },
         {
@@ -14784,7 +14784,7 @@
       ],
       "publishDate": "2025-12-23",
       "shootDate": "2025-12-05",
-      "views": 9360144,
+      "views": 9383615,
       "likes": 157869
     },
     {
@@ -14805,7 +14805,7 @@
             "Zapier"
           ],
           "thumbnail": "/thumbnails/instagram-DSk_3NAjlhX.jpg",
-          "views": 216501,
+          "views": 216660,
           "likes": 4460
         },
         {
@@ -14847,7 +14847,7 @@
       ],
       "publishDate": "2025-12-22",
       "shootDate": "2025-12-12",
-      "views": 259001,
+      "views": 259160,
       "likes": 5365
     },
     {
@@ -14934,7 +14934,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DSLGp5_kanb.jpg",
-          "views": 2323150,
+          "views": 2323603,
           "likes": 114611
         },
         {
@@ -15009,7 +15009,7 @@
       ],
       "publishDate": "2025-12-12",
       "shootDate": "2025-12-05",
-      "views": 7757892,
+      "views": 7758345,
       "likes": 309563
     },
     {
@@ -15066,7 +15066,7 @@
             "Webflow"
           ],
           "thumbnail": "/thumbnails/instagram-DSDN4WpjpWz.jpg",
-          "views": 399396,
+          "views": 399468,
           "likes": 1775
         }
       ],
@@ -15086,7 +15086,7 @@
       ],
       "publishDate": "2025-12-09",
       "shootDate": "2025-12-02",
-      "views": 1355360,
+      "views": 1355432,
       "likes": 2925
     },
     {
@@ -15107,7 +15107,7 @@
             "Rippling"
           ],
           "thumbnail": "/thumbnails/instagram-DR2WG7OjZVr.jpg",
-          "views": 82525,
+          "views": 82583,
           "likes": 1465
         },
         {
@@ -15145,7 +15145,7 @@
       ],
       "publishDate": "2025-12-04",
       "shootDate": "2025-11-21",
-      "views": 106225,
+      "views": 106283,
       "likes": 2278
     },
     {
@@ -15168,7 +15168,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DR2WbE4jalZ.jpg",
-          "views": 377468,
+          "views": 377552,
           "likes": 9273
         },
         {
@@ -15282,7 +15282,7 @@
       ],
       "publishDate": "2025-12-04",
       "shootDate": null,
-      "views": 854981,
+      "views": 855065,
       "likes": 31123
     },
     {
@@ -15303,7 +15303,7 @@
             "Jetbrains"
           ],
           "thumbnail": "/thumbnails/instagram-DRvJw5iDWJ8.jpg",
-          "views": 63717,
+          "views": 63785,
           "likes": 836
         }
       ],
@@ -15323,7 +15323,7 @@
       ],
       "publishDate": "2025-12-01",
       "shootDate": "2025-11-21",
-      "views": 63717,
+      "views": 63785,
       "likes": 836
     },
     {
@@ -15362,8 +15362,8 @@
             "Zapier"
           ],
           "thumbnail": "/thumbnails/instagram-DRiFnzviZRc.jpg",
-          "views": 15898,
-          "likes": 108
+          "views": 15932,
+          "likes": 109
         }
       ],
       "creator": "Varun Rana",
@@ -15382,8 +15382,8 @@
       ],
       "publishDate": "2025-11-26",
       "shootDate": "2025-11-21",
-      "views": 437598,
-      "likes": 552
+      "views": 437632,
+      "likes": 553
     },
     {
       "videoId": "video-0009",
@@ -15406,7 +15406,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DQ4xR5NgXI1.jpg",
-          "views": 1622708,
+          "views": 1623313,
           "likes": 34625
         },
         {
@@ -15524,7 +15524,7 @@
       ],
       "publishDate": "2025-11-10",
       "shootDate": "2025-10-22",
-      "views": 2123757,
+      "views": 2124362,
       "likes": 44463
     },
     {
@@ -15545,7 +15545,7 @@
             "Gamma AI"
           ],
           "thumbnail": "/thumbnails/instagram-DQzZhqdjf7A.jpg",
-          "views": 105574,
+          "views": 105592,
           "likes": null
         }
       ],
@@ -15565,7 +15565,7 @@
       ],
       "publishDate": "2025-11-08",
       "shootDate": "2025-10-22",
-      "views": 105574,
+      "views": 105592,
       "likes": null
     },
     {
@@ -15586,7 +15586,7 @@
             "Temporal"
           ],
           "thumbnail": "/thumbnails/instagram-DQxD1_GEbJJ.jpg",
-          "views": 116967,
+          "views": 116978,
           "likes": null
         }
       ],
@@ -15606,7 +15606,7 @@
       ],
       "publishDate": "2025-11-07",
       "shootDate": "2025-10-10",
-      "views": 116967,
+      "views": 116978,
       "likes": null
     },
     {
@@ -15625,7 +15625,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DQr1tUXgWBw.jpg",
-          "views": 299678,
+          "views": 299699,
           "likes": 9236
         },
         {
@@ -15659,7 +15659,7 @@
       ],
       "publishDate": "2025-11-05",
       "shootDate": "2025-10-10",
-      "views": 310678,
+      "views": 310699,
       "likes": 9740
     },
     {
@@ -15678,7 +15678,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DQmjRZxCTU1.jpg",
-          "views": 280944,
+          "views": 280993,
           "likes": 9187
         },
         {
@@ -15728,7 +15728,7 @@
       ],
       "publishDate": "2025-11-03",
       "shootDate": "2025-10-31",
-      "views": 299626,
+      "views": 299675,
       "likes": 10628
     },
     {
@@ -15750,7 +15750,7 @@
             "DUB"
           ],
           "thumbnail": "/thumbnails/instagram-DQepZFWDcUF.jpg",
-          "views": 235031,
+          "views": 235053,
           "likes": 3129
         },
         {
@@ -15790,7 +15790,7 @@
       ],
       "publishDate": "2025-10-31",
       "shootDate": "2025-10-22",
-      "views": 250731,
+      "views": 250753,
       "likes": 3577
     },
     {
@@ -15811,7 +15811,7 @@
             "CodeRabbit"
           ],
           "thumbnail": "/thumbnails/instagram-DQMyeWADbPg.jpg",
-          "views": 131051,
+          "views": 131067,
           "likes": null
         },
         {
@@ -15849,7 +15849,7 @@
       ],
       "publishDate": "2025-10-24",
       "shootDate": "2025-10-10",
-      "views": 140201,
+      "views": 140217,
       "likes": 318
     },
     {
@@ -15868,7 +15868,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DQKSkQCkbRh.jpg",
-          "views": 135171,
+          "views": 135185,
           "likes": 1098
         }
       ],
@@ -15886,7 +15886,7 @@
       ],
       "publishDate": "2025-10-23",
       "shootDate": "2025-10-22",
-      "views": 135171,
+      "views": 135185,
       "likes": 1098
     },
     {
@@ -15907,7 +15907,7 @@
             "CodeRabbit"
           ],
           "thumbnail": "/thumbnails/instagram-DQH92s9ERqR.jpg",
-          "views": 262600,
+          "views": 262610,
           "likes": 6040
         }
       ],
@@ -15927,7 +15927,7 @@
       ],
       "publishDate": "2025-10-22",
       "shootDate": "2025-09-30",
-      "views": 262600,
+      "views": 262610,
       "likes": 6040
     },
     {
@@ -15950,7 +15950,7 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DP10YoSkrse.jpg",
-          "views": 266187,
+          "views": 266215,
           "likes": 2689
         },
         {
@@ -16016,7 +16016,7 @@
       ],
       "publishDate": "2025-10-15",
       "shootDate": "2025-09-30",
-      "views": 299658,
+      "views": 299686,
       "likes": 3435
     },
     {
@@ -16037,7 +16037,7 @@
             "Lovable"
           ],
           "thumbnail": "/thumbnails/instagram-DP1f_1CkeuD.jpg",
-          "views": 165921,
+          "views": 165934,
           "likes": null
         },
         {
@@ -16075,7 +16075,7 @@
       ],
       "publishDate": "2025-10-15",
       "shootDate": "2025-09-30",
-      "views": 173125,
+      "views": 173138,
       "likes": 242
     },
     {
@@ -16096,7 +16096,7 @@
             "DUB"
           ],
           "thumbnail": "/thumbnails/instagram-DPjfTslEX2j.jpg",
-          "views": 117127,
+          "views": 117145,
           "likes": null
         },
         {
@@ -16152,7 +16152,7 @@
       ],
       "publishDate": "2025-10-08",
       "shootDate": "2025-09-30",
-      "views": 136327,
+      "views": 136345,
       "likes": 527
     }
   ]
