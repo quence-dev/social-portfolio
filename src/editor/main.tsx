@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { faCloudArrowUp } from '@fortawesome/free-solid-svg-icons/faCloudArrowUp';
 import { createRoot } from 'react-dom/client';
+import FaIcon from '../FaIcon';
 import EditPost from './EditPost';
 import Gallery from './Gallery';
 import Preview, { type StagedUpload } from './PreviewDialog';
@@ -32,6 +34,10 @@ function Editor() {
   const [editing, setEditing] = useState<EditablePost>();
   const [jump, setJump] = useState({ id: '', sequence: 0 });
   const [section, setSection] = useState('Posts');
+  const scrollByTab = useRef<Record<string, number>>({});
+  useLayoutEffect(() => {
+    window.scrollTo({ top: scrollByTab.current[section] ?? 0, behavior: 'instant' });
+  }, [section]);
   function selectVideo(item: EditorVideo) {
     setInitialAdd(false);
     setSelectedId(item.videoId);
@@ -119,6 +125,7 @@ function Editor() {
   const [selectedId, setSelectedId] = useState('');
   const [initialAdd, setInitialAdd] = useState(false);
   const [staged, setStaged] = useState<StagedUpload[]>([]);
+  const [queueOpen, setQueueOpen] = useState(false);
   const [batchStatus, setBatchStatus] = useState('');
   const video = catalog?.videos.find(item => item.videoId === selectedId);
   const effectiveCatalog = catalog ? {
@@ -204,30 +211,85 @@ function Editor() {
 
   return (
     <>
-      <nav className="editor-nav" aria-label="Editor pages">
-        {['Posts', 'Shoots', 'People'].map(name => (
-          <button type="button" key={name} aria-current={section === name ? 'page' : undefined}
-            onClick={() => {
-              setSection(name);
-            }}>{name}</button>
-        ))}
-      </nav>
-      <div className="connection">
-        <span role="status">
-          {loading && 'Checking Google Sheets…'}
-          {status === 'live' && (catalog?.destination
-            ? `Google Sheets · …${catalog.destination.slice(-6)}` : 'Google Sheets · Read-only snapshot')}
-          {status === 'local' && (catalog?.destination
-            ? 'Offline · Profile changes unavailable · Post saves will queue locally'
-            : 'Sheets unavailable · Checking local uploads only')}
-          {status === 'error' && 'Local catalog unavailable. Run npm run import and retry.'}
-        </span>
-        <button type="button" disabled={loading}
-          onClick={() => {
-            setStatus('loading');
-            setNotice('');
-          }}>Refresh</button>
-      </div>
+      <header className="editor-topbar">
+        <div className="editor-topbar-inner">
+          <nav className="editor-nav" aria-label="Editor pages">
+            {['Posts', 'Shoots', 'People'].map(name => (
+              <button type="button" key={name} aria-current={section === name ? 'page' : undefined}
+                onClick={() => {
+                  if (name === section) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                  }
+                  scrollByTab.current[section] = window.scrollY;
+                  setSection(name);
+                }}>{name}</button>
+            ))}
+          </nav>
+          <div className="editor-topbar-actions">
+            <span className="topbar-status" role="status">
+              <span className={`status-dot ${status}`} aria-hidden="true" />
+              {loading && 'Syncing…'}
+              {status === 'live' && (catalog?.destination
+                ? `Sheets …${catalog.destination.slice(-6)}` : 'Read-only')}
+              {status === 'local' && 'Offline'}
+              {status === 'error' && 'Error'}
+            </span>
+            <button type="button" className="topbar-btn" disabled={loading}
+              onClick={() => {
+                setStatus('loading');
+                setNotice('');
+              }}>Refresh</button>
+            <div className="queue-menu-wrap">
+              <button
+                type="button"
+                className="topbar-queue-btn"
+                aria-expanded={queueOpen}
+                aria-label={`Upload queue (${String(staged.length)})`}
+                onClick={() => {
+                  setQueueOpen(open => !open);
+                }}
+              >
+                <FaIcon icon={faCloudArrowUp} />
+                {staged.length > 0 && <span className="queue-badge">{staged.length}</span>}
+              </button>
+              {queueOpen && (
+                <div className="queue-popover" role="region" aria-label="Upload queue">
+                  <div className="queue-popover-header">
+                    <strong>Upload queue ({staged.length})</strong>
+                    {staged.length > 0 && (
+                      <button type="button" disabled={Boolean(batchStatus)} onClick={() => {
+                        void uploadAllStaged();
+                      }}>{batchStatus ? 'Uploading…' : 'Upload all'}</button>
+                    )}
+                  </div>
+                  {batchStatus && <p className="queue-status" role="status">{batchStatus}</p>}
+                  {staged.length === 0 ? (
+                    <p className="queue-empty">No queued uploads yet.</p>
+                  ) : (
+                    <ul className="queue-list">
+                      {staged.map(item => (
+                        <li key={item.id}>
+                          <div>
+                            <strong>{item.creator}</strong>
+                            <small>{item.videoId} · {item.postId}</small>
+                            {item.error && <small className="warning">{item.error}</small>}
+                          </div>
+                          {!batchStatus && (
+                            <button type="button" onClick={() => {
+                              setStaged(prev => prev.filter(entry => entry.id !== item.id));
+                            }}>Remove</button>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
       {catalog?.pending?.map(item => <div className="connection" key={item.id}>
         <details style={{ overflowWrap: 'anywhere' }}>
           <summary>{item.label} · {item.error ?? 'Queued locally · Retrying automatically'}</summary>
@@ -243,41 +305,10 @@ function Editor() {
           }
         }}>Discard</button>
       </div>)}
-      {staged.length > 0 && <div className="connection">
-        <details style={{ overflowWrap: 'anywhere' }}>
-          <summary>
-            Upload queue ({staged.length})
-            {batchStatus && ` · ${batchStatus}`}
-          </summary>
-          {staged.map(item => (
-            <div key={item.id} style={{
-              display: 'flex', gap: 8, alignItems: 'center', marginTop: 4,
-            }}>
-              <span>
-                {item.creator} · {item.videoId} · {item.postId}
-                {item.error && ` · ${item.error}`}
-              </span>
-              {!batchStatus && (
-                <button type="button" onClick={() => {
-                  setStaged(prev => prev.filter(entry => entry.id !== item.id));
-                }}>Remove</button>
-              )}
-            </div>
-          ))}
-        </details>
-        <button type="button" disabled={Boolean(batchStatus)} onClick={() => {
-          void uploadAllStaged();
-        }}>{batchStatus ? 'Uploading…' : 'Upload all'}</button>
-      </div>}
       {notice && <p role="status" className="save-notice">{notice}</p>}
       <div hidden={section !== 'Posts'} inert={loading}>
-        {excluded.length > 0 && <details className="excluded">
-          <summary>Excluded uploads ({excluded.length})</summary>
-          {excluded.map(row => <button type="button" key={row.postId} onClick={() => {
-            setEditing(row);
-          }}>{row.creator} · {row.videoId} · {row.postId}</button>)}
-        </details>}
         {catalog && <Gallery videos={catalog.videos} shoots={catalog.shoots}
+          excluded={excluded} onEditExcluded={setEditing}
           onSelect={selectVideo} onQuickAdd={quickAddVideo} />}
       </div>
       <div hidden={section !== 'Shoots'} inert={loading}>

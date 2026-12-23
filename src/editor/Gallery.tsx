@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import PlatformIcon from './PlatformIcon';
-import type { EditorVideo, Shoot } from './types';
+import type { EditablePost, EditorVideo, Shoot } from './types';
 import './gallery.css';
 import Calendar from './Calendar';
 
@@ -35,12 +35,17 @@ function Platforms({ video }: { video: EditorVideo }) {
 interface GalleryProps {
   videos: EditorVideo[];
   shoots: Shoot[];
+  excluded?: EditablePost[];
+  onEditExcluded?: (row: EditablePost) => void;
   onSelect: (video: EditorVideo) => void;
   onQuickAdd?: (video: EditorVideo) => void;
 }
 
-export default function Gallery({ videos, shoots, onSelect, onQuickAdd }: GalleryProps) {
-  const [calendar, setCalendar] = useState(false);
+export default function Gallery({
+  videos, shoots, excluded = [], onEditExcluded, onSelect, onQuickAdd,
+}: GalleryProps) {
+  const [view, setView] = useState<'grid' | 'calendar' | 'excluded'>('grid');
+  const calendar = view === 'calendar';
   const [search, setSearch] = useState('');
   const [creator, setCreator] = useState('');
   const [date, setDate] = useState('all');
@@ -98,15 +103,32 @@ export default function Gallery({ videos, shoots, onSelect, onQuickAdd }: Galler
       <header className="eg-heading">
         <h1>Cross-post editor</h1>
         <div className="eg-view" role="group" aria-label="Gallery view">
-          {([false, true] as const).map(mode => (
-            <button type="button" key={String(mode)} aria-pressed={calendar === mode}
-              onClick={() => {
-                if (calendar && !mode) setDate('all');
-                setCalendar(mode);
-              }}>{mode ? 'Calendar' : 'Grid'}</button>
-          ))}
+          <button type="button" aria-pressed={view === 'grid'} onClick={() => {
+            if (view === 'calendar') setDate('all');
+            setView('grid');
+          }}>Grid</button>
+          <button type="button" aria-pressed={view === 'calendar'} onClick={() => {
+            setView('calendar');
+          }}>Calendar</button>
+          {excluded.length > 0 && onEditExcluded && (
+            <button type="button" aria-pressed={view === 'excluded'} onClick={() => {
+              setView('excluded');
+            }}>Excluded ({excluded.length})</button>
+          )}
         </div>
       </header>
+      {view === 'excluded' ? (
+        <div className="eg-excluded-list">
+          {excluded.map(row => (
+            <button type="button" key={row.postId} className="eg-excluded-row" onClick={() => {
+              onEditExcluded?.(row);
+            }}>
+              <strong>{row.creator}</strong>
+              <span>{row.videoId} · {row.postId}</span>
+            </button>
+          ))}
+        </div>
+      ) : <>
       <div className="eg-count" role="status">
           {total === videos.length ? total : `${String(total)} of ${String(videos.length)}`}
           {videos.length === 1 ? ' video' : ' videos'}
@@ -204,6 +226,7 @@ export default function Gallery({ videos, shoots, onSelect, onQuickAdd }: Galler
           })}
         </div>
       </div>
+      </>}
     </main>
   );
 }
