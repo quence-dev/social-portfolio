@@ -16,7 +16,6 @@ const argument = (name, fallback) => {
   return path.resolve(process.argv[index + 1]);
 };
 const sourcePath = argument('--input', path.join(root, 'data/posts.csv'));
-const refreshPath = path.join(root, 'data/refresh.json');
 const outputPath = argument('--output', path.join(root, 'src/data/gallery.generated.json'));
 const checkOnly = process.argv.includes('--check');
 
@@ -54,13 +53,6 @@ if (!csvRows.length) throw new Error('posts.csv is empty.');
 const headers = csvRows[0].map((header) => header.trim());
 const missingColumns = requiredColumns.filter((column) => !headers.includes(column));
 if (missingColumns.length) throw new Error(`Missing columns: ${missingColumns.join(', ')}`);
-
-let refresh = {};
-try {
-  if (!process.argv.includes('--ignore-refresh')) refresh = JSON.parse(await fs.readFile(refreshPath, 'utf8'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
 
 const profiles = JSON.parse(await fs.readFile(argument('--profiles', path.join(root, 'src/data/creator-profiles.json')), 'utf8'));
 const creatorNames = new Map();
@@ -120,7 +112,6 @@ for (const [index, values] of csvRows.slice(1).entries()) {
   seenPosts.add(raw.post_id);
   seenUrls.add(raw.url);
 
-  const cached = refresh[raw.post_id] || {};
   validateThumbnailId(raw.post_id);
   const thumbnail = covers.get(raw.post_id) ?? null;
   if (raw.appearances) {
@@ -135,12 +126,12 @@ for (const [index, values] of csvRows.slice(1).entries()) {
     creator: resolveCreator(raw.creator),
     ...(raw.posting_creators ? { postingCreators: creatorList(raw.posting_creators) } : {}),
     shootDate: shootDate || null,
-    publishDate: override || dateOnly(cached.publishDate, raw.post_id) || publishDate || null,
+    publishDate: override || publishDate || null,
     roles: list(raw.roles),
     sponsors: list(raw.sponsors),
     thumbnail,
-    views: higherCount(raw.views, cached.views),
-    likes: higherCount(raw.likes, cached.likes),
+    views: higherCount(raw.views),
+    likes: higherCount(raw.likes),
   });
 }
 
@@ -203,12 +194,11 @@ async function metricsUpdatedAt() {
     .filter(hasCounts).map(post => [post.postId, post]));
   const current = posts.filter(hasCounts);
   if (!current.length) return null;
-  if (!previous && refresh.refreshedAt) return refresh.refreshedAt;
   const changed = current.length !== before.size || current.some(post => {
     const old = before.get(post.postId);
     return old?.views !== post.views || old?.likes !== post.likes;
   });
-  return changed ? new Date().toISOString() : previous.refreshedAt ?? refresh.refreshedAt ?? null;
+  return changed ? new Date().toISOString() : previous.refreshedAt ?? null;
 }
 
 const gallery = {

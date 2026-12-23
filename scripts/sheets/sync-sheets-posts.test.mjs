@@ -28,13 +28,12 @@ async function setup(t) {
   ]));
   const catalog = path.join(cwd, 'data/posts.csv');
   const input = path.join(cwd, 'sheet.csv');
-  const downloader = path.join(cwd, 'scripts/thumbnails/download-fastvideosave-thumbnails.mjs');
   const sync = () => spawnSync(process.execPath, ['scripts/sheets/sync-sheets-posts.mjs', '--input', input], { cwd, encoding: 'utf8' });
-  return { cwd, catalog, input, downloader, sync };
+  return { cwd, catalog, input, sync };
 }
 
-test('sync validates before saving and picks up local covers without running the downloader or duplicating uploads', async (t) => {
-  const { cwd, catalog, input, downloader, sync } = await setup(t);
+test('sync validates before saving and picks up local covers without duplicating uploads', async (t) => {
+  const { cwd, catalog, input, sync } = await setup(t);
   const original = 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes,posting_creators,appearances\nvideo-0001,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,,2026-11-01,,42,8,,\n';
   const sheet = 'video_id,post_id,url,creator,roles,include,posting_creators,appearances\nvideo-0001,instagram-A,https://instagram.com/reel/A,A,editor,TRUE\nvideo-0001,instagram-B,https://instagram.com/reel/B,Al,editor,TRUE,"@alice1, B, Al","Alice, Casey"\n';
   await fs.writeFile(catalog, original);
@@ -43,7 +42,6 @@ test('sync validates before saving and picks up local covers without running the
   assert.equal(await fs.readFile(catalog, 'utf8'), original);
 
   await fs.writeFile(input, sheet);
-  await fs.writeFile(downloader, "import fs from 'node:fs'; fs.writeFileSync('downloader-ran', 'yes');");
   const first = sync();
   assert.equal(first.status, 0, first.stderr);
   assert.match(first.stdout, /uploads: 2, gallery cards: 1/);
@@ -70,7 +68,6 @@ test('sync validates before saving and picks up local covers without running the
   await fs.mkdir(path.join(cwd, 'public/thumbnails'), { recursive: true });
   await fs.writeFile(path.join(cwd, 'public/thumbnails/instagram-B.jpg'), 'fixture');
   const retry = sync();
-  await assert.rejects(fs.access(path.join(cwd, 'downloader-ran')), { code: 'ENOENT' });
   assert.equal(retry.status, 0, retry.stderr);
   assert.match(retry.stdout, /Added 0 new upload/);
   assert.match(retry.stdout, /uploads: 1, gallery cards: 0/);
@@ -141,33 +138,22 @@ test('invalid input leaves both the catalog and the last valid gallery intact', 
   }
 });
 
-test('cached and imported Instagram counts preserve higher values, unknowns and zero', async t => {
+test('imported Instagram counts preserve higher values, unknowns and zero', async t => {
   const { cwd, catalog, input } = await setup(t);
   const csv = 'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,sponsors,views,likes\n' +
     'video-1,instagram-A,https://instagram.com/reel/A,A,editor,TRUE,,,,100,10\n' +
     'video-2,instagram-B,https://instagram.com/reel/B,B,editor,TRUE,,,,,\n';
   await fs.writeFile(catalog, csv);
-  const cache = path.join(cwd, 'data/refresh.json');
-  function run(script, ...args) {
+  const run = (script, ...args) => {
     const result = spawnSync(process.execPath, ['scripts/' + script + '.mjs', ...args], { cwd, encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
-  }
-  async function counts() {
-    run('import-posts');
-    const gallery = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
-    return gallery.videos.map(video => [video.views, video.likes]);
-  }
-  await fs.writeFile(cache, JSON.stringify({
-    'instagram-A': { views: null, likes: 4 },
-    'instagram-B': { views: 0, likes: null },
-  }));
-  assert.deepEqual(await counts(), [[100, 10], [0, null]]);
-  assert.equal(await fs.readFile(catalog, 'utf8'), csv);
-  await fs.writeFile(cache, JSON.stringify({ 'instagram-A': { views: 120, likes: 0 } }));
-  assert.deepEqual(await counts(), [[120, 10], [null, null]]);
+  };
   await fs.writeFile(input, JSON.stringify([{ shortCode: 'A', videoPlayCount: 50, likesCount: 20 }]));
   run('metrics/import-instagram-metrics', '--input', input);
   assert.equal(await fs.readFile(catalog, 'utf8'), csv.replace('100,10', '100,20'));
+  run('import-posts');
+  const gallery = JSON.parse(await fs.readFile(path.join(cwd, 'src/data/gallery.generated.json'), 'utf8'));
+  assert.deepEqual(gallery.videos.map(video => [video.views, video.likes]), [[100, 20], [null, null]]);
 });
 
 test('gallery timestamp follows per-upload counts across imports, including zero', async t => {

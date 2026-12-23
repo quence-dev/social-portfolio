@@ -109,7 +109,7 @@ Age uses `publish_date_override` first, then the stored timestamp/date at midnig
   - `--all` — bypass schedule timing while respecting other filters (e.g. `--all --days 30`, `--all --missing --plan`)
   - `--platform <youtube|tiktok|x|instagram|facebook>` — restrict to one platform
   - `--post <post_id>` — force a single upload, bypassing timing
-- **Data rules:** Missing API values never erase saved data; existing dates and overrides are preserved; new timestamps are UTC; zero counts fill blanks. Failed lookups exit nonzero. Separate from `refresh:all` and the legacy tools below.
+- **Data rules:** Missing API values never erase saved data; existing dates and overrides are preserved; new timestamps are UTC; zero counts fill blanks. Failed lookups exit nonzero. Separate from `refresh:all`.
 
 ## Importing Instagram metrics
 
@@ -121,18 +121,6 @@ npm run build
 ```
 
 Merges matching included Instagram posts (without overwriting known counts with unavailable values) and records matched post IDs in `.auth/metrics-history.json` so `metrics:refresh` skips them until due.
-
-## Refreshing Instagram data (legacy Playwright)
-
-Authenticated Playwright session fallback (requires `npx playwright install chromium`):
-
-```sh
-npm run refresh -- --login   # log in via browser window, then press Enter
-npm run refresh              # updates data/refresh.json and public/thumbnails/
-npm run import
-```
-
-Commit `data/refresh.json`, `public/thumbnails/`, and generated gallery data; keep `.auth/` uncommitted.
 
 ## Auto-downloading thumbnails (`yt-dlp`)
 
@@ -156,23 +144,3 @@ curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos -
 - Keep exact `post_id` case and underscores in `public/thumbnails/<post_id>.<ext>`. Format priority when multiple exist: `JPG > JPEG > PNG > WebP`.
 - `npm run thumbnails:optimize` generates responsive WebP variants (`384w`/`768w` portrait/square, `512w`/`1024w` landscape) in `public/thumbnails/responsive/` (also run automatically by `npm run editor` and `npm run thumbnails:auto`). `npm run import` attaches them as `srcset` for the grid while keeping the full-resolution cover for the modal.
 - Keep original PNG sources in gitignored `originals/thumbnails/`; only `public/` is deployed.
-
-### Fallback Instagram cover downloaders
-
-Both save `public/thumbnails/<post_id>.jpg`, skip existing files, and accept `-- --headless`, `-- --limit 1`, and `-- --overwrite`:
-
-```sh
-npm run thumbnails                  # Trendsee (Playwright, one request at a time)
-npm run thumbnails:fastvideosave    # FastVideoSave (Playwright, direct CDN save)
-```
-
-## Append-only CSV import
-
-Merge an exported Posts CSV without touching existing local dates or metrics:
-
-```sh
-npm run posts:merge -- --input /absolute/path/to/new-posts.csv
-npm run posts:status
-```
-
-Skips existing uploads and stops if a new URL collides with an existing `post_id`. Use `npm run import` when you only need to rebuild `src/data/gallery.generated.json`.

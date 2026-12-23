@@ -15,7 +15,7 @@ This is a static social-video portfolio: React, TypeScript, Vite, and custom CSS
 
 On `main`, `data/posts.csv` is the source of truth. Each `video_id` identifies one finished work and may group multiple platform uploads or reuploads; each `post_id` identifies one upload. Do not collapse uploads or count the same work twice in the gallery. Preserve post ID case and underscores, metrics, sponsor metadata, exclusions, and missing values. Keep poster/coauthor/appearance distinctions: shoot creator and publishing account are not always the same. Missing metrics are unknown, not zero; Instagram partnership likes can be unavailable.
 
-`scripts/import-posts.mjs` validates the CSV and writes `src/data/gallery.generated.json`, merging any `data/refresh.json` cache. The UI reads the generated data. Use `npm run sheets:sync` to append uploads locally. Download covers separately and run `npm run import` again. Read `README.md` before modifying them. Prefer an Instagram thumbnail when available, and preserve cross-platform upload tabs and per-post metrics.
+`scripts/import-posts.mjs` validates the CSV and writes `src/data/gallery.generated.json`. The UI reads the generated data. Use `npm run sheets:sync` to append uploads locally. Download covers separately and run `npm run import` again. Read `README.md` before modifying them. Prefer an Instagram thumbnail when available, and preserve cross-platform upload tabs and per-post metrics.
 
 ## Setup and checks
 
@@ -33,7 +33,7 @@ npm run build
 
 ## Cloud and credentials
 
-Normal installation, lint, tests, and builds require no project API keys. Package installation requires network access. Platform embeds, authenticated Instagram refreshes, and third-party thumbnail tools need external network/browser access and are not prerequisites for an ordinary build. Playwright workflows may require `npx playwright install chromium` and, for Instagram login, a local authenticated session. Never commit `.auth/`, `local-metrics.json`, credentials, or personal session data.
+Normal installation, lint, tests, and builds require no project API keys. Package installation requires network access. Platform embeds and external metrics/thumbnail lookups need network access and are not prerequisites for an ordinary build. Never commit `.auth/`, `local-metrics.json`, credentials, or personal session data.
 
 Keep `google-sheets.json`, `.env` (including optional `APIFY_TOKEN` for Instagram metrics refreshes), and all credentials private. Sheets sync and browsing use read-only scopes. Only the local editor save endpoint may request write scope for the explicitly configured editor workbook.
 

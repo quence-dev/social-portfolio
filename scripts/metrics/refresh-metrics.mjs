@@ -293,7 +293,7 @@ async function main() {
   const string = { type: 'string' };
   const { values } = parseArgs({ options: {
     days: string, all: { type: 'boolean' }, plan: { type: 'boolean' },
-    platform: string, post: string, limit: string, missing: { type: 'boolean' }, apply: string,
+    platform: string, post: string, limit: string, missing: { type: 'boolean' },
   } });
   if (values.platform === 'x') values.platform = 'twitter';
   if (values.platform !== undefined && !platforms.includes(values.platform)) throw new Error('Unknown platform');
@@ -302,9 +302,9 @@ async function main() {
   const source = await fs.readFile(catalog, 'utf8');
   let writeLock = Promise.resolve();
   let wroteAny = false;
-  const writeUpdated = async (preview, checkDigest = true) => {
+  const writeUpdated = async (preview) => {
     const current = await fs.readFile(catalog, 'utf8');
-    const updated = applyPreview(current, checkDigest ? preview : { ...preview, digest: digest(current) });
+    const updated = applyPreview(current, { ...preview, digest: digest(current) });
     const temp = catalog + '.' + randomUUID();
     await fs.writeFile(temp, updated, { flag: 'wx' });
     try {
@@ -318,13 +318,6 @@ async function main() {
     await recordChecks(preview.checked);
   };
 
-  if (values.apply !== undefined) {
-    if (!values.apply || Object.keys(values).length !== 1) throw new Error('Use --apply with a preview file alone');
-    await writeUpdated(JSON.parse(await fs.readFile(values.apply, 'utf8')), true);
-    await run(process.execPath, [path.join(root, 'scripts/import-posts.mjs')]);
-    console.log('Updated data/posts.csv and rebuilt src/data/gallery.generated.json.');
-    return;
-  }
   const apifyToken = await readEnvToken();
   const history = await readHistory();
   if (values.plan) {
@@ -336,7 +329,7 @@ async function main() {
   const saveBatch = (batchOut) => {
     const next = writeLock.then(async () => {
       if (Object.keys(batchOut.results).length) {
-        await writeUpdated({ results: batchOut.results, checked: batchOut.checked }, false);
+        await writeUpdated({ results: batchOut.results, checked: batchOut.checked });
       }
       await recordChecks(batchOut.unchanged);
     });

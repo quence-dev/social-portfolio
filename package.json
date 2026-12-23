@@ -14,17 +14,13 @@
     "import": "node scripts/import-posts.mjs",
     "sheets:sync": "node scripts/sheets/sync-sheets-posts.mjs",
     "sheets:script": "node scripts/sheets/build-apps-script.mjs",
-    "posts:merge": "node scripts/merge-posts.mjs",
     "posts:status": "npm run import && node scripts/posts-status.mjs",
     "validate": "node scripts/import-posts.mjs --check",
-    "refresh": "node scripts/metrics/refresh-instagram.mjs",
     "metrics:refresh": "node scripts/metrics/refresh-metrics.mjs",
     "metrics:instagram": "node scripts/metrics/import-instagram-metrics.mjs",
     "refresh:all": "npm run sheets:sync && npm run thumbnails:auto && npm run thumbnails:optimize && npm run posts:status -- --gallery",
     "thumbnails:optimize": "node scripts/thumbnails/optimize-thumbnails.mjs",
-    "thumbnails:auto": "node scripts/thumbnails/download-thumbnails-auto.mjs",
-    "thumbnails": "node scripts/thumbnails/download-trendsee-thumbnails.mjs",
-    "thumbnails:fastvideosave": "node scripts/thumbnails/download-fastvideosave-thumbnails.mjs"
+    "thumbnails:auto": "node scripts/thumbnails/download-thumbnails-auto.mjs"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
@@ -44,7 +40,6 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
     "google-auth-library": "^11.4.1",
-    "playwright": "^1.64.1",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",

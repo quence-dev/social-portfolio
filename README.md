@@ -28,7 +28,7 @@ For local builds, use `npm run build`. Deployment runs `npm test` followed by `n
 
 - **Frontend** — React and TypeScript, bundled by Vite. [Custom CSS](src/styles.css) handles layout and theming. Font Awesome supplies icons. See [Editing the public site](#editing-the-public-site) for the component map.
 - **Data** — The local editor writes to Google Sheets. A separate sync updates [the catalog](data/posts.csv) and featured creator profiles. The [importer](scripts/import-posts.mjs) groups uploads by `video_id` and generates the gallery JSON used by React. Visitors never connect to Sheets.
-- **Media** — Thumbnails, creator portraits and brand logos live in [public/](public/). Videos play through platform embeds. Store experimental videos in the ignored `local-videos/` folder at the repository root. Vite copies everything in `public/` into the build, including Git-ignored files. Optional thumbnail tools use Playwright and require `npx playwright install chromium`.
+- **Media** — Thumbnails, creator portraits and brand logos live in [public/](public/). Videos play through platform embeds. Store experimental videos in the ignored `local-videos/` folder at the repository root. Vite copies everything in `public/` into the build, including Git-ignored files.
 - **Hosting** — Pushing to `main` triggers [GitHub Actions](.github/workflows/) to install dependencies, run lint, type checks and tests, then build from committed files and deploy `dist/` to GitHub Pages. For a new repository, select **Settings → Pages → Source → GitHub Actions**.
 
 ## Editing the public site
@@ -59,7 +59,7 @@ The header’s “Updated” date follows changes to included uploads’ views a
 4. Optionally [refresh public metrics and missing dates](docs/catalog.md#refreshing-public-metrics) across all platforms (`yt-dlp` plus Apify for Instagram when `APIFY_TOKEN` is set in `.env`). Run `npm run metrics:refresh -- --plan` to see what’s due, or `npm run metrics:refresh` to fetch, checkpoint `data/posts.csv`, and rebuild `src/data/gallery.generated.json` in one step. This updates the local catalog only.
 5. Run the checks above. Review and commit the catalog, generated data, profiles and assets that changed. Push to `main` to publish.
 
-The [catalog guide](docs/catalog.md) also covers [offline saves](docs/catalog.md#offline-saves), [creator credits](docs/catalog.md#creator-profiles), [CSV imports](docs/catalog.md#append-only-csv-import) and [Instagram metrics](docs/catalog.md#importing-instagram-metrics).
+The [catalog guide](docs/catalog.md) also covers [offline saves](docs/catalog.md#offline-saves), [creator credits](docs/catalog.md#creator-profiles) and [Instagram metrics](docs/catalog.md#importing-instagram-metrics).
 
 ## Roadmap
 
