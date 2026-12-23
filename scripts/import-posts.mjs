@@ -5,19 +5,23 @@ import { parsePostUrl } from './editor/editor-url.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { parseCsv } from './csv.mjs';
 import { thumbnailIndex, validateThumbnailId } from './thumbnails/thumbnail-file.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const argument = (name, fallback) => {
-  const index = process.argv.indexOf(name);
-  if (index === -1) return fallback;
-  if (!process.argv[index + 1] || process.argv[index + 1].startsWith('--')) throw new Error(`${name} requires a path.`);
-  return path.resolve(process.argv[index + 1]);
-};
-const sourcePath = argument('--input', path.join(root, 'data/posts.csv'));
-const outputPath = argument('--output', path.join(root, 'src/data/gallery.generated.json'));
-const checkOnly = process.argv.includes('--check');
+const { values: args } = parseArgs({
+  options: {
+    input: { type: 'string' },
+    output: { type: 'string' },
+    profiles: { type: 'string' },
+    check: { type: 'boolean', default: false },
+  },
+});
+const sourcePath = args.input ? path.resolve(args.input) : path.join(root, 'data/posts.csv');
+const outputPath = args.output ? path.resolve(args.output) : path.join(root, 'src/data/gallery.generated.json');
+const profilesPath = args.profiles ? path.resolve(args.profiles) : path.join(root, 'src/data/creator-profiles.json');
+const checkOnly = args.check;
 
 const requiredColumns = ['video_id', 'post_id', 'url', 'creator', 'shoot_date', 'roles', 'publish_date', 'include', 'sponsors', 'views', 'likes'];
 
@@ -54,7 +58,7 @@ const headers = csvRows[0].map((header) => header.trim());
 const missingColumns = requiredColumns.filter((column) => !headers.includes(column));
 if (missingColumns.length) throw new Error(`Missing columns: ${missingColumns.join(', ')}`);
 
-const profiles = JSON.parse(await fs.readFile(argument('--profiles', path.join(root, 'src/data/creator-profiles.json')), 'utf8'));
+const profiles = JSON.parse(await fs.readFile(profilesPath, 'utf8'));
 const creatorNames = new Map();
 for (const profile of profiles) {
   for (const name of [profile.sourceName, profile.name, profile.handle, ...(profile.aliases ?? [])]) {

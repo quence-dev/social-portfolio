@@ -4,12 +4,13 @@ import { higherCount } from '../counts.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { csvLine, parseCsv } from '../csv.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const sourcePath = path.join(root, 'data/posts.csv');
-const inputIndex = process.argv.indexOf('--input');
-const inputPath = inputIndex === -1 ? null : process.argv[inputIndex + 1];
+const { values: args } = parseArgs({ options: { input: { type: 'string' } } });
+const inputPath = args.input ?? null;
 
 if (!inputPath) {
   throw new Error('Usage: npm run metrics:instagram -- --input /absolute/path/to/reel-scraper.json');

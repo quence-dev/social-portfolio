@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { promisify } from 'node:util';
+import { parseArgs, promisify } from 'node:util';
 import { csvRecords } from '../csv.mjs';
 import { matchPostUrl, uploadCode } from '../editor/editor-url.mjs';
 import { existingThumbnail, thumbnailFileName, thumbnailIndex } from './thumbnail-file.mjs';
@@ -14,10 +14,14 @@ const thumbnailDir = path.join(root, 'public/thumbnails');
 const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 export function downloaderOptions(argv = process.argv) {
-  const limitFlag = argv.indexOf('--limit');
+  const { values } = parseArgs({
+    args: argv.slice(2),
+    strict: false,
+    options: { limit: { type: 'string' }, overwrite: { type: 'boolean', default: false } },
+  });
   return {
-    limit: limitFlag === -1 ? Infinity : Number(argv[limitFlag + 1]),
-    overwrite: argv.includes('--overwrite'),
+    limit: values.limit === undefined ? Infinity : Number(values.limit),
+    overwrite: Boolean(values.overwrite),
   };
 }
 
@@ -105,13 +109,25 @@ export async function downloadThumbnailForPost(url, { overwrite = false, directo
 }
 
 async function main(argv = process.argv) {
-  const options = downloaderOptions(argv);
-  const dryRun = argv.includes('--dry-run');
-  const allPosts = argv.includes('--all-posts');
-  const platformFlag = argv.indexOf('--platform');
-  const platformFilter = platformFlag >= 0 ? argv[platformFlag + 1] : null;
-  const inputFlag = argv.indexOf('--input');
-  const csvPath = inputFlag >= 0 ? path.resolve(argv[inputFlag + 1]) : path.join(root, 'data/posts.csv');
+  const { values } = parseArgs({
+    args: argv.slice(2),
+    options: {
+      limit: { type: 'string' },
+      overwrite: { type: 'boolean', default: false },
+      'dry-run': { type: 'boolean', default: false },
+      'all-posts': { type: 'boolean', default: false },
+      platform: { type: 'string' },
+      input: { type: 'string' },
+    },
+  });
+  const options = {
+    limit: values.limit === undefined ? Infinity : Number(values.limit),
+    overwrite: values.overwrite,
+  };
+  const dryRun = values['dry-run'];
+  const allPosts = values['all-posts'];
+  const platformFilter = values.platform ?? null;
+  const csvPath = values.input ? path.resolve(values.input) : path.join(root, 'data/posts.csv');
 
   const included = csvRecords(await fs.readFile(csvPath, 'utf8'))
     .filter((row) => row.include.toLowerCase() === 'true' && row.url);
