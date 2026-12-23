@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { applyPreview, changesFor, fetchBatch, refresh, schedule } from './refresh-metrics.mjs';
 
@@ -160,4 +161,20 @@ test('fetchBatch maps JSON lines by upload ID including Twitter display_id and i
   assert.equal(rateLimited, false);
   assert.equal(byId.get('youtube-abc')?.view_count, 100);
   assert.equal(byId.get('twitter-999')?.view_count, 50);
+});
+
+test('unified schedule and applyPreview support Instagram via Apify when enabled', () => {
+  const source = [
+    'video_id,post_id,url,creator,roles,include,shoot_date,publish_date,publish_date_override,sponsors,views,likes',
+    'video-1,instagram-AbC,https://www.instagram.com/reel/AbC/,C,videographer,TRUE,2026-12-01,2026-12-02,,,,',
+  ].join('\n') + '\n';
+  assert.deepEqual(schedule(source, {}, {}, now, false), []);
+  assert.deepEqual(schedule(source, {}, {}, now, true).map(item => item.row.post_id), ['instagram-AbC']);
+  const updated = applyPreview(source, {
+    digest: createHash('sha256').update(source).digest('hex'),
+    results: {
+      'instagram-AbC': { shortCode: 'AbC', videoPlayCount: 800, likesCount: 40, _apify: true },
+    },
+  });
+  assert.match(updated, /instagram-AbC,.*,800,40/);
 });

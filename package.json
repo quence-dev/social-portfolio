@@ -19,7 +19,6 @@
     "validate": "node scripts/import-posts.mjs --check",
     "refresh": "node scripts/metrics/refresh-instagram.mjs",
     "metrics:refresh": "node scripts/metrics/refresh-metrics.mjs",
-    "metrics:apify": "node scripts/metrics/refresh-apify-instagram.mjs",
     "metrics:instagram": "node scripts/metrics/import-instagram-metrics.mjs",
     "refresh:all": "npm run sheets:sync && npm run thumbnails:auto && npm run thumbnails:optimize && npm run posts:status -- --gallery",
     "thumbnails:optimize": "node scripts/thumbnails/optimize-thumbnails.mjs",

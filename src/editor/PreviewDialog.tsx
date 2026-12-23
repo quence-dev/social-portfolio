@@ -84,6 +84,7 @@ export default function Preview(props: PreviewProps) {
   const [publishDate, setPublishDate] = useState('');
   const [likes, setLikes] = useState('');
   const [views, setViews] = useState('');
+  const [lookedUpUrl, setLookedUpUrl] = useState('');
   const invalid = metric(likes) === null || metric(views) === null;
   const offline = catalog.headers.length === 0;
   const optional = { likes, views, publish_date: publishDate };
@@ -126,6 +127,35 @@ export default function Preview(props: PreviewProps) {
   useEffect(() => {
     if (showForm) input.current?.focus();
   }, [showForm]);
+
+  const lookingUp = Boolean(parsed && !match && lookedUpUrl !== url);
+  useEffect(() => {
+    if (!parsed || match) return;
+    const controller = new AbortController();
+    void fetch(`/lookup?url=${encodeURIComponent(url)}`, {
+      headers: { 'X-Local-Editor': '1' },
+      signal: controller.signal,
+    }).then(async (response) => {
+      if (!response.ok) return;
+      const meta = await response.json() as {
+        publishDate?: string; views?: string; likes?: string;
+      };
+      if (controller.signal.aborted) return;
+      const nextDate = meta.publishDate;
+      const nextViews = meta.views;
+      const nextLikes = meta.likes;
+      if (nextDate) setPublishDate(prev => prev || nextDate);
+      if (nextViews) setViews(prev => prev || nextViews);
+      if (nextLikes) setLikes(prev => prev || nextLikes);
+    }).catch(() => {
+      // Metadata lookup is best-effort; user can still enter fields manually.
+    }).finally(() => {
+      if (!controller.signal.aborted) setLookedUpUrl(url);
+    });
+    return () => {
+      controller.abort();
+    };
+  }, [parsed, match, url]);
 
   return (
     <dialog ref={dialog} onCancel={event => {
@@ -190,11 +220,18 @@ export default function Preview(props: PreviewProps) {
           New post URL
           <input ref={input} type="url" placeholder="Paste a link to the new upload"
             value={url} onChange={event => {
-              setUrl(cleanPostUrl(event.target.value));
+              const next = cleanPostUrl(event.target.value);
+              if (next !== url) {
+                setPublishDate('');
+                setLikes('');
+                setViews('');
+              }
+              setUrl(next);
             }} />
         </label>
         <small role="status" className={match || (!parsed && url.trim()) ? 'warning' : ''}>
           {parsed && <>{parsed.platform} · {parsed.postId}</>}
+          {parsed && !match && lookingUp && ' · Fetching metrics…'}
           {match && <> · Already listed under {match.videoId || 'another row'}.</>}
           {!parsed && url.trim() && 'Use a direct post link from a supported platform.'}
           {!url.trim() && 'Instagram, YouTube, TikTok, X, LinkedIn, Threads or Facebook Reels'}

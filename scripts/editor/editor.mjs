@@ -4,8 +4,11 @@ import { resolve } from 'node:path';
 import { createServer } from 'vite';
 import react from '@vitejs/plugin-react';
 import { editRows, SaveError, savePost } from './editor-save.mjs';
+import { cleanPostUrl, parsePostUrl } from './editor-url.mjs';
 import { thumbnailIndex } from '../thumbnails/thumbnail-file.mjs';
 import { downloadThumbnailForPost } from '../thumbnails/download-thumbnails-auto.mjs';
+import { fetchBatch } from '../metrics/refresh-metrics.mjs';
+import { fetchApifyInstagram, instagramShortcode, readEnvToken } from '../metrics/refresh-apify-instagram.mjs';
 import { editorQueue } from './editor-queue.mjs';
 import { readSheet, sheetsClient, sheetsSettings } from '../sheets/read-sheets.mjs';
 import { editorCatalog, editorPeople } from './editor-catalog.mjs';
@@ -77,6 +80,41 @@ async function readDraft(req) {
   return draft;
 }
 
+async function lookupMetadata(rawUrl) {
+  const parsed = parsePostUrl(rawUrl);
+  if (!parsed) return {};
+  const cleanUrl = cleanPostUrl(rawUrl);
+  if (parsed.postId.startsWith('instagram-')) {
+    const token = await readEnvToken();
+    const code = instagramShortcode(cleanUrl);
+    if (token && code) {
+      const byCode = await fetchApifyInstagram([cleanUrl], token);
+      const record = byCode.get(code);
+      if (record) {
+        return {
+          publishDate: typeof record.timestamp === 'string' ? record.timestamp.slice(0, 10) : '',
+          views: Number.isSafeInteger(record.videoPlayCount) && record.videoPlayCount >= 0
+            ? String(record.videoPlayCount) : '',
+          likes: Number.isSafeInteger(record.likesCount) && record.likesCount >= 0
+            ? String(record.likesCount) : '',
+        };
+      }
+    }
+    return {};
+  }
+  const { byId } = await fetchBatch([{ row: { url: cleanUrl } }]);
+  const info = byId.get(parsed.postId);
+  if (!info) return {};
+  return {
+    publishDate: Number.isSafeInteger(info.timestamp) && info.timestamp > 0
+      ? new Date(info.timestamp * 1000).toISOString().slice(0, 10) : '',
+    views: Number.isSafeInteger(info.view_count) && info.view_count >= 0
+      ? String(info.view_count) : '',
+    likes: Number.isSafeInteger(info.like_count) && info.like_count >= 0
+      ? String(info.like_count) : '',
+  };
+}
+
 // A separate dev entry keeps the editor, Sheets data and API out of Pages builds.
 const server = await createServer({
   configFile: false,
@@ -96,7 +134,8 @@ const server = await createServer({
     configureServer(vite) {
       vite.middlewares.use(async (req, res, next) => {
         const saving = req.url === '/posts';
-        if (!saving && req.url !== '/queue' && req.url !== '/catalog' && req.url !== '/catalog?live') return next();
+        const lookingUp = req.url?.startsWith('/lookup?');
+        if (!saving && !lookingUp && req.url !== '/queue' && req.url !== '/catalog' && req.url !== '/catalog?live') return next();
         res.setHeader('Cache-Control', 'no-store');
         if ((saving && (req.headers.origin !== `http://${address}` ||
             req.headers['content-type'] !== 'application/json')) ||
@@ -115,6 +154,10 @@ const server = await createServer({
               return res.end('{}');
             }
             return res.end(JSON.stringify(await queue.submit(draft)));
+          }
+          if (lookingUp) {
+            const target = new URL(req.url, `http://${address}`).searchParams.get('url') ?? '';
+            return res.end(JSON.stringify(await lookupMetadata(target)));
           }
           if (req.url === '/queue') return res.end(JSON.stringify(queue?.list() ?? []));
           res.end(JSON.stringify(await loadEditor(req.url === '/catalog?live')));
