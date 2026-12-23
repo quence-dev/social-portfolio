@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import PlatformIcon from './PlatformIcon';
+import type { StagedUpload } from './PreviewDialog';
 import type { EditablePost, EditorVideo, Shoot } from './types';
 import './gallery.css';
 import Calendar from './Calendar';
@@ -37,12 +38,13 @@ interface GalleryProps {
   shoots: Shoot[];
   excluded?: EditablePost[];
   onEditExcluded?: (row: EditablePost) => void;
+  staged?: StagedUpload[];
   onSelect: (video: EditorVideo) => void;
   onQuickAdd?: (video: EditorVideo) => void;
 }
 
 export default function Gallery({
-  videos, shoots, excluded = [], onEditExcluded, onSelect, onQuickAdd,
+  videos, shoots, excluded = [], onEditExcluded, staged = [], onSelect, onQuickAdd,
 }: GalleryProps) {
   const [view, setView] = useState<'grid' | 'calendar' | 'excluded'>('grid');
   const calendar = view === 'calendar';
@@ -190,36 +192,47 @@ export default function Gallery({
               <section key={day} style={{ '--items': group.length } as CSSProperties}>
                 <h2>{dateLabel(day)}</h2>
                 <div className="eg-cards">
-                  {group.map(video => (
-                    <div key={video.videoId} className="eg-card-wrap">
-                      <button type="button" className="eg-card"
-                        aria-haspopup="dialog" onClick={() => {
-                          onSelect(video);
-                        }}>
-                        <span className="eg-cover">
-                          {video.thumbnail ? (
-                            <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
-                          ) : <span className="eg-placeholder">No thumbnail</span>}
-                          <span className="eg-credit">
-                            <strong>{video.creator}</strong>
-                            <span>{video.videoId}</span>
+                  {group.map(video => {
+                    const queuedCount = staged.filter(
+                      item => item.videoId === video.videoId,
+                    ).length;
+                    return (
+                      <div key={video.videoId} className="eg-card-wrap">
+                        <button type="button" className="eg-card"
+                          aria-haspopup="dialog" onClick={() => {
+                            onSelect(video);
+                          }}>
+                          <span className="eg-cover">
+                            {video.thumbnail ? (
+                              <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
+                            ) : <span className="eg-placeholder">No thumbnail</span>}
+                            {queuedCount > 0 && (
+                              <span
+                                className="eg-queued-badge"
+                                title={`${String(queuedCount)} queued upload${queuedCount === 1 ? '' : 's'}`}
+                              >{queuedCount}</span>
+                            )}
+                            <span className="eg-credit">
+                              <strong>{video.creator}</strong>
+                              <span>{video.videoId}</span>
+                            </span>
                           </span>
-                        </span>
-                        <Platforms video={video} />
-                      </button>
-                      {onQuickAdd && (
-                        <button
-                          type="button"
-                          className="eg-quick-add"
-                          aria-label={`Quick-add upload to ${video.videoId}`}
-                          title="Quick-add upload"
-                          onClick={() => {
-                            onQuickAdd(video);
-                          }}
-                        >+</button>
-                      )}
-                    </div>
-                  ))}
+                          <Platforms video={video} />
+                        </button>
+                        {onQuickAdd && (
+                          <button
+                            type="button"
+                            className="eg-quick-add"
+                            aria-label={`Quick-add upload to ${video.videoId}`}
+                            title="Quick-add upload"
+                            onClick={() => {
+                              onQuickAdd(video);
+                            }}
+                          >+</button>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
             );

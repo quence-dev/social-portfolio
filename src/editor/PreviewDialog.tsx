@@ -71,6 +71,8 @@ interface PreviewProps {
   video?: EditorVideo;
   shoot?: Shoot;
   initialAdd?: boolean;
+  stagedForVideo?: StagedUpload[];
+  onRemoveStaged?: (id: string) => void;
   onQueue?: (item: StagedUpload) => void;
   onSaved: (message: string) => void;
   catalog: Catalog;
@@ -78,7 +80,10 @@ interface PreviewProps {
 }
 
 export default function Preview(props: PreviewProps) {
-  const { video, shoot, initialAdd, onQueue, catalog, onClose, onSaved, onEdit } = props;
+  const {
+    video, shoot, initialAdd, stagedForVideo = [], onRemoveStaged,
+    onQueue, catalog, onClose, onSaved, onEdit,
+  } = props;
   const booking = video && catalog.shoots.find(item => item.ids.includes(video.videoId));
   const [showForm, setShowForm] = useState(Boolean(shoot) || Boolean(initialAdd));
   const input = useRef<HTMLInputElement>(null);
@@ -236,6 +241,23 @@ export default function Preview(props: PreviewProps) {
                   onEdit(row);
                 } : undefined} />;
             })}
+            {stagedForVideo.map(item => (
+              <li key={item.id}>
+                <span className="post-id" style={{
+                  display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 0', flex: 1,
+                }}>
+                  <span style={{
+                    width: 8, height: 8, borderRadius: '50%', background: '#f97316', flexShrink: 0,
+                  }} title="Queued upload" aria-label="Queued upload" />
+                  <span>{item.postId}</span>
+                </span>
+                {onRemoveStaged && (
+                  <button type="button" className="edit-action" onClick={() => {
+                    onRemoveStaged(item.id);
+                  }}>Remove</button>
+                )}
+              </li>
+            ))}
           </ul>
           <button type="button" className="add-upload" disabled={saving} aria-expanded={showForm}
             aria-controls="upload-form" onClick={() => {

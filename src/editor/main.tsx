@@ -309,6 +309,7 @@ function Editor() {
       <div hidden={section !== 'Posts'} inert={loading}>
         {catalog && <Gallery videos={catalog.videos} shoots={catalog.shoots}
           excluded={excluded} onEditExcluded={setEditing}
+          staged={staged}
           onSelect={selectVideo} onQuickAdd={quickAddVideo} />}
       </div>
       <div hidden={section !== 'Shoots'} inert={loading}>
@@ -333,6 +334,10 @@ function Editor() {
         }} />}
       {effectiveCatalog && !editing && (video ?? shoot) && <Preview video={video} shoot={shoot}
         initialAdd={initialAdd}
+        stagedForVideo={video ? staged.filter(item => item.videoId === video.videoId) : []}
+        onRemoveStaged={id => {
+          setStaged(prev => prev.filter(entry => entry.id !== id));
+        }}
         catalog={effectiveCatalog} onEdit={setEditing} onSaved={saved}
         onQueue={item => {
           setStaged(prev => [...prev, item]);
