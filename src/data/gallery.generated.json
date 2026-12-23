@@ -1,88 +1,11 @@
 {
-  "refreshedAt": "2026-12-23T02:04:47.667Z",
-  "postCount": 625,
+  "refreshedAt": "2026-12-23T05:45:36.238Z",
+  "postCount": 629,
   "metricCoverage": {
-    "views": 596,
-    "likes": 612
+    "views": 600,
+    "likes": 616
   },
   "videos": [
-    {
-      "videoId": "video-0237",
-      "posts": [
-        {
-          "videoId": "video-0237",
-          "postId": "instagram-DhO3XK3TFeD",
-          "url": "https://www.instagram.com/reel/DhO3XK3TFeD/",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-04",
-          "publishDate": "2026-12-22",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Rippling"
-          ],
-          "thumbnail": "/thumbnails/instagram-DhO3XK3TFeD.jpg",
-          "views": 41373,
-          "likes": 919
-        },
-        {
-          "videoId": "video-0237",
-          "postId": "tiktok-7721932946663345421",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7721932946663345421",
-          "platform": "tiktok",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-04",
-          "publishDate": "2026-12-21",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Rippling"
-          ],
-          "thumbnail": "/thumbnails/tiktok-7721932946663345421.jpg",
-          "views": 6933,
-          "likes": 383
-        },
-        {
-          "videoId": "video-0237",
-          "postId": "linkedin-7540950281455599617",
-          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540950281455599617/",
-          "platform": "linkedin",
-          "creator": "Varun Rana",
-          "shootDate": "2026-12-04",
-          "publishDate": "2026-12-21",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [
-            "Rippling"
-          ],
-          "thumbnail": "/thumbnails/linkedin-7540950281455599617.jpg",
-          "views": null,
-          "likes": 22
-        }
-      ],
-      "creator": "Varun Rana",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [
-        "Rippling"
-      ],
-      "thumbnail": "/thumbnails/instagram-DhO3XK3TFeD.jpg",
-      "thumbnailVariants": [
-        {
-          "url": "/thumbnails/responsive/instagram-DhO3XK3TFeD-384.webp",
-          "width": 384
-        }
-      ],
-      "publishDate": "2026-12-22",
-      "shootDate": "2026-12-04",
-      "views": 48306,
-      "likes": 1324
-    },
     {
       "videoId": "video-0238",
       "posts": [
@@ -192,98 +115,6 @@
       "shootDate": "2026-12-18",
       "views": 45850,
       "likes": 2592
-    },
-    {
-      "videoId": "video-0239",
-      "posts": [
-        {
-          "videoId": "video-0239",
-          "postId": "instagram-DhO3DI7KMq8",
-          "url": "https://www.instagram.com/reel/DhO3DI7KMq8/",
-          "platform": "instagram",
-          "creator": "Ryan Lynch",
-          "postingCreators": [
-            "Ryan Lynch",
-            "Elizabeth Dickson",
-            "Amelia Evans",
-            "Gabriel Simpatico"
-          ],
-          "shootDate": "2026-11-21",
-          "publishDate": "2026-12-22",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DhO3DI7KMq8.jpg",
-          "views": 19300,
-          "likes": 423
-        }
-      ],
-      "creator": "Ryan Lynch",
-      "featuredCreators": [],
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DhO3DI7KMq8.jpg",
-      "thumbnailVariants": [
-        {
-          "url": "/thumbnails/responsive/instagram-DhO3DI7KMq8-384.webp",
-          "width": 384
-        },
-        {
-          "url": "/thumbnails/responsive/instagram-DhO3DI7KMq8-768.webp",
-          "width": 768
-        }
-      ],
-      "publishDate": "2026-12-22",
-      "shootDate": "2026-11-21",
-      "views": 19300,
-      "likes": 423
-    },
-    {
-      "videoId": "video-0240",
-      "posts": [
-        {
-          "videoId": "video-0240",
-          "postId": "instagram-DhPF3VzBfPb",
-          "url": "https://www.instagram.com/reel/DhPF3VzBfPb/",
-          "platform": "instagram",
-          "creator": "Hot Guys In Love",
-          "postingCreators": [
-            "Hot Guys In Love"
-          ],
-          "shootDate": "2026-11-19",
-          "publishDate": "2026-12-22",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DhPF3VzBfPb.jpg",
-          "views": 11882,
-          "likes": 83
-        }
-      ],
-      "creator": "Hot Guys In Love",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DhPF3VzBfPb.jpg",
-      "thumbnailVariants": [
-        {
-          "url": "/thumbnails/responsive/instagram-DhPF3VzBfPb-384.webp",
-          "width": 384
-        },
-        {
-          "url": "/thumbnails/responsive/instagram-DhPF3VzBfPb-768.webp",
-          "width": 768
-        }
-      ],
-      "publishDate": "2026-12-22",
-      "shootDate": "2026-11-19",
-      "views": 11882,
-      "likes": 83
     },
     {
       "videoId": "video-0241",
@@ -441,6 +272,175 @@
       "shootDate": "2026-12-18",
       "views": 573741,
       "likes": 14817
+    },
+    {
+      "videoId": "video-0237",
+      "posts": [
+        {
+          "videoId": "video-0237",
+          "postId": "instagram-DhO3XK3TFeD",
+          "url": "https://www.instagram.com/reel/DhO3XK3TFeD/",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-04",
+          "publishDate": "2026-12-21",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": "/thumbnails/instagram-DhO3XK3TFeD.jpg",
+          "views": 41373,
+          "likes": 919
+        },
+        {
+          "videoId": "video-0237",
+          "postId": "tiktok-7721932946663345421",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7721932946663345421",
+          "platform": "tiktok",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-04",
+          "publishDate": "2026-12-21",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": "/thumbnails/tiktok-7721932946663345421.jpg",
+          "views": 6933,
+          "likes": 383
+        },
+        {
+          "videoId": "video-0237",
+          "postId": "linkedin-7540950281455599617",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540950281455599617/",
+          "platform": "linkedin",
+          "creator": "Varun Rana",
+          "shootDate": "2026-12-04",
+          "publishDate": "2026-12-21",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Rippling"
+          ],
+          "thumbnail": "/thumbnails/linkedin-7540950281455599617.jpg",
+          "views": null,
+          "likes": 22
+        }
+      ],
+      "creator": "Varun Rana",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Rippling"
+      ],
+      "thumbnail": "/thumbnails/instagram-DhO3XK3TFeD.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DhO3XK3TFeD-384.webp",
+          "width": 384
+        }
+      ],
+      "publishDate": "2026-12-21",
+      "shootDate": "2026-12-04",
+      "views": 48306,
+      "likes": 1324
+    },
+    {
+      "videoId": "video-0239",
+      "posts": [
+        {
+          "videoId": "video-0239",
+          "postId": "instagram-DhO3DI7KMq8",
+          "url": "https://www.instagram.com/reel/DhO3DI7KMq8/",
+          "platform": "instagram",
+          "creator": "Ryan Lynch",
+          "postingCreators": [
+            "Ryan Lynch",
+            "Elizabeth Dickson",
+            "Amelia Evans",
+            "Gabriel Simpatico"
+          ],
+          "shootDate": "2026-11-21",
+          "publishDate": "2026-12-21",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DhO3DI7KMq8.jpg",
+          "views": 19300,
+          "likes": 423
+        }
+      ],
+      "creator": "Ryan Lynch",
+      "featuredCreators": [],
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DhO3DI7KMq8.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DhO3DI7KMq8-384.webp",
+          "width": 384
+        },
+        {
+          "url": "/thumbnails/responsive/instagram-DhO3DI7KMq8-768.webp",
+          "width": 768
+        }
+      ],
+      "publishDate": "2026-12-21",
+      "shootDate": "2026-11-21",
+      "views": 19300,
+      "likes": 423
+    },
+    {
+      "videoId": "video-0240",
+      "posts": [
+        {
+          "videoId": "video-0240",
+          "postId": "instagram-DhPF3VzBfPb",
+          "url": "https://www.instagram.com/reel/DhPF3VzBfPb/",
+          "platform": "instagram",
+          "creator": "Hot Guys In Love",
+          "postingCreators": [
+            "Hot Guys In Love"
+          ],
+          "shootDate": "2026-11-19",
+          "publishDate": "2026-12-21",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DhPF3VzBfPb.jpg",
+          "views": 11882,
+          "likes": 83
+        }
+      ],
+      "creator": "Hot Guys In Love",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DhPF3VzBfPb.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DhPF3VzBfPb-384.webp",
+          "width": 384
+        },
+        {
+          "url": "/thumbnails/responsive/instagram-DhPF3VzBfPb-768.webp",
+          "width": 768
+        }
+      ],
+      "publishDate": "2026-12-21",
+      "shootDate": "2026-11-19",
+      "views": 11882,
+      "likes": 83
     },
     {
       "videoId": "video-0226",
@@ -1525,91 +1525,6 @@
       "likes": 47
     },
     {
-      "videoId": "video-0207",
-      "posts": [
-        {
-          "videoId": "video-0207",
-          "postId": "instagram-DgYphwuCb4Z",
-          "url": "https://www.instagram.com/reel/DgYphwuCb4Z",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-30",
-          "publishDate": "2026-12-01",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DgYphwuCb4Z.jpg",
-          "views": 134266,
-          "likes": 3214
-        },
-        {
-          "videoId": "video-0207",
-          "postId": "tiktok-7714119430812208398",
-          "url": "https://www.tiktok.com/@the_varunrana/video/7714119430812208398",
-          "platform": "tiktok",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-30",
-          "publishDate": "2026-11-30",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 29800,
-          "likes": 2442
-        },
-        {
-          "videoId": "video-0207",
-          "postId": "twitter-2127553901624713564",
-          "url": "https://x.com/the_varunrana/status/2127553901624713564",
-          "platform": "twitter",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-30",
-          "publishDate": "2026-12-01",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 19052,
-          "likes": 124
-        },
-        {
-          "videoId": "video-0207",
-          "postId": "youtube-e8A4YiucyP8",
-          "url": "https://www.youtube.com/shorts/e8A4YiucyP8",
-          "platform": "youtube",
-          "creator": "Varun Rana",
-          "shootDate": "2026-11-30",
-          "publishDate": "2026-12-01",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": null,
-          "views": 1688,
-          "likes": 54
-        }
-      ],
-      "creator": "Varun Rana",
-      "roles": [
-        "videographer"
-      ],
-      "sponsors": [],
-      "thumbnail": "/thumbnails/instagram-DgYphwuCb4Z.jpg",
-      "thumbnailVariants": [
-        {
-          "url": "/thumbnails/responsive/instagram-DgYphwuCb4Z-384.webp",
-          "width": 384
-        }
-      ],
-      "publishDate": "2026-12-01",
-      "shootDate": "2026-11-30",
-      "views": 184806,
-      "likes": 5834
-    },
-    {
       "videoId": "video-0209",
       "posts": [
         {
@@ -1690,6 +1605,91 @@
       "shootDate": "2026-11-19",
       "views": 18173,
       "likes": 428
+    },
+    {
+      "videoId": "video-0207",
+      "posts": [
+        {
+          "videoId": "video-0207",
+          "postId": "instagram-DgYphwuCb4Z",
+          "url": "https://www.instagram.com/reel/DgYphwuCb4Z",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-30",
+          "publishDate": "2026-11-30",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DgYphwuCb4Z.jpg",
+          "views": 134266,
+          "likes": 3214
+        },
+        {
+          "videoId": "video-0207",
+          "postId": "tiktok-7714119430812208398",
+          "url": "https://www.tiktok.com/@the_varunrana/video/7714119430812208398",
+          "platform": "tiktok",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-30",
+          "publishDate": "2026-11-30",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 29800,
+          "likes": 2442
+        },
+        {
+          "videoId": "video-0207",
+          "postId": "twitter-2127553901624713564",
+          "url": "https://x.com/the_varunrana/status/2127553901624713564",
+          "platform": "twitter",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-30",
+          "publishDate": "2026-12-01",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 19052,
+          "likes": 124
+        },
+        {
+          "videoId": "video-0207",
+          "postId": "youtube-e8A4YiucyP8",
+          "url": "https://www.youtube.com/shorts/e8A4YiucyP8",
+          "platform": "youtube",
+          "creator": "Varun Rana",
+          "shootDate": "2026-11-30",
+          "publishDate": "2026-12-01",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 1688,
+          "likes": 54
+        }
+      ],
+      "creator": "Varun Rana",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [],
+      "thumbnail": "/thumbnails/instagram-DgYphwuCb4Z.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DgYphwuCb4Z-384.webp",
+          "width": 384
+        }
+      ],
+      "publishDate": "2026-11-30",
+      "shootDate": "2026-11-30",
+      "views": 184806,
+      "likes": 5834
     },
     {
       "videoId": "video-0204",
@@ -3036,7 +3036,7 @@
           "platform": "instagram",
           "creator": "Alberta.Tech",
           "shootDate": "2026-11-10",
-          "publishDate": "2026-11-12",
+          "publishDate": "2026-11-11",
           "roles": [
             "videographer"
           ],
@@ -12727,6 +12727,24 @@
           "thumbnail": "/thumbnails/instagram-DW1cbThDUk3.jpg",
           "views": 207999,
           "likes": 5174
+        },
+        {
+          "videoId": "video-0054",
+          "postId": "tiktok-7626041498802343198",
+          "url": "https://www.tiktok.com/@mytechceo/video/7626041498802343198",
+          "platform": "tiktok",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-04-02",
+          "publishDate": "2026-04-07",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Higgsfield"
+          ],
+          "thumbnail": "/thumbnails/tiktok-7626041498802343198.jpg",
+          "views": 47100,
+          "likes": 1935
         }
       ],
       "creator": "MyTechCEO",
@@ -12745,8 +12763,8 @@
       ],
       "publishDate": "2026-04-07",
       "shootDate": "2026-04-02",
-      "views": 207999,
-      "likes": 5174
+      "views": 255099,
+      "likes": 7109
     },
     {
       "videoId": "video-0049",
@@ -14118,6 +14136,22 @@
         },
         {
           "videoId": "video-0030",
+          "postId": "tiktok-7602041338632080671",
+          "url": "https://www.tiktok.com/@mytechceo/video/7602041338632080671",
+          "platform": "tiktok",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-01-30",
+          "publishDate": "2026-02-01",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/tiktok-7602041338632080671.jpg",
+          "views": 244700,
+          "likes": 12500
+        },
+        {
+          "videoId": "video-0030",
           "postId": "facebook-1397442141638107",
           "url": "https://www.facebook.com/reel/1397442141638107",
           "platform": "facebook",
@@ -14151,8 +14185,8 @@
       ],
       "publishDate": "2026-02-01",
       "shootDate": "2026-01-30",
-      "views": 2625266,
-      "likes": 72776
+      "views": 2869966,
+      "likes": 85276
     },
     {
       "videoId": "video-0029",
@@ -14215,6 +14249,22 @@
         },
         {
           "videoId": "video-0029",
+          "postId": "tiktok-7601574183096585502",
+          "url": "https://www.tiktok.com/@mytechceo/video/7601574183096585502",
+          "platform": "tiktok",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-01-30",
+          "publishDate": "2026-01-31",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/tiktok-7601574183096585502.jpg",
+          "views": 616300,
+          "likes": 27800
+        },
+        {
+          "videoId": "video-0029",
           "postId": "facebook-883318477893079",
           "url": "https://www.facebook.com/reel/883318477893079",
           "platform": "facebook",
@@ -14248,8 +14298,8 @@
       ],
       "publishDate": "2026-01-31",
       "shootDate": "2026-01-30",
-      "views": 7647652,
-      "likes": 175739
+      "views": 8263952,
+      "likes": 203539
     },
     {
       "videoId": "video-0026",
@@ -14367,6 +14417,24 @@
         },
         {
           "videoId": "video-0023",
+          "postId": "tiktok-7598586026860367134",
+          "url": "https://www.tiktok.com/@mytechceo/video/7598586026860367134",
+          "platform": "tiktok",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-01-19",
+          "publishDate": "2026-01-23",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Moonpay"
+          ],
+          "thumbnail": "/thumbnails/tiktok-7598586026860367134.jpg",
+          "views": 215800,
+          "likes": 10200
+        },
+        {
+          "videoId": "video-0023",
           "postId": "twitter-2014726960765665599",
           "url": "https://x.com/mytechceoo/status/2014726960765665599",
           "platform": "twitter",
@@ -14422,8 +14490,8 @@
       ],
       "publishDate": "2026-01-23",
       "shootDate": "2026-01-19",
-      "views": 980668,
-      "likes": 20448
+      "views": 1196468,
+      "likes": 30648
     },
     {
       "videoId": "video-0024",
