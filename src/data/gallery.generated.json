@@ -1,9 +1,9 @@
 {
-  "refreshedAt": "2026-12-23T05:45:36.238Z",
-  "postCount": 629,
+  "refreshedAt": "2026-12-23T06:10:45.914Z",
+  "postCount": 632,
   "metricCoverage": {
-    "views": 600,
-    "likes": 616
+    "views": 603,
+    "likes": 619
   },
   "videos": [
     {
@@ -12091,6 +12091,24 @@
         },
         {
           "videoId": "video-0055",
+          "postId": "tiktok-7631629291691855135",
+          "url": "https://www.tiktok.com/@mytechceo/video/7631629291691855135",
+          "platform": "tiktok",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-04-02",
+          "publishDate": "2026-04-22",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Lindy"
+          ],
+          "thumbnail": "/thumbnails/tiktok-7631629291691855135.jpg",
+          "views": 903800,
+          "likes": 43600
+        },
+        {
+          "videoId": "video-0055",
           "postId": "youtube-uRWNnetTa6Q",
           "url": "https://www.youtube.com/shorts/uRWNnetTa6Q",
           "platform": "youtube",
@@ -12160,8 +12178,8 @@
       ],
       "publishDate": "2026-04-22",
       "shootDate": "2026-04-02",
-      "views": 4218759,
-      "likes": 70266
+      "views": 5122559,
+      "likes": 113866
     },
     {
       "videoId": "video-0053",
@@ -12204,6 +12222,22 @@
         },
         {
           "videoId": "video-0053",
+          "postId": "tiktok-7631271115230367007",
+          "url": "https://www.tiktok.com/@mytechceo/video/7631271115230367007",
+          "platform": "tiktok",
+          "creator": "MyTechCEO",
+          "shootDate": "2026-03-30",
+          "publishDate": "2026-04-21",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/tiktok-7631271115230367007.jpg",
+          "views": 1600000,
+          "likes": 95200
+        },
+        {
+          "videoId": "video-0053",
           "postId": "youtube-phwq5hZZwDU",
           "url": "https://www.youtube.com/shorts/phwq5hZZwDU",
           "platform": "youtube",
@@ -12237,8 +12271,8 @@
       ],
       "publishDate": "2026-04-21",
       "shootDate": "2026-03-30",
-      "views": 12689028,
-      "likes": 366563
+      "views": 14289028,
+      "likes": 461763
     },
     {
       "videoId": "video-0060",
@@ -14818,6 +14852,22 @@
         },
         {
           "videoId": "video-0017",
+          "postId": "tiktok-7632047207755123998",
+          "url": "https://www.tiktok.com/@mytechceo/video/7632047207755123998",
+          "platform": "tiktok",
+          "creator": "MyTechCEO",
+          "shootDate": "2025-12-05",
+          "publishDate": "2026-04-23",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/tiktok-7632047207755123998.jpg",
+          "views": 730800,
+          "likes": 34100
+        },
+        {
+          "videoId": "video-0017",
           "postId": "facebook-2010301779812728",
           "url": "https://www.facebook.com/reel/2010301779812728",
           "platform": "facebook",
@@ -14852,8 +14902,8 @@
       ],
       "publishDate": "2025-12-23",
       "shootDate": "2025-12-05",
-      "views": 9383673,
-      "likes": 157923
+      "views": 10114473,
+      "likes": 192023
     },
     {
       "videoId": "video-0021",
