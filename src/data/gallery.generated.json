@@ -1,9 +1,9 @@
 {
-  "refreshedAt": "2026-12-23T08:01:55.469Z",
-  "postCount": 644,
+  "refreshedAt": "2026-12-23T08:15:39.541Z",
+  "postCount": 652,
   "metricCoverage": {
-    "views": 615,
-    "likes": 631
+    "views": 623,
+    "likes": 635
   },
   "videos": [
     {
@@ -465,6 +465,24 @@
         },
         {
           "videoId": "video-0243",
+          "postId": "twitter-2134348126156636269",
+          "url": "https://x.com/emmasteuer1/status/2134348126156636269",
+          "platform": "twitter",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-10-21",
+          "publishDate": "2026-12-19",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Bird"
+          ],
+          "thumbnail": null,
+          "views": 8048,
+          "likes": 317
+        },
+        {
+          "videoId": "video-0243",
           "postId": "tiktok-7721078039462825229",
           "url": "https://www.tiktok.com/@emmyxtech/video/7721078039462825229",
           "platform": "tiktok",
@@ -480,6 +498,24 @@
           "thumbnail": "/thumbnails/tiktok-7721078039462825229.jpg",
           "views": 1997,
           "likes": 198
+        },
+        {
+          "videoId": "video-0243",
+          "postId": "facebook-1721743769348709",
+          "url": "https://www.facebook.com/reel/1721743769348709",
+          "platform": "facebook",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-10-21",
+          "publishDate": "2026-12-19",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Bird"
+          ],
+          "thumbnail": null,
+          "views": 9,
+          "likes": null
         }
       ],
       "creator": "Emma Steuer",
@@ -498,8 +534,8 @@
       ],
       "publishDate": "2026-12-19",
       "shootDate": "2026-10-21",
-      "views": 36863,
-      "likes": 1894
+      "views": 44920,
+      "likes": 2211
     },
     {
       "videoId": "video-0226",
@@ -4199,6 +4235,24 @@
         },
         {
           "videoId": "video-0164",
+          "postId": "twitter-2115517281035817166",
+          "url": "https://x.com/emmasteuer1/status/2115517281035817166",
+          "platform": "twitter",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-10-21",
+          "publishDate": "2026-10-28",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Crusoe Cloud"
+          ],
+          "thumbnail": null,
+          "views": 8191,
+          "likes": 210
+        },
+        {
+          "videoId": "video-0164",
           "postId": "youtube-iTCWNb9WySY",
           "url": "https://www.youtube.com/shorts/iTCWNb9WySY",
           "platform": "youtube",
@@ -4214,6 +4268,24 @@
           "thumbnail": "/thumbnails/youtube-iTCWNb9WySY.jpg",
           "views": 1111,
           "likes": 46
+        },
+        {
+          "videoId": "video-0164",
+          "postId": "facebook-1109655772058084",
+          "url": "https://www.facebook.com/reel/1109655772058084",
+          "platform": "facebook",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-10-21",
+          "publishDate": "2026-10-31",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Crusoe Cloud"
+          ],
+          "thumbnail": null,
+          "views": 1,
+          "likes": null
         }
       ],
       "creator": "Emma Steuer",
@@ -4236,8 +4308,8 @@
       ],
       "publishDate": "2026-10-28",
       "shootDate": "2026-10-21",
-      "views": 71402,
-      "likes": 3331
+      "views": 79594,
+      "likes": 3541
     },
     {
       "videoId": "video-0163",
@@ -10962,6 +11034,22 @@
           "thumbnail": "/thumbnails/instagram-DZ4vPpNuTJa.jpg",
           "views": 120841,
           "likes": 3802
+        },
+        {
+          "videoId": "video-0081",
+          "postId": "twitter-2069020734534341121",
+          "url": "https://x.com/emmasteuer1/status/2069020734534341121",
+          "platform": "twitter",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-06-07",
+          "publishDate": "2026-06-22",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": null,
+          "views": 19968,
+          "likes": 296
         }
       ],
       "creator": "Emma Steuer",
@@ -10978,8 +11066,8 @@
       ],
       "publishDate": "2026-06-22",
       "shootDate": "2026-06-07",
-      "views": 120841,
-      "likes": 3802
+      "views": 140809,
+      "likes": 4098
     },
     {
       "videoId": "video-0076",
@@ -11045,6 +11133,24 @@
       "posts": [
         {
           "videoId": "video-0079",
+          "postId": "tiktok-7652814396225228046",
+          "url": "https://www.tiktok.com/@emmyxtech/video/7652814396225228046",
+          "platform": "tiktok",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-06-07",
+          "publishDate": "2026-06-18",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "ASUS"
+          ],
+          "thumbnail": null,
+          "views": 12900,
+          "likes": 914
+        },
+        {
+          "videoId": "video-0079",
           "postId": "youtube-CbdV6kJffhk",
           "url": "https://www.youtube.com/shorts/CbdV6kJffhk",
           "platform": "youtube",
@@ -11060,6 +11166,24 @@
           "thumbnail": "/thumbnails/youtube-CbdV6kJffhk.jpg",
           "views": 2021,
           "likes": 64
+        },
+        {
+          "videoId": "video-0079",
+          "postId": "facebook-1590085099055868",
+          "url": "https://www.facebook.com/reel/1590085099055868",
+          "platform": "facebook",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-06-07",
+          "publishDate": "2026-10-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "ASUS"
+          ],
+          "thumbnail": null,
+          "views": 2,
+          "likes": null
         }
       ],
       "creator": "Emma Steuer",
@@ -11082,8 +11206,8 @@
       ],
       "publishDate": "2026-06-18",
       "shootDate": "2026-06-07",
-      "views": 2021,
-      "likes": 64
+      "views": 14923,
+      "likes": 978
     },
     {
       "videoId": "video-0083",
@@ -11306,6 +11430,24 @@
           "thumbnail": "/thumbnails/tiktok-7650596709139041550.jpg",
           "views": 9864,
           "likes": 569
+        },
+        {
+          "videoId": "video-0242",
+          "postId": "facebook-2345506002649241",
+          "url": "https://www.facebook.com/reel/2345506002649241",
+          "platform": "facebook",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-06-07",
+          "publishDate": "2026-10-20",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Glance"
+          ],
+          "thumbnail": null,
+          "views": 2,
+          "likes": null
         }
       ],
       "creator": "Emma Steuer",
@@ -11324,7 +11466,7 @@
       ],
       "publishDate": "2026-06-12",
       "shootDate": "2026-06-07",
-      "views": 9864,
+      "views": 9866,
       "likes": 569
     },
     {
