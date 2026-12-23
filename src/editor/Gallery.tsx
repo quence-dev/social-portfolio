@@ -36,9 +36,10 @@ interface GalleryProps {
   videos: EditorVideo[];
   shoots: Shoot[];
   onSelect: (video: EditorVideo) => void;
+  onQuickAdd?: (video: EditorVideo) => void;
 }
 
-export default function Gallery({ videos, shoots, onSelect }: GalleryProps) {
+export default function Gallery({ videos, shoots, onSelect, onQuickAdd }: GalleryProps) {
   const [calendar, setCalendar] = useState(false);
   const [search, setSearch] = useState('');
   const [creator, setCreator] = useState('');
@@ -168,21 +169,34 @@ export default function Gallery({ videos, shoots, onSelect }: GalleryProps) {
                 <h2>{dateLabel(day)}</h2>
                 <div className="eg-cards">
                   {group.map(video => (
-                    <button type="button" key={video.videoId} className="eg-card"
-                      aria-haspopup="dialog" onClick={() => {
-                        onSelect(video);
-                      }}>
-                      <span className="eg-cover">
-                        {video.thumbnail ? (
-                          <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
-                        ) : <span className="eg-placeholder">No thumbnail</span>}
-                        <span className="eg-credit">
-                          <strong>{video.creator}</strong>
-                          <span>{video.videoId}</span>
+                    <div key={video.videoId} className="eg-card-wrap">
+                      <button type="button" className="eg-card"
+                        aria-haspopup="dialog" onClick={() => {
+                          onSelect(video);
+                        }}>
+                        <span className="eg-cover">
+                          {video.thumbnail ? (
+                            <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />
+                          ) : <span className="eg-placeholder">No thumbnail</span>}
+                          <span className="eg-credit">
+                            <strong>{video.creator}</strong>
+                            <span>{video.videoId}</span>
+                          </span>
                         </span>
-                      </span>
-                      <Platforms video={video} />
-                    </button>
+                        <Platforms video={video} />
+                      </button>
+                      {onQuickAdd && (
+                        <button
+                          type="button"
+                          className="eg-quick-add"
+                          aria-label={`Quick-add upload to ${video.videoId}`}
+                          title="Quick-add upload"
+                          onClick={() => {
+                            onQuickAdd(video);
+                          }}
+                        >+</button>
+                      )}
+                    </div>
                   ))}
                 </div>
               </section>

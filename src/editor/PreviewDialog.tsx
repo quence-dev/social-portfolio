@@ -55,20 +55,32 @@ function UploadRow({ post, edit }: { post: EditorPost; edit?: () => void }) {
   );
 }
 
+export interface StagedUpload {
+  id: string;
+  creator: string;
+  videoId: string;
+  postId: string;
+  url: string;
+  draft: Record<string, unknown>;
+  error?: string;
+}
+
 interface PreviewProps {
   onViewShoot: (id: string) => void;
   onEdit: (row: EditablePost) => void;
   video?: EditorVideo;
   shoot?: Shoot;
+  initialAdd?: boolean;
+  onQueue?: (item: StagedUpload) => void;
   onSaved: (message: string) => void;
   catalog: Catalog;
   onClose: () => void;
 }
 
 export default function Preview(props: PreviewProps) {
-  const { video, shoot, catalog, onClose, onSaved, onEdit } = props;
+  const { video, shoot, initialAdd, onQueue, catalog, onClose, onSaved, onEdit } = props;
   const booking = video && catalog.shoots.find(item => item.ids.includes(video.videoId));
-  const [showForm, setShowForm] = useState(Boolean(shoot));
+  const [showForm, setShowForm] = useState(Boolean(shoot) || Boolean(initialAdd));
   const input = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState('');
   const [posters, setPosters] = useState(() => normalizeNames(shoot?.who ?? '', catalog.people));
@@ -84,7 +96,7 @@ export default function Preview(props: PreviewProps) {
   const [publishDate, setPublishDate] = useState('');
   const [likes, setLikes] = useState('');
   const [views, setViews] = useState('');
-  const [lookedUpUrl, setLookedUpUrl] = useState('');
+  const [fetchingMetrics, setFetchingMetrics] = useState(false);
   const invalid = metric(likes) === null || metric(views) === null;
   const offline = catalog.headers.length === 0;
   const optional = { likes, views, publish_date: publishDate };
@@ -114,48 +126,69 @@ export default function Preview(props: PreviewProps) {
 
   const sheetSave = useSheetSave(catalog, onSaved);
   const { saving, error, submit } = sheetSave;
-  function save() {
-    if (!target || !parsed || !row) return;
-    void submit({
+  const busy = saving || fetchingMetrics;
+
+  function buildDraft(overrides: { publishDate?: string; likes?: string; views?: string } = {}) {
+    if (!target) return null;
+    return {
       videoId: target.videoId, shared: target.shared, shootId: shoot?.id,
-      url, posters, likes, views, publishDate, roles, sponsors, appearances,
-    }, `Added ${parsed.postId} to ${target.videoId}`);
+      url, posters,
+      likes: overrides.likes ?? likes,
+      views: overrides.views ?? views,
+      publishDate: overrides.publishDate ?? publishDate,
+      roles, sponsors, appearances,
+    };
   }
 
-  const dialog = useEditorDialog(saving);
+  async function save() {
+    if (!target || !parsed || !row) return;
+    let nextDate = publishDate;
+    let nextLikes = likes;
+    let nextViews = views;
+    if (!nextDate || !nextLikes || !nextViews) {
+      setFetchingMetrics(true);
+      try {
+        const res = await fetch(`/lookup?url=${encodeURIComponent(url)}`, {
+          headers: { 'X-Local-Editor': '1' },
+        });
+        if (res.ok) {
+          const meta = await res.json() as {
+            publishDate?: string; views?: string; likes?: string;
+          };
+          if (!nextDate && meta.publishDate) nextDate = meta.publishDate;
+          if (!nextViews && meta.views) nextViews = meta.views;
+          if (!nextLikes && meta.likes) nextLikes = meta.likes;
+        }
+      } catch {
+        // Best-effort lookup; proceed with Sheets save.
+      } finally {
+        setFetchingMetrics(false);
+      }
+    }
+    const draft = buildDraft({ publishDate: nextDate, likes: nextLikes, views: nextViews });
+    if (draft) void submit(draft, `Added ${parsed.postId} to ${target.videoId}`);
+  }
+
+  function queueDraft() {
+    if (!target || !parsed || !row || !onQueue) return;
+    const draft = buildDraft();
+    if (!draft) return;
+    onQueue({
+      id: `${target.videoId}-${parsed.postId}-${String(Date.now())}`,
+      creator: target.shared?.creator ?? video?.creator ?? shoot?.who ?? '',
+      videoId: target.videoId,
+      postId: parsed.postId,
+      url,
+      draft,
+    });
+    onClose();
+  }
+
+  const dialog = useEditorDialog(busy);
 
   useEffect(() => {
     if (showForm) input.current?.focus();
   }, [showForm]);
-
-  const lookingUp = Boolean(parsed && !match && lookedUpUrl !== url);
-  useEffect(() => {
-    if (!parsed || match) return;
-    const controller = new AbortController();
-    void fetch(`/lookup?url=${encodeURIComponent(url)}`, {
-      headers: { 'X-Local-Editor': '1' },
-      signal: controller.signal,
-    }).then(async (response) => {
-      if (!response.ok) return;
-      const meta = await response.json() as {
-        publishDate?: string; views?: string; likes?: string;
-      };
-      if (controller.signal.aborted) return;
-      const nextDate = meta.publishDate;
-      const nextViews = meta.views;
-      const nextLikes = meta.likes;
-      if (nextDate) setPublishDate(prev => prev || nextDate);
-      if (nextViews) setViews(prev => prev || nextViews);
-      if (nextLikes) setLikes(prev => prev || nextLikes);
-    }).catch(() => {
-      // Metadata lookup is best-effort; user can still enter fields manually.
-    }).finally(() => {
-      if (!controller.signal.aborted) setLookedUpUrl(url);
-    });
-    return () => {
-      controller.abort();
-    };
-  }, [parsed, match, url]);
 
   return (
     <dialog ref={dialog} onCancel={event => {
@@ -163,7 +196,7 @@ export default function Preview(props: PreviewProps) {
     }} aria-labelledby="title" onClose={onClose}>
       <header>
         <h2 id="title">{shoot ? 'Add video' : 'Video details'}</h2>
-        <button type="button" disabled={saving} className="close" aria-label="Close dialog"
+        <button type="button" disabled={busy} className="close" aria-label="Close dialog"
           onClick={() => {
             dialog.current?.close();
           }}>
@@ -212,7 +245,7 @@ export default function Preview(props: PreviewProps) {
           </button>
         </>}
       </>}
-      <fieldset id="upload-form" disabled={saving} hidden={!showForm}>
+      <fieldset id="upload-form" disabled={busy} hidden={!showForm}>
         {missingId && <small role="alert" className="warning">
           Assign a shoot ID in Sheets and refresh before adding a video.
         </small>}
@@ -231,7 +264,6 @@ export default function Preview(props: PreviewProps) {
         </label>
         <small role="status" className={match || (!parsed && url.trim()) ? 'warning' : ''}>
           {parsed && <>{parsed.platform} · {parsed.postId}</>}
-          {parsed && !match && lookingUp && ' · Fetching metrics…'}
           {match && <> · Already listed under {match.videoId || 'another row'}.</>}
           {!parsed && url.trim() && 'Use a direct post link from a supported platform.'}
           {!url.trim() && 'Instagram, YouTube, TikTok, X, LinkedIn, Threads or Facebook Reels'}
@@ -298,10 +330,21 @@ export default function Preview(props: PreviewProps) {
               {catalog.destination &&
                 <> Saves to Posts in …{catalog.destination.slice(-6)}.</>}
             </small>
-            {catalog.destination && <button type="button" className="form-action" onClick={save}>
-              {saving ? 'Saving…' : catalog.offline ? 'Queue for Google Sheets' : 'Save to Google Sheets'}
-            </button>}
-            {saving && <SaveProgress />}
+            {catalog.destination && <div className="form-actions" style={{ display: 'flex', gap: 8 }}>
+              <button type="button" className="form-action" onClick={() => {
+                void save();
+              }}>
+                {fetchingMetrics ? 'Fetching metrics…'
+                  : saving ? 'Saving to Google Sheets…'
+                    : catalog.offline ? 'Queue for Google Sheets' : 'Save to Google Sheets'}
+              </button>
+              {onQueue && !busy && (
+                <button type="button" className="form-action" onClick={queueDraft}>
+                  Add to Queue
+                </button>
+              )}
+            </div>}
+            {busy && <SaveProgress />}
             {error && <p className="warning" role="alert">{error}</p>}
           </> : !offline && !invalid && !missing.length &&
             <p>Preview only. Refresh to check the Posts columns.</p>}

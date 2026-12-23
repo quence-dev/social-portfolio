@@ -81,17 +81,37 @@ async function readDraft(req) {
 }
 
 async function lookupMetadata(rawUrl) {
-  const parsed = parsePostUrl(rawUrl);
-  if (!parsed) return {};
-  const cleanUrl = cleanPostUrl(rawUrl);
-  if (parsed.postId.startsWith('instagram-')) {
-    const token = await readEnvToken();
-    const code = instagramShortcode(cleanUrl);
-    if (token && code) {
-      const byCode = await fetchApifyInstagram([cleanUrl], token);
-      const record = byCode.get(code);
-      if (record) {
-        return {
+  return (await lookupBatchMetadata([rawUrl]))[rawUrl] ?? {};
+}
+
+async function lookupBatchMetadata(rawUrls) {
+  const results = {};
+  const igItems = [];
+  const otherByPlatform = new Map();
+  for (const rawUrl of rawUrls) {
+    const parsed = parsePostUrl(rawUrl);
+    if (!parsed) continue;
+    const cleanUrl = cleanPostUrl(rawUrl);
+    if (parsed.postId.startsWith('instagram-')) {
+      igItems.push({ rawUrl, cleanUrl, code: instagramShortcode(cleanUrl) });
+    } else {
+      const platform = parsed.postId.split('-')[0];
+      const list = otherByPlatform.get(platform) ?? [];
+      list.push({ rawUrl, postId: parsed.postId, row: { url: cleanUrl } });
+      otherByPlatform.set(platform, list);
+    }
+  }
+
+  const tasks = [];
+  if (igItems.length) {
+    tasks.push((async () => {
+      const token = await readEnvToken();
+      if (!token) return;
+      const byCode = await fetchApifyInstagram(igItems.map(i => i.cleanUrl), token);
+      for (const { rawUrl, code } of igItems) {
+        const record = code ? byCode.get(code) : null;
+        if (!record) continue;
+        results[rawUrl] = {
           publishDate: typeof record.timestamp === 'string' ? record.timestamp.slice(0, 10) : '',
           views: Number.isSafeInteger(record.videoPlayCount) && record.videoPlayCount >= 0
             ? String(record.videoPlayCount) : '',
@@ -99,20 +119,29 @@ async function lookupMetadata(rawUrl) {
             ? String(record.likesCount) : '',
         };
       }
-    }
-    return {};
+    })().catch(() => {}));
   }
-  const { byId } = await fetchBatch([{ row: { url: cleanUrl } }]);
-  const info = byId.get(parsed.postId);
-  if (!info) return {};
-  return {
-    publishDate: Number.isSafeInteger(info.timestamp) && info.timestamp > 0
-      ? new Date(info.timestamp * 1000).toISOString().slice(0, 10) : '',
-    views: Number.isSafeInteger(info.view_count) && info.view_count >= 0
-      ? String(info.view_count) : '',
-    likes: Number.isSafeInteger(info.like_count) && info.like_count >= 0
-      ? String(info.like_count) : '',
-  };
+
+  for (const platformItems of otherByPlatform.values()) {
+    tasks.push((async () => {
+      const { byId } = await fetchBatch(platformItems);
+      for (const { rawUrl, postId } of platformItems) {
+        const info = byId.get(postId);
+        if (!info) continue;
+        results[rawUrl] = {
+          publishDate: Number.isSafeInteger(info.timestamp) && info.timestamp > 0
+            ? new Date(info.timestamp * 1000).toISOString().slice(0, 10) : '',
+          views: Number.isSafeInteger(info.view_count) && info.view_count >= 0
+            ? String(info.view_count) : '',
+          likes: Number.isSafeInteger(info.like_count) && info.like_count >= 0
+            ? String(info.like_count) : '',
+        };
+      }
+    })().catch(() => {}));
+  }
+
+  await Promise.all(tasks);
+  return results;
 }
 
 // A separate dev entry keeps the editor, Sheets data and API out of Pages builds.
@@ -134,12 +163,14 @@ const server = await createServer({
     configureServer(vite) {
       vite.middlewares.use(async (req, res, next) => {
         const saving = req.url === '/posts';
+        const batchLookup = req.url === '/lookup-batch';
         const lookingUp = req.url?.startsWith('/lookup?');
-        if (!saving && !lookingUp && req.url !== '/queue' && req.url !== '/catalog' && req.url !== '/catalog?live') return next();
+        if (!saving && !batchLookup && !lookingUp && req.url !== '/queue' && req.url !== '/catalog' && req.url !== '/catalog?live') return next();
         res.setHeader('Cache-Control', 'no-store');
-        if ((saving && (req.headers.origin !== `http://${address}` ||
+        const isPost = saving || batchLookup;
+        if ((isPost && (req.headers.origin !== `http://${address}` ||
             req.headers['content-type'] !== 'application/json')) ||
-            req.method !== (saving ? 'POST' : 'GET') || req.headers.host !== address ||
+            req.method !== (isPost ? 'POST' : 'GET') || req.headers.host !== address ||
             req.headers['x-local-editor'] !== '1' || (req.headers.origin && req.headers.origin !== `http://${address}`)) {
           res.statusCode = 403;
           return res.end();
@@ -154,6 +185,17 @@ const server = await createServer({
               return res.end('{}');
             }
             return res.end(JSON.stringify(await queue.submit(draft)));
+          }
+          if (batchLookup) {
+            let body = '';
+            req.setEncoding('utf8');
+            for await (const chunk of req) {
+              body += chunk;
+              if (body.length > 64000) throw new SaveError('Batch lookup too large.');
+            }
+            const payload = JSON.parse(body);
+            const urls = Array.isArray(payload?.urls) ? payload.urls.filter(u => typeof u === 'string') : [];
+            return res.end(JSON.stringify(await lookupBatchMetadata(urls)));
           }
           if (lookingUp) {
             const target = new URL(req.url, `http://${address}`).searchParams.get('url') ?? '';

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import EditPost from './EditPost';
 import Gallery from './Gallery';
-import Preview from './PreviewDialog';
+import Preview, { type StagedUpload } from './PreviewDialog';
 import People, { ProfileDialog } from './People';
 import Shoots from './Shoots';
 import type { Catalog, EditablePost, EditorVideo, Person, Shoot } from './types';
@@ -33,14 +33,101 @@ function Editor() {
   const [jump, setJump] = useState({ id: '', sequence: 0 });
   const [section, setSection] = useState('Posts');
   function selectVideo(item: EditorVideo) {
+    setInitialAdd(false);
     setSelectedId(item.videoId);
+  }
+  function quickAddVideo(item: EditorVideo) {
+    setInitialAdd(true);
+    setSelectedId(item.videoId);
+  }
+
+  async function uploadAllStaged() {
+    if (!catalog || !staged.length || batchStatus) return;
+    const items = [...staged];
+    const needLookup = items.filter(
+      ({ draft }) => !draft.publishDate || !draft.views || !draft.likes,
+    );
+    let metaByUrl: Record<
+      string, { publishDate?: string; views?: string; likes?: string } | undefined
+    > = {};
+    if (needLookup.length) {
+      setBatchStatus(`Fetching metrics for ${String(needLookup.length)} uploads…`);
+      try {
+        const res = await fetch('/lookup-batch', {
+          method: 'POST',
+          headers: { 'X-Local-Editor': '1', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ urls: needLookup.map(item => item.url) }),
+        });
+        if (res.ok) {
+          metaByUrl = await res.json() as typeof metaByUrl;
+        }
+      } catch {
+        // Best-effort lookup; proceed with Sheets saves.
+      }
+    }
+
+    let okCount = 0;
+    let anyQueued = false;
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      setBatchStatus(`Saving ${String(i + 1)} of ${String(items.length)} (${item.postId})…`);
+      try {
+        const draft = { ...item.draft };
+        const meta = metaByUrl[item.url];
+        if (meta) {
+          if (!draft.publishDate && meta.publishDate) draft.publishDate = meta.publishDate;
+          if (!draft.views && meta.views) draft.views = meta.views;
+          if (!draft.likes && meta.likes) draft.likes = meta.likes;
+        }
+        const response = await fetch('/posts', {
+          method: 'POST',
+          headers: { 'X-Local-Editor': '1', 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...draft,
+            confirmed: true,
+            destination: catalog.destination,
+            headers: catalog.headers,
+            label: `Added ${item.postId} to ${item.videoId}`,
+          }),
+        });
+        const body = await response.json().catch(() => ({})) as {
+          error?: string; queued?: boolean;
+        };
+        if (!response.ok) throw new Error(body.error ?? 'Save failed');
+        if (body.queued) anyQueued = true;
+        okCount += 1;
+        setStaged(prev => prev.filter(entry => entry.id !== item.id));
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Save failed';
+        setStaged(prev => prev.map(entry => (
+          entry.id === item.id ? { ...entry, error: message } : entry
+        )));
+      }
+    }
+    setBatchStatus('');
+    if (okCount > 0) {
+      setNotice(anyQueued
+        ? `Queued ${String(okCount)} of ${String(items.length)} uploads for Google Sheets`
+        : `Uploaded ${String(okCount)} of ${String(items.length)} queued uploads`);
+      setStatus(anyQueued ? 'queued' : 'loading');
+    }
   }
 
   const [catalog, setCatalog] = useState<Catalog>();
   const [status, setStatus] = useState('loading');
   const [shoot, setShoot] = useState<Shoot>();
   const [selectedId, setSelectedId] = useState('');
+  const [initialAdd, setInitialAdd] = useState(false);
+  const [staged, setStaged] = useState<StagedUpload[]>([]);
+  const [batchStatus, setBatchStatus] = useState('');
   const video = catalog?.videos.find(item => item.videoId === selectedId);
+  const effectiveCatalog = catalog ? {
+    ...catalog,
+    uploads: [
+      ...catalog.uploads,
+      ...staged.map(({ url, postId, videoId }) => ({ url, postId, videoId })),
+    ],
+  } : undefined;
 
   useEffect(() => {
     if (status !== 'loading' && status !== 'queued') return;
@@ -156,6 +243,32 @@ function Editor() {
           }
         }}>Discard</button>
       </div>)}
+      {staged.length > 0 && <div className="connection">
+        <details style={{ overflowWrap: 'anywhere' }}>
+          <summary>
+            Upload queue ({staged.length})
+            {batchStatus && ` · ${batchStatus}`}
+          </summary>
+          {staged.map(item => (
+            <div key={item.id} style={{
+              display: 'flex', gap: 8, alignItems: 'center', marginTop: 4,
+            }}>
+              <span>
+                {item.creator} · {item.videoId} · {item.postId}
+                {item.error && ` · ${item.error}`}
+              </span>
+              {!batchStatus && (
+                <button type="button" onClick={() => {
+                  setStaged(prev => prev.filter(entry => entry.id !== item.id));
+                }}>Remove</button>
+              )}
+            </div>
+          ))}
+        </details>
+        <button type="button" disabled={Boolean(batchStatus)} onClick={() => {
+          void uploadAllStaged();
+        }}>{batchStatus ? 'Uploading…' : 'Upload all'}</button>
+      </div>}
       {notice && <p role="status" className="save-notice">{notice}</p>}
       <div hidden={section !== 'Posts'} inert={loading}>
         {excluded.length > 0 && <details className="excluded">
@@ -165,7 +278,7 @@ function Editor() {
           }}>{row.creator} · {row.videoId} · {row.postId}</button>)}
         </details>}
         {catalog && <Gallery videos={catalog.videos} shoots={catalog.shoots}
-          onSelect={selectVideo} />}
+          onSelect={selectVideo} onQuickAdd={quickAddVideo} />}
       </div>
       <div hidden={section !== 'Shoots'} inert={loading}>
         {catalog && (status !== 'local' || catalog.destination)
@@ -187,15 +300,22 @@ function Editor() {
         onClose={() => {
           setEditing(undefined);
         }} />}
-      {catalog && !editing && (video ?? shoot) && <Preview video={video} shoot={shoot}
-        catalog={catalog} onEdit={setEditing} onSaved={saved}
+      {effectiveCatalog && !editing && (video ?? shoot) && <Preview video={video} shoot={shoot}
+        initialAdd={initialAdd}
+        catalog={effectiveCatalog} onEdit={setEditing} onSaved={saved}
+        onQueue={item => {
+          setStaged(prev => [...prev, item]);
+          setNotice(`Queued ${item.postId} (${item.videoId})`);
+        }}
         onViewShoot={id => {
           setSelectedId('');
+          setInitialAdd(false);
           setSection('Shoots');
           setJump(previous => ({ id, sequence: previous.sequence + 1 }));
         }}
         onClose={() => {
           setSelectedId('');
+          setInitialAdd(false);
           setShoot(undefined);
         }} />}
     </>
