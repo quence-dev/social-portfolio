@@ -47,7 +47,7 @@ export function changesFor(row, info) {
   return changes;
 }
 
-const BATCH_SIZE = 10;
+const BATCH_SIZE = 25;
 
 function infoPostId(info) {
   const platform = info?.extractor?.toLowerCase();
@@ -138,26 +138,34 @@ export function schedule(source, options, history = {}, now = Date.now(), hasApi
   return queue.slice(0, options.limit === undefined ? queue.length : Number(options.limit));
 }
 
-export async function refresh(source, options, fetch = null, pause = wait, history = {}, apifyToken = '') {
+export async function refresh(
+  source, options, fetch = null, pause = wait, history = {}, apifyToken = '', onBatch = null,
+) {
   const results = {}, checked = {}, unchanged = {};
   let attempted = 0, failed = 0;
   const items = schedule(source, options, history, Date.now(), Boolean(apifyToken));
 
-  const recordInfo = (row, missing, info, isApify = false) => {
+  const recordInfo = (row, missing, info, isApify = false, batchOut = null) => {
     const changes = isApify ? apifyChangesFor(row, info) : changesFor(row, info);
     const time = new Date().toISOString();
     if (!Object.keys(changes).length) {
       if (missing || [info.view_count, info.like_count, info.videoPlayCount, info.likesCount]
         .some(n => Number.isSafeInteger(n) && n >= 0)) {
         unchanged[row.post_id] = time;
+        if (batchOut) batchOut.unchanged[row.post_id] = time;
       }
       return;
     }
     checked[row.post_id] = time;
-    results[row.post_id] = isApify
+    const entry = isApify
       ? { shortCode: info.shortCode, timestamp: changes.publish_date ? info.timestamp : null,
         videoPlayCount: info.videoPlayCount, likesCount: info.likesCount, _apify: true }
       : { ...info, timestamp: changes.publish_date ? info.timestamp : null };
+    results[row.post_id] = entry;
+    if (batchOut) {
+      batchOut.checked[row.post_id] = time;
+      batchOut.results[row.post_id] = entry;
+    }
     const diff = Object.entries(changes).map(([key, value]) => key + ' ' + (row[key] || '?') + ' → ' + value);
     console.log(row.post_id, diff.join(', '));
   };
@@ -178,69 +186,89 @@ export async function refresh(source, options, fetch = null, pause = wait, histo
     const igItems = apifyToken ? items.filter(item => item.platform === 'instagram') : [];
     const ytdlpItems = apifyToken ? items.filter(item => item.platform !== 'instagram') : items;
 
-    for (let index = 0; index < igItems.length; index += 50) {
-      const chunk = igItems.slice(index, index + 50);
-      attempted += chunk.length;
-      try {
-        const byCode = await fetchApifyInstagram(chunk.map(({ row }) => cleanPostUrl(row.url)), apifyToken);
+    const runInstagram = async () => {
+      for (let index = 0; index < igItems.length; index += 50) {
+        const chunk = igItems.slice(index, index + 50);
+        attempted += chunk.length;
+        const batchOut = { results: {}, checked: {}, unchanged: {} };
+        try {
+          const byCode = await fetchApifyInstagram(chunk.map(({ row }) => cleanPostUrl(row.url)), apifyToken);
+          for (const { row, missing } of chunk) {
+            const code = instagramShortcode(row.url);
+            const record = code ? byCode.get(code) : null;
+            if (!record) {
+              failed++;
+              console.warn(row.post_id, 'No record returned by Apify');
+              continue;
+            }
+            try {
+              recordInfo(row, missing, record, true, batchOut);
+            } catch (error) {
+              failed++;
+              console.warn(row.post_id, error.message);
+            }
+          }
+          if (onBatch) await onBatch(batchOut);
+        } catch (error) {
+          failed += chunk.length;
+          console.warn('Apify batch failed:', error.message);
+          break;
+        }
+      }
+    };
+
+    const byPlatform = new Map();
+    for (const item of ytdlpItems) {
+      const list = byPlatform.get(item.platform) ?? [];
+      list.push(item);
+      byPlatform.set(item.platform, list);
+    }
+
+    const runPlatform = async (platformItems) => {
+      for (let index = 0; index < platformItems.length; index += BATCH_SIZE) {
+        if (index > 0) await pause(1500);
+        const chunk = platformItems.slice(index, index + BATCH_SIZE);
+        attempted += chunk.length;
+        const batchOut = { results: {}, checked: {}, unchanged: {} };
+        let batch;
+        try {
+          batch = await fetchBatch(chunk);
+        } catch (error) {
+          if (error.code === 'ENOENT') throw new Error('Install yt-dlp before previewing.');
+          throw error;
+        }
+        let chunkFailed = 0;
         for (const { row, missing } of chunk) {
-          const code = instagramShortcode(row.url);
-          const record = code ? byCode.get(code) : null;
-          if (!record) {
+          const info = batch.byId.get(row.post_id);
+          if (!info) {
             failed++;
-            console.warn(row.post_id, 'No record returned by Apify');
+            chunkFailed++;
+            console.warn(row.post_id, 'No metadata returned in batch');
             continue;
           }
           try {
-            recordInfo(row, missing, record, true);
+            recordInfo(row, missing, info, false, batchOut);
           } catch (error) {
             failed++;
+            chunkFailed++;
             console.warn(row.post_id, error.message);
           }
         }
-      } catch (error) {
-        failed += chunk.length;
-        console.warn('Apify batch failed:', error.message);
-        break;
+        if (chunkFailed && batch.stderr) {
+          for (const line of batch.stderr.match(/^ERROR:.*/gm) ?? []) console.warn(line.slice(0, 160));
+        }
+        if (onBatch) await onBatch(batchOut);
+        if (batch.rateLimited) {
+          console.warn('Rate limit detected; stopping remaining batches for this platform.');
+          break;
+        }
       }
-    }
+    };
 
-    for (let index = 0; index < ytdlpItems.length; index += BATCH_SIZE) {
-      if (index > 0) await pause(1500);
-      const chunk = ytdlpItems.slice(index, index + BATCH_SIZE);
-      attempted += chunk.length;
-      let batch;
-      try {
-        batch = await fetchBatch(chunk);
-      } catch (error) {
-        if (error.code === 'ENOENT') throw new Error('Install yt-dlp before previewing.');
-        throw error;
-      }
-      let chunkFailed = 0;
-      for (const { row, missing } of chunk) {
-        const info = batch.byId.get(row.post_id);
-        if (!info) {
-          failed++;
-          chunkFailed++;
-          console.warn(row.post_id, 'No metadata returned in batch');
-          continue;
-        }
-        try {
-          recordInfo(row, missing, info);
-        } catch (error) {
-          failed++;
-          chunkFailed++;
-          console.warn(row.post_id, error.message);
-        }
-      }
-      if (chunkFailed && batch.stderr) {
-        for (const line of batch.stderr.match(/^ERROR:.*/gm) ?? []) console.warn(line.slice(0, 160));
-      }
-      if (batch.rateLimited) {
-        console.warn('Rate limit detected; stopping remaining batches.');
-        break;
-      }
-    }
+    await Promise.all([
+      runInstagram(),
+      ...[...byPlatform.values()].map(runPlatform),
+    ]);
   }
   console.log('Checked %d, changed %d, failed %d.', attempted, Object.keys(results).length, failed);
   return { preview: { digest: digest(source), results, checked }, unchanged, failed };
@@ -272,25 +300,29 @@ async function main() {
   if (values.days !== undefined && !/^[1-9]\d*$/.test(values.days)) throw new Error('Expected positive whole days');
   if (values.limit !== undefined && !/^[1-9]\d*$/.test(values.limit)) throw new Error('Expected a positive limit');
   const source = await fs.readFile(catalog, 'utf8');
-  const writeUpdated = async (preview) => {
-    const updated = applyPreview(source, preview);
+  let writeLock = Promise.resolve();
+  let wroteAny = false;
+  const writeUpdated = async (preview, checkDigest = true) => {
+    const current = await fs.readFile(catalog, 'utf8');
+    const updated = applyPreview(current, checkDigest ? preview : { ...preview, digest: digest(current) });
     const temp = catalog + '.' + randomUUID();
     await fs.writeFile(temp, updated, { flag: 'wx' });
     try {
       await run(process.execPath, [path.join(root, 'scripts/import-posts.mjs'), '--check', '--input', temp]);
-      if (await fs.readFile(catalog, 'utf8') !== source) throw new Error('Catalog changed. Preview again.');
+      if (await fs.readFile(catalog, 'utf8') !== current) throw new Error('Catalog changed. Preview again.');
       await fs.rename(temp, catalog);
+      wroteAny = true;
     } finally {
       await fs.rm(temp, { force: true });
     }
     await recordChecks(preview.checked);
-    await run(process.execPath, [path.join(root, 'scripts/import-posts.mjs')]);
-    console.log('Updated data/posts.csv and rebuilt src/data/gallery.generated.json.');
   };
 
   if (values.apply !== undefined) {
     if (!values.apply || Object.keys(values).length !== 1) throw new Error('Use --apply with a preview file alone');
-    await writeUpdated(JSON.parse(await fs.readFile(values.apply, 'utf8')));
+    await writeUpdated(JSON.parse(await fs.readFile(values.apply, 'utf8')), true);
+    await run(process.execPath, [path.join(root, 'scripts/import-posts.mjs')]);
+    console.log('Updated data/posts.csv and rebuilt src/data/gallery.generated.json.');
     return;
   }
   const apifyToken = await readEnvToken();
@@ -301,9 +333,22 @@ async function main() {
     console.log('Selected %d uploads. No requests made.', queue.length);
     return;
   }
-  const { preview, failed, unchanged } = await refresh(source, values, null, wait, history, apifyToken);
-  await recordChecks(unchanged);
-  if (Object.keys(preview.results).length) await writeUpdated(preview);
+  const saveBatch = (batchOut) => {
+    const next = writeLock.then(async () => {
+      if (Object.keys(batchOut.results).length) {
+        await writeUpdated({ results: batchOut.results, checked: batchOut.checked }, false);
+      }
+      await recordChecks(batchOut.unchanged);
+    });
+    writeLock = next.catch(() => {});
+    return next;
+  };
+  const { failed } = await refresh(source, values, null, wait, history, apifyToken, saveBatch);
+  await writeLock;
+  if (wroteAny) {
+    await run(process.execPath, [path.join(root, 'scripts/import-posts.mjs')]);
+    console.log('Updated data/posts.csv and rebuilt src/data/gallery.generated.json.');
+  }
   if (failed) process.exitCode = 1;
 }
 

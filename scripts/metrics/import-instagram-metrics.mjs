@@ -33,6 +33,7 @@ for (const record of records) {
 }
 
 const matchedCodes = new Set();
+const matchedPostIds = [];
 let updated = 0;
 for (const post of posts) {
   if (post[columns.get('include')].toLowerCase() !== 'true') continue;
@@ -50,6 +51,7 @@ for (const post of posts) {
     if (count !== null) post[column] = String(count);
   }
   matchedCodes.add(code);
+  matchedPostIds.push(post[columns.get('post_id')]);
   updated += 1;
 }
 
@@ -57,4 +59,15 @@ const unmatchedApiCodes = [...apiByCode.keys()].filter((code) => !matchedCodes.h
 if (!updated) throw new Error('No included Instagram posts matched this API export.');
 
 await fs.writeFile(sourcePath, `${[headers, ...posts].map(csvLine).join('\n')}\n`);
+const historyPath = path.join(root, '.auth/metrics-history.json');
+let history = {};
+try {
+  history = JSON.parse(await fs.readFile(historyPath, 'utf8'));
+} catch {
+  // Start a new history file if none exists.
+}
+const now = new Date().toISOString();
+for (const postId of matchedPostIds) history[postId] = now;
+await fs.mkdir(path.dirname(historyPath), { recursive: true });
+await fs.writeFile(historyPath, JSON.stringify(history, null, 2), { mode: 0o600 });
 console.log(`Updated publish date, views, and likes for ${updated} Instagram posts. Ignored ${unmatchedApiCodes.length} unmatched API records.`);
