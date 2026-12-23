@@ -1,9 +1,9 @@
 {
-  "refreshedAt": "2026-12-23T00:29:54.907Z",
+  "refreshedAt": "2026-12-23T00:48:00.695Z",
   "postCount": 625,
   "metricCoverage": {
-    "views": 564,
-    "likes": 580
+    "views": 566,
+    "likes": 582
   },
   "videos": [
     {
@@ -562,8 +562,8 @@
           ],
           "sponsors": [],
           "thumbnail": "/thumbnails/instagram-DhBc1t4hXmG.jpg",
-          "views": null,
-          "likes": null
+          "views": 3470,
+          "likes": 54
         }
       ],
       "creator": "Hot Guys In Love",
@@ -580,12 +580,28 @@
       ],
       "publishDate": "2026-12-16",
       "shootDate": "2026-11-19",
-      "views": null,
-      "likes": null
+      "views": 3470,
+      "likes": 54
     },
     {
       "videoId": "video-0223",
       "posts": [
+        {
+          "videoId": "video-0223",
+          "postId": "instagram-DhBLAVuOUaV",
+          "url": "https://www.instagram.com/reel/DhBLAVuOUaV/",
+          "platform": "instagram",
+          "creator": "Varun Rana",
+          "shootDate": "2026-10-22",
+          "publishDate": "2026-12-16",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [],
+          "thumbnail": "/thumbnails/instagram-DhBLAVuOUaV.jpg",
+          "views": 258626,
+          "likes": 4866
+        },
         {
           "videoId": "video-0223",
           "postId": "tiktok-7719960219740163358",
@@ -633,22 +649,6 @@
           "thumbnail": null,
           "views": 19400,
           "likes": 141
-        },
-        {
-          "videoId": "video-0223",
-          "postId": "instagram-DhBLAVuOUaV",
-          "url": "https://www.instagram.com/reel/DhBLAVuOUaV/",
-          "platform": "instagram",
-          "creator": "Varun Rana",
-          "shootDate": "2026-10-22",
-          "publishDate": "2026-12-16",
-          "roles": [
-            "videographer"
-          ],
-          "sponsors": [],
-          "thumbnail": "/thumbnails/instagram-DhBLAVuOUaV.jpg",
-          "views": null,
-          "likes": null
         }
       ],
       "creator": "Varun Rana",
@@ -669,8 +669,8 @@
       ],
       "publishDate": "2026-12-16",
       "shootDate": "2026-10-22",
-      "views": 113200,
-      "likes": 4526
+      "views": 371826,
+      "likes": 9392
     },
     {
       "videoId": "video-0224",
