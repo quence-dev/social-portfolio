@@ -2,7 +2,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { root, thumbnailDir } from './thumbnail-downloader.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const thumbnailDir = path.join(root, 'public/thumbnails');
 
 export const responsiveDir = path.join(thumbnailDir, 'responsive');
 const IMAGE_RE = /^([\w-]+)\.(?:jpg|jpeg|png|webp)$/i;

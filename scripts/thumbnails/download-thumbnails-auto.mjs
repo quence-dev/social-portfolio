@@ -4,15 +4,30 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { csvRecords } from '../csv.mjs';
-import {
-  downloaderOptions, relativePath, root, thumbnailDir, thumbnailTarget,
-} from './thumbnail-downloader.mjs';
 import { matchPostUrl, uploadCode } from '../editor/editor-url.mjs';
-import { thumbnailIndex } from './thumbnail-file.mjs';
+import { existingThumbnail, thumbnailFileName, thumbnailIndex } from './thumbnail-file.mjs';
 import { optimizeThumbnailFile } from './optimize-thumbnails.mjs';
 
 const execFileAsync = promisify(execFile);
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const thumbnailDir = path.join(root, 'public/thumbnails');
 const USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+export function downloaderOptions(argv = process.argv) {
+  const limitFlag = argv.indexOf('--limit');
+  return {
+    limit: limitFlag === -1 ? Infinity : Number(argv[limitFlag + 1]),
+    overwrite: argv.includes('--overwrite'),
+  };
+}
+
+export async function thumbnailTarget(postId, overwrite, directory = thumbnailDir) {
+  const target = path.join(directory, thumbnailFileName(postId));
+  if (!overwrite && await existingThumbnail(directory, postId)) return null;
+  return target;
+}
+
+const relativePath = (target) => path.relative(root, target);
 
 export function detectPlatform(url) {
   if (/youtube\.com|youtu\.be/i.test(url)) return 'youtube';

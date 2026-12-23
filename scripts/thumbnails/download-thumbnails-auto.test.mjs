@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  detectPlatform, downloadThumbnailForPost, resolveThumbnailUrl,
+  detectPlatform, downloaderOptions, downloadThumbnailForPost, resolveThumbnailUrl, thumbnailTarget,
 } from './download-thumbnails-auto.mjs';
 
 test('detects platforms', () => {
@@ -92,4 +92,22 @@ test('editor download uses lookup imageUrl directly and falls back on HTTP failu
   assert.equal(fallback.status, 'saved');
   assert.equal(fallback.method, 'ytimg:maxresdefault');
   assert.equal(await fs.readFile(path.join(directory, 'youtube-Fallback1.jpg'), 'utf8'), 'fallback-img');
+});
+
+test('reads downloader options', () => {
+  assert.deepEqual(downloaderOptions(['node', 'script']), { limit: Infinity, overwrite: false });
+  assert.deepEqual(downloaderOptions(['node', 'script', '--overwrite', '--limit', '2']), { limit: 2, overwrite: true });
+});
+
+test('skips existing thumbnails unless overwrite is requested', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'social-portfolio-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const postId = 'instagram-DP1f_1CkeuD';
+  const target = path.join(directory, `${postId}.jpg`);
+  assert.equal(await thumbnailTarget(postId, false, directory), target);
+  await fs.writeFile(target, 'thumbnail');
+  assert.equal(await thumbnailTarget(postId, false, directory), null);
+  await fs.rename(target, target.replace('.jpg', '.webp'));
+  assert.equal(await thumbnailTarget(postId, false, directory), null);
+  assert.equal(await thumbnailTarget(postId, true, directory), target);
 });
