@@ -35,13 +35,6 @@ h1 {
   margin: 12px 0 18px;
 }
 
-.intro {
-  max-width: 460px;
-  font-size: 0.9375rem;
-  margin: 0;
-  color: #c3bcb0;
-}
-
 /* Totals and platform breakdown */
 .totals {
   display: flex;

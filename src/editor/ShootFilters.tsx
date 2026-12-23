@@ -1,5 +1,3 @@
-import './shoot-filters.css';
-
 interface Props {
   creators: string[];
   creator: string;

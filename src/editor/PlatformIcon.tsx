@@ -5,6 +5,7 @@ import { faThreads } from '@fortawesome/free-brands-svg-icons/faThreads';
 import { faTiktok } from '@fortawesome/free-brands-svg-icons/faTiktok';
 import { faXTwitter } from '@fortawesome/free-brands-svg-icons/faXTwitter';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
+import FaIcon from '../FaIcon';
 
 const logos = new Map([
   ['Instagram', faInstagram], ['TikTok', faTiktok], ['YouTube', faYoutube],
@@ -13,11 +14,7 @@ const logos = new Map([
 ]);
 
 export default function PlatformIcon({ platform }: { platform: string }) {
-  const icon = logos.get(platform)?.icon;
+  const icon = logos.get(platform);
   if (!icon) return <>{platform}</>;
-  return (
-    <svg role="img" aria-label={platform} viewBox={[0, 0, icon[0], icon[1]].join(' ')}>
-      <path d={typeof icon[4] === 'string' ? icon[4] : icon[4].join(' ')} />
-    </svg>
-  );
+  return <FaIcon icon={icon} label={platform} />;
 }

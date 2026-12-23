@@ -94,3 +94,9 @@
   margin-bottom: 14px;
   font-weight: 600;
 }
+
+.eg-filters.shoot-filters { grid-template-columns: 2fr 1fr auto; }
+@media (max-width: 860px) {
+  .eg-filters.shoot-filters { grid-template-columns: 1fr auto; }
+  .shoot-filters button { grid-column: auto; }
+}
