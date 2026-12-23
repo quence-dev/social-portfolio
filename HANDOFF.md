@@ -9,7 +9,7 @@ The Content Tracker cutover is complete on `main`. The local editor and the publ
 | Area | Where to start | Behavior to preserve |
 | --- | --- | --- |
 | Gallery | [Component map](README.md#editing-the-public-site), `src/VideoModal.tsx`, `src/player.ts` | One card per work. Platform buttons select uploads. Loaded YouTube and TikTok players pause and stay mounted until modal close. Other embeds reload on switch. |
-| Editor | `src/editor/main.tsx`, `PreviewDialog.tsx`, `Shoots.tsx`, `VideoDetails.tsx`, `EditPost.tsx` | Posts supports grid and calendar. View shoot expands the linked booking. Shoots filters by booking creator, status and search. The plus tile adds another video. |
+| Editor | `src/editor/main.tsx`, `Gallery.tsx`, `PreviewDialog.tsx`, `Shoots.tsx`, `VideoDetails.tsx`, `EditPost.tsx` | Sticky top bar with Posts/Shoots/People tabs (per-tab scroll memory), Sheets status/Refresh and Upload queue popover. Posts supports Grid, Calendar and Excluded views plus per-card hover `+` quick-add and queued badges. Single saves fetch metrics on submit; Upload all batches lookups via `/lookup-batch`. View shoot expands the linked booking. |
 | Matching | `scripts/editor/editor-catalog.mjs`, `scripts/editor/editor-url.mjs` | Explicit shoot URLs outrank a unique creator/date match. Avoid guessing when bookings collide. Preserve platform ID case, underscores and meaningful query parameters. |
 | Writes | `scripts/editor/editor.mjs`, `scripts/editor/editor-save.mjs`, `scripts/editor/editor-queue.mjs` | Recheck live headers, destination, duplicates and original rows. Edits to appearances, roles and sponsors apply across all uploads, including excluded ones. Dates, posting credits, counts and inclusion belong to each upload. |
 | Sync | `scripts/sheets/sync-sheets-posts.mjs`, `scripts/merge-posts.mjs`, `scripts/sheets/sheets-people.mjs` | Match by post ID and normalized URL. Preserve local primary credit corrections, exact timestamps and higher counts. Missing metrics stay unknown. Live sync regenerates featured profiles. |
@@ -17,9 +17,9 @@ The Content Tracker cutover is complete on `main`. The local editor and the publ
 
 ## Public metrics refresh
 
-Run the [preview and apply workflow](docs/catalog.md#previewing-public-metrics) after Sheets sync. The local command uses public metadata from `yt-dlp`. It never writes to Sheets or runs during deployment. Keep requests keyed by upload. For X, match `display_id` to the status because `id` can identify the attached video. Post views may differ from video plays.
+Run the [one-step metrics refresh](docs/catalog.md#refreshing-public-metrics) (`npm run metrics:refresh`) after Sheets sync. It runs platforms concurrently in batches—`yt-dlp` (25 URLs/batch) for YouTube, TikTok, X and Facebook, and Apify (`apify/instagram-scraper`, 50 URLs/batch) for Instagram when `APIFY_TOKEN` is set in `.env` (falling back to `yt-dlp` dates-only if unset). Each finished batch checkpoints `data/posts.csv` and `.auth/metrics-history.json`, and the run automatically rebuilds `src/data/gallery.generated.json` at the end. It never writes to Sheets or runs during deployment. Keep requests keyed by upload. For X, match `display_id` to the status because `id` can identify the attached video. Post views may differ from video plays.
 
-The initial backfill recovered 148 publish dates, including six LinkedIn dates checked separately. The missing-count run updated 39 of 40 uploads using the CLI and a separate local batch lookup. YouTube upload `youtube-UXvONj9HKYI` returned no like count. Leave unavailable values blank. Use `--all --missing --plan` for current gaps on supported platforms and `npm run posts:status` for wider catalog coverage.
+The initial backfill recovered 148 publish dates, including six LinkedIn dates checked separately. `npm run metrics:instagram` also records imported post IDs in `.auth/metrics-history.json` so imported Apify datasets are skipped until due. Leave unavailable values blank. Use `--all --missing --plan` for current gaps on supported platforms and `npm run posts:status` for wider catalog coverage.
 
 ## Verification still needed
 
@@ -29,10 +29,9 @@ The initial backfill recovered 148 publish dates, including six LinkedIn dates c
 
 ## Remaining metrics work
 
-- Verify a full run of the standard CLI and a repeat run against the same local history. Check partial failures and rate limits. Consider batching to reduce process startup time while retaining per-upload identity checks and request pacing.
-- Successful checks that leave gaps now use a 24-hour cooldown. Check repeated limited runs against local history. Use `--all --missing --plan` to see gaps regardless of cooldown.
-- Keep Instagram and Facebook date-only until counts are reliable. Instagram views were unavailable. Facebook views were consistently lower than saved values and likes were unavailable. Verify the meaning of each count against a small sample before enabling it.
-- Keep LinkedIn manual. If evaluating Apify for remaining gaps, check pricing and available credits, preview the estimated cost and enforce a spending cap before requests. No paid provider is configured. Review aggregation terms before considering the official YouTube API.
+- Successful checks that leave gaps use a 24-hour cooldown. Use `--all --missing --plan` to see gaps regardless of cooldown.
+- Keep Facebook date-only until counts are reliable (views were consistently lower than saved values and likes were unavailable). Verify the meaning of each count against a small sample before enabling it.
+- Keep LinkedIn manual. Monitor Apify credit usage on Instagram refreshes (`APIFY_TOKEN` in `.env`). Review aggregation terms before considering the official YouTube API.
 
 ## Constraints for future work
 

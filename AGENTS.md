@@ -11,7 +11,7 @@ Read `HANDOFF.md` for current status and next steps and `README.md` for detailed
 
 ## Project
 
-This is a static social-video portfolio: React, TypeScript, Vite, and custom CSS. `src/App.tsx` handles hash routing and shared view state. See [Editing the public site](README.md#editing-the-public-site) for the gallery, creator, statistics and player components. `src/styles.css` owns custom layouts and styles; `src/types.ts` contains gallery types and `src/config.ts` contains site configuration. Live Sheets sync generates `src/data/creator-profiles.json` from featured People. Keep unfeatured appearances and freeform notes private. Static thumbnails, creator images, and brand logos live in `public/`.
+This is a static social-video portfolio: React, TypeScript, Vite, and custom CSS. `src/App.tsx` handles hash routing and shared view state. See [Editing the public site](README.md#editing-the-public-site) for the gallery, creator, statistics and player components. `src/styles.css` and `src/styles/` own custom layouts and styles; `src/types.ts` contains gallery types and `src/config.ts` contains site configuration. Live Sheets sync generates `src/data/creator-profiles.json` from featured People. Keep unfeatured appearances and freeform notes private. Static thumbnails, creator images, and brand logos live in `public/`.
 
 On `main`, `data/posts.csv` is the source of truth. Each `video_id` identifies one finished work and may group multiple platform uploads or reuploads; each `post_id` identifies one upload. Do not collapse uploads or count the same work twice in the gallery. Preserve post ID case and underscores, metrics, sponsor metadata, exclusions, and missing values. Keep poster/coauthor/appearance distinctions: shoot creator and publishing account are not always the same. Missing metrics are unknown, not zero; Instagram partnership likes can be unavailable.
 
@@ -35,7 +35,7 @@ npm run build
 
 Normal installation, lint, tests, and builds require no project API keys. Package installation requires network access. Platform embeds, authenticated Instagram refreshes, and third-party thumbnail tools need external network/browser access and are not prerequisites for an ordinary build. Playwright workflows may require `npx playwright install chromium` and, for Instagram login, a local authenticated session. Never commit `.auth/`, `local-metrics.json`, credentials, or personal session data.
 
-Keep `google-sheets.json`, `.env`, and all credentials private. Sheets sync and browsing use read-only scopes. Only the local editor save endpoint may request write scope for the explicitly configured editor workbook.
+Keep `google-sheets.json`, `.env` (including optional `APIFY_TOKEN` for Instagram metrics refreshes), and all credentials private. Sheets sync and browsing use read-only scopes. Only the local editor save endpoint may request write scope for the explicitly configured editor workbook.
 
 ## Production build
 

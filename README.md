@@ -47,7 +47,7 @@ Run `npm run dev` and save a file to preview changes. You can edit the public si
 | Platform embeds and playback | [Embed.tsx](src/Embed.tsx) and [player.ts](src/player.ts) |
 | Creator lookups and site statistics | [catalog.ts](src/catalog.ts) |
 | Date and count formatting, missing metrics | [gallery.ts](src/gallery.ts) |
-| Colors, layout and mobile styles | [styles.css](src/styles.css), organized by section |
+| Colors, layout and mobile styles | [styles.css](src/styles.css) and [src/styles/](src/styles/) |
 
 The header’s “Updated” date follows changes to included uploads’ views and likes. The importer compares each upload with the previous generated gallery and records the change time in `refreshedAt`. The site displays it in New York time. Commit the generated gallery with your catalog changes so rebuilds keep that date.
 
@@ -55,8 +55,8 @@ The header’s “Updated” date follows changes to included uploads’ views a
 
 1. Follow the [Sheets setup guide](docs/catalog.md#syncing-posts-from-google-sheets) once. Stop the dev server with Ctrl+C before starting `npm run editor`. The [local editor](docs/catalog.md#local-cross-post-editor) shares port 5173 with the site.
 2. Add or edit uploads and wait for pending saves to reach Sheets. Run `npm run sheets:sync` to update the local catalog. Use `npm run posts:status` for a detailed list of missing covers, dates and metrics, or `npm run posts:status -- --gallery` for only videos with no usable gallery thumbnail.
-3. New uploads auto-download thumbnails when saved in the editor (if `yt-dlp` is installed), or run `npm run thumbnails:auto` ([details](docs/catalog.md#auto-downloading-thumbnails-yt-dlp)), then run `npm run import`. Stop the editor and run `npm run dev` to review the gallery.
-4. Optionally [refresh public metrics and missing dates](docs/catalog.md#previewing-public-metrics) with `yt-dlp`. Run `npm run metrics:refresh -- --plan` to see what’s due. Run `npm run metrics:refresh` to fetch a preview. Review the changes, run the printed `--apply` command and rebuild the gallery with `npm run import`. This updates the local catalog only.
+3. New uploads auto-download and optimize responsive WebP thumbnails when saved in the editor (if `yt-dlp` is installed), or run `npm run refresh:all` to sync Sheets, download missing covers, generate responsive variants and check gallery coverage ([details](docs/catalog.md#auto-downloading-thumbnails-yt-dlp)). Stop the editor and run `npm run dev` to review the gallery.
+4. Optionally [refresh public metrics and missing dates](docs/catalog.md#refreshing-public-metrics) across all platforms (`yt-dlp` plus Apify for Instagram when `APIFY_TOKEN` is set in `.env`). Run `npm run metrics:refresh -- --plan` to see what’s due, or `npm run metrics:refresh` to fetch, checkpoint `data/posts.csv`, and rebuild `src/data/gallery.generated.json` in one step. This updates the local catalog only.
 5. Run the checks above. Review and commit the catalog, generated data, profiles and assets that changed. Push to `main` to publish.
 
 The [catalog guide](docs/catalog.md) also covers [offline saves](docs/catalog.md#offline-saves), [creator credits](docs/catalog.md#creator-profiles), [CSV imports](docs/catalog.md#append-only-csv-import) and [Instagram metrics](docs/catalog.md#importing-instagram-metrics).
@@ -65,8 +65,7 @@ The [catalog guide](docs/catalog.md) also covers [offline saves](docs/catalog.md
 
 ### Near term
 
-- Verify offline saves and recovery on a workbook copy.
-- Verify full-catalog refreshes, reduce repeated lookups for hidden counts and investigate reliable Instagram and Facebook metrics. Both currently support date backfills only.
+- Monitor full-catalog refreshes, reduce repeated lookups for hidden counts and investigate reliable Facebook metrics (Instagram now uses Apify when `APIFY_TOKEN` is set; Facebook remains date-only).
 - Continue matching cross-posts and reuploads, and review who published each upload and who appeared on camera.
 - Build an interactive creator collaboration graph. Select a connection to see shared videos, with each work counted once regardless of upload count.
 
