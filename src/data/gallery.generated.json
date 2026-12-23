@@ -1,9 +1,9 @@
 {
-  "refreshedAt": "2026-12-23T07:57:00.191Z",
-  "postCount": 642,
+  "refreshedAt": "2026-12-23T08:01:55.469Z",
+  "postCount": 644,
   "metricCoverage": {
-    "views": 613,
-    "likes": 629
+    "views": 615,
+    "likes": 631
   },
   "videos": [
     {
@@ -441,6 +441,65 @@
       "shootDate": "2026-11-19",
       "views": 11882,
       "likes": 83
+    },
+    {
+      "videoId": "video-0243",
+      "posts": [
+        {
+          "videoId": "video-0243",
+          "postId": "instagram-DhI8ALIODBO",
+          "url": "https://www.instagram.com/reel/DhI8ALIODBO/",
+          "platform": "instagram",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-10-21",
+          "publishDate": "2026-12-19",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Bird"
+          ],
+          "thumbnail": "/thumbnails/instagram-DhI8ALIODBO.jpg",
+          "views": 34866,
+          "likes": 1696
+        },
+        {
+          "videoId": "video-0243",
+          "postId": "tiktok-7721078039462825229",
+          "url": "https://www.tiktok.com/@emmyxtech/video/7721078039462825229",
+          "platform": "tiktok",
+          "creator": "Emma Steuer",
+          "shootDate": "2026-10-21",
+          "publishDate": "2026-12-19",
+          "roles": [
+            "videographer"
+          ],
+          "sponsors": [
+            "Bird"
+          ],
+          "thumbnail": "/thumbnails/tiktok-7721078039462825229.jpg",
+          "views": 1997,
+          "likes": 198
+        }
+      ],
+      "creator": "Emma Steuer",
+      "roles": [
+        "videographer"
+      ],
+      "sponsors": [
+        "Bird"
+      ],
+      "thumbnail": "/thumbnails/instagram-DhI8ALIODBO.jpg",
+      "thumbnailVariants": [
+        {
+          "url": "/thumbnails/responsive/instagram-DhI8ALIODBO-384.webp",
+          "width": 384
+        }
+      ],
+      "publishDate": "2026-12-19",
+      "shootDate": "2026-10-21",
+      "views": 36863,
+      "likes": 1894
     },
     {
       "videoId": "video-0226",
