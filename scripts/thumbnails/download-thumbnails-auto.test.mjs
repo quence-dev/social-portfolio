@@ -65,3 +65,31 @@ test('editor download derives the target and image from the saved URL and skips 
   await assert.rejects(downloadThumbnailForPost(undefined, { directory }), /Invalid upload URL/);
   assert.equal(requests.mock.callCount(), 2);
 });
+
+test('editor download uses lookup imageUrl directly and falls back on HTTP failure', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'editor-cover-direct-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const requests = t.mock.method(globalThis, 'fetch', async url => {
+    if (url === 'https://cdn.example/direct.jpg') return new Response('direct-img');
+    if (url === 'https://cdn.example/expired.jpg') return new Response('forbidden', { status: 403 });
+    if (url === 'https://i.ytimg.com/vi/Fallback1/maxresdefault.jpg') return new Response('fallback-img');
+    return new Response('not found', { status: 404 });
+  });
+
+  const direct = await downloadThumbnailForPost('https://www.instagram.com/reel/Direct123/', {
+    directory,
+    imageUrl: 'https://cdn.example/direct.jpg',
+  });
+  assert.equal(direct.status, 'saved');
+  assert.equal(direct.method, 'lookup:direct');
+  assert.equal(await fs.readFile(path.join(directory, 'instagram-Direct123.jpg'), 'utf8'), 'direct-img');
+  assert.equal(requests.mock.callCount(), 1);
+
+  const fallback = await downloadThumbnailForPost('https://youtu.be/Fallback1', {
+    directory,
+    imageUrl: 'https://cdn.example/expired.jpg',
+  });
+  assert.equal(fallback.status, 'saved');
+  assert.equal(fallback.method, 'ytimg:maxresdefault');
+  assert.equal(await fs.readFile(path.join(directory, 'youtube-Fallback1.jpg'), 'utf8'), 'fallback-img');
+});

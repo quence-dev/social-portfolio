@@ -66,13 +66,22 @@ export async function downloadImage(imageUrl, targetPath, fetchImpl = fetch) {
   return buffer.length;
 }
 
-export async function downloadThumbnailForPost(url, { overwrite = false, directory = thumbnailDir } = {}) {
+export async function downloadThumbnailForPost(url, { overwrite = false, directory = thumbnailDir, imageUrl } = {}) {
   const parsed = matchPostUrl(url);
   if (!parsed) throw new Error('Invalid upload URL');
   const { postId, cleanUrl } = parsed;
   await fs.mkdir(directory, { recursive: true });
   const target = await thumbnailTarget(postId, overwrite, directory);
   if (!target) return { status: 'exists', postId };
+  if (typeof imageUrl === 'string' && /^https?:\/\//i.test(imageUrl)) {
+    try {
+      const bytes = await downloadImage(imageUrl, target);
+      await optimizeThumbnailFile(target, { overwrite }).catch(() => {});
+      return { status: 'saved', postId, path: relativePath(target), method: 'lookup:direct', bytes };
+    } catch {
+      // Fall back to resolving a fresh thumbnail URL below.
+    }
+  }
   const result = await resolveThumbnailUrl(cleanUrl);
   if (!result.imageUrl) return { status: 'miss', postId, method: result.method };
   const bytes = await downloadImage(result.imageUrl, target);

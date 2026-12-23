@@ -17,6 +17,7 @@ const root = resolve('src/editor');
 const host = '127.0.0.1';
 const port = 5173;
 const address = `${host}:${port}`;
+const lookupThumbnails = new Map();
 
 async function catalog(client) {
   const [gallery, profiles, csv, sheet, covers] = await Promise.all([
@@ -43,7 +44,10 @@ async function save(draft) {
     if (draft.kind === 'profile') return await saveProfile(draft, client);
     await savePost(draft, client, catalog, timings);
     if (!draft.original && draft.url) {
-      downloadThumbnailForPost(draft.url)
+      const postId = parsePostUrl(draft.url)?.postId;
+      const imageUrl = postId ? lookupThumbnails.get(postId) : undefined;
+      if (postId) lookupThumbnails.delete(postId);
+      downloadThumbnailForPost(draft.url, { imageUrl })
         .then(result => console.log('Auto-thumbnail', result))
         .catch(error => console.log('Auto-thumbnail failed', error instanceof Error ? error.message : String(error)));
     }
@@ -93,7 +97,7 @@ async function lookupBatchMetadata(rawUrls) {
     if (!parsed) continue;
     const cleanUrl = cleanPostUrl(rawUrl);
     if (parsed.postId.startsWith('instagram-')) {
-      igItems.push({ rawUrl, cleanUrl, code: instagramShortcode(cleanUrl) });
+      igItems.push({ rawUrl, cleanUrl, postId: parsed.postId, code: instagramShortcode(cleanUrl) });
     } else {
       const platform = parsed.postId.split('-')[0];
       const list = otherByPlatform.get(platform) ?? [];
@@ -108,9 +112,12 @@ async function lookupBatchMetadata(rawUrls) {
       const token = await readEnvToken();
       if (!token) return;
       const byCode = await fetchApifyInstagram(igItems.map(i => i.cleanUrl), token);
-      for (const { rawUrl, code } of igItems) {
+      for (const { rawUrl, postId, code } of igItems) {
         const record = code ? byCode.get(code) : null;
         if (!record) continue;
+        if (typeof record.displayUrl === 'string' && record.displayUrl) {
+          lookupThumbnails.set(postId, record.displayUrl);
+        }
         results[rawUrl] = {
           publishDate: typeof record.timestamp === 'string' ? record.timestamp.slice(0, 10) : '',
           views: Number.isSafeInteger(record.videoPlayCount) && record.videoPlayCount >= 0
@@ -128,6 +135,9 @@ async function lookupBatchMetadata(rawUrls) {
       for (const { rawUrl, postId } of platformItems) {
         const info = byId.get(postId);
         if (!info) continue;
+        if (typeof info.thumbnail === 'string' && info.thumbnail) {
+          lookupThumbnails.set(postId, info.thumbnail);
+        }
         results[rawUrl] = {
           publishDate: Number.isSafeInteger(info.timestamp) && info.timestamp > 0
             ? new Date(info.timestamp * 1000).toISOString().slice(0, 10) : '',

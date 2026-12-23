@@ -56,7 +56,7 @@ function infoPostId(info) {
 }
 
 export async function fetchBatch(items, exec = run) {
-  const fields = ['extractor', 'id', 'display_id', 'timestamp', 'view_count', 'like_count'];
+  const fields = ['extractor', 'id', 'display_id', 'timestamp', 'view_count', 'like_count', 'thumbnail'];
   const urls = items.map(({ row }) => cleanPostUrl(row.url));
   let stdout = '';
   let stderr = '';
