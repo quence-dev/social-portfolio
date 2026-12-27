@@ -35,7 +35,7 @@ The initial backfill recovered 148 publish dates, including six LinkedIn dates c
 
 ## Constraints for future work
 
-- The queue and last editor snapshot are private, per workbook, under `.auth/editor/`. Retries run in the editor server every 15 seconds. A conflict or uncertain write requires review. Never blindly replay an unconfirmed append. Keep credentials, cached drafts and private notes out of Git and public assets.
+- The editor opens from local data and refreshes Sheets in the background, deferring updates during edits. The queue and last editor snapshot are private, per workbook, under `.auth/editor/`. Retries run in the editor server every 15 seconds. A conflict or uncertain write requires review. Never blindly replay an unconfirmed append. Keep credentials, cached drafts and private notes out of Git and public assets.
 - For the proposed creator graph, distinguish the booking contact, publishing accounts and on-camera participants. A booking credit or Instagram tag alone does not establish an appearance. Audit historical defaults first. Use featured identities only and deduplicate collaborations by video ID. Creator totals may overlap. Site-wide totals count each included upload once.
 - Google Calendar import, Astro, clean URLs and CMS choices remain exploratory. Keep current hash links and the static deployment working. Video self-hosting is on hold.
 

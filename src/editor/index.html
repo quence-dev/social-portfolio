@@ -7,7 +7,8 @@
     <meta name="referrer" content="no-referrer" />
     <title>Cross-post editor · Social Video Work</title>
     <link rel="icon" href="/favicon.png" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" />
+    <!-- Keep remote fonts off the critical rendering path on slow connections. -->
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" />
   </head>
   <body style="margin:0;background:#11110f">
     <div id="root"></div>

@@ -120,7 +120,8 @@ function Editor() {
   }
 
   const [catalog, setCatalog] = useState<Catalog>();
-  const [status, setStatus] = useState('loading');
+  const [status, setStatus] = useState('startup');
+  const [incoming, setIncoming] = useState<Catalog>();
   const [shoot, setShoot] = useState<Shoot>();
   const [selectedId, setSelectedId] = useState('');
   const [initialAdd, setInitialAdd] = useState(false);
@@ -136,36 +137,53 @@ function Editor() {
     ],
   } : undefined;
 
+  const busy = selectedId !== '' || !!shoot || !!editing
+    || profile !== undefined || !!batchStatus;
+  // A save starts a newer load. Otherwise apply the startup refresh between drafts.
+  if (incoming && (status !== 'refreshing' || !busy)) {
+    if (status === 'refreshing') {
+      setCatalog(incoming);
+      setStatus('live');
+    }
+    setIncoming(undefined);
+  }
+
   useEffect(() => {
-    if (status !== 'loading' && status !== 'queued') return;
+    if (!['startup', 'refreshing', 'loading', 'queued'].includes(status)) return;
     let active = true;
-    void loadCatalog(status === 'queued' ? '/catalog' : '/catalog?live').then(live => {
-      if (!active) return;
-      setCatalog(live);
-      setStatus(live.offline ? 'local' : 'live');
-    }, () => {
-      if (!active) return;
-      void loadCatalog('/catalog').then(local => {
+    async function load() {
+      if (status === 'refreshing' || status === 'loading') {
+        const live = await loadCatalog('/catalog?live').catch(() => undefined);
         if (!active) return;
-        setCatalog(local);
-        setStatus('local');
-      }, () => {
-        if (!active) return;
-        setCatalog(undefined);
-        setStatus('error');
-      });
-    });
+        if (status === 'refreshing') {
+          if (live) setIncoming(live);
+          else setStatus('local');
+          return;
+        }
+        if (live) {
+          setCatalog(live);
+          setStatus('live');
+          return;
+        }
+      }
+      const local = await loadCatalog('/catalog').catch(() => undefined);
+      if (!active) return;
+      setCatalog(local);
+      if (status === 'startup') setStatus(local ? 'refreshing' : 'loading');
+      else setStatus(local ? 'local' : 'error');
+    }
+    void load();
     return () => {
       active = false;
     };
   }, [status]);
 
-  const loading = status === 'loading' || status === 'queued';
+  const loading = status === 'startup' || status === 'loading' || status === 'queued';
+  const syncing = loading || status === 'refreshing';
 
   // Defer refresh while a dialog is open so retries never replace an active draft.
   useEffect(() => {
-    if (!catalog?.pending?.length || loading || selectedId || shoot || editing
-        || profile !== undefined) return;
+    if (!catalog?.pending?.length || syncing || busy) return;
     const controller = new AbortController();
     const timer = window.setInterval(() => {
       void fetch('/queue', { headers: { 'X-Local-Editor': '1' }, signal: controller.signal })
@@ -184,7 +202,7 @@ function Editor() {
       controller.abort();
       window.clearInterval(timer);
     };
-  }, [catalog, loading, selectedId, shoot, editing, profile]);
+  }, [catalog, syncing, busy]);
 
   async function discard(id: string) {
     try {
@@ -229,13 +247,13 @@ function Editor() {
           <div className="editor-topbar-actions">
             <span className="topbar-status" role="status">
               <span className={`status-dot ${status}`} aria-hidden="true" />
-              {loading && 'Syncing…'}
+              {syncing && 'Syncing…'}
               {status === 'live' && (catalog?.destination
                 ? `Sheets …${catalog.destination.slice(-6)}` : 'Read-only')}
               {status === 'local' && 'Offline'}
               {status === 'error' && 'Error'}
             </span>
-            <button type="button" className="topbar-btn" disabled={loading}
+            <button type="button" className="topbar-btn" disabled={syncing}
               onClick={() => {
                 setStatus('loading');
                 setNotice('');

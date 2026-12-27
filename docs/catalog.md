@@ -42,7 +42,7 @@ Run `npm run editor` and open [127.0.0.1:5173](http://127.0.0.1:5173/). It share
 
 ### Key behavior & caveats
 
-- **Snapshot model:** Each load snapshots live Sheets + local CSV (including excluded/unsynced rows). External edits require clicking **Refresh**. Without Sheets access, browsing and local duplicate warnings still work.
+- **Snapshot model:** Startup shows the last local snapshot (or the local catalog on first use) while Sheets refreshes in the background. The live snapshot includes the local CSV and excluded/unsynced rows. Open drafts keep their original data until closed. External edits require clicking **Refresh**. Without Sheets access, browsing and local duplicate warnings still work.
 - **Shoot matching & IDs:** An explicit shoot URL outranks a unique booking creator + date match; colliding bookings need an explicit URL. Proposed video IDs are `max(numeric IDs) + 1` and are not reserved—avoid running the Shoots Apps Script for the same upload. Adding a Posts row never updates `Content Creation - Shoots`, and [API writes do not trigger Apps Script `onEdit`](https://developers.google.com/apps-script/guides/triggers).
 - **URL normalization:** Recognized platform links strip query strings and fragments (keeping `v` on YouTube watch URLs). Short links like `lnkd.in` cannot be matched to a destination URL without resolving them.
 - **Single save vs. Upload queue:**
