@@ -13,7 +13,7 @@ import './editor.css';
 async function loadCatalog(path: string) {
   const response = await fetch(path, {
     headers: { 'X-Local-Editor': '1' },
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(45000),
   });
   if (!response.ok) throw new Error('Could not read the catalog.');
   return await response.json() as Catalog;
